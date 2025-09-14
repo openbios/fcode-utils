@@ -24,7 +24,7 @@
 
 PROGRAM = romheaders
 
-DESTDIR  ?= /usr/local
+prefix  ?= /usr/local
 CC	 ?= gcc
 STRIP    ?= strip
 CFLAGS   ?= -O2 -Wall -Werror -Wextra
@@ -52,5 +52,5 @@ clean:
 	$(CC) -c $(CFLAGS) -MMD -MP $(INCLUDES) $< -o $@
 
 install:
-	mkdir -p $(DESTDIR)/bin
-	cp $(PROGRAM) $(DESTDIR)/bin/$(PROGRAM)
+	mkdir -p $(DESTDIR)/$(prefix)/bin
+	cp $(PROGRAM) $(DESTDIR)/$(prefix)/bin/$(PROGRAM)
