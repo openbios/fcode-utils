@@ -24,7 +24,7 @@
 
 PROGRAM = toke
 
-DESTDIR ?= /usr/local
+prefix ?= /usr/local
 CC      ?= gcc
 STRIP	?= strip
 INCLUDES = -I../shared
@@ -67,5 +67,5 @@ documentation:: *.c *.h toke.doxygen
 	$(CC) -c $(CFLAGS) -MMD -MP $(INCLUDES) $< -o $@
 
 install:
-	mkdir -p $(DESTDIR)/bin
-	cp $(PROGRAM) $(DESTDIR)/bin/$(PROGRAM)
+	mkdir -p $(DESTDIR)/$(prefix)/bin
+	cp $(PROGRAM) $(DESTDIR)/$(prefix)/bin/$(PROGRAM)
