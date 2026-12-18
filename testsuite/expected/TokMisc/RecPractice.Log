@@ -1,0 +1,10 @@
+toke -v RecPractice.fth
+
+
+
+Tokenizing  RecPractice.fth   Binary output to RecPractice.fc 
+Advisory:  File RecPractice.fth, Line 7.  FCODE-VERSION2 encountered; processing...
+Advisory:  File RecPractice.fth, Line 13.  (Output Position = 37).  FCODE-END encountered; processing...
+toke: checksum is 0x0a26 (38 bytes).  Last assigned FCode = 0x802
+Tokenization Completed.  2 Advisories.
+toke: wrote 38 bytes to bytecode file 'RecPractice.fc'

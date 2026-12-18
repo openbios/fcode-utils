@@ -1169,6 +1169,8 @@ static tic_hdr_t tokens_table[] =
 	BUILTIN_FCODE( 0x126, "ms" ) ,
 	BUILTIN_FCODE( 0x127, "finish-device" ) ,
 	BUILTIN_FCODE( 0x128, "decode-phys" ) ,
+	BUILTIN_FCODE( 0x129, "push-package" ) ,	/*  OFWG Recommended Practice  */
+	BUILTIN_FCODE( 0x12a, "pop-package" ) ,	/*  OFWG Recommended Practice  */
 	BUILTIN_FCODE( 0x12b, "interpose" ) ,
 	BUILTIN_FCODE( 0x130, "map-low" ) ,
 	BUILTIN_FCODE( 0x130, "map-sbus" ) ,   /*  Synonym for "map-low"  */
@@ -1196,6 +1198,8 @@ static tic_hdr_t tokens_table[] =
 	BI_FCODE_VALUE( 0x164, "screen-width" ) ,
 	BI_FCODE_VALUE( 0x165, "window-top" ) ,
 	BI_FCODE_VALUE( 0x166, "window-left" ) ,
+	BI_FCODE_VALUE( 0x168, "foreground-color" ) ,	/*  OFWG Recommended Practice  */
+	BI_FCODE_VALUE( 0x169, "background-color" ) ,	/*  OFWG Recommended Practice  */
 	BUILTIN_FCODE( 0x16a, "default-font" ) ,
 	BUILTIN_FCODE( 0x16b, "set-font" ) ,
 	BI_FCODE_VALUE( 0x16c, "char-height" ) ,
