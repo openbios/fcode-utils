@@ -83,3 +83,5 @@ HighBitChars
 
 #  FCode 0x122 under its standard name and its old misspelling
 MemTestSuite
+#  Exit status of detok for readable and unreadable input files
+DtkExitStat , , , ./DtkExitStat.scr

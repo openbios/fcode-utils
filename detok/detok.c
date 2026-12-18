@@ -95,6 +95,7 @@ int main(int argc, char **argv)
 	int linenumbers = 0;
 	bool add_vfcodes = false;
 	char *vfc_filnam = NULL;
+	int status = 0;		/*  1 if a file could not be read  */
 
 	while (1) {
 #ifdef __GLIBC__
@@ -176,6 +177,7 @@ int main(int argc, char **argv)
 
 		if (init_stream(argv[optind])) {
 			printf("Could not open file \"%s\".\n", argv[optind]);
+			status = 1;
 			optind++;
 			continue;
 		}
@@ -188,6 +190,6 @@ int main(int argc, char **argv)
 
 	printf("\n");
 
-	return 0;
+	return status;
 }
 

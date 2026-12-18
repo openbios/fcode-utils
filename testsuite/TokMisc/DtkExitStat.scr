@@ -1,0 +1,9 @@
+#!/bin/sh
+#
+#  Check the exit status of detok: 0 if all input files could be read,
+#  1 if any of them could not.
+
+for files in DtkExitStat.fc NoSuchFile.fc "DtkExitStat.fc NoSuchFile.fc"; do
+    detok $files > /dev/null 2>&1
+    echo "detok $files: exit status $?"
+done
