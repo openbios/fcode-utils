@@ -1,0 +1,27 @@
+name: Coverity Scan
+
+# Analyze the code on master, not every pull request: Coverity Scan
+# limits how many builds a project may submit.
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  coverity:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+
+    - uses: reinauer/coverity-scan-action@v1
+      with:
+        project: fcode-utils
+        # GCC 15 defaults to C23, where bool is a keyword and <stdbool.h>
+        # defines nothing. Coverity's C front end doesn't know that, so
+        # every use of bool would be an error: build as C17 instead.
+        command: make CC="gcc -std=gnu17"
+        email: ${{ secrets.COVERITY_SCAN_EMAIL }}
+        token: ${{ secrets.COVERITY_SCAN_TOKEN }}
