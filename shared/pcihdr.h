@@ -101,10 +101,10 @@
 #define LITTLE_ENDIAN_WORD_FETCH(x)   (u16)( (x[1] << 8) | x[0] )
 
 /*  Fetch a big-endian long from 4 unsigned chars in sequence  */
-#define BIG_ENDIAN_LONG_FETCH(x)   (u32)( (x[0] << 24) | (x[1] << 16) | (x[2] << 8) | x[3] )
+#define BIG_ENDIAN_LONG_FETCH(x)   (u32)( ((u32)x[0] << 24) | (x[1] << 16) | (x[2] << 8) | x[3] )
 
 /*  Fetch a little-endian long from 4 unsigned chars in sequence  */
-#define LITTLE_ENDIAN_LONG_FETCH(x)   (u32)( (x[3] << 24) | (x[2] << 16) | (x[1] << 8) | x[0] )
+#define LITTLE_ENDIAN_LONG_FETCH(x)   (u32)( ((u32)x[3] << 24) | (x[2] << 16) | (x[1] << 8) | x[0] )
 
 #define LE_U24(x) u8  x[3]
 /*  Fetch a little-endian triplet from 3 unsigned chars in sequence  */
