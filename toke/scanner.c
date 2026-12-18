@@ -1851,7 +1851,7 @@ static void ascii_right_number( char *in_str)
 {
     u8 nxt_ch;
     char *str_ptr = in_str;
-    long numval = 0;
+    unsigned long numval = 0;   /*  Unsigned, so that shifting out is defined  */
 
     for ( nxt_ch = (u8)*str_ptr ;
 	    ( nxt_ch = (u8)*str_ptr ) != 0 ;
@@ -1859,7 +1859,7 @@ static void ascii_right_number( char *in_str)
     {
         numval = ( numval << 8 ) + nxt_ch ;
     }
-    deliver_number( numval );
+    deliver_number( (long)numval );
 }
 
 
@@ -1890,7 +1890,7 @@ static void ascii_left_number( char *in_str)
 {
     u8 nxt_ch;
     char *str_ptr = in_str;
-    long numval = 0;
+    unsigned long numval = 0;   /*  Unsigned, so that shifting out is defined  */
     int shift_amt = 24;
     bool shift_over = false ;
 
@@ -1900,10 +1900,10 @@ static void ascii_left_number( char *in_str)
     {
         if ( shift_over )  numval <<= 8;
 	if ( shift_amt == 0 )  shift_over = true ;
-	numval += ( nxt_ch << shift_amt );
+	numval += ( (unsigned long)nxt_ch << shift_amt );
 	if ( shift_amt > 0 ) shift_amt -= 8;
     }
-    deliver_number( numval );
+    deliver_number( (long)numval );
 
 }
 
