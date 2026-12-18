@@ -136,6 +136,41 @@ static bool instance_definer_gap = false;
 
 /* **************************************************************************
  *
+ *      Function name:  get_source_date_epoch
+ *      Synopsis:       Retrieve the time given by the SOURCE_DATE_EPOCH
+ *                          environment variable, if it is set and valid.
+ *
+ *      Inputs:
+ *         Parameters:
+ *             tt                     Pointer to where to put the time
+ *
+ *      Outputs:
+ *         Returned Value:            TRUE if a valid time was found
+ *
+ **************************************************************************** */
+
+static bool get_source_date_epoch( time_t *tt)
+{
+    const char *sde = getenv( "SOURCE_DATE_EPOCH");
+    char *endp;
+    unsigned long long val;
+
+    if ( sde == NULL || *sde == 0 )
+    {
+	return( false);
+    }
+    val = strtoull( sde, &endp, 10);
+    if ( *endp != 0 || *sde == '-' )
+    {
+	return( false);
+    }
+    *tt = (time_t)val;
+    return( true);
+}
+
+
+/* **************************************************************************
+ *
  *      Function name:  skip_ws
  *      Synopsis:       Advance the PC past all whitespace.
  *                      Protect against pointer over-runs 
@@ -5101,15 +5136,27 @@ void handle_internal( tic_param_t pfield)
 		handy_toggle = false;
 	case FCODE_TIME:
 		{
-			time_t tt;
+		    time_t tt;
+		    struct tm *tm;
+		    bool reproducible;
 		    char temp_buffr[32];
-			
-			tt=time(NULL);
+
+		    /*  Honor SOURCE_DATE_EPOCH for reproducible builds
+		     *      (https://reproducible-builds.org/specs/source-date-epoch/)
+		     *  When it is set, the time is given in UTC.
+		     */
+		    reproducible = get_source_date_epoch( &tt);
+		    if ( ! reproducible )
+		    {
+			tt = time(NULL);
+		    }
+		    tm = reproducible ? gmtime(&tt) : localtime(&tt);
 		    if ( handy_toggle )
 		    {
-			strftime(temp_buffr, 32, "%T %Z", localtime(&tt));
+			strftime(temp_buffr, 32,
+			    reproducible ? "%H:%M:%S UTC" : "%H:%M:%S %Z", tm);
 		    }else{
-			strftime(temp_buffr, 32, "%m/%d/%Y", localtime(&tt));
+			strftime(temp_buffr, 32, "%m/%d/%Y", tm);
 		    }
 		    if ( in_tokz_esc )
 		    {
