@@ -67,7 +67,7 @@ void detokenize(void);
 
 void printremark(char *str);
 
-int handle_pci_header(u8 * data_ptr);
+int handle_pci_header(u8 * data_ptr, int avail);
 void handle_pci_filler(u8 * filler_ptr);
 
 

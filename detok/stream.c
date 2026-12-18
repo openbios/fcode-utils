@@ -229,6 +229,9 @@ static void throw_eof(bool premature)
 static u8 *get_bytes(int nbytes)
 {
 	u8 *retval = pc;
+	if (nbytes < 0) {
+		throw_eof(true);
+	}
 	if (pc == max) {
 		throw_eof(false);
 	}
@@ -455,7 +458,16 @@ u16 calc_checksum(void)
 	save_pc = pc;
 
 	fc_blk_len = get_num32();	/* Read len */
-	cksmptr = get_bytes(fc_blk_len - 8);	/*  Make sure we have all our data  */
+	/*  The length includes the header;  less than that has no body  */
+	if (fc_blk_len <= 8) {
+		pc = save_pc;
+		return retval;
+	}
+	/*  Make sure we have all our data  */
+	if (fc_blk_len - 8 > (u32) (max - pc)) {
+		throw_eof(true);
+	}
+	cksmptr = get_bytes(fc_blk_len - 8);
 
 	for (indx = 8; indx < fc_blk_len; indx++) {
 		retval += *cksmptr++;
@@ -504,8 +516,9 @@ void adjust_for_pci_header(void)
 {
 	int pci_header_size;
 
-	pci_header_size = handle_pci_header(pc);
-	pci_image_found = pci_header_size > 0 ? true : false;
+	pci_header_size = handle_pci_header(pc, max - pc);
+	/*  Only an image with a valid PCI Data Structure has a known end  */
+	pci_image_found = pci_image_end != NULL;
 	pc += pci_header_size;
 	fc_start += pci_header_size;
 	last_defined_token = 0;
@@ -540,9 +553,20 @@ void adjust_for_pci_filler(void)
 		int pci_filler_len;
 		u8 *pci_filler_ptr;
 
-		pci_filler_len = pci_image_end - pc;
-		pci_filler_ptr = get_bytes(pci_filler_len);
-		handle_pci_filler(pci_filler_ptr);
+		/*  The FCode may run past the end of the image that the
+		 *  PCI Data Structure gives, e.g. with an Image Length of 0.
+		 *  Backing up into it again would never end, and where the
+		 *  next image starts is unknown:  stop here.
+		 */
+		if (pci_image_end < pc) {
+			printremark("FCode extends past the end of the PCI Image."
+				    "  Stopping.");
+			pc = max;
+		} else {
+			pci_filler_len = pci_image_end - pc;
+			pci_filler_ptr = get_bytes(pci_filler_len);
+			handle_pci_filler(pci_filler_ptr);
+		}
 		pci_image_found = false;
 	}
 }

@@ -417,13 +417,18 @@ static int fcode_offset(rom_header_t * pci_rom_hdr,
  *
  **************************************************************************** */
 
-int handle_pci_header(u8 * data_ptr)
+int handle_pci_header(u8 * data_ptr, int avail)
 {
 	int hdrlen;
 	int data_struc_len;
 	/*  int retval;  *//*  Not needed until we handle error cases...  */
 
 	data_struc_len = 0;
+	pci_image_end = NULL;
+
+	/*  Too short for a ROM header:  this is not a PCI image  */
+	if (avail < (int) sizeof(rom_header_t))
+		return 0;
 
 	hdrlen = is_pci_header((rom_header_t *) data_ptr);
 	/*  retval = hdrlen;  *//*  Not needed yet...  */
@@ -435,6 +440,10 @@ int handle_pci_header(u8 * data_ptr)
 		/* if hdrlen == 0 then we don't need to check a Data Structure  */
 		if (hdrlen > 0) {
 			announce_pci_hdr((rom_header_t *) data_ptr);
+			if (hdrlen > avail - (int) sizeof(pci_data_t)) {
+				printremark("PCI Data Structure is outside of the file");
+				return hdrlen < avail ? hdrlen : avail;
+			}
 			data_struc_len = is_pci_data_struct((pci_data_t *) & data_ptr[hdrlen]);
 			/*
 			 *  A Data Structure Length of Zero would be an error

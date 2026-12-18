@@ -1,0 +1,62 @@
+\  
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x0010 ( 16 bytes)
+     0: 2swap ( 0x055 ) 
+     1: bs ( 0x0aa ) 
+     2: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 3 of 16 bytes.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x000d ( 13 bytes)
+     3: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 1 of 13 bytes.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x000c ( 12 bytes)
+     4: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 1 of 12 bytes.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x000b ( 11 bytes)
+     5: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 1 of 11 bytes.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x000a ( 10 bytes)
+     6: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 1 of 10 bytes.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x0009 ( 9 bytes)
+     7: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 1 of 9 bytes.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x0008 ( 8 bytes)
+     8: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 1 of 8 bytes.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x0007 ( 7 bytes)
+     9: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 1 of 7 bytes.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x0006 ( 6 bytes)
+    10: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 1 of 6 bytes.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x0005 ( 5 bytes)
+    11: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 1 of 5 bytes.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x0004 ( 4 bytes)
+    12: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 1 of 4 bytes.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x0003 ( 3 bytes)
+    13: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 1 of 3 bytes.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x0002 ( 2 bytes)
+    14: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 1 of 2 bytes.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x0001 ( 1 bytes)
+    15: end0 ( 0x000 ) 
+\  Detokenization finished normally after 1 bytes.
+End of file.
+
+detok exit status: 0
