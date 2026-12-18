@@ -52,5 +52,5 @@ clean:
 	$(CC) -c $(CFLAGS) -MMD -MP $(INCLUDES) $< -o $@
 
 install:
-	mkdir -p $(DESTDIR)/$(prefix)/bin
-	cp $(PROGRAM) $(DESTDIR)/$(prefix)/bin/$(PROGRAM)
+	mkdir -p $(DESTDIR)$(prefix)/bin
+	cp $(PROGRAM) $(DESTDIR)$(prefix)/bin/$(PROGRAM)

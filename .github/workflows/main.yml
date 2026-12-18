@@ -30,7 +30,7 @@ jobs:
       - name: Build fcode-utils
         uses: docker://ghcr.io/openbios/fcode-utils-builder:master
         with:
-          args: "bash -c \"mkdir -p $(pwd)/build-$(uname -m) && make && make DESTDIR=$(pwd)/build-$(uname -m) install\""
+          args: "bash -c \"mkdir -p $(pwd)/build-$(uname -m) && make && make DESTDIR=$(pwd)/build-$(uname -m) prefix= install\""
 
       - name: Copy localvalues
         uses: docker://ghcr.io/openbios/fcode-utils-builder:master
