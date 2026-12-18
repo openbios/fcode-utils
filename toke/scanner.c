@@ -1324,7 +1324,7 @@ static bool get_sequence(char **walk)
 	if ( ready_to_parse )
 	{
 	    u8 val = parse_number(pval, NULL, 16);
-	    *((*walk)++)=val;
+	    add_byte_to_string( val, walk);
 #ifdef DEBUG_SCANNER
 		printf(" %02x",val);
 #endif
@@ -1383,12 +1383,22 @@ static signed long get_string( bool pack_str)
 	 *      -delimiting whitespace character.  Regard any sub-
 	 *      sequent whitespace characters as part of the string
 	 */
-	if ( *pc == '\n' ) lineno++;
-	pc++;
+	if ( pc < end )
+	{
+	    if ( *pc == '\n' ) lineno++;
+	    pc++;
+	}
 
 	got_until_eof = true ;
 
 	walk=statbuf;
+	/*  The input may end right after the command that starts the string  */
+	if ( pc >= end )
+	{
+	    run = false;
+	    warn_unterm( WARNING, "string", start_lineno);
+	    got_until_eof = false;
+	}
 	while (run) {
 		switch ((c=*pc))
 		{
@@ -1513,7 +1523,7 @@ static signed long get_string( bool pack_str)
 	if (len >= GET_BUF_MAX )
 	{
 	    tokenization_error ( TKERROR,
-		"get_string buffer overflow.  Max is %d\n.", GET_BUF_MAX-1 );
+		"get_string buffer overflow.  Max is %d.\n", GET_BUF_MAX-1 );
 	    len = GET_BUF_MAX-1;
 	}
 #ifdef DEBUG_SCANNER
@@ -1614,7 +1624,7 @@ static void handle_user_message( char delim, bool print_it )
 	 *  Routine already takes care of that.
 	 *  Besides, buffer might be full...
 	 */
-	tokenization_error( MESSAGE, statbuf);
+	tokenization_error( MESSAGE, "%s", statbuf);
 	lineno = tmp_lineno;
     }
 
@@ -4880,6 +4890,13 @@ void handle_internal( tic_param_t pfield)
 		    }
 		    in_last_colon( incolon);
 		    }else{
+		if ( last_colon_defname == NULL )
+		{
+		    tokenization_error( TKERROR,
+			"%s used before any colon definition.\n",
+			    strupr( statbuf) );
+		    break;
+		}
 		emit_token("b(\")");
 			emit_string( last_colon_defname,
 		            strlen( last_colon_defname) );
@@ -5162,7 +5179,7 @@ void handle_internal( tic_param_t pfield)
 		    }
 		    if ( in_tokz_esc )
 		    {
-			tokenization_error( MESSAGE, temp_buffr);
+			tokenization_error( MESSAGE, "%s", temp_buffr);
 		    }else{
 			emit_token("b(\")");
 			emit_string(temp_buffr, strlen(temp_buffr) );

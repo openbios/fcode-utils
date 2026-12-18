@@ -50,7 +50,11 @@
 #define  FORCE_MSG   0x00000001
 
 void init_error_handler( void);
-void tokenization_error( int err_type, char* msg, ... );
+void tokenization_error( int err_type, char* msg, ... )
+#ifdef __GNUC__
+    __attribute__ ((format (printf, 2, 3)))
+#endif
+    ;
 void started_at( char * saved_ifile, unsigned int saved_lineno);
 void print_started_at( char * saved_ifile, unsigned int saved_lineno);
 void just_started_at( char * saved_ifile, unsigned int saved_lineno);

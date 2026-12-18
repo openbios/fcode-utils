@@ -635,7 +635,7 @@ void assigning_fcode( void)
     if ( nextfcode > FCODE_LIMIT )
     {
 	/*  Let's give a last summarization before we crap out */
-	tokenization_error( INFO, "");
+	tokenization_error( INFO, "%s", "");
 	list_fcode_ranges( false);
 
 	tokenization_error( FATAL,

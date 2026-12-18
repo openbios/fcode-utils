@@ -203,7 +203,7 @@ static void tokz_esc_emit_byte ( tic_param_t pfield )
         tokenization_error( WARNING,
 	    "Value on stack for %s command is 0x%0x.  "
 		"Truncating to 0x%02x.\n",
-		     strupr(statbuf), num_on_stk, byt_to_emit);
+		     strupr(statbuf), (unsigned int)num_on_stk, byt_to_emit);
     }
     user_emit_byte(byt_to_emit);
 }
@@ -270,7 +270,7 @@ static bool get_fcode_from_stack( u16 *the_num, bool setting_fc)
         tokenization_error( WARNING,
 	    "Value on stack for %s command is 0x%0x.  "
 		"Truncating to 0x%03x.\n",
-		     strupr(statbuf), num_on_stk, test_fcode);
+		     strupr(statbuf), (unsigned int)num_on_stk, test_fcode);
     }
     if ( ( test_fcode >= legal_minimum ) && ( test_fcode <= 0xfff ) )
     {
@@ -365,7 +365,10 @@ static void tokz_emit_fcode( tic_param_t pfield )
 
 static void  zero_equals ( tic_param_t pfield )
 {
-    *dstack = (*dstack == 0) ? -1 : 0 ;
+    if ( min_stack_depth( 1) )
+    {
+	*dstack = (*dstack == 0) ? -1 : 0 ;
+    }
 }
 
 /* **************************************************************************
