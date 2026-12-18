@@ -32,6 +32,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <ctype.h>
 #ifdef __GLIBC__
 #define __USE_XOPEN_EXTENDED
 #endif
@@ -819,140 +820,102 @@ static void expansion_error( void )
  *                 pathname was already printed.
  *
  *      Error Detection:
- *          Syntax error.  System might print something; it might not be
- *              captured, even to a log-file.  System failure return might
- *              be the only program-detectable indication.  Display ERROR
- *              message and return NULL pointer.  Calling routine will
- *              display the user-supplied pathname in its Error message
- *              indicating failure to open the file.
+ *          A  ${  without a matching  }  is a syntax error, and a result
+ *              that does not fit in the expansion buffer is an overflow.
+ *              Display ERROR message and return NULL pointer.  Calling
+ *              routine will display the user-supplied pathname in its
+ *              Error message indicating failure to open the file.
  *
  *      Process Explanation:
- *          Generally speaking, we will let the Shell expand the Environment
- *              Variables embedded in the user-supplied pathname.
- *          First, though, we will see if the expansion is necessary:  Look
- *              for the telltale character, '$', in the input string.  If
- *              it's not there, there are no Env't-V'bles, and no expansion
- *              is necessary.  Return the pointer to the input string and
- *              we're done.  Otherwise.....
- *          Acquire a temporary file-name.  Construct a string of the form:
- *                      echo input_string > temp_file_name
- *              and then issue that string as a command to the Shell.
- *          If that string generates a system-call failure, report an ERROR.
- *          Open the temporary file and read its contents.  That will be
- *              the expansion of the input string.  If its length exceeds
- *              the capacity of the expansion buffer, it's another ERROR.
- *          (Of course, don't forget to delete the temporary file.)
- *          Place the null-byte marker at the end of the expanded name,
- *              trimming off the terminating new-line.
- *          Success.  Display the expanded name (as an Advisory message)
- *              Return the pointer to the expansion buffer and set the flag.
- *              (Did I mention don't forget to delete the temporary file?)
- *
- *      Extraneous Remarks:
- *          This implementation approach turned out to be the simplest and
- *              cleanest way to accomplish our purpose.  It also boasts the
- *              HUGE advantage of not requiring re-invention of a well-used
- *              (proverbial) wheel.  Plus, any variations allowed by the
- *              shell (e.g.,: $PWD:h ) are automatically converted, too,
- *              depending on the System shell (e.g., not for Bourne shell).
- *          In order to spare you, the maintenance programmer, unnecessary
- *              agony, I will list a few other approaches I tested, with a
- *              brief note about the results of each:
- *          (1)
- *          I actually tried parsing the input line and passing each component
- *              V'ble to the getenv() function, accumulating the results into
- *              a conversion buffer.  I needed to check for every possible
- *              delimiter, and handle curly-brace enclosures.  The resultant
- *              code was *UGLY* ... you'd be appalled!  The only good spot was
- *              that I was able to compensate for an open-curly-brace without
- *              a corresponding close-curly-brace (if close-c-b wasn't found,
- *              resume the search for other delimiters...) which, apparently,
- *              the System does not or will not do.  It was, however, too
- *              small a compensation for all the awfulness entailed overall.
- *
- *          I tried various approaches to using the Environment-Variables to
- *              convert and retrieve the input string:
- *          (2)
- *          Create a command-string that would set an Env't V'ble to the
- *              input-string, and pass the command-string to the system() call,
- *              then retrieve the Env't V'ble thus set via getenv().  No dice;
- *              the system() call operated in a separate sub-shell and could
- *              not export its Env't upwards.
- *          (3)
- *          Use the setenv() command to set an Env't V'ble to the input-string
- *              and retrieve it via getenv().  The returned string matched the
- *              input-string without converting it.
- *          (4)
- *          Use the setenv() command to set an Env't V'ble to a string like:
- *                      `echo input_string`
- *              Again, the string retrieved via getenv() exactly matched the
- *              unconverted command-string, back-quotes and all.
- *
- *          Of course, the equivalents of (2), (3) and (4) worked as desired
- *              when tested as direct commands to the Shell.  UNIX can be
- *              funny that way...
- *
- *          Oh!  Also:  we will slightly stretch the rules of well-structured
- *              code.
+ *          If there is no '$' in the input string, no expansion is
+ *              necessary.  Return the pointer to the input string.
+ *          Otherwise, replace every  $NAME  and  ${NAME}  with the value
+ *              of the Environment-Variable NAME, or with nothing if it
+ *              is not set, as the Shell would.  NAME consists of letters,
+ *              digits and underscores, and does not start with a digit.
+ *              A '$' that is not followed by a NAME or by '{' stays as is.
+ *          The pathname comes from the source being tokenized, so do not
+ *              hand it to the Shell:  that would also execute any command
+ *              substitution in it.
  *
  **************************************************************************** */
 
+static bool is_name_char( char c, bool first)
+{
+    return ( c == '_' || isalpha( (unsigned char)c )
+		|| ( !first && isdigit( (unsigned char)c ) ) );
+}
+
 static char *expand_pathname( const char *input_pathname)
 {
-    static const int buffer_max = GET_BUF_MAX * 2;
+    static const size_t buffer_max = GET_BUF_MAX * 2;
+    const char *in = input_pathname;
+    size_t out = 0;
 
-    char *retval = (char *)input_pathname;
     was_expanded = false;
 
     /*  If no '$' is found, expansion is unnecessary.  */
-    if ( strchr( input_pathname, '$') != NULL )
+    if ( strchr( input_pathname, '$') == NULL )
     {
-	FILE *temp_file;
-	int syst_stat;
-	int pclose_stat;
+	return( (char *)input_pathname);
+    }
 
-	/*  Use the expansion buffer for our temporary command string  */
-	sprintf( expansion_buffer, "echo %s\n", input_pathname);
-	temp_file = popen( expansion_buffer, "r" );
-	if ( temp_file == NULL )
+    while ( *in != 0 )
+    {
+	const char *value = NULL;
+	size_t len;
+
+	if ( *in == '$' && ( in[1] == '{' || is_name_char( in[1], true) ) )
 	{
-	    tokenization_error( TKERROR,
-		"Expansion Syntax.\n");
-	    /*  The "File-Opening" error message will show the input string */
-	    return( NULL);
+	    char name[GET_BUF_MAX];
+	    const char *start;
+	    bool braced = ( in[1] == '{' );
+
+	    in += braced ? 2 : 1;
+	    start = in;
+	    while ( is_name_char( *in, in == start) )  in++;
+	    len = in - start;
+	    if ( len >= sizeof(name) )
+	    {
+		tokenization_error( TKERROR,
+		    "Expansion buffer overflow.  Max length is %d.\n",
+			(int)sizeof(name) - 1);
+		return( NULL);
+	    }
+	    if ( braced )
+	    {
+		if ( *in != '}' || len == 0 )
+		{
+		    tokenization_error( TKERROR, "Expansion Syntax.\n");
+		    return( NULL);
+		}
+		in++;
+	    }
+	    memcpy( name, start, len);
+	    name[len] = 0;
+	    value = getenv( name);
+	    if ( value == NULL )  value = "";
+	    len = strlen( value);
+	}else{
+	    value = in++;
+	    len = 1;
 	}
 
-	syst_stat = fread( expansion_buffer, 1, buffer_max, temp_file);
-	pclose_stat = pclose( temp_file);
-	/*  Overflow test.  If we filled the buffer and the last character
-	 *      read was not the new-line, there was more to come.
-	 *  (The shell may well have died of SIGPIPE in that case, so
-	 *      this test must come before the exit-status test.)
-	 */
-	if ( syst_stat == buffer_max && expansion_buffer[syst_stat-1] != '\n' )
+	if ( out + len >= buffer_max )
 	{
 	    tokenization_error( TKERROR,
 		"Expansion buffer overflow.  Max length is %d.\n",
-		    buffer_max);
-	    retval = NULL;
-	/*  A shell syntax error does not make popen() fail; it shows up
-	 *      as a non-zero exit status and (usually) no output at all.
-	 */
-	}else if ( pclose_stat != 0 || syst_stat == 0
-			|| expansion_buffer[syst_stat-1] != '\n' )
-	{
-	    tokenization_error( TKERROR,
-		"Expansion Syntax.\n");
-	    retval = NULL;
-	}else{
-	    expansion_buffer[syst_stat-1] =0;
-	    was_expanded = true;
-	    retval = expansion_buffer;
-	    expanded_name();
+		    (int)buffer_max - 1);
+	    return( NULL);
 	}
+	memcpy( &expansion_buffer[out], value, len);
+	out += len;
     }
 
-    return( retval);
+    expansion_buffer[out] = 0;
+    was_expanded = true;
+    expanded_name();
+    return( expansion_buffer);
 }
 
 /* **************************************************************************

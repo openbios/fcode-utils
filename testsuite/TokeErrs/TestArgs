@@ -106,3 +106,5 @@ CondlDefn , , -i
 
 DecodProp
 DecodProp , nrsi , -f noRet-Stk-Interp
+#  File-name expansion must not run commands
+ExpNoShell , , -i , test -e ExpNoShell.ran && echo "ExpNoShell.ran was created" ; rm -f ExpNoShell.ran

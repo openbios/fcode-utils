@@ -1,0 +1,26 @@
+toke -v -i ExpNoShell.fth
+
+
+
+Tokenizing  ExpNoShell.fth   Binary output to ExpNoShell.fc 
+Advisory:  File ExpNoShell.fth, Line 5.  FCODE-VERSION2 encountered; processing...
+Advisory:  File ExpNoShell.fth, Line 8.  (Output Position = 8).  FLOADing x$(touch${IFS}ExpNoShell.ran)y.fth
+Advisory:  File ExpNoShell.fth, Line 8.  (Output Position = 8).  File name expanded to:  x$(touchExpNoShell.ran)y.fth
+Error:  File ExpNoShell.fth, Line 8.  (Output Position = 8).  Could not access input file x$(touch${IFS}ExpNoShell.ran)y.fth
+Advisory:  File ExpNoShell.fth, Line 9.  (Output Position = 8).  ENCODing File x`touch${IFS}ExpNoShell.ran`y.bin
+Advisory:  File ExpNoShell.fth, Line 9.  (Output Position = 8).  File name expanded to:  x`touchExpNoShell.ran`y.bin
+Error:  File ExpNoShell.fth, Line 9.  (Output Position = 8).  Failed to open file x`touch${IFS}ExpNoShell.ran`y.bin for encoding
+Advisory:  File ExpNoShell.fth, Line 12.  (Output Position = 8).  FLOADing ${PWD}/../TokeCommon/${EXPNOSHELL_UNSET_VARIABLE}OneBeer.fth
+Advisory:  File ExpNoShell.fth, Line 12.  (Output Position = 8).  File name expanded to:  @TESTDIR@/TokeErrs/../TokeCommon/OneBeer.fth
+Message:  File ${PWD}/../TokeCommon/${EXPNOSHELL_UNSET_VARIABLE}OneBeer.fth, Line 1.  (Output Position = 8).  Starting out with one Bottle of Beer on the wall
+Advisory:  File ExpNoShell.fth, Line 15.  (Output Position = 206).  FLOADing $/NonExist.fth
+Advisory:  File ExpNoShell.fth, Line 15.  (Output Position = 206).  File name expanded to:  $/NonExist.fth
+Error:  File ExpNoShell.fth, Line 15.  (Output Position = 206).  Could not access input file $/NonExist.fth
+Advisory:  File ExpNoShell.fth, Line 16.  (Output Position = 206).  FLOADing ${}/NonExist.fth
+Error:  File ExpNoShell.fth, Line 16.  (Output Position = 206).  Expansion Syntax.
+Error:  File ExpNoShell.fth, Line 16.  (Output Position = 206).  Could not access input file ${}/NonExist.fth
+Advisory:  File ExpNoShell.fth, Line 18.  (Output Position = 206).  FCODE-END encountered; processing...
+toke: checksum is 0x3f5e (207 bytes).  No FCodes assigned.
+Tokenization Completed.  5 Errors, 11 Advisories, 1 Message.
+Error-detection over-ridden; producing binary output.
+toke: wrote 207 bytes to bytecode file 'ExpNoShell.fc'
