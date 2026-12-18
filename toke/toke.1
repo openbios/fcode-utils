@@ -19,6 +19,17 @@ Each
 is tokenized in turn, and the FCode is written to a file of the
 same name with the extension replaced by
 .BR .fc .
+Numbers are read in decimal until
+.BR hex ,
+.B octal
+or
+.B decimal
+outside a definition changes the radix;
+.BR h# ,
+.B d#
+and
+.B o#
+give the radix of a single number.
 .PP
 The options are:
 .TP
