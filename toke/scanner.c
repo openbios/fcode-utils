@@ -66,7 +66,7 @@
  *
  **************************************************************************** */
 
-u8  *statbuf=NULL;      /*  The word just read from the input stream  */
+char *statbuf=NULL;     /*  The word just read from the input stream  */
 u8   base=0x0a;         /*  The numeric-interpretation base           */
 
 /* pci data */
@@ -952,21 +952,21 @@ static void string_remark(char *errmsg_txt)
  *  the calling routine is responsible for ascertaining
  *  the validity of the string being passed.
  */
-static long parse_number(u8 *start, u8 **endptr, int lbase) 
+static long parse_number(char *start, char **endptr, int lbase)
 {
 	long val = 0;
 	bool negative = false ;
 	int  curr;
-	u8 *nptr=start;
+	char *nptr=start;
 
-	curr = *nptr;
+	curr = (unsigned char)*nptr;
 	if (curr == '-')
 	{
 		negative = true ;
 		nptr++;
 	}
 	
-	for (curr = *nptr; (curr = *nptr); nptr++) {
+	for (curr = (unsigned char)*nptr; (curr = (unsigned char)*nptr); nptr++) {
 		if ( curr == '.' )
 			continue;
 		if ( curr >= '0' && curr <= '9')
@@ -1032,7 +1032,7 @@ static long parse_number(u8 *start, u8 **endptr, int lbase)
  *
  **************************************************************************** */
 				
-static void add_byte_to_string( u8 nu_byte, u8 **walk )
+static void add_byte_to_string( u8 nu_byte, char **walk )
 {
     if ( *walk - statbuf < GET_BUF_MAX )
     {
@@ -1089,7 +1089,7 @@ static void add_byte_to_string( u8 nu_byte, u8 **walk )
  *
  **************************************************************************** */
 
-static void c_string_escape( u8 **walk)
+static void c_string_escape( char **walk)
 {
     char c = *pc;
     u8 val;
@@ -1128,7 +1128,9 @@ static void c_string_escape( u8 **walk)
 	    {
 		long lval;
 		u8 *sav_pc = pc;
-		lval=parse_number(pc, &pc, base);
+		char *num_end;
+		lval=parse_number((char *)pc, &num_end, base);
+		pc = (u8 *)num_end;
 		val = (u8)lval;
 #ifdef DEBUG_SCANNER
 				if (verbose)
@@ -1273,7 +1275,7 @@ static void c_string_escape( u8 **walk)
  *
  **************************************************************************** */
 
-static bool get_sequence(u8 **walk)
+static bool get_sequence(char **walk)
 {
     int pv_indx = 0;
     bool retval = false;   /*  "Abnormal Completion" indicator  */
@@ -1368,7 +1370,7 @@ static bool get_sequence(u8 **walk)
 
 static signed long get_string( bool pack_str)
 {
-	u8 *walk;
+	char *walk;
 	unsigned long len;
 	char c;
 	bool run = true;
@@ -1725,7 +1727,7 @@ void skip_user_message( tic_param_t pfield )
 
 bool get_number( long *result)
 {
-    u8 *until;
+    char *until;
     long val;
     bool retval = false ;
 
@@ -1734,13 +1736,13 @@ bool get_number( long *result)
 #ifdef DEBUG_SCANNER
     printf("%s:%d: debug: parsing number: base 0x%x, val 0x%lx, "
 		"processed %ld of %ld bytes\n", iname, lineno, 
-		 base, val,(size_t)(until-statbuf), strlen((char *)statbuf));
+		 base, val,(size_t)(until-statbuf), strlen(statbuf));
 #endif
 
     /*  If number-parsing ended before the end of the input word,
      *      then the input word was not a valid number.
      */
-    if (until==(statbuf+strlen((char *)statbuf)))
+    if (until==(statbuf+strlen(statbuf)))
     {
 	*result=val;
 	retval = true;
@@ -3290,7 +3292,7 @@ static bool create_word(fwtoken definer)
 			strupr( statbuf);
 		    }
 		}
-		emit_string((u8 *)statbuf, wlen);	
+		emit_string(statbuf, wlen);	
 	    }
 
 	    /*  Emit the new token's FCode   */
@@ -4094,7 +4096,7 @@ static bool abort_quote( fwtoken tok)
 	{
 	    /* ABORT" is not enabled; we'd better consume the string  */
 	    char *save_statbuf;
-	    save_statbuf = strdup( (char *)statbuf);
+	    save_statbuf = strdup( statbuf);
 	    get_string( false);
 	    strcpy( statbuf, save_statbuf);
 	    free( save_statbuf);
@@ -4227,11 +4229,11 @@ static void create_alias( void )
     if ( get_word_in_line( "ALIAS") )
     {
 
-	new_alias = strdup((char *)statbuf);
+	new_alias = strdup(statbuf);
 
 	if (get_word_in_line( "ALIAS") )
 {
-	    char *old_name = strdup((char *)statbuf) ;
+	    char *old_name = strdup(statbuf) ;
 
 	    /*
 	     *  Here is where we begin trying the  create_..._alias() 
@@ -4555,7 +4557,7 @@ void handle_internal( tic_param_t pfield)
 	case CONTROL:
 		if ( get_word_in_line( statbuf) )
 		{
-		    emit_literal(statbuf[0]&0x1f);
+		    emit_literal((u8)statbuf[0] & 0x1f);
 		}
 		break;
 
@@ -4788,7 +4790,7 @@ void handle_internal( tic_param_t pfield)
 	case ASCII:
 		if ( get_word_in_line( statbuf) )
 		{
-		    emit_literal(statbuf[0]);
+		    emit_literal((u8)statbuf[0]);
 		}
 		break;
 		
@@ -5163,7 +5165,7 @@ void handle_internal( tic_param_t pfield)
 			tokenization_error( MESSAGE, temp_buffr);
 		    }else{
 			emit_token("b(\")");
-			emit_string((u8 *)temp_buffr, strlen(temp_buffr) );
+			emit_string(temp_buffr, strlen(temp_buffr) );
 		    }
 		}
 		break;
@@ -5397,7 +5399,7 @@ void process_remark( tic_param_t pfield )
  *
  **************************************************************************** */
 
-bool filter_comments( u8 *inword)
+bool filter_comments( char *inword)
 {
     bool retval = false;
     tic_hdr_t *found = lookup_word( inword, NULL, NULL );
