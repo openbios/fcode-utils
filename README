@@ -13,9 +13,11 @@ Building, testing and installing:
   make check
   make install
 
-"make install" installs into /usr/local/bin. Set prefix to install
-elsewhere, and DESTDIR to install into a staging directory, e.g.
-"make prefix=/usr DESTDIR=/tmp/pkg install" installs into /tmp/pkg/usr/bin.
+"make install" installs the programs into /usr/local/bin and their
+manual pages into /usr/local/share/man/man1. Set prefix to install
+elsewhere (and mandir for the manual pages alone), and DESTDIR to install
+into a staging directory, e.g. "make prefix=/usr DESTDIR=/tmp/pkg install"
+installs into /tmp/pkg/usr/bin and /tmp/pkg/usr/share/man/man1.
 
 To build outside of the source tree, set OBJDIR on every make command:
 

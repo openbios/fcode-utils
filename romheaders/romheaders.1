@@ -1,0 +1,22 @@
+.TH ROMHEADERS 1 2026-12-18 "fcode-utils"
+.SH NAME
+romheaders \- print PCI option ROM headers
+.SH SYNOPSIS
+.B romheaders
+.I file
+.SH DESCRIPTION
+.I Romheaders
+prints the headers of a PCI expansion ROM image in readable form.
+For each image in
+.IR file ,
+up to the one marked as the last, it prints the ROM header, the PCI
+data structure, and the platform-specific data of x86, Open Firmware
+and EFI images.
+.SH SEE ALSO
+toke(1), detok(1)
+.br
+PCI Firmware Specification
+.br
+UEFI Specification, section "PCI Option ROMs"
+.SH AUTHORS
+Stefan Reinauer, David L. Paktor

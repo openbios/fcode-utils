@@ -1,0 +1,100 @@
+.TH TOKE 1 2026-12-18 "fcode-utils"
+.SH NAME
+toke \- FCode tokenizer
+.SH SYNOPSIS
+.B toke
+[\fB\-vilP\fR]
+[\fB\-o\fR\ \fIoutput\fR]
+[\fB\-d\fR\ \fIname\fR[=\fIvalue\fR]]
+[\fB\-f\fR\ [no]\fIflag\fR]
+[\fB\-I\fR\ \fIdir\fR]
+[\fB\-T\fR\ \fIsymbol\fR]
+.I file ...
+.SH DESCRIPTION
+.I Toke
+translates Forth source code into IEEE 1275 FCode, the byte code
+of Open Firmware.
+Each
+.I file
+is tokenized in turn, and the FCode is written to a file of the
+same name with the extension replaced by
+.BR .fc .
+.PP
+The options are:
+.TP
+.BR \-v ", " \-\-verbose
+Print advisory messages.
+.TP
+.BR \-i ", " \-\-ignore\-errors
+Write the output even if errors were found.
+.TP
+.BR \-o ", " \-\-output\-name " \fIoutput\fP"
+Write the FCode to
+.I output
+instead.
+Only valid with a single
+.IR file .
+.TP
+.BR \-l ", " \-\-load\-list
+Write the names of all floaded files to a file named like the output,
+with the extension
+.BR .fl .
+.TP
+.BR \-P ", " \-\-dependencies
+Write the full path names of all floaded and encoded files to a file
+named like the output, with the extension
+.BR .P .
+.TP
+.BR \-d ", " \-\-define " \fIname\fP[=\fIvalue\fP]"
+Define a symbol for conditional tokenization.
+.TP
+.BR \-f ", " \-\-flag " [no]\fIflag\fP"
+Enable, or with
+.B no
+disable, a non-standard feature.
+.B "\-f help"
+lists the features and their defaults.
+.TP
+.BR \-I ", " \-\-Include " \fIdir\fP"
+Search
+.I dir
+for floaded and encoded files.
+Once
+.B \-I
+is given, only the listed directories are searched;
+.B \-I.\&
+adds the current directory.
+.TP
+.BR \-T ", " \-\-Trace " \fIsymbol\fP"
+Report each definition and invocation of
+.IR symbol .
+.TP
+.BR \-h ", " \-\-help
+Print a summary of the options.
+.SH FILES
+.TP
+.IB file .fc
+FCode output.
+.TP
+.IB file .fl ", " \fIfile\fB.P
+Load and dependency lists.
+.TP
+.IB file .fl.missing
+Files that could not be read, written with
+.B \-l
+or
+.BR \-P .
+.SH SEE ALSO
+detok(1), romheaders(1)
+.br
+IEEE Std 1275-1994,
+.I "Standard for Boot (Initialization Configuration) Firmware"
+.br
+.IR toke.html ,
+the tokenizer manual, in the fcode-utils sources
+.SH DIAGNOSTICS
+Exit status is 1 if errors were found, unless
+.B \-i
+is given.
+.SH AUTHORS
+Stefan Reinauer, David L. Paktor

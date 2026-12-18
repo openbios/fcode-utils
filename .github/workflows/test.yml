@@ -42,6 +42,8 @@ jobs:
         run: |
           make DESTDIR="$PWD/stage" prefix=/usr install
           ls -l stage/usr/bin/toke stage/usr/bin/detok stage/usr/bin/romheaders
+          ls -l stage/usr/share/man/man1/toke.1 stage/usr/share/man/man1/detok.1 \
+                stage/usr/share/man/man1/romheaders.1
 
       - name: Build and test out of tree, from a read-only source tree
         run: |
