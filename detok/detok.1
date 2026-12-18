@@ -11,6 +11,8 @@ detok \- FCode detokenizer
 decodes IEEE 1275 FCode, the byte code of Open Firmware, and prints
 it on the standard output, one token per line.
 PCI expansion ROM headers in the input are decoded as well.
+In an Open Firmware image the FCode is found through the pointer
+at offset 2 of the ROM header.
 The output is meant to be read; it cannot always be tokenized back
 into the same FCode.
 .PP

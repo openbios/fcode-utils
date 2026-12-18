@@ -48,6 +48,32 @@ def ipxe_image(last=False):
     return image + bytes(512 - len(image))
 
 
+
+def fcode_program():
+    """FCode program: : hi ." hi" ; with an FCode header (start1)."""
+    body = (bytes([0xb5, 0x08, 0x00])          # new-token 0x800
+            + bytes([0xb7])                    # b(:)
+            + bytes([0x12, 2]) + b'hi'         # b(") "hi"
+            + bytes([0x90, 0xc2])              # type b(;)
+            + bytes([0x00]))                   # end0
+    return (bytes([0xf1, 0x08])
+            + struct.pack('>HI', sum(body) & 0xffff, 8 + len(body))
+            + body)
+
+
+def fcode_image(fcode_at=None, last=False):
+    """Open Firmware image, code type 1.  The PCI Bus Binding puts a
+    pointer to the FCode program at offset 2; if fcode_at is None the
+    pointer is 0 and the FCode program follows the PCI data structure."""
+    header = (b'\x55\xaa' + struct.pack('<H', fcode_at or 0)
+              + bytes(0x14) + struct.pack('<HH', 0x1c, 0))
+    image = header + pci_data(0x01, last)
+    if fcode_at is not None:
+        image += bytes(fcode_at - len(image))
+    image += fcode_program()
+    return image + bytes(512 - len(image))
+
+
 # x86-64 EFI boot service driver, the most common case
 with open('EfiX64.rom', 'wb') as f:
     f.write(efi_image(11, 0x8664, last=True))
@@ -62,6 +88,11 @@ with open('MultiImage.rom', 'wb') as f:
             + efi_image(10, 0x8664, signature=0xdeadbeef)
             + ipxe_image(last=True))
 
+# Open Firmware images: one with the FCode program at the offset given by
+# the pointer at offset 2, and one with a zero pointer and the FCode
+# program right after the PCI data structure.
+with open('OpenFirmware.rom', 'wb') as f:
+    f.write(fcode_image(fcode_at=0x80) + fcode_image(last=True))
 
 # Broken images, which romheaders must reject with a non-zero exit status:
 
