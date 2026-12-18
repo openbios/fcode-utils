@@ -1,0 +1,28 @@
+
+Image 1:
+PCI Expansion ROM Header:
+  Signature: 0x55aa (Ok)
+  CPU unique data: 0x01 0xeb 0x40 0x00 0x00 0x00 0x00 0x00
+                   0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00
+  Pointer to PCI Data Structure: 0x001c
+
+PCI Data Structure:
+  Signature: 0x50434952 'PCIR' (Ok)
+  Vendor ID: 0x8086
+  Device ID: 0x100e
+  Vital Product Data:  0x0000
+  PCI Data Structure Length: 0x0018 (24 bytes)
+  PCI Data Structure Revision: 0x00
+  Class Code: 0x020000 (Ethernet controller)
+  Image Length: 0x0000 blocks (0 bytes)
+  Revision Level of Code/Data: 0x0001
+  Code Type: 0x00 (Intel x86)
+  Last-Image Flag: 0x00 (not last image in rom)
+  Reserved: 0x0000
+
+Platform specific data for x86 compliant option rom:
+  Initialization Size: 0x01 (512 bytes)
+  Entry point for INIT function: 0x45
+
+Image Length is 0, but this is not the last image. Bailing out.
+romheaders exit status: 1

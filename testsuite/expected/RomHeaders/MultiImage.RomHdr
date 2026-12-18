@@ -134,3 +134,4 @@ PCI Data Structure:
 This looks like an iPXE ROM (full length). If there is
   also a code type 0x00 ROM, that one is an iPXE MROM (stub).
 
+romheaders exit status: 0
