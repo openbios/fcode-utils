@@ -1,0 +1,52 @@
+.TH DETOK 1 2026-12-18 "fcode-utils"
+.SH NAME
+detok \- FCode detokenizer
+.SH SYNOPSIS
+.B detok
+[\fB\-vano\fR]
+[\fB\-f\fR\ \fIlist\fR]
+.I file ...
+.SH DESCRIPTION
+.I Detok
+decodes IEEE 1275 FCode, the byte code of Open Firmware, and prints
+it on the standard output, one token per line.
+PCI expansion ROM headers in the input are decoded as well.
+The output is meant to be read; it cannot always be tokenized back
+into the same FCode.
+.PP
+The options are:
+.TP
+.BR \-v ", " \-\-verbose
+Also print the FCode number of each token.
+.TP
+.BR \-a ", " \-\-all
+Do not stop at
+.BR end0 .
+.TP
+.BR \-n ", " \-\-linenumbers
+Number the output lines.
+.TP
+.BR \-o ", " \-\-offsets
+Print the byte offset of each token and the destination of each branch.
+Overrides
+.BR \-n .
+.TP
+.BR \-f ", " \-\-fcodes " \fIlist\fP"
+Read additional, vendor-specific FCodes from
+.IR list .
+Each line holds a hexadecimal FCode number from 0x10 to 0x7ff and a name;
+lines starting with
+.B #
+or
+.B \e
+are comments.
+.TP
+.BR \-h ", " \-\-help
+Print a summary of the options.
+.SH SEE ALSO
+toke(1), romheaders(1)
+.br
+.IR detok.html ,
+the detokenizer manual, in the fcode-utils sources
+.SH AUTHORS
+Stefan Reinauer, David L. Paktor

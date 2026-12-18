@@ -25,6 +25,7 @@
 PROGRAM = detok
 
 prefix ?= /usr/local
+mandir ?= $(prefix)/share/man
 CC      ?= gcc
 STRIP	?= strip
 INCLUDES = -I../shared
@@ -71,5 +72,6 @@ $(O)%.o: %.c
 	$(CC) -c $(CFLAGS) -MMD -MP $(INCLUDES) $< -o $@
 
 install:
-	mkdir -p $(DESTDIR)$(prefix)/bin
+	mkdir -p $(DESTDIR)$(prefix)/bin $(DESTDIR)$(mandir)/man1
 	cp $(O)$(PROGRAM) $(DESTDIR)$(prefix)/bin/$(PROGRAM)
+	cp $(PROGRAM).1 $(DESTDIR)$(mandir)/man1/$(PROGRAM).1
