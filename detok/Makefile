@@ -41,27 +41,35 @@ LDFLAGS ?=
 #CFLAGS := $(CFLAGS) -g
 
 
-OBJS  = addfcodes.o decode.o detok.o dictionary.o pcihdr.o printformats.o \
-        stream.o ../shared/classcodes.o
+# Objects and the program are built in BUILDDIR, or in this directory if
+# it is empty.  The top level Makefile sets it from OBJDIR.
+BUILDDIR ?=
+O := $(if $(BUILDDIR),$(BUILDDIR:%/=%)/)
 
-all: $(PROGRAM)
+vpath %.c ../shared
 
-$(PROGRAM): $(OBJS)
-	$(CC) -o $(PROGRAM) $(OBJS) $(LDFLAGS)
-	$(STRIP) $(PROGRAM)
+OBJS = $(addprefix $(O), \
+	addfcodes.o decode.o detok.o dictionary.o pcihdr.o \
+	printformats.o stream.o classcodes.o)
+
+all: $(O)$(PROGRAM)
+
+$(O)$(PROGRAM): $(OBJS)
+	$(CC) -o $@ $(OBJS) $(LDFLAGS)
+	$(STRIP) $@
 
 clean:
-	rm -f $(OBJS) *~
-	rm -f $(PROGRAM) $(OBJS:.o=.d)
+	rm -f $(OBJS) $(OBJS:.o=.d) $(O)$(PROGRAM) *~
 
 .PHONY: all clean
 
 # Header dependencies, generated as a side effect of compiling
 -include $(OBJS:.o=.d)
 
-.c.o:
+$(O)%.o: %.c
+	@mkdir -p $(@D)
 	$(CC) -c $(CFLAGS) -MMD -MP $(INCLUDES) $< -o $@
 
 install:
 	mkdir -p $(DESTDIR)$(prefix)/bin
-	cp $(PROGRAM) $(DESTDIR)$(prefix)/bin/$(PROGRAM)
+	cp $(O)$(PROGRAM) $(DESTDIR)$(prefix)/bin/$(PROGRAM)

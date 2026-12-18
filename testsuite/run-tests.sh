@@ -7,6 +7,9 @@
 #    -b DIR, --bindir DIR   Directory holding the toke, detok and romheaders
 #                           binaries.  Default: the build directories of this
 #                           source tree.
+#    --builddir DIR         Use the binaries of a build with "make OBJDIR=DIR",
+#                           i.e. DIR/toke/toke, DIR/detok/detok and
+#                           DIR/romheaders/romheaders.
 #    -u, --update           Regenerate the expected results instead of
 #                           comparing against them.  Review the resulting
 #                           "git diff" before committing it!
@@ -46,17 +49,19 @@ TOPDIR=$(dirname "$SRCDIR")
 EXPECTED=$SRCDIR/expected
 
 BINDIR=
+BUILDDIR=$TOPDIR
 UPDATE=false
 KEEP=false
 
 usage() {
-	sed -n '3,14s/^#  \{0,1\}//p' "$0"
+	sed -n '3,17s/^#  \{0,1\}//p' "$0"
 	exit "$1"
 }
 
 while [ $# -gt 0 ]; do
 	case $1 in
 	-b|--bindir)	BINDIR=$2; shift ;;
+	--builddir)	BUILDDIR=$2; shift ;;
 	-u|--update)	UPDATE=true ;;
 	-k|--keep)	KEEP=true ;;
 	-h|--help)	usage 0 ;;
@@ -91,7 +96,7 @@ for prog in toke detok romheaders; do
 	if [ -n "$BINDIR" ]; then
 		bin=$BINDIR/$prog
 	else
-		bin=$TOPDIR/$prog/$prog
+		bin=$BUILDDIR/$prog/$prog
 	fi
 	if [ ! -x "$bin" ]; then
 		echo "error: $bin not found; build it first." >&2
@@ -104,6 +109,8 @@ done
 mkdir "$WORKDIR/tests"
 (cd "$SRCDIR" && tar cf - --exclude=./expected --exclude=./run-tests.sh \
 	--exclude=./Makefile .) | (cd "$WORKDIR/tests" && tar xf -) || exit 2
+# The source tree may be read-only, but the tests write into their copy.
+chmod -R u+w "$WORKDIR/tests"
 
 export PATH="$WORKDIR/bin:$PATH"
 export LC_ALL=C

@@ -8,7 +8,8 @@
 #
 #  Foreign architectures need qemu-user binfmt support (Docker Desktop has
 #  it built in; elsewhere see https://github.com/tonistiigi/binfmt).
-#  The source tree is copied, so the build does not touch your checkout.
+#  The checkout is mounted read-only and built with OBJDIR, so the build
+#  does not touch it.
 
 set -e
 
@@ -25,7 +26,5 @@ exec docker run --rm --platform "$PLATFORM" -v "$TOPDIR:/src:ro" "$IMAGE" sh -ec
 	apt-get update -qq
 	apt-get install -y -qq --no-install-recommends gcc libc6-dev make >/dev/null
 	useradd -m tester
-	cp -R /src /home/tester/src
-	chown -R tester /home/tester/src
-	su tester -c "cd ~/src && make clean >/dev/null && make && make check"
+	su tester -c "make -C /src OBJDIR=/home/tester/build check"
 '
