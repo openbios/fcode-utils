@@ -396,7 +396,7 @@ token_t detok_table[] = {
 	TOKEN_ENTRY(0x11f, "new-device"),
 	TOKEN_ENTRY(0x120, "diagnostic-mode?"),
 	TOKEN_ENTRY(0x121, "display-status"),
-	TOKEN_ENTRY(0x122, "memory-test-issue"),
+	TOKEN_ENTRY(0x122, "memory-test-suite"),
 	TOKEN_ENTRY(0x123, "group-code"),
 	TOKEN_ENTRY(0x124, "mask"),
 	TOKEN_ENTRY(0x125, "get-msecs"),

@@ -1161,7 +1161,8 @@ static tic_hdr_t tokens_table[] =
 	BUILTIN_FCODE( 0x11f, "new-device" ) ,
 	BUILTIN_FCODE( 0x120, "diagnostic-mode?" ) ,
 	OBSOLETE_FCODE( 0x121, "display-status" ) ,
-	BUILTIN_FCODE( 0x122, "memory-test-issue" ) ,
+	BUILTIN_FCODE( 0x122, "memory-test-suite" ) ,
+	BUILTIN_FCODE( 0x122, "memory-test-issue" ) ,	/*  Misspelling used by earlier versions  */
 	OBSOLETE_FCODE( 0x123, "group-code" ) ,
 	BI_FCODE_VRBLE( 0x124, "mask" ) ,
 	BUILTIN_FCODE( 0x125, "get-msecs" ) ,

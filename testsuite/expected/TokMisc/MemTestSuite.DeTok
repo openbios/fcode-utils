@@ -1,0 +1,17 @@
+\  
+     0: start1 ( 0x0f1 )   ( 16-bit offsets)
+     1:   format:    0x08
+     2:   checksum:  0x04b3 (Ok)
+     4:   len:       0x0017 ( 23 bytes)
+     8: new-token ( 0x0b5 ) 0x800
+    11: b(:) ( 0x0b7 ) 
+    12:     memory-test-suite ( 0x122 ) 
+    14: b(;) ( 0x0c2 ) 
+    15: new-token ( 0x0b5 ) 0x801
+    18: b(:) ( 0x0b7 ) 
+    19:     memory-test-suite ( 0x122 ) 
+    21: b(;) ( 0x0c2 ) 
+    22: end0 ( 0x000 ) 
+\  Detokenization finished normally after 23 bytes.
+End of file.
+
