@@ -118,7 +118,10 @@ static bool dump_pci_data(pci_data_t *data)
 
 static void dump_platform_extensions(u8 type, rom_header_t *data)
 {
-	u32 entry;
+	const u32 efi_header_signature = 0x0ef1;
+	efirom_header_t *efidata;
+	u32 entry, efi_sig;
+	u16 subsystem, machine, init_size;
 
 	switch (type) {
 	case 0x00:
@@ -161,6 +164,38 @@ static void dump_platform_extensions(u8 type, rom_header_t *data)
 		printf("Platform specific data for Open Firmware compliant rom:\n");
 		printf("  Pointer to FCode program: 0x%04x\n\n",
 				data->reserved[1]<<8|data->reserved[0]);
+		break;
+	case 0x03:
+		efidata = (efirom_header_t *)data;
+		efi_sig = LITTLE_ENDIAN_LONG_FETCH(efidata->efi_signature);
+		if (efi_sig != efi_header_signature) {
+			printf("EFI signature 0x%08x is not 0x%08x.\n", efi_sig,
+					efi_header_signature);
+			printf("  This is not a valid EFI option rom.\n\n");
+			break;
+		}
+		subsystem = LITTLE_ENDIAN_WORD_FETCH(efidata->efi_subsystem);
+		machine = LITTLE_ENDIAN_WORD_FETCH(efidata->efi_machine_type);
+		init_size = LITTLE_ENDIAN_WORD_FETCH(efidata->initialization_size);
+
+		printf("Platform specific data for EFI compliant option rom:\n");
+		printf("  Initialization Size: 0x%04x (%d bytes)\n",
+				init_size, init_size * 512);
+		printf("  EFI Signature: 0x%08x\n", efi_sig);
+		printf("  EFI Subsystem: %d (%s)\n",
+				subsystem, efi_subsystem_name(subsystem));
+		printf("  EFI Machine Type: 0x%04x (%s)\n",
+				machine, efi_machine_type_name(machine));
+		printf("  EFI Image is %scompressed\n",
+				LITTLE_ENDIAN_WORD_FETCH(efidata->compression_type) ?
+				"" : "not ");
+		printf("  EFI Image Header Offset: 0x%04x\n\n",
+				LITTLE_ENDIAN_WORD_FETCH(efidata->efi_image_header_offset));
+		break;
+	case 0xff:
+		/*  Not assigned by the PCI specs, but used by iPXE  */
+		printf("This looks like an iPXE ROM (full length). If there is\n");
+		printf("  also a code type 0x00 ROM, that one is an iPXE MROM (stub).\n\n");
 		break;
 	default:
 		printf("Parsing of platform specific data not available for this image\n\n");
