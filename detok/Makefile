@@ -44,7 +44,7 @@ LDFLAGS ?=
 OBJS  = addfcodes.o decode.o detok.o dictionary.o pcihdr.o printformats.o \
         stream.o ../shared/classcodes.o
 
-all: .dependencies $(PROGRAM)
+all: $(PROGRAM)
 
 $(PROGRAM): $(OBJS)
 	$(CC) -o $(PROGRAM) $(OBJS) $(LDFLAGS)
@@ -52,17 +52,15 @@ $(PROGRAM): $(OBJS)
 
 clean:
 	rm -f $(OBJS) *~
-	rm -f $(PROGRAM) .dependencies
-
-.dependencies: *.c 
-	@$(CC) $(CFLAGS) $(INCLUDES) -MM *.c > .dependencies
+	rm -f $(PROGRAM) $(OBJS:.o=.d)
 
 .PHONY: all clean
 
--include .dependencies
+# Header dependencies, generated as a side effect of compiling
+-include $(OBJS:.o=.d)
 
 .c.o:
-	$(CC) -c $(CFLAGS) $(INCLUDES) $< -o $@ 
+	$(CC) -c $(CFLAGS) -MMD -MP $(INCLUDES) $< -o $@
 
 install:
 	mkdir -p $(DESTDIR)/bin

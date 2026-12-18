@@ -31,19 +31,25 @@ CFLAGS   ?= -O2 -Wall -Werror -Wextra
 LDFLAGS  ?=
 INCLUDES = -I../shared
 
-SOURCES = romheaders.c ../shared/classcodes.c
+OBJS = romheaders.o ../shared/classcodes.o
 
-.SUFFIXES: .c
+all: $(PROGRAM)
 
-all: romheaders
-
-romheaders: $(SOURCES)
-	$(CC) $(LDFLAGS) $(CFLAGS) $(INCLUDES) $(SOURCES) -o $@
-	$(STRIP) romheaders
+$(PROGRAM): $(OBJS)
+	$(CC) -o $(PROGRAM) $(OBJS) $(LDFLAGS)
+	$(STRIP) $(PROGRAM)
 
 clean:
-	rm -f *~
-	rm -f $(PROGRAM)
+	rm -f $(OBJS) *~
+	rm -f $(PROGRAM) $(OBJS:.o=.d)
+
+.PHONY: all clean
+
+# Header dependencies, generated as a side effect of compiling
+-include $(OBJS:.o=.d)
+
+.c.o:
+	$(CC) -c $(CFLAGS) -MMD -MP $(INCLUDES) $< -o $@
 
 install:
 	mkdir -p $(DESTDIR)/bin
