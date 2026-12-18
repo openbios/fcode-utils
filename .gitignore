@@ -1,0 +1,10 @@
+# Build products
+*.o
+*.d
+/toke/toke
+/detok/detok
+/romheaders/romheaders
+
+# Coverage
+*.gcda
+*.gcno
