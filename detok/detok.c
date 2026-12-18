@@ -45,7 +45,7 @@
 #include "stream.h"
 #include "addfcodes.h"
 
-#define DETOK_VERSION "1.0.3"
+#define DETOK_VERSION "1.1.0"
 
 #define CORE_COPYR   "(C) Copyright 2001-2010 Stefan Reinauer\n" \
 		     "(C) Copyright 2006 coresystems GmbH"
