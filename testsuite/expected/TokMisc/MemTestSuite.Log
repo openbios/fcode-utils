@@ -1,0 +1,10 @@
+toke -v MemTestSuite.fth
+
+
+
+Tokenizing  MemTestSuite.fth   Binary output to MemTestSuite.fc 
+Advisory:  File MemTestSuite.fth, Line 4.  FCODE-VERSION2 encountered; processing...
+Advisory:  File MemTestSuite.fth, Line 7.  (Output Position = 22).  FCODE-END encountered; processing...
+toke: checksum is 0x04b3 (23 bytes).  Last assigned FCode = 0x801
+Tokenization Completed.  2 Advisories.
+toke: wrote 23 bytes to bytecode file 'MemTestSuite.fc'

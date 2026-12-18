@@ -80,3 +80,6 @@ VSFCtest , VSfc , , ./DtkVSFcTst.scr VSFCtest.VSfc VendSpecFCodes
 
 #  Characters with the high bit set
 HighBitChars
+
+#  FCode 0x122 under its standard name and its old misspelling
+MemTestSuite
