@@ -8,10 +8,10 @@ fcode-version2
 hex
 headers
 
-\  Constructs like :h don't work because the path-string
+\  Constructs like csh's :h don't work because the path-string
 \      gets interpreted by Bourne Shell syntax.
-." ${PWD:h}/TokeCommon/OneBeer.fth"
-fload ${PWD:h}/TokeCommon/OneBeer.fth
+." $PWD:h/TokeCommon/OneBeer.fth"
+fload $PWD:h/TokeCommon/OneBeer.fth
 
 \  This works.
 ." ${PWD}/../TokeCommon/OneBeer.fth"

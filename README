@@ -7,6 +7,19 @@ It consists of:
 - romheaders
 - localvalues
 
+Building and testing:
+
+  make
+  make check
+
+"make check" runs the regression test suite in testsuite/ and compares
+the results with testsuite/expected. After an intentional change in the
+output, regenerate the expected results with "make update-tests" and
+review the diff before committing it. To test on another architecture
+(e.g. big-endian), use Docker:
+
+  testsuite/docker-test.sh linux/s390x
+
 NOTE: all parts of the OpenBIOS FCODE suite are GPL v2, except the localvalues
 implementation and parts of the documentation which are released under the 
 Common Public License (CPL) version 1.0 

@@ -1,0 +1,14 @@
+\  
+     0: start1 ( 0x0f1 )   ( 16-bit offsets)
+     1:   format:    0x08
+     2:   checksum:  0x0979 (Ok)
+     4:   len:       0x0025 ( 37 bytes)
+     8: named-token ( 0x0b6 ) NestTest 0x800
+    20: b(create) ( 0x0bb ) 
+    21: b(") ( 0x012 ) ( len=0xc [12 bytes] )
+        " Here is one."
+    35: type ( 0x090 ) 
+    36: end0 ( 0x000 ) 
+\  Detokenization finished normally after 37 bytes.
+End of file.
+

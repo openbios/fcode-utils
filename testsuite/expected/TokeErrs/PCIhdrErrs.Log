@@ -1,0 +1,18 @@
+toke -v -i PCIhdrErrs.fth
+
+
+
+Tokenizing  PCIhdrErrs.fth   Binary output to PCIhdrErrs.fc 
+Advisory:  File PCIhdrErrs.fth, Line 10.  PCI header revision=0xc020
+Error:  File PCIhdrErrs.fth, Line 18.  (Output Position = 16).  Cannot create PCI header after FCode output has begun.
+Advisory:  File PCIhdrErrs.fth, Line 18.  (Output Position = 68).  PCI header vendor id=0xdec1, device id=0xc0ed, class=080201
+Advisory:  File PCIhdrErrs.fth, Line 20.  (Output Position = 68).  (PCI-Block Position = 0).  FCODE-VERSION2 encountered; processing...
+Error:  File PCIhdrErrs.fth, Line 20.  (Output Position = 68).  (PCI-Block Position = 0).  Cannot create FCode header after FCode output has begun.
+Advisory:  File PCIhdrErrs.fth, Line 25.  (Output Position = 103).  (PCI-Block Position = 35).  FCODE-END encountered; processing...
+toke: checksum is 0x0926 (36 bytes).  Last assigned FCode = 0x800
+Adding 424 bytes of zero padding to PCI image.
+
+Error:  File PCIhdrErrs.fth, Line 31.  (Output Position = 528).  PCI-HEADER-END without PCI-HEADER
+Tokenization Completed.  3 Errors, 4 Advisories.
+Error-detection over-ridden; producing binary output.
+toke: wrote 528 bytes to bytecode file 'PCIhdrErrs.fc'

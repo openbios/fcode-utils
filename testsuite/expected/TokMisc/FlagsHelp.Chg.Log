@@ -1,0 +1,31 @@
+toke -v -f noHex-remark-ESCAPE -f Always-Headers -f help -o FlagsHelp.Chg.fc FlagsHelp.fth
+
+
+
+Special-Feature Flags usage:
+  -f   FlagName   to enable the feature associated with FlagName,
+or
+  -f noFlagName   to disable the feature.
+
+Setting   Flag-Name		  Feature:
+
+ no    Local-Values		Support IBM-style Local Values ("LV"s)
+       LV-Legacy-Separator	Allow Semicolon for Local Values Separator ("Legacy")
+       LV-Legacy-Message	Display a Message when Semicolon is used as the Local Values Separator
+       ABORT-Quote		Allow ABORT" macro
+       Sun-ABORT-Quote		ABORT" with implicit IF ... THEN
+       ABORT-Quote-Throw	Use -2 THROW in an Abort" phrase, rather than ABORT
+ no    Sun-Style-Checksum		Use this for SPARC (Enterprise) platforms (especially): M3000, M4000, M9000
+       String-remark-escape	Allow "\ (Quote-Backslash) to interrupt string parsing
+ no    Hex-remark-escape	Allow \ (Backslash) to interrupt hex-sequence parsing within a string
+       C-Style-string-escape	Allow \n \t and \xx\ for special chars in string parsing
+       Always-Headers		Override "headerless" and force to "headers"
+ no    Always-External		Override "headerless" and "headers" and force to "external"
+       Warn-if-Duplicate	Display a WARNING message when a duplicate definition is made
+       Obsolete-FCode-Warning	Display a WARNING message when an "obsolete" (per the Standard) FCode is used
+ no    Trace-Conditionals	Display ADVISORY messages about the state of Conditional Tokenization
+ no    Upper-Case-Token-Names	Convert Token-Names to UPPER-Case
+ no    Lower-Case-Token-Names	Convert Token-Names to lower-Case
+ no    Big-End-PCI-Rev-Level	Save the Vendor's Rev Level field of the PCI Header in Big-Endian format
+       Ret-Stk-Interp		Allow Return-Stack Operations during Interpretation
+       help			Print this "Help" message for the Special-Feature Flags

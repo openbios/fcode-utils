@@ -1,0 +1,38 @@
+toke -v -I. -I../TokeCommon -l -h -o BatchTst.Help.fc BatchTst.fth
+
+
+usage: toke [-v] [-i] [-l] [-P] [-o target] <[-d name[=value]]> <[-f [no]flagname]> <[-I dir-path]> <[-T symbol]> <forth-file>
+
+  -v|--verbose          print Advisory messages
+  -i|--ignore-errors    don't suppress output after errors
+  -l|--load-list        create list of FLoaded file names
+  -P|--dependencies     create dePendency-list file
+  -o|--output-name      send output to filename given
+  -d|--define           create user-defined symbol
+  -f|--flag             set (or clear) Special-Feature flag
+  -I|--Include          add a directory to the Include-List
+  -T|--Trace            add a symbol to the Trace List
+  -h|--help             print this help message
+
+  -f|--flag    help     Help for Special-Feature flags
+Valid Special-Feature Flags are:
+	Local-Values
+	LV-Legacy-Separator
+	LV-Legacy-Message
+	ABORT-Quote
+	Sun-ABORT-Quote
+	ABORT-Quote-Throw
+	Sun-Style-Checksum
+	String-remark-escape
+	Hex-remark-escape
+	C-Style-string-escape
+	Always-Headers
+	Always-External
+	Warn-if-Duplicate
+	Obsolete-FCode-Warning
+	Trace-Conditionals
+	Upper-Case-Token-Names
+	Lower-Case-Token-Names
+	Big-End-PCI-Rev-Level
+	Ret-Stk-Interp
+	help

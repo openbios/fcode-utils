@@ -1,0 +1,16 @@
+toke -v -l -o DefCondTst2.NotDef.fc DefCondTst2.fth
+
+
+
+Tokenizing  DefCondTst2.fth   Binary output to DefCondTst2.NotDef.fc   FLoad-list to DefCondTst2.NotDef.fl 
+Message:  File DefCondTst2.fth, Line 9.  Y'gotta define MooGoo on the command-line.
+Message:  File DefCondTst2.fth, Line 10.  
+Warning:  File DefCondTst2.fth, Line 12.  Multi-line string, started on line 11
+Message:  File DefCondTst2.fth, Line 11.  X
+a line.
+Message:  File DefCondTst2.fth, Line 12.  Another on the line.
+Message:  File DefCondTst2.fth, Line 13.  	(Lower-case will be okay, too)
+Message:  File DefCondTst2.fth, Line 15.  Use  -D moogoo=true   or  -D moogoo=false
+Message:  File DefCondTst2.fth, Line 16.  	or even  -D moogoo=-1   or  -D moogoo=0
+Message:  File DefCondTst2.fth, Line 17.  
+Nothing Tokenized.  1 Warning, 8 Messages.

@@ -1,0 +1,10 @@
+toke -v AllMacros.fth
+
+
+
+Tokenizing  AllMacros.fth   Binary output to AllMacros.fc 
+Advisory:  File AllMacros.fth, Line 6.  FCODE-VERSION2 encountered; processing...
+Advisory:  File AllMacros.fth, Line 81.  (Output Position = 199).  FCODE-END encountered; processing...
+toke: checksum is 0x342a (200 bytes).  No FCodes assigned.
+Tokenization Completed.  2 Advisories.
+toke: wrote 200 bytes to bytecode file 'AllMacros.fc'

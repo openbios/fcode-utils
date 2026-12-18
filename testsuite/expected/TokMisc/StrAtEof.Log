@@ -1,0 +1,11 @@
+toke -v -l StrAtEof.fth
+
+
+
+Tokenizing  StrAtEof.fth   Binary output to StrAtEof.fc   FLoad-list to StrAtEof.fl 
+Advisory:  File StrAtEof.fth, Line 10.  FCODE-VERSION2 encountered; processing...
+Advisory:  File StrAtEof.fth, Line 14.  (Output Position = 8).  FLOADing StrAtEof.fld.fth
+Advisory:  File StrAtEof.fth, Line 18.  (Output Position = 85).  FCODE-END encountered; processing...
+toke: checksum is 0x17fe (86 bytes).  No FCodes assigned.
+Tokenization Completed.  3 Advisories.
+toke: wrote 86 bytes to bytecode file 'StrAtEof.fc'

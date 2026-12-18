@@ -1,0 +1,19 @@
+toke -v -Z -o FlagsHelp.UnkOpt.fc FlagsHelp.fth
+
+toke: invalid option -- Z
+
+unknown options.
+usage: toke [-v] [-i] [-l] [-P] [-o target] <[-d name[=value]]> <[-f [no]flagname]> <[-I dir-path]> <[-T symbol]> <forth-file>
+
+  -v|--verbose          print Advisory messages
+  -i|--ignore-errors    don't suppress output after errors
+  -l|--load-list        create list of FLoaded file names
+  -P|--dependencies     create dePendency-list file
+  -o|--output-name      send output to filename given
+  -d|--define           create user-defined symbol
+  -f|--flag             set (or clear) Special-Feature flag
+  -I|--Include          add a directory to the Include-List
+  -T|--Trace            add a symbol to the Trace List
+  -h|--help             print this help message
+
+  -f|--flag    help     Help for Special-Feature flags

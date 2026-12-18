@@ -1,0 +1,12 @@
+toke -v -i FCShdrErrs.fth
+
+
+
+Tokenizing  FCShdrErrs.fth   Binary output to FCShdrErrs.fc 
+Advisory:  File FCShdrErrs.fth, Line 11.  (Output Position = 16).  FCODE-VERSION2 encountered; processing...
+Error:  File FCShdrErrs.fth, Line 11.  (Output Position = 16).  Cannot create FCode header after FCode output has begun.
+Advisory:  File FCShdrErrs.fth, Line 17.  (Output Position = 51).  FCODE-END encountered; processing...
+toke: checksum is 0x0926 (36 bytes).  Last assigned FCode = 0x800
+Tokenization Completed.  1 Error, 2 Advisories.
+Error-detection over-ridden; producing binary output.
+toke: wrote 52 bytes to bytecode file 'FCShdrErrs.fc'

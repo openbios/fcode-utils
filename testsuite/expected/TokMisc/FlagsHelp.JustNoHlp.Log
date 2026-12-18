@@ -1,0 +1,7 @@
+toke -v -f noHelp -o FlagsHelp.JustNoHlp.fc FlagsHelp.fth
+
+
+
+Tokenizing  FlagsHelp.fth   Binary output to FlagsHelp.JustNoHlp.fc 
+Message:  File FlagsHelp.fth, Line 3.  Nothing to be done.
+Nothing Tokenized.  1 Message.
