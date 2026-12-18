@@ -57,17 +57,17 @@ FlagsHelp , JustNoHlp , -f noHelp
 FlgReset , Solo
 FlgReset  FlgReset_1  FlgReset_2
 FlgReset  FlgReset_1  FlgReset_2 , AlwExt , -f Always-External
-AllMacros , , , ExamAllMacs.scr
+AllMacros , , , ./ExamAllMacs.scr
 AllBiFCTypes
 
 #  A little more set-up for Batch Test
 UserMacros ,  ,  , cp UserMacros.fth UserMacros_cpy1.fth
 
-BatchTst StringsGenl_cpy1 FlagSet ,  , -l  sub.w.dots/MulDev  ../TokeCommon/ZeroLen.bin ../TokeCommon/OneBeer.fth NoBeerAnywhere.fth , if ( "`cmp StringsGenl.fc StringsGenl_cpy1.fc`" != "" ) /bin/ls -l $PWD/StringsGenl.fc $PWD/StringsGenl_cpy1.fc >> BatchTst.Log ; diff StringsGenl.DeTok StringsGenl_cpy1.DeTok >> BatchTst.Log
+BatchTst StringsGenl_cpy1 FlagSet ,  , -l  sub.w.dots/MulDev  ../TokeCommon/ZeroLen.bin ../TokeCommon/OneBeer.fth NoBeerAnywhere.fth , cmp -s StringsGenl.fc StringsGenl_cpy1.fc || echo StringsGenl.fc and StringsGenl_cpy1.fc differ ; diff StringsGenl.DeTok StringsGenl_cpy1.DeTok
 
-BatchTst StringsGenl_cpy2 FlagSet UserMacros_cpy1 , wIncLst , -I '' -I. -I../TokeCommon -P -l sub.w.dots/MulDev OneBeer.fth ZeroLen.bin NoBeerAnywhere.fth , if ( "`cmp StringsGenl.fc StringsGenl_cpy2.fc`" != "" ) /bin/ls -l $PWD/StringsGenl.fc $PWD/StringsGenl_cpy2.fc >> BatchTst.wIncLst.Log ; diff StringsGenl.DeTok StringsGenl_cpy2.DeTok >> BatchTst.wIncLst.Log
+BatchTst StringsGenl_cpy2 FlagSet UserMacros_cpy1 , wIncLst , -I '' -I. -I../TokeCommon -P -l sub.w.dots/MulDev OneBeer.fth ZeroLen.bin NoBeerAnywhere.fth , cmp -s StringsGenl.fc StringsGenl_cpy2.fc || echo StringsGenl.fc and StringsGenl_cpy2.fc differ ; diff StringsGenl.DeTok StringsGenl_cpy2.DeTok
 
-BatchTst , FHelp , -I. -I../TokeCommon -l  -f help , if ( "`cmp UserMacros.fc UserMacros_cpy1.fc`" != "" )  /bin/ls -l $PWD/UserMacros.fc $PWD/UserMacros_cpy1.fc >> BatchTst.FHelp.Log ; diff UserMacros.DeTok UserMacros_cpy1.DeTok >> BatchTst.FHelp.Log
+BatchTst , FHelp , -I. -I../TokeCommon -l  -f help , cmp -s UserMacros.fc UserMacros_cpy1.fc || echo UserMacros.fc and UserMacros_cpy1.fc differ ; diff UserMacros.DeTok UserMacros_cpy1.DeTok
 
 #  Script is to clean up the "dross" from the above...
 BatchTst ,  Help , -I. -I../TokeCommon -l  -h , rm *_cpy*
@@ -76,4 +76,4 @@ CaseTkns
 
 #  Vendor-Specific FCodes, just a little...
 VSFCtest 
-VSFCtest , VSfc , , DtkVSFcTst.scr VSFCtest.VSfc VendSpecFCodes
+VSFCtest , VSfc , , ./DtkVSFcTst.scr VSFCtest.VSfc VendSpecFCodes

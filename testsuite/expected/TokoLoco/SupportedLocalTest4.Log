@@ -1,0 +1,34 @@
+toke -v -f Local-Values -l SupportedLocalTest4.fth
+
+
+
+Special-Feature Flag settings:
+	  Local-Values
+	  LV-Legacy-Separator
+	  LV-Legacy-Message
+	  ABORT-Quote
+	  Sun-ABORT-Quote
+	  ABORT-Quote-Throw
+	NoSun-Style-Checksum
+	  String-remark-escape
+	  Hex-remark-escape
+	  C-Style-string-escape
+	NoAlways-Headers
+	NoAlways-External
+	  Warn-if-Duplicate
+	  Obsolete-FCode-Warning
+	NoTrace-Conditionals
+	NoUpper-Case-Token-Names
+	NoLower-Case-Token-Names
+	NoBig-End-PCI-Rev-Level
+	  Ret-Stk-Interp
+
+Tokenizing  SupportedLocalTest4.fth   Binary output to SupportedLocalTest4.fc   FLoad-list to SupportedLocalTest4.fl 
+Advisory:  File SupportedLocalTest4.fth, Line 5.  FCODE-VERSION2 encountered; processing...
+Advisory:  File SupportedLocalTest4.fth, Line 18.  (Output Position = 89).  FLOADing LocalValuesSupport.fth
+Warning:  File SupportedLocalTest4.fth, Line 31.  (Output Position = 492).  Multi-line Local-Values declaration, started on line 22 in definition of  FABER  , which started on line 21
+Warning:  File SupportedLocalTest4.fth, Line 60.  (Output Position = 839).  Applying H# to non-numeric value.  Ignoring.
+Advisory:  File SupportedLocalTest4.fth, Line 62.  (Output Position = 841).  FCODE-END encountered; processing...
+toke: checksum is 0xe5da (842 bytes).  Last assigned FCode = 0x80f
+Tokenization Completed.  2 Warnings, 3 Advisories.
+toke: wrote 842 bytes to bytecode file 'SupportedLocalTest4.fc'

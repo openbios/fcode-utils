@@ -1,0 +1,13 @@
+toke -v -d NEStTest -o TokDefCondTst.Def.fc TokDefCondTst.fth
+
+
+
+User-Defined Symbols:
+	NEStTest
+
+Tokenizing  TokDefCondTst.fth   Binary output to TokDefCondTst.Def.fc 
+Advisory:  File TokDefCondTst.fth, Line 6.  FCODE-VERSION2 encountered; processing...
+Advisory:  File TokDefCondTst.fth, Line 73.  (Output Position = 476).  FCODE-END encountered; processing...
+toke: checksum is 0x9cd1 (477 bytes).  No FCodes assigned.
+Tokenization Completed.  2 Advisories.
+toke: wrote 477 bytes to bytecode file 'TokDefCondTst.Def.fc'

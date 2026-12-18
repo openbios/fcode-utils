@@ -1,0 +1,10 @@
+toke -v TokCondMinTst.fth
+
+
+
+Tokenizing  TokCondMinTst.fth   Binary output to TokCondMinTst.fc 
+Advisory:  File TokCondMinTst.fth, Line 6.  FCODE-VERSION2 encountered; processing...
+Advisory:  File TokCondMinTst.fth, Line 16.  (Output Position = 36).  FCODE-END encountered; processing...
+toke: checksum is 0x0979 (37 bytes).  Last assigned FCode = 0x800
+Tokenization Completed.  2 Advisories.
+toke: wrote 37 bytes to bytecode file 'TokCondMinTst.fc'

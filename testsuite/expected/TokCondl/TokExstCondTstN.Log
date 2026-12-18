@@ -1,0 +1,11 @@
+toke -v -l TokExstCondTstN.fth
+
+
+
+Tokenizing  TokExstCondTstN.fth   Binary output to TokExstCondTstN.fc   FLoad-list to TokExstCondTstN.fl 
+Advisory:  File TokExstCondTstN.fth, Line 6.  FCODE-VERSION2 encountered; processing...
+Advisory:  File TokExstCondTstN.fth, Line 12.  (Output Position = 21).  FLOADing TokExstCondTst01.fth
+Advisory:  File TokExstCondTstN.fth, Line 14.  (Output Position = 462).  FCODE-END encountered; processing...
+toke: checksum is 0x9a72 (463 bytes).  Last assigned FCode = 0x800
+Tokenization Completed.  3 Advisories.
+toke: wrote 463 bytes to bytecode file 'TokExstCondTstN.fc'

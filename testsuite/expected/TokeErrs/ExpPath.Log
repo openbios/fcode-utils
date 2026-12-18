@@ -1,0 +1,55 @@
+toke -v -i -l ExpPath.fth
+
+
+
+Tokenizing  ExpPath.fth   Binary output to ExpPath.fc   FLoad-list to ExpPath.fl 
+Advisory:  File ExpPath.fth, Line 7.  FCODE-VERSION2 encountered; processing...
+Advisory:  File ExpPath.fth, Line 14.  (Output Position = 40).  FLOADing $PWD:h/TokeCommon/OneBeer.fth
+Advisory:  File ExpPath.fth, Line 14.  (Output Position = 40).  File name expanded to:  @TESTDIR@/TokeErrs:h/TokeCommon/OneBeer.fth
+Error:  File ExpPath.fth, Line 14.  (Output Position = 40).  Could not access input file $PWD:h/TokeCommon/OneBeer.fth
+Advisory:  File ExpPath.fth, Line 18.  (Output Position = 75).  FLOADing ${PWD}/../TokeCommon/OneBeer.fth
+Advisory:  File ExpPath.fth, Line 18.  (Output Position = 75).  File name expanded to:  @TESTDIR@/TokeErrs/../TokeCommon/OneBeer.fth
+Message:  File ${PWD}/../TokeCommon/OneBeer.fth, Line 1.  (Output Position = 75).  Starting out with one Bottle of Beer on the wall
+Advisory:  File ExpPath.fth, Line 30.  (Output Position = 273).  FLOADing $PWD/../NonExist/NonExist.fth
+Advisory:  File ExpPath.fth, Line 30.  (Output Position = 273).  File name expanded to:  @TESTDIR@/TokeErrs/../NonExist/NonExist.fth
+Error:  File ExpPath.fth, Line 30.  (Output Position = 273).  Could not access input file $PWD/../NonExist/NonExist.fth
+Message:  File ExpPath.fth, Line 31.  (Output Position = 273).  Fload an Unreadable file (No read Permissions)
+Advisory:  File ExpPath.fth, Line 32.  (Output Position = 273).  FLOADing ${PWD}/../TokeCommon/MyBeerAndYouCannotHaveIt.fth
+Advisory:  File ExpPath.fth, Line 32.  (Output Position = 273).  File name expanded to:  @TESTDIR@/TokeErrs/../TokeCommon/MyBeerAndYouCannotHaveIt.fth
+Error:  File ExpPath.fth, Line 32.  (Output Position = 273).  Could not open file ${PWD}/../TokeCommon/MyBeerAndYouCannotHaveIt.fth for input.
+Message:  File ExpPath.fth, Line 33.  (Output Position = 273).  Fload a Zero-Length file (extension doesn't matter...)
+Advisory:  File ExpPath.fth, Line 34.  (Output Position = 273).  FLOADing ${PWD}/../TokeCommon/ZeroLen.bin
+Advisory:  File ExpPath.fth, Line 34.  (Output Position = 273).  File name expanded to:  @TESTDIR@/TokeErrs/../TokeCommon/ZeroLen.bin
+Error:  File ExpPath.fth, Line 34.  (Output Position = 273).  Could not read input file ${PWD}/../TokeCommon/ZeroLen.bin
+Message:  File ExpPath.fth, Line 36.  (Output Position = 273).  FLoad with intentional syntax error
+Advisory:  File ExpPath.fth, Line 37.  (Output Position = 273).  FLOADing ${PWD/../TokeCommon/OneBeer.fth
+Error:  File ExpPath.fth, Line 37.  (Output Position = 273).  Expansion Syntax.
+Error:  File ExpPath.fth, Line 37.  (Output Position = 273).  Could not access input file ${PWD/../TokeCommon/OneBeer.fth
+Advisory:  File ExpPath.fth, Line 41.  (Output Position = 306).  ENCODing File $PWD/../TokeCommon/BinData.bin
+Advisory:  File ExpPath.fth, Line 41.  (Output Position = 306).  File name expanded to:  @TESTDIR@/TokeErrs/../TokeCommon/BinData.bin
+Advisory:  File ExpPath.fth, Line 41.  (Output Position = 1272).  ENCODed 944 bytes.
+Message:  File ExpPath.fth, Line 45.  (Output Position = 1306).  Encode a NonExistent file
+Advisory:  File ExpPath.fth, Line 46.  (Output Position = 1306).  ENCODing File $PWD/../NonExist/NonExist.bin
+Advisory:  File ExpPath.fth, Line 46.  (Output Position = 1306).  File name expanded to:  @TESTDIR@/TokeErrs/../NonExist/NonExist.bin
+Error:  File ExpPath.fth, Line 46.  (Output Position = 1306).  Failed to open file $PWD/../NonExist/NonExist.bin for encoding
+Message:  File ExpPath.fth, Line 47.  (Output Position = 1306).  Encode an Unreadable file (No read Permissions)
+Advisory:  File ExpPath.fth, Line 48.  (Output Position = 1306).  ENCODing File $PWD/../TokeCommon/NoRead.bin
+Advisory:  File ExpPath.fth, Line 48.  (Output Position = 1306).  File name expanded to:  @TESTDIR@/TokeErrs/../TokeCommon/NoRead.bin
+Error:  File ExpPath.fth, Line 48.  (Output Position = 1306).  Failed to open file $PWD/../TokeCommon/NoRead.bin for encoding
+Message:  File ExpPath.fth, Line 50.  (Output Position = 1306).  Encode with intentional syntax error
+Advisory:  File ExpPath.fth, Line 51.  (Output Position = 1306).  ENCODing File ${PWD/../TokeCommon/BinData.bin
+Error:  File ExpPath.fth, Line 51.  (Output Position = 1306).  Expansion Syntax.
+Error:  File ExpPath.fth, Line 51.  (Output Position = 1306).  Failed to open file ${PWD/../TokeCommon/BinData.bin for encoding
+Message:  File ExpPath.fth, Line 53.  (Output Position = 1306).  Is this a syntax error?  On some O/S'es but not others...
+Advisory:  File ExpPath.fth, Line 55.  (Output Position = 1340).  ENCODing File $PWD}/../TokeCommon/BinData.bin
+Advisory:  File ExpPath.fth, Line 55.  (Output Position = 1340).  File name expanded to:  @TESTDIR@/TokeErrs}/../TokeCommon/BinData.bin
+Error:  File ExpPath.fth, Line 55.  (Output Position = 1340).  Failed to open file $PWD}/../TokeCommon/BinData.bin for encoding
+Message:  File ExpPath.fth, Line 57.  (Output Position = 1340).  Encode a Zero length data file
+Advisory:  File ExpPath.fth, Line 59.  (Output Position = 1373).  ENCODing File $PWD/../TokeCommon/ZeroLen.bin
+Advisory:  File ExpPath.fth, Line 59.  (Output Position = 1373).  File name expanded to:  @TESTDIR@/TokeErrs/../TokeCommon/ZeroLen.bin
+Advisory:  File ExpPath.fth, Line 59.  (Output Position = 1373).  ENCODed 0 bytes.
+Advisory:  File ExpPath.fth, Line 63.  (Output Position = 1390).  FCODE-END encountered; processing...
+toke: checksum is 0x46bc (1391 bytes).  No FCodes assigned.
+Tokenization Completed.  11 Errors, 26 Advisories, 9 Messages.
+Error-detection over-ridden; producing binary output.
+toke: wrote 1391 bytes to bytecode file 'ExpPath.fc'

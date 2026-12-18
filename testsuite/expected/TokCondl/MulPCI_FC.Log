@@ -1,0 +1,14 @@
+toke -v -l MulPCI_FC.fth
+
+
+
+Tokenizing  MulPCI_FC.fth   Binary output to MulPCI_FC.fc   FLoad-list to MulPCI_FC.fl 
+Warning:  File MulPCI_FC.fth, Line 9.  Multi-line string, started on line 8
+Message:  File MulPCI_FC.fth, Line 8.  
+
+	Add a command-line switch:
+		-d "first-path=<true|false>" 
+ 	then run this again.
+
+
+Nothing Tokenized.  1 Warning, 1 Message.

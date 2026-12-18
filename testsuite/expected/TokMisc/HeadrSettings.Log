@@ -1,0 +1,10 @@
+toke -v HeadrSettings.fth
+
+
+
+Tokenizing  HeadrSettings.fth   Binary output to HeadrSettings.fc 
+Advisory:  File HeadrSettings.fth, Line 4.  FCODE-VERSION2 encountered; processing...
+Advisory:  File HeadrSettings.fth, Line 20.  (Output Position = 161).  END0 encountered; processing...
+toke: checksum is 0x3261 (162 bytes).  Last assigned FCode = 0x803
+Tokenization Completed.  2 Advisories.
+toke: wrote 162 bytes to bytecode file 'HeadrSettings.fc'

@@ -1,0 +1,28 @@
+toke -v -i -f McGillicuddy -f ORoark -f NoFrauBlucher -o FlagSet.badclf.fc FlagSet.fth
+
+
+
+Unknown Special-Feature Flag:  McGillicuddy
+Unknown Special-Feature Flag:  ORoark
+Unknown Special-Feature Flag:  NoFrauBlucher
+Valid Special-Feature Flags are:
+	Local-Values
+	LV-Legacy-Separator
+	LV-Legacy-Message
+	ABORT-Quote
+	Sun-ABORT-Quote
+	ABORT-Quote-Throw
+	Sun-Style-Checksum
+	String-remark-escape
+	Hex-remark-escape
+	C-Style-string-escape
+	Always-Headers
+	Always-External
+	Warn-if-Duplicate
+	Obsolete-FCode-Warning
+	Trace-Conditionals
+	Upper-Case-Token-Names
+	Lower-Case-Token-Names
+	Big-End-PCI-Rev-Level
+	Ret-Stk-Interp
+	help

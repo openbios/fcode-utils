@@ -33,28 +33,26 @@ install:
 	$(MAKE) -C detok install
 	$(MAKE) -C romheaders install
 
-clean:	
+clean:
 	$(MAKE) -C toke clean
 	$(MAKE) -C detok clean
 	$(MAKE) -C romheaders clean
-	$(MAKE) -C testsuite clean
 
 distclean: clean
-	$(MAKE) -C testsuite distclean
 	find . -name "*.gcda" -exec rm -f \{\} \;
 	find . -name "*.gcno" -exec rm -f \{\} \;
 
-tests: all
-	cp toke/toke testsuite
-	cp detok/detok testsuite
-	cp romheaders/romheaders testsuite
-	$(MAKE) -C testsuite all CygTestLogs=`pwd`/testlogs/testlogs-ppc-linux
-	#$(MAKE) -C testsuite all CygTestLogs=`pwd`/testlogs/testlogs-x86-cygwin
+check tests: all
+	testsuite/run-tests.sh
+
+# Regenerate the expected test results. Review the changes before committing!
+update-tests: all
+	testsuite/run-tests.sh --update
 
 # lcov required for html reports
 coverage:
 	@testsuite/GenCoverage . fcode-suite-$(VERSION) "FCode suite $(VERSION)"
 	@testsuite/GenCoverage toke toke-$(VERSION) "Toke $(VERSION)"
 
-.PHONY: all clean distclean toke detok romheaders tests
+.PHONY: all install clean distclean check tests update-tests coverage
 

@@ -1,0 +1,10 @@
+toke -v DecodProp.fth
+
+
+
+Tokenizing  DecodProp.fth   Binary output to DecodProp.fc 
+Advisory:  File DecodProp.fth, Line 4.  FCODE-VERSION2 encountered; processing...
+Advisory:  File DecodProp.fth, Line 26.  (Output Position = 239).  FCODE-END encountered; processing...
+toke: checksum is 0x45c3 (240 bytes).  No FCodes assigned.
+Tokenization Completed.  2 Advisories.
+toke: wrote 240 bytes to bytecode file 'DecodProp.fc'

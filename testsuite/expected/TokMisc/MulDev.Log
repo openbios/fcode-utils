@@ -1,0 +1,16 @@
+toke -v -i MulDev.fth
+
+
+
+Tokenizing  MulDev.fth   Binary output to MulDev.fc 
+Advisory:  File MulDev.fth, Line 6.  \ is a Global definition, but its alias, //, will only be defined in the top-level device-node.
+Advisory:  File MulDev.fth, Line 9.  FCODE-VERSION2 encountered; processing...
+Error:  File MulDev.fth, Line 25.  (Output Position = 151).  Encountered finish-device without corresponding NEW-DEVICE.  Resetting definitions since start of tokenization.
+Advisory:  File MulDev.fth, Line 26.  (Output Position = 153).  Encountered new-device.  Starting new device-node.
+Error:  File MulDev.fth, Line 31.  (Output Position = 195).  Word  err-shoot)  is not in dictionary.
+Advisory:  File MulDev.fth, Line 40.  (Output Position = 257).  FCODE-END encountered; processing...
+Error:  File MulDev.fth, Line 40.  (Output Position = 258).  Missing FINISH-DEVICE for new device that started on line 26
+toke: checksum is 0x4fa7 (258 bytes).  Last assigned FCode = 0x805
+Tokenization Completed.  3 Errors, 4 Advisories.
+Error-detection over-ridden; producing binary output.
+toke: wrote 258 bytes to bytecode file 'MulDev.fc'
