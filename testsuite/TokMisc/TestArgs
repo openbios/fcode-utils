@@ -77,3 +77,6 @@ CaseTkns
 #  Vendor-Specific FCodes, just a little...
 VSFCtest 
 VSFCtest , VSfc , , ./DtkVSFcTst.scr VSFCtest.VSfc VendSpecFCodes
+
+#  Characters with the high bit set
+HighBitChars

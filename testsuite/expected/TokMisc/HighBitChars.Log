@@ -1,0 +1,10 @@
+toke -v HighBitChars.fth
+
+
+
+Tokenizing  HighBitChars.fth   Binary output to HighBitChars.fc 
+Advisory:  File HighBitChars.fth, Line 4.  FCODE-VERSION2 encountered; processing...
+Advisory:  File HighBitChars.fth, Line 13.  (Output Position = 51).  FCODE-END encountered; processing...
+toke: checksum is 0x0c74 (52 bytes).  Last assigned FCode = 0x800
+Tokenization Completed.  2 Advisories.
+toke: wrote 52 bytes to bytecode file 'HighBitChars.fc'

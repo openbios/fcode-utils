@@ -1,0 +1,18 @@
+\  
+     0: start1 ( 0x0f1 )   ( 16-bit offsets)
+     1:   format:    0x08
+     2:   checksum:  0x0c74 (Ok)
+     4:   len:       0x0034 ( 52 bytes)
+     8: named-token ( 0x0b6 ) high-bit-chars 0x800
+    26: b(:) ( 0x0b7 ) 
+    27:     b(lit) ( 0x010 ) 0xe9
+    32:     b(lit) ( 0x010 ) 0xe9
+    37:     b(lit) ( 0x010 ) 0x9
+    42:     b(") ( 0x012 ) ( len=5 )
+            " caf"( e9 ) "
+    49:     type ( 0x090 ) 
+    50: b(;) ( 0x0c2 ) 
+    51: end0 ( 0x000 ) 
+\  Detokenization finished normally after 52 bytes.
+End of file.
+
