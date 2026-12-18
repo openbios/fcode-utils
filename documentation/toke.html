@@ -632,9 +632,8 @@ of <span
 and <a href="#ENCODE_FILE">ENCODE</a>d files into a Dependency-List
 File.&nbsp; The names collected are in the form that is presented to
 the Host Operating System:&nbsp; <a
- href="#Shell_Env_Vbles_in_File_Names">Shell Environment Variables</a>
-and
-related expressions will be fully expanded, and the directory within
+ href="#Shell_Env_Vbles_in_File_Names">Environment Variables</a>
+will be expanded, and the directory within
 the <a href="#Include_List">Include-List</a> in which the file was
 found will
 be attached.<br>
@@ -2919,12 +2918,14 @@ directive may be an
 absolute path, a path relative to the Current Working
 Directory, or a path relative to one of the
 directories in the <a href="#Include_List">Include-List</a>.&nbsp; It
-may also contain Shell Environment Variables and
-related expressions recognized by the Host Operating System environment
-in which the
-Tokenizer is running.&nbsp; These will all be expanded before loading
+may also contain Environment Variables, written as <span
+ style="font-family: courier new,courier,monospace;">$NAME</span> or
+<span style="font-family: courier new,courier,monospace;">${NAME}</span>,
+which will be replaced by their values before loading
 the
-file.&nbsp; An illustration may be
+file.&nbsp; A variable that is not set is replaced by nothing.&nbsp;
+Other Shell expressions, such as command substitution, are not
+expanded.&nbsp; An illustration may be
 seen in <a href="#Example_4">Example #4</a>. </p>
 <p style="margin-left: 80px;">An <a href="#Advisories">ADVISORY</a>
 message showing the expanded value will be printed if the <a

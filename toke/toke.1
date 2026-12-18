@@ -30,6 +30,16 @@ outside a definition changes the radix;
 and
 .B o#
 give the radix of a single number.
+File names given to
+.B fload
+and
+.B encode\-file
+may contain
+.BI $ NAME
+or
+.BI ${ NAME } \fR,
+which are replaced by the value of the environment variable
+.IR NAME .
 .PP
 The options are:
 .TP

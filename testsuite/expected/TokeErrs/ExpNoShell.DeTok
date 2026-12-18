@@ -1,0 +1,33 @@
+\  
+     0: start1 ( 0x0f1 )   ( 16-bit offsets)
+     1:   format:    0x08
+     2:   checksum:  0x3f5e (Ok)
+     4:   len:       0x00cf ( 207 bytes)
+     8: b(") ( 0x012 ) ( len=0x23 [35 bytes] )
+        " Oh, one Bottle of Beer on the wall,"
+    45: type ( 0x090 ) 
+    46: cr ( 0x092 ) 
+    47: b(") ( 0x012 ) ( len=0x18 [24 bytes] )
+        "     one Bottle of Beer!,"
+    73: type ( 0x090 ) 
+    74: cr ( 0x092 ) 
+    75: b(") ( 0x012 ) ( len=0x22 [34 bytes] )
+        " Take it down and pass it around..."
+   111: type ( 0x090 ) 
+   112: cr ( 0x092 ) 
+   113: b(") ( 0x012 ) ( len=0x1c [28 bytes] )
+        " How dry I am!  How dry I am!"
+   143: type ( 0x090 ) 
+   144: cr ( 0x092 ) 
+   145: b(") ( 0x012 ) ( len=0x1b [27 bytes] )
+        " No body knows how dry I am."
+   174: type ( 0x090 ) 
+   175: cr ( 0x092 ) 
+   176: b(") ( 0x012 ) ( len=0x1a [26 bytes] )
+        " How ... Dry I ... Aaaammm."
+   204: type ( 0x090 ) 
+   205: cr ( 0x092 ) 
+   206: end0 ( 0x000 ) 
+\  Detokenization finished normally after 207 bytes.
+End of file.
+
