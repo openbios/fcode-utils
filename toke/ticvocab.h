@@ -161,7 +161,6 @@ typedef union tic_param
     {
 	TIC_P_DEFLT_TYPE  deflt_elem ;  /*  The "default element" aspect.  */
 	long              long_val ;    /*  Explicitly specifying "long"   */
-	fwtoken           fw_token ;    /*  FWord Token                    */
 	bool             *bool_ptr ;    /*  Pointer to a boolean variable  */
 	char             *chr_ptr  ;    /*  Pointer to a character string  */
 
@@ -194,12 +193,11 @@ typedef struct tic_hdr
  *
  **************************************************************************** */
 
-#define TIC_FWT_P_DEFLT_TYPE  fwtoken
+#define TIC_FWT_P_DEFLT_TYPE  long
 typedef union tic_fwt_param
     {
 	TIC_FWT_P_DEFLT_TYPE  deflt_elem ;  /*  "Default element" aspect.  */
 	long              long_val ;    /*  Long integer                   */
-	fwtoken           fw_token ;    /*  Explicit FWord Token           */
 	bool             *bool_ptr ;    /*  Pointer to a boolean variable  */
 	char             *chr_ptr  ;    /*  Pointer to a character string  */
     } tic_fwt_param_t ;
@@ -235,7 +233,6 @@ typedef union tic_mac_param
     {
 	TIC_MAC_P_DEFLT_TYPE  deflt_elem ;  /*  "Default element" aspect.  */
 	long              long_val ;    /*  Long integer                   */
-	fwtoken           fw_token ;    /*  FWord Token                    */
 	bool             *bool_ptr ;    /*  Pointer to a boolean variable  */
 	char            *chr_ptr ;      /*  Explicit Pointer to char str.  */
     } tic_mac_param_t ;
@@ -265,7 +262,6 @@ typedef union tic_bool_param
     {
 	TIC_BOOL_P_DEFLT_TYPE deflt_elem ;  /*  "Default element" aspect.  */
 	long              long_val ;    /*  Long integer                   */
-	fwtoken           fw_token ;    /*  FWord Token                    */
 	bool             *bool_ptr ;    /*  Explicit Ptr to boolean v'ble  */
 	char             *chr_ptr  ;    /*  Pointer to a character string  */
     } tic_bool_param_t ;
