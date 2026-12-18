@@ -588,7 +588,7 @@ static bool stat_incl_list_file( char *base_name, struct stat *file_info)
 
 void init_inbuf(char *inbuf, unsigned int buflen)
 {
-    start = inbuf;
+    start = (u8 *)inbuf;
     pc = start;
     end = pc + buflen;
 }
@@ -1084,7 +1084,7 @@ FILE *open_expanded_file( const char *path_name, char *mode, char *for_what)
 bool init_stream( const char *name)
 {
     FILE *infile;
-    u8 *newbuf;
+    char *newbuf;
 	struct stat finfo;
     bool stat_succ = false;
     bool tried_stat = false;

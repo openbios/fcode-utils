@@ -229,7 +229,7 @@ void emit_literal(u32 num)
     emit_num32(num);
 }
 
-void emit_string(u8 *string, signed int cnt)
+void emit_string(const char *string, signed int cnt)
 {
 	signed int i=0;
 	signed int cnt_cpy = cnt;
@@ -242,7 +242,7 @@ void emit_string(u8 *string, signed int cnt)
 	}
 	emit_byte(cnt_cpy);
 	for (i=0; i<cnt_cpy; i++)
-		emit_byte(string[i]);
+		emit_byte((u8)string[i]);
 }
 
 void emit_fcodehdr(const char *starter_name)
