@@ -1,0 +1,52 @@
+name: Test fcode-utils
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native:
+    name: ${{ matrix.os }} (${{ matrix.cc }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, cc: gcc }
+          - { os: ubuntu-latest, cc: clang }
+          - { os: ubuntu-latest, cc: gcc -m32, packages: gcc-multilib }
+          - { os: ubuntu-24.04-arm, cc: gcc }
+          - { os: macos-latest, cc: clang }
+    steps:
+      - name: Checkout fcode-utils
+        uses: actions/checkout@v7
+
+      - name: Install packages
+        if: matrix.packages
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ${{ matrix.packages }}
+
+      - name: Build
+        run: make CC="${{ matrix.cc }}"
+
+      - name: Run test suite
+        run: testsuite/run-tests.sh
+
+  big-endian:
+    name: linux/s390x (64-bit big-endian)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout fcode-utils
+        uses: actions/checkout@v7
+
+      - name: Set up QEMU
+        uses: docker/setup-qemu-action@v4
+
+      - name: Build and run test suite
+        run: testsuite/docker-test.sh linux/s390x
