@@ -149,6 +149,20 @@ typedef struct {
     le_u16(padd);
 } rom_header_t;
 
+/*  Expansion ROM header of an EFI image (code type 3)  */
+typedef struct {
+    be_u16(signature);
+    le_u16(initialization_size);
+    le_u32(efi_signature);
+    le_u16(efi_subsystem);
+    le_u16(efi_machine_type);
+    le_u16(compression_type);
+    u8	reserved[0x8];
+    le_u16(efi_image_header_offset);
+    le_u16(data_ptr);
+    le_u16(padd);
+} efirom_header_t;
+
 
 typedef struct {
     be_u32	(signature);
@@ -170,6 +184,8 @@ typedef struct {
 /*  Prototypes for functions exported from  devsupp/pci/classcodes.c   */
 char *pci_device_class_name( u32 code);
 char *pci_code_type_name(u8 code);
+const char *efi_subsystem_name(u16 code);
+const char *efi_machine_type_name(u16 code);
 
 
 

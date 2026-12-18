@@ -44,10 +44,18 @@
  *          pci_code_type_name
  *              Convert a numeric PCI Code Type to a printable Name
  *
+ *          efi_subsystem_name
+ *              Convert a numeric EFI Subsystem Type to a printable Name
+ *
+ *          efi_machine_type_name
+ *              Convert a numeric EFI Machine Type to a printable Name
+ *
  **************************************************************************** */
 
 const char *pci_device_class_name( u32 code);
 const char *pci_code_type_name(u8 code);
+const char *efi_subsystem_name(u16 code);
+const char *efi_machine_type_name(u16 code);
 
 
 typedef struct {
@@ -413,3 +421,97 @@ const char *pci_code_type_name(u8 code)
     return ( result );
 }
 
+
+/* **************************************************************************
+ *
+ *          Structures:
+ *      efi_subsystem_name_table       Constant Data Table that correlates
+ *                                         EFI Subsystem Types with their Names.
+ *
+ *      efi_machine_type_name_table    Constant Data Table that correlates
+ *                                         EFI Machine Types with their Names.
+ *
+ *      Contributed in 2018 by Radek Zajic
+ *
+ **************************************************************************** */
+
+static const num_to_name_table efi_subsystem_name_table[] = {
+    { 10 , "EFI Application" },
+    { 11 , "EFI Boot Service Driver" },
+    { 12 , "EFI Runtime Driver" }
+};
+
+static const num_to_name_table efi_machine_type_name_table[] = {
+    { 0x014c , "IA32 (x86)" },
+    { 0x0200 , "IA64 (Itanium)" },
+    { 0x01c2 , "ARMTHUMB_MIXED (ARM32/Thumb)" },
+    { 0x0ebc , "EFI Byte Code" },
+    { 0x8664 , "AMD64 (x86-64)" },
+    { 0xaa64 , "ARM64 (AArch64)" }
+};
+
+
+/* **************************************************************************
+ *
+ *      Function name:  efi_subsystem_name
+ *      Synopsis:   Return a printable Name for the given EFI Subsystem Type
+ *
+ *      Inputs:
+ *          Parameters:
+ *              u16 code         Numeric EFI Subsystem Type
+ *
+ *      Outputs:
+ *              Returned Value:  Pointer to string giving printable Name
+ *
+ *      Error Detection:
+ *          Unrecognized EFI Subsystem Type
+ *              String returned is "unknown as of UEFI specs 2.7"
+ *
+ **************************************************************************** */
+
+const char *efi_subsystem_name(u16 code)
+{
+    const int est_max_indx =
+        sizeof(efi_subsystem_name_table)/sizeof(num_to_name_table) ;
+    const char *result ;
+
+    result = convert_num_to_name(
+          (u32)code,
+                (num_to_name_table *)efi_subsystem_name_table,
+                        est_max_indx,
+                                "unknown as of UEFI specs 2.7");
+    return ( result );
+}
+
+
+/* **************************************************************************
+ *
+ *      Function name:  efi_machine_type_name
+ *      Synopsis:   Return a printable Name for the given EFI Machine Type
+ *
+ *      Inputs:
+ *          Parameters:
+ *              u16 code         Numeric EFI Machine Type
+ *
+ *      Outputs:
+ *              Returned Value:  Pointer to string giving printable Name
+ *
+ *      Error Detection:
+ *          Unrecognized EFI Machine Type
+ *              String returned is "unknown as of UEFI specs 2.7"
+ *
+ **************************************************************************** */
+
+const char *efi_machine_type_name(u16 code)
+{
+    const int emt_max_indx =
+        sizeof(efi_machine_type_name_table)/sizeof(num_to_name_table) ;
+    const char *result ;
+
+    result = convert_num_to_name(
+          (u32)code,
+                (num_to_name_table *)efi_machine_type_name_table,
+                        emt_max_indx,
+                                "unknown as of UEFI specs 2.7");
+    return ( result );
+}
