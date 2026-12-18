@@ -7,10 +7,15 @@ It consists of:
 - romheaders
 - localvalues
 
-Building and testing:
+Building, testing and installing:
 
   make
   make check
+  make install
+
+"make install" installs into /usr/local/bin. Set prefix to install
+elsewhere, and DESTDIR to install into a staging directory, e.g.
+"make prefix=/usr DESTDIR=/tmp/pkg install" installs into /tmp/pkg/usr/bin.
 
 "make check" runs the regression test suite in testsuite/ and compares
 the results with testsuite/expected. After an intentional change in the
