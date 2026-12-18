@@ -909,6 +909,7 @@ static char *expand_pathname( const char *input_pathname)
     {
 	FILE *temp_file;
 	int syst_stat;
+	int pclose_stat;
 
 	/*  Use the expansion buffer for our temporary command string  */
 	sprintf( expansion_buffer, "echo %s\n", input_pathname);
@@ -922,15 +923,26 @@ static char *expand_pathname( const char *input_pathname)
 	}
 
 	syst_stat = fread( expansion_buffer, 1, buffer_max, temp_file);
-	/*  Error test.  Length of what we read is not a good indicator;
-	 *      it's limited anyway by buffer_max.
-	 *  Valid test is if last character read was the new-line.
+	pclose_stat = pclose( temp_file);
+	/*  Overflow test.  If we filled the buffer and the last character
+	 *      read was not the new-line, there was more to come.
+	 *  (The shell may well have died of SIGPIPE in that case, so
+	 *      this test must come before the exit-status test.)
 	 */
-	if ( syst_stat == 0 || expansion_buffer[syst_stat-1] != '\n' )
+	if ( syst_stat == buffer_max && expansion_buffer[syst_stat-1] != '\n' )
 	{
 	    tokenization_error( TKERROR,
 		"Expansion buffer overflow.  Max length is %d.\n",
 		    buffer_max);
+	    retval = NULL;
+	/*  A shell syntax error does not make popen() fail; it shows up
+	 *      as a non-zero exit status and (usually) no output at all.
+	 */
+	}else if ( pclose_stat != 0 || syst_stat == 0
+			|| expansion_buffer[syst_stat-1] != '\n' )
+	{
+	    tokenization_error( TKERROR,
+		"Expansion Syntax.\n");
 	    retval = NULL;
 	}else{
 	    expansion_buffer[syst_stat-1] =0;
@@ -938,8 +950,6 @@ static char *expand_pathname( const char *input_pathname)
 	    retval = expansion_buffer;
 	    expanded_name();
 	}
-
-	pclose( temp_file);
     }
 
     return( retval);
