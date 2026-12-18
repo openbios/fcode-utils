@@ -43,6 +43,14 @@ jobs:
           make DESTDIR="$PWD/stage" prefix=/usr install
           ls -l stage/usr/bin/toke stage/usr/bin/detok stage/usr/bin/romheaders
 
+      - name: Build and test out of tree, from a read-only source tree
+        run: |
+          git clean -fdxq
+          chmod -R a-w .
+          make CC="${{ matrix.cc }}" OBJDIR="$RUNNER_TEMP/build" check
+          chmod -R u+w .
+          test -z "$(git status --porcelain --ignored)"
+
   big-endian:
     name: linux/s390x (64-bit big-endian)
     runs-on: ubuntu-latest

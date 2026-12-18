@@ -23,31 +23,39 @@
 
 VERSION:=$(shell grep "^\#.*TOKE_VERSION" < toke/toke.c |cut -f2 -d\" )
 
+# To build outside of the source tree, set OBJDIR to a build directory:
+#   make OBJDIR=/tmp/fcode-utils-build
+# The programs are then built in $(OBJDIR)/toke, $(OBJDIR)/detok and
+# $(OBJDIR)/romheaders, and nothing is written to the source tree.
+OBJDIR ?=
+submake = $(MAKE) -C $(1) $(if $(OBJDIR),BUILDDIR=$(abspath $(OBJDIR))/$(1))
+testopts = $(if $(OBJDIR),--builddir $(abspath $(OBJDIR)))
+
 all:
-	$(MAKE) -C toke
-	$(MAKE) -C detok
-	$(MAKE) -C romheaders
+	$(call submake,toke)
+	$(call submake,detok)
+	$(call submake,romheaders)
 
 install:
-	$(MAKE) -C toke install
-	$(MAKE) -C detok install
-	$(MAKE) -C romheaders install
+	$(call submake,toke) install
+	$(call submake,detok) install
+	$(call submake,romheaders) install
 
 clean:
-	$(MAKE) -C toke clean
-	$(MAKE) -C detok clean
-	$(MAKE) -C romheaders clean
+	$(call submake,toke) clean
+	$(call submake,detok) clean
+	$(call submake,romheaders) clean
 
 distclean: clean
 	find . -name "*.gcda" -exec rm -f \{\} \;
 	find . -name "*.gcno" -exec rm -f \{\} \;
 
 check tests: all
-	testsuite/run-tests.sh
+	testsuite/run-tests.sh $(testopts)
 
 # Regenerate the expected test results. Review the changes before committing!
 update-tests: all
-	testsuite/run-tests.sh --update
+	testsuite/run-tests.sh $(testopts) --update
 
 # lcov required for html reports
 coverage:

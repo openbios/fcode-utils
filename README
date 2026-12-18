@@ -17,6 +17,15 @@ Building, testing and installing:
 elsewhere, and DESTDIR to install into a staging directory, e.g.
 "make prefix=/usr DESTDIR=/tmp/pkg install" installs into /tmp/pkg/usr/bin.
 
+To build outside of the source tree, set OBJDIR on every make command:
+
+  make OBJDIR=/tmp/fcode-build
+  make OBJDIR=/tmp/fcode-build check
+  make OBJDIR=/tmp/fcode-build install
+
+Nothing is written to the source tree then, so it can be read-only, and
+builds into different OBJDIRs can run at the same time.
+
 "make check" runs the regression test suite in testsuite/ and compares
 the results with testsuite/expected. After an intentional change in the
 output, regenerate the expected results with "make update-tests" and
