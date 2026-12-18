@@ -28,3 +28,4 @@ Platform specific data for EFI compliant option rom:
   EFI Image is not compressed
   EFI Image Header Offset: 0x0038
 
+romheaders exit status: 0

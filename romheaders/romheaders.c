@@ -212,18 +212,19 @@ int main(int argc, char **argv)
 	pci_data_t	*pci_data;
 
 	int i=1;
+	int status=0;	/*  1 if an image could not be decoded  */
 
 	if (argc!=2) {
 		printf ("\nUsage: %s <romimage.img>\n",argv[0]);
 		printf ("\n  romheaders dumps pci option rom headers "
 				"according to PCI \n"
 				"  specs 2.2 in human readable form\n\n");
-		return -1;
+		return 1;
 	}
 
 	if (stat(name,&finfo)) {
 		printf("Error while reading file information.\n");
-		return -1;
+		return 1;
 	}
 
 	romlen=finfo.st_size;
@@ -231,19 +232,19 @@ int main(int argc, char **argv)
 	rom=malloc(romlen);
 	if (!rom) {
 		printf("Out of memory.\n");
-		return -1;
+		return 1;
 	}
 
         romfile=fopen(name,"r");
         if (!romfile) {
 		printf("Error while opening file\n");
-		return -1;
+		return 1;
 	}
 
 	if (fread(rom, romlen, 1, romfile)!=1) {
 		printf("Error while reading file\n");
 		free(rom);
-		return -1;
+		return 1;
 	}
 
 	fclose(romfile);
@@ -251,27 +252,52 @@ int main(int argc, char **argv)
 	rom_header=(rom_header_t *)rom;
 
 	do {
+		size_t left = romlen - ((char *)rom_header - rom);
+		u16 data_ptr;
+		u32 ilen;
+
 		printf("\nImage %d:\n",i);
+		if (left < sizeof(rom_header_t)) {
+			printf("Rom Header is truncated. Bailing out.\n");
+			status = 1;
+			break;
+		}
 		if (!dump_rom_header(rom_header)) {
 			printf("Rom Header error occurred. Bailing out.\n");
+			status = 1;
 			break;
 		}
 
-		pci_data = (pci_data_t *)((char *)rom_header +
-			     LITTLE_ENDIAN_WORD_FETCH(rom_header->data_ptr));
+		data_ptr = LITTLE_ENDIAN_WORD_FETCH(rom_header->data_ptr);
+		if (data_ptr > left || left - data_ptr < sizeof(pci_data_t)) {
+			printf("PCI Data Structure is outside of the file. "
+					"Bailing out.\n");
+			status = 1;
+			break;
+		}
+		pci_data = (pci_data_t *)((char *)rom_header + data_ptr);
 
 		if (!dump_pci_data(pci_data)) {
 			printf("PCI Data error occurred. Bailing out.\n");
+			status = 1;
 			break;
 		}
 
 		dump_platform_extensions(pci_data->code_type, rom_header);
 
-		rom_header = (rom_header_t *)((char *)rom_header +
-				LITTLE_ENDIAN_WORD_FETCH(pci_data->ilen)*512);
-		i++;
-	} while ((pci_data->last_image_flag&0x80)!=0x80 &&
-			(char *)rom_header < rom+(int)romlen );
+		if (pci_data->last_image_flag & 0x80)
+			break;
 
-	return 0;
+		ilen = LITTLE_ENDIAN_WORD_FETCH(pci_data->ilen);
+		if (ilen == 0) {
+			printf("Image Length is 0, but this is not the last "
+					"image. Bailing out.\n");
+			status = 1;
+			break;
+		}
+		rom_header = (rom_header_t *)((char *)rom_header + ilen*512);
+		i++;
+	} while ((char *)rom_header < rom + romlen);
+
+	return status;
 }

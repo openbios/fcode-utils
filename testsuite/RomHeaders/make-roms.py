@@ -61,3 +61,26 @@ with open('MultiImage.rom', 'wb') as f:
             + efi_image(99, 0x1234)
             + efi_image(10, 0x8664, signature=0xdeadbeef)
             + ipxe_image(last=True))
+
+
+# Broken images, which romheaders must reject with a non-zero exit status:
+
+# A file shorter than a ROM header
+with open('Truncated.rom', 'wb') as f:
+    f.write(x86_image()[:16])
+
+# A ROM header without the 0x55aa signature
+with open('BadSignature.rom', 'wb') as f:
+    f.write(b'\x55\x55' + x86_image(last=True)[2:])
+
+# A pointer to the PCI data structure past the end of the file
+with open('BadDataPointer.rom', 'wb') as f:
+    image = bytearray(x86_image(last=True))
+    image[0x18:0x1a] = struct.pack('<H', 0x1f0)
+    f.write(image)
+
+# An image length of 0 in an image that is not the last one
+with open('ZeroLength.rom', 'wb') as f:
+    image = bytearray(x86_image())
+    image[0x1c + 0x10:0x1c + 0x12] = struct.pack('<H', 0)
+    f.write(image + x86_image(last=True))
