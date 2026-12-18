@@ -8,3 +8,11 @@ updates:
     directory: / # Check the repository's workflows under /.github/workflows/
     schedule:
       interval: daily
+    # The workflows use the major version tags of actions (e.g. @v4), which
+    # follow minor and patch releases by themselves, so only propose
+    # updates to new major versions.
+    ignore:
+      - dependency-name: "*"
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-patch
