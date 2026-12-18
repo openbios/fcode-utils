@@ -1,0 +1,24 @@
+\  
+     0: start1 ( 0x0f1 )   ( 16-bit offsets)
+     1:   format:    0x08
+     2:   checksum:  0x0a26 (Ok)
+     4:   len:       0x0026 ( 38 bytes)
+     8: new-token ( 0x0b5 ) 0x800
+    11: b(:) ( 0x0b7 ) 
+    12:     push-package ( 0x129 ) 
+    14:     pop-package ( 0x12a ) 
+    16: b(;) ( 0x0c2 ) 
+    17: new-token ( 0x0b5 ) 0x801
+    20: b(:) ( 0x0b7 ) 
+    21:     foreground-color ( 0x168 ) 
+    23:     background-color ( 0x169 ) 
+    25: b(;) ( 0x0c2 ) 
+    26: new-token ( 0x0b5 ) 0x802
+    29: b(:) ( 0x0b7 ) 
+    30:     b(to) ( 0x0c3 ) background-color ( 0x169 ) 
+    33:     b(to) ( 0x0c3 ) foreground-color ( 0x168 ) 
+    36: b(;) ( 0x0c2 ) 
+    37: end0 ( 0x000 ) 
+\  Detokenization finished normally after 38 bytes.
+End of file.
+
