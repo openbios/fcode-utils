@@ -135,7 +135,7 @@ static bool is_a_type( char *tname, fwtoken fw_type)
     tic_fwt_hdr_t *found = (tic_fwt_hdr_t *)lookup_shared_f_exec_word( tname );
     if ( found != NULL )
     {
-        if ( found->pfield.fw_token == fw_type )  retval = true;
+        if ( (fwtoken)found->pfield.deflt_elem == fw_type )  retval = true;
     }
     return ( retval );
 }

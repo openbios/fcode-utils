@@ -1624,7 +1624,7 @@ static void handle_user_message( char delim, bool print_it )
 
 void user_message( tic_param_t pfield )
 {
-    char delim = (char)pfield.fw_token ;
+    char delim = (char)pfield.deflt_elem ;
     handle_user_message( delim, true);
 }
 
@@ -4354,7 +4354,7 @@ static  bool string_err_check( bool is_paren,
 void handle_internal( tic_param_t pfield);
 void handle_internal( tic_param_t pfield)
 {
-	fwtoken tok = pfield.fw_token;
+	fwtoken tok = (fwtoken)pfield.deflt_elem;
 
 	signed long wlen;
 	unsigned int sav_lineno = lineno;    /*  For error message  */
@@ -5216,7 +5216,7 @@ void handle_internal( tic_param_t pfield)
 void skip_string( tic_param_t pfield);
 void skip_string( tic_param_t pfield)
 {
-    fwtoken tok = pfield.fw_token;
+    fwtoken tok = (fwtoken)pfield.deflt_elem;
     unsigned int sav_lineno = lineno;
     bool handy_toggle = true ;   /*  Various uses...   */
 			
@@ -5291,7 +5291,7 @@ void skip_string( tic_param_t pfield)
 
 void process_remark( tic_param_t pfield )
 {
-    char until_char = (char)pfield.fw_token ;
+    char until_char = (char)pfield.deflt_elem ;
     unsigned int start_lineno = lineno;
 
 #ifdef DEBUG_SCANNER
@@ -5365,7 +5365,7 @@ bool filter_comments( u8 *inword)
 	    /*  Permit the "allow-multiline-comments" directive  */
 	    if ( found->funct == handle_internal )
 	    {
-	        if ( found->pfield.fw_token == ALLOW_MULTI_LINE )
+	        if ( (fwtoken)found->pfield.deflt_elem == ALLOW_MULTI_LINE )
 		{
 		    /*   Make sure any intended side-effects occur...  */
 		    found->funct( found->pfield);
