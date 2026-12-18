@@ -115,3 +115,34 @@ with open('ZeroLength.rom', 'wb') as f:
     image = bytearray(x86_image())
     image[0x1c + 0x10:0x1c + 0x12] = struct.pack('<H', 0)
     f.write(image + x86_image(last=True))
+
+# Broken images for detok, which must neither read past the end of the
+# file nor loop:
+
+# A ROM signature in a file shorter than a ROM header
+with open('DtkShortHeader.rom', 'wb') as f:
+    f.write(fcode_image(last=True)[:0x10])
+
+# A pointer to the PCI data structure past the end of the file
+with open('DtkBadDataPointer.rom', 'wb') as f:
+    image = bytearray(fcode_image(last=True))
+    image[0x18:0x1a] = struct.pack('<H', 0x1f0)
+    f.write(image)
+
+# An image length of 0 in an image that is not the last one
+with open('DtkZeroLength.rom', 'wb') as f:
+    image = bytearray(fcode_image())
+    image[0x1c + 0x10:0x1c + 0x12] = struct.pack('<H', 0)
+    f.write(image + fcode_image(last=True))
+
+# An FCode header with a length of less than the 8 bytes of the header
+with open('DtkShortFCodeLength.rom', 'wb') as f:
+    image = bytearray(fcode_image(last=True))
+    image[0x34 + 4:0x34 + 8] = struct.pack('>I', 4)
+    f.write(image)
+
+# An FCode header with a length of 2 GB or more
+with open('DtkHugeFCodeLength.rom', 'wb') as f:
+    image = bytearray(fcode_image(last=True))
+    image[0x34 + 4:0x34 + 8] = struct.pack('>I', 0x80000013)
+    f.write(image)

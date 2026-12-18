@@ -226,12 +226,21 @@ for targs in $(find . -name TestArgs | sort); do
 done
 
 # romheaders tests: dump every ROM image in the RomHeaders directory,
-# and detokenize the ones that contain FCode.
+# and detokenize the ones that contain FCode and the broken ones made
+# for detok (Dtk*.rom).
 for rom in $(find RomHeaders -name '*.rom' | LC_ALL=C sort); do
 	romheaders "$rom" > "${rom%.rom}.RomHdr" 2>&1
 	echo "romheaders exit status: $?" >> "${rom%.rom}.RomHdr"
-	if grep -q 'Code Type:.*Open Firmware' "${rom%.rom}.RomHdr"; then
+	case "$rom" in
+	*/Dtk*.rom)
+		dtk=true ;;
+	*)
+		dtk=false
+		grep -q 'Code Type:.*Open Firmware' "${rom%.rom}.RomHdr" && dtk=true ;;
+	esac
+	if $dtk; then
 		detok -v -o "$rom" > "${rom%.rom}.DeTok" 2>&1
+		echo "detok exit status: $?" >> "${rom%.rom}.DeTok"
 	fi
 	TESTS=$((TESTS + 1))
 done

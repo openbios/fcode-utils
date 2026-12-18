@@ -1,0 +1,27 @@
+\  
+\  PCI Header identified
+\    Offset to Data Structure = 0x001c (28)
+\  PCI Data Structure identified
+\    Data Structure Length = 0x0018 (24)
+\    Vendor ID: 0x8086
+\    Device ID: 0x100e
+\    Class Code: 0x020000  (Ethernet controller)
+\    Image Revision: 0x01
+\    Code Type: 0x01 (Open Firmware)
+\    Image Length: 0x0000 blocks (0 bytes)
+\    Not last PCI Image.
+     0: start1 ( 0x0f1 )   ( 16-bit offsets)
+     1:   format:    0x08
+     2:   checksum:  0x03ab (Ok)
+     4:   len:       0x0013 ( 19 bytes)
+     8: new-token ( 0x0b5 ) 0x800
+    11: b(:) ( 0x0b7 ) 
+    12:     b(") ( 0x012 ) ( len=2 )
+            " hi"
+    16:     type ( 0x090 ) 
+    17: b(;) ( 0x0c2 ) 
+    18: end0 ( 0x000 ) 
+\  Detokenization finished normally after 19 bytes.
+\  FCode extends past the end of the PCI Image.  Stopping.
+
+detok exit status: 0
