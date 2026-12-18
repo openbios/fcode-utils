@@ -1,0 +1,11 @@
+toke -v FuncNameNoColon.fth
+
+
+
+Tokenizing  FuncNameNoColon.fth   Binary output to FuncNameNoColon.fc 
+Advisory:  File FuncNameNoColon.fth, Line 3.  FCODE-VERSION2 encountered; processing...
+Error:  File FuncNameNoColon.fth, Line 5.  (Output Position = 8).  [FUNCTION-NAME] used before any colon definition.
+Advisory:  File FuncNameNoColon.fth, Line 9.  (Output Position = 28).  FCODE-END encountered; processing...
+toke: checksum is 0x07e3 (29 bytes).  Last assigned FCode = 0x800
+Tokenization Completed.  1 Error, 2 Advisories.
+Suppressing binary output.

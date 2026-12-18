@@ -8,8 +8,8 @@ Advisory:  File TooLargeQMessage.fth, Line 15.  FLOADing LargeTextNoQte.fth
 Warning:  File LargeTextNoQte.fth, Line 12.  Unrecognized character, 0x20, after \ in string.  Using it literally.
 Warning:  File LargeTextNoQte.fth, Line 12.  Unterminated string
 Warning:  File LargeTextNoQte.fth, Line 56.  Multi-line string, started on line 12
-Error:  File LargeTextNoQte.fth, Line 56.  get_string buffer overflow.  Max is 1023
-.Message:  File LargeTextNoQte.fth, Line 12.            Okay, kids, here we go!
+Error:  File LargeTextNoQte.fth, Line 56.  get_string buffer overflow.  Max is 1023.
+Message:  File LargeTextNoQte.fth, Line 12.            Okay, kids, here we go!
 
     Oh, ten Bottles of Beer on the wall, cr
 	ten Bottles of Beer!, cr

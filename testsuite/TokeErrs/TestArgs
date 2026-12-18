@@ -108,3 +108,10 @@ DecodProp
 DecodProp , nrsi , -f noRet-Stk-Interp
 #  File-name expansion must not run commands
 ExpNoShell , , -i , test -e ExpNoShell.ran && echo "ExpNoShell.ran was created" ; rm -f ExpNoShell.ran
+#  String and tokenizer-escape errors that must not overrun buffers
+StrHexOvfl
+ZeroEqEmpty
+FuncNameNoColon
+StrAtEOF
+#  A user message is not a printf format
+MsgFormat

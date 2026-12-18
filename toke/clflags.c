@@ -515,7 +515,7 @@ void show_all_cl_flag_settings(bool from_src)
 
     if ( from_src )
     {
-	tokenization_error(MESSAGE, (char *)hdr_txt);
+	tokenization_error(MESSAGE, "%s", hdr_txt);
     }else{
 	printf("\n%s\n", hdr_txt);
     }
