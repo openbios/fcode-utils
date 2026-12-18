@@ -14,7 +14,8 @@
 #    -h, --help             Show this help.
 #
 #  The tests run in a scratch copy of this directory.  Every directory with
-#  a TestArgs file is a test category; the results (.Log, .fc, .DeTok,
+#  a TestArgs file is a test category, and romheaders is run on every .rom
+#  image in the RomHeaders directory; the results (.Log, .fc, .DeTok,
 #  .RomHdr, .fl, .fl.missing and .P files) are compared to the ones in the
 #  "expected" directory.  The exit status is non-zero if anything differs.
 #
@@ -214,6 +215,12 @@ for targs in $(find . -name TestArgs | sort); do
 	dir=${dir#./}
 	(cd "$dir" && run_category "$dir"; echo "$TESTS $FAILURES" > "$WORKDIR/.counts")
 	read -r TESTS FAILURES < "$WORKDIR/.counts"
+done
+
+# romheaders tests: dump every ROM image in the RomHeaders directory.
+for rom in $(find RomHeaders -name '*.rom' | LC_ALL=C sort); do
+	romheaders "$rom" > "${rom%.rom}.RomHdr" 2>&1
+	TESTS=$((TESTS + 1))
 done
 
 # Collect the results: every result file created or changed by the tests.
