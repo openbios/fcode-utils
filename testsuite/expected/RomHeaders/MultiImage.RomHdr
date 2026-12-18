@@ -1,0 +1,136 @@
+
+Image 1:
+PCI Expansion ROM Header:
+  Signature: 0x55aa (Ok)
+  CPU unique data: 0x01 0xeb 0x40 0x00 0x00 0x00 0x00 0x00
+                   0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00
+  Pointer to PCI Data Structure: 0x001c
+
+PCI Data Structure:
+  Signature: 0x50434952 'PCIR' (Ok)
+  Vendor ID: 0x8086
+  Device ID: 0x100e
+  Vital Product Data:  0x0000
+  PCI Data Structure Length: 0x0018 (24 bytes)
+  PCI Data Structure Revision: 0x00
+  Class Code: 0x020000 (Ethernet controller)
+  Image Length: 0x0001 blocks (512 bytes)
+  Revision Level of Code/Data: 0x0001
+  Code Type: 0x00 (Intel x86)
+  Last-Image Flag: 0x00 (not last image in rom)
+  Reserved: 0x0000
+
+Platform specific data for x86 compliant option rom:
+  Initialization Size: 0x01 (512 bytes)
+  Entry point for INIT function: 0x45
+
+
+Image 2:
+PCI Expansion ROM Header:
+  Signature: 0x55aa (Ok)
+  CPU unique data: 0x01 0x00 0xf1 0x0e 0x00 0x00 0x0c 0x00
+                   0x64 0xaa 0x01 0x00 0x00 0x00 0x00 0x00
+  Pointer to PCI Data Structure: 0x001c
+
+PCI Data Structure:
+  Signature: 0x50434952 'PCIR' (Ok)
+  Vendor ID: 0x8086
+  Device ID: 0x100e
+  Vital Product Data:  0x0000
+  PCI Data Structure Length: 0x0018 (24 bytes)
+  PCI Data Structure Revision: 0x00
+  Class Code: 0x020000 (Ethernet controller)
+  Image Length: 0x0001 blocks (512 bytes)
+  Revision Level of Code/Data: 0x0001
+  Code Type: 0x03 (Intel EFI (unofficial))
+  Last-Image Flag: 0x00 (not last image in rom)
+  Reserved: 0x0000
+
+Platform specific data for EFI compliant option rom:
+  Initialization Size: 0x0001 (512 bytes)
+  EFI Signature: 0x00000ef1
+  EFI Subsystem: 12 (EFI Runtime Driver)
+  EFI Machine Type: 0xaa64 (ARM64 (AArch64))
+  EFI Image is compressed
+  EFI Image Header Offset: 0x0038
+
+
+Image 3:
+PCI Expansion ROM Header:
+  Signature: 0x55aa (Ok)
+  CPU unique data: 0x01 0x00 0xf1 0x0e 0x00 0x00 0x63 0x00
+                   0x34 0x12 0x00 0x00 0x00 0x00 0x00 0x00
+  Pointer to PCI Data Structure: 0x001c
+
+PCI Data Structure:
+  Signature: 0x50434952 'PCIR' (Ok)
+  Vendor ID: 0x8086
+  Device ID: 0x100e
+  Vital Product Data:  0x0000
+  PCI Data Structure Length: 0x0018 (24 bytes)
+  PCI Data Structure Revision: 0x00
+  Class Code: 0x020000 (Ethernet controller)
+  Image Length: 0x0001 blocks (512 bytes)
+  Revision Level of Code/Data: 0x0001
+  Code Type: 0x03 (Intel EFI (unofficial))
+  Last-Image Flag: 0x00 (not last image in rom)
+  Reserved: 0x0000
+
+Platform specific data for EFI compliant option rom:
+  Initialization Size: 0x0001 (512 bytes)
+  EFI Signature: 0x00000ef1
+  EFI Subsystem: 99 (unknown as of UEFI specs 2.7)
+  EFI Machine Type: 0x1234 (unknown as of UEFI specs 2.7)
+  EFI Image is not compressed
+  EFI Image Header Offset: 0x0038
+
+
+Image 4:
+PCI Expansion ROM Header:
+  Signature: 0x55aa (Ok)
+  CPU unique data: 0x01 0x00 0xef 0xbe 0xad 0xde 0x0a 0x00
+                   0x64 0x86 0x00 0x00 0x00 0x00 0x00 0x00
+  Pointer to PCI Data Structure: 0x001c
+
+PCI Data Structure:
+  Signature: 0x50434952 'PCIR' (Ok)
+  Vendor ID: 0x8086
+  Device ID: 0x100e
+  Vital Product Data:  0x0000
+  PCI Data Structure Length: 0x0018 (24 bytes)
+  PCI Data Structure Revision: 0x00
+  Class Code: 0x020000 (Ethernet controller)
+  Image Length: 0x0001 blocks (512 bytes)
+  Revision Level of Code/Data: 0x0001
+  Code Type: 0x03 (Intel EFI (unofficial))
+  Last-Image Flag: 0x00 (not last image in rom)
+  Reserved: 0x0000
+
+EFI signature 0xdeadbeef is not 0x00000ef1.
+  This is not a valid EFI option rom.
+
+
+Image 5:
+PCI Expansion ROM Header:
+  Signature: 0x55aa (Ok)
+  CPU unique data: 0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00
+                   0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00
+  Pointer to PCI Data Structure: 0x001c
+
+PCI Data Structure:
+  Signature: 0x50434952 'PCIR' (Ok)
+  Vendor ID: 0x8086
+  Device ID: 0x100e
+  Vital Product Data:  0x0000
+  PCI Data Structure Length: 0x0018 (24 bytes)
+  PCI Data Structure Revision: 0x00
+  Class Code: 0x020000 (Ethernet controller)
+  Image Length: 0x0001 blocks (512 bytes)
+  Revision Level of Code/Data: 0x0001
+  Code Type: 0xff (unknown as of PCI specs 2.2)
+  Last-Image Flag: 0x80 (last image in rom)
+  Reserved: 0x0000
+
+This looks like an iPXE ROM (full length). If there is
+  also a code type 0x00 ROM, that one is an iPXE MROM (stub).
+
