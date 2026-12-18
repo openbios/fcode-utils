@@ -225,10 +225,14 @@ for targs in $(find . -name TestArgs | sort); do
 	read -r TESTS FAILURES < "$WORKDIR/.counts"
 done
 
-# romheaders tests: dump every ROM image in the RomHeaders directory.
+# romheaders tests: dump every ROM image in the RomHeaders directory,
+# and detokenize the ones that contain FCode.
 for rom in $(find RomHeaders -name '*.rom' | LC_ALL=C sort); do
 	romheaders "$rom" > "${rom%.rom}.RomHdr" 2>&1
 	echo "romheaders exit status: $?" >> "${rom%.rom}.RomHdr"
+	if grep -q 'Code Type:.*Open Firmware' "${rom%.rom}.RomHdr"; then
+		detok -v -o "$rom" > "${rom%.rom}.DeTok" 2>&1
+	fi
 	TESTS=$((TESTS + 1))
 done
 

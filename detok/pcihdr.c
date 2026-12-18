@@ -320,6 +320,53 @@ static void announce_pci_data_struct(pci_data_t * pci_data_ptr)
 
 /* **************************************************************************
  *
+ *      Function name:  fcode_offset
+ *      Synopsis:       Find the FCode Program in a PCI image.
+ *
+ *      Inputs:
+ *          Parameters:
+ *              pci_rom_hdr        Pointer to start of PCI header.
+ *              pci_data_ptr       Pointer to start of PCI Data Structure.
+ *              after_data         Offset just after the PCI Data Structure.
+ *          Global/Static Variables:
+ *              pci_image_len      Length (in bytes) of current PCI image
+ *
+ *      Outputs:
+ *          Returned Value:        Offset of the FCode Program in the image.
+ *          Printout:              The offset, if it is not  after_data
+ *
+ *      Process Explanation:
+ *          The PCI Bus Binding puts a pointer to the FCode Program at
+ *              offset 2 of an Open Firmware image (Code Type 1), and lets
+ *              the FCode Program begin anywhere after the ROM header.
+ *          Use that pointer if it lies within the image.  Otherwise,
+ *              assume the FCode Program follows the PCI Data Structure.
+ *
+ **************************************************************************** */
+
+static int fcode_offset(rom_header_t * pci_rom_hdr,
+			pci_data_t * pci_data_ptr, int after_data)
+{
+	char temp_buf[80];
+	int offset;
+
+	if (pci_data_ptr->code_type != 1)
+		return after_data;
+
+	offset = LITTLE_ENDIAN_WORD_FETCH(pci_rom_hdr->reserved);
+	if (offset < (int)sizeof(rom_header_t) || offset >= pci_image_len)
+		return after_data;
+
+	if (offset != after_data) {
+		sprintf(temp_buf, "  FCode Program at offset 0x%04x (%d)\n",
+			offset, offset);
+		printremark(temp_buf);
+	}
+	return offset;
+}
+
+/* **************************************************************************
+ *
  *      Function name:  handle_pci_header
  *      Synopsis:       Handle PCI Header/Data at beginning of FCode file;
  *                      facilitate "skipping" over to actual FCode data.
@@ -332,7 +379,11 @@ static void announce_pci_data_struct(pci_data_t * pci_data_ptr)
  *
  *      Outputs:
  *          Returned Value:
- *              Positive Number.        Offset to start of FCode.
+ *              Positive Number.        Offset to start of FCode: the
+ *                                          FCode pointer at offset 2 of an
+ *                                          Open Firmware image if it is
+ *                                          valid, else just after the PCI
+ *                                          Data Structure.
  *              Zero                    If no PCI header; may be treated as
  *                                          a valid offset.
  *              Negative Number         PCI header or PCI Data Structure test
@@ -397,7 +448,9 @@ int handle_pci_header(u8 * data_ptr)
 			} else {
 				announce_pci_data_struct((pci_data_t *) & data_ptr[hdrlen]);
 				pci_image_end = data_ptr + pci_image_len;
-				/* retval = hdrlen+data_struc_len; *//*  Not needed yet... */
+				return fcode_offset((rom_header_t *) data_ptr,
+						    (pci_data_t *) & data_ptr[hdrlen],
+						    hdrlen + data_struc_len);
 			}
 		}
 	}
