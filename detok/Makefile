@@ -50,7 +50,7 @@ O := $(if $(BUILDDIR),$(BUILDDIR:%/=%)/)
 vpath %.c ../shared
 
 OBJS = $(addprefix $(O), \
-	addfcodes.o decode.o detok.o dictionary.o pcihdr.o \
+	addfcodes.o decode.o detok.o dictionary.o forth.o pcihdr.o \
 	printformats.o report.o stream.o classcodes.o)
 
 all: $(O)$(PROGRAM)

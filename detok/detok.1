@@ -3,7 +3,7 @@
 detok \- FCode detokenizer
 .SH SYNOPSIS
 .B detok
-[\fB\-vanorti\fR]
+[\fB\-vanorsti\fR]
 [\fB\-f\fR\ \fIlist\fR]
 .I file ...
 .SH DESCRIPTION
@@ -15,6 +15,9 @@ In an Open Firmware image the FCode is found through the pointer
 at offset 2 of the ROM header.
 The output is meant to be read; it cannot always be tokenized back
 into the same FCode.
+With
+.B \-s
+it can.
 .PP
 The options are:
 .TP
@@ -38,6 +41,28 @@ After each FCode block, report the tokens it defines, those it defines
 twice or outside the range 0x800 to 0xfff, those it uses without
 defining them, and the FCodes it uses with the number of uses:
 historical, vendor-unique, unassigned and standard ones.
+.TP
+.BR \-s ", " \-\-source
+Print Forth source instead, from which
+.BR toke (1)
+makes the same bytes as the input: the PCI headers as
+.BR pci\-header ,
+the FCode blocks, control structures, definitions and literals as
+Forth words.
+Where the input has no such form, such as a branch that no control
+word produces or a token that toke would not find under its name,
+the output gives the bytes with
+.B emit\-byte
+and the tokens with
+.B emit\-fcode
+in
+.BR tokenizer[ " ... " ]tokenizer .
+Headerless definitions are named
+.BI unnamed\- nnn
+after their token number.
+Of the other options only
+.B \-t
+has an effect.
 .TP
 .BR \-t ", " \-\-tabs
 Indent with tabs instead of four spaces.

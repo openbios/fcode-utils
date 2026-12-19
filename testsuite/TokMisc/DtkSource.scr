@@ -1,0 +1,9 @@
+#!/bin/sh
+#
+#  detok -s prints Forth source; toke turns it back into the same bytes.
+
+detok -s DtkSource.fc > DtkSource.out.fth
+cat DtkSource.out.fth
+toke -o DtkSource.out.fc DtkSource.out.fth > /dev/null 2>&1
+cmp DtkSource.fc DtkSource.out.fc && echo "Same bytes"
+rm -f DtkSource.out.fc
