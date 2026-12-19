@@ -89,6 +89,8 @@ DtkExitStat , , , ./DtkExitStat.scr
 RecPractice
 #  PCI header layout directives, BINARY and B#
 PCIlayout
+#  dump-pci-rom lists, extracts and decompiles the images of a ROM
+DumpPciRom , , , ./DumpPciRom.scr
 #  detok report of the tokens defined and used
 DtkReport , , , ./DtkReport.scr
 #  detok options to indent with tabs and to ignore the FCode length

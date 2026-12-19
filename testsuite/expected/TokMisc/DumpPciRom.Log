@@ -1,0 +1,81 @@
+toke -v DumpPciRom.fth
+
+
+
+Tokenizing  DumpPciRom.fth   Binary output to DumpPciRom.fc 
+Advisory:  File DumpPciRom.fth, Line 6.  FCODE-VERSION2 encountered; processing...
+Advisory:  File DumpPciRom.fth, Line 9.  (Output Position = 28).  FCODE-END encountered; processing...
+toke: checksum is 0x079d (29 bytes).  Last assigned FCode = 0x800
+Tokenization Completed.  2 Advisories.
+toke: wrote 29 bytes to bytecode file 'DumpPciRom.fc'
+=== dump-pci-rom -l PCIlayout.fc
+image  offset     length     code type
+1      0x00000000 0x00000200 0x01 Open Firmware
+2      0x00000200 0x00000200 0x01 Open Firmware
+3      0x00000400 0x00000200 0x01 Open Firmware, last image
+=== dump-pci-rom -l ../RomHeaders/MultiImage.rom
+image  offset     length     code type
+1      0x00000000 0x00000200 0x00 Intel x86
+2      0x00000200 0x00000200 0x03 Intel EFI (unofficial)
+3      0x00000400 0x00000200 0x03 Intel EFI (unofficial)
+4      0x00000600 0x00000200 0x03 Intel EFI (unofficial)
+5      0x00000800 0x00000200 0xff unknown as of PCI specs 2.2, last image
+=== dump-pci-rom -d PCIlayout.dump PCIlayout.fc
+Image 1 at 0x0, 0x200 bytes: Open Firmware
+    image1.fth: toke gives the same bytes
+Image 2 at 0x200, 0x200 bytes: Open Firmware
+    image2.fth: toke gives the same bytes
+Image 3 at 0x400, 0x200 bytes: Open Firmware
+    offset 2 does not point to an FCode program; no image3.fc
+    image3.fth: toke gives the same bytes
+Trailer at 0x600, 0xa00 bytes
+    rom.fth: toke gives the same bytes
+Results are in PCIlayout.dump.
+exit status: 0
+headers.txt
+image1.DeTok
+image1.fc
+image1.fth
+image1.rom
+image2.DeTok
+image2.fc
+image2.fth
+image2.rom
+image3.DeTok
+image3.fth
+image3.rom
+rom.fth
+trailer.bin
+=== dump-pci-rom -d multi.dump ../RomHeaders/MultiImage.rom
+Image 1 at 0x0, 0x200 bytes: Intel x86
+Image 2 at 0x200, 0x200 bytes: Intel EFI (unofficial)
+Image 3 at 0x400, 0x200 bytes: Intel EFI (unofficial)
+Image 4 at 0x600, 0x200 bytes: Intel EFI (unofficial)
+Image 5 at 0x800, 0x200 bytes: unknown as of PCI specs 2.2
+    rom.fth: toke gives the same bytes
+Results are in multi.dump.
+exit status: 0
+headers.txt
+image1.hex
+image1.rom
+image2.hex
+image2.rom
+image3.hex
+image3.rom
+image4.hex
+image4.rom
+image5.hex
+image5.rom
+rom.fth
+=== dump-pci-rom -e 2 -L ../RomHeaders/MultiImage.rom
+  Last-Image Flag: 0x80 (last image in rom)
+image2.bin multi.dump/image2.rom differ: char 50, line 1
+=== dump-pci-rom -d plain.dump DumpPciRom.fc
+DumpPciRom.fc: no PCI ROM header; decompiling it as FCode.
+    fcode.fth: toke gives the same bytes
+exit status: 0
+fcode.DeTok
+fcode.fth
+=== dump-pci-rom -e 9 PCIlayout.fc
+dump-pci-rom: there is no image 9 in PCIlayout.fc
+exit status: 1
