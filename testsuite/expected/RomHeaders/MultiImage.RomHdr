@@ -22,6 +22,7 @@ PCI Data Structure:
 
 Platform specific data for x86 compliant option rom:
   Initialization Size: 0x01 (512 bytes)
+  Checksum: the bytes add up to 0xb5, not 0
   Entry point for INIT function: 0x45
 
 

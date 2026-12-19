@@ -58,7 +58,8 @@ char *pci_code_type_name(unsigned char code);
 /*  Functions local to this file:
 	    bool dump_rom_header(rom_header_t *data);
 	    bool dump_pci_data(pci_data_t *data);
-	    void dump_platform_extensions(u8 type, rom_header_t *data);
+	    void dump_platform_extensions(u8 type, rom_header_t *data,
+					  size_t left);
  */
 
 static bool dump_rom_header(rom_header_t *data)
@@ -119,7 +120,30 @@ static bool dump_pci_data(pci_data_t *data)
 	return ( (sig==PCI_DATA_HDR) );
 }
 
-static void dump_platform_extensions(u8 type, rom_header_t *data)
+/*  The bytes of an x86 option rom, up to its initialization size, add
+ *  up to zero.  left is the number of bytes from the image to the end
+ *  of the file.
+ */
+static void dump_x86_checksum(rom_header_t *data, size_t left)
+{
+	const u8 *bytes = (const u8 *)data;
+	size_t size = data->reserved[0] * 512, indx;
+	u8 sum = 0;
+
+	if (size == 0 || size > left) {
+		printf("  Checksum: not checked, the initialization size "
+		       "is %s\n", size == 0 ? "0" : "past the end of the file");
+		return;
+	}
+	for (indx = 0; indx < size; indx++)
+		sum += bytes[indx];
+	if (sum == 0)
+		printf("  Checksum: Ok\n");
+	else
+		printf("  Checksum: the bytes add up to 0x%02x, not 0\n", sum);
+}
+
+static void dump_platform_extensions(u8 type, rom_header_t *data, size_t left)
 {
 	const u32 efi_header_signature = 0x0ef1;
 	efirom_header_t *efidata;
@@ -131,6 +155,7 @@ static void dump_platform_extensions(u8 type, rom_header_t *data)
 		printf("Platform specific data for x86 compliant option rom:\n");
 		printf("  Initialization Size: 0x%02x (%d bytes)\n",
 				data->reserved[0], data->reserved[0]*512);
+		dump_x86_checksum(data, left);
 
 		/* We do a hack here - implement a jump disasm to be able
 		 * to output correct offset for init code. Once again x86
@@ -395,7 +420,7 @@ int main(int argc, char **argv)
 			break;
 		}
 
-		dump_platform_extensions(pci_data->code_type, rom_header);
+		dump_platform_extensions(pci_data->code_type, rom_header, left);
 
 		if (pci_data->last_image_flag & 0x80)
 			break;
