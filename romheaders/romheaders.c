@@ -30,6 +30,9 @@
  **************************************************************************** */
 
 #include <stdio.h>
+#include <string.h>
+#include <errno.h>
+#include <stddef.h>
 #include <stdlib.h>
 #include <sys/types.h>
 #include <sys/stat.h>
@@ -202,9 +205,93 @@ static void dump_platform_extensions(u8 type, rom_header_t *data)
 	}
 }
 
+/* Copy exactly one FCode program, optionally with its PCI prefix.
+ * Check the complete range before writing anything to standard output.
+ */
+static int extract_fcode(const u8 *image, size_t left, unsigned long wanted,
+			 bool prefix)
+{
+	size_t offset = 0;
+	u32 length;
+	const u8 *program;
+
+	if (left >= 2 && BIG_ENDIAN_WORD_FETCH(image) == 0x55aa) {
+		unsigned long number = 1;
+
+		for (;;) {
+			const rom_header_t *hdr = (const rom_header_t *)image;
+			pci_data_t data;
+			size_t ds, dlen, size;
+
+			if (left < sizeof(*hdr) ||
+			    BIG_ENDIAN_WORD_FETCH(hdr->signature) != 0x55aa)
+				goto invalid;
+			ds = LITTLE_ENDIAN_WORD_FETCH(hdr->data_ptr);
+			if (ds < offsetof(rom_header_t, padd) || ds > left || left - ds < sizeof(data))
+				goto invalid;
+			memcpy(&data, image + ds, sizeof(data));
+			size = LITTLE_ENDIAN_WORD_FETCH(data.ilen) * 512;
+			dlen = LITTLE_ENDIAN_WORD_FETCH(data.dlen);
+			if (BIG_ENDIAN_LONG_FETCH(data.signature) != PCI_DATA_HDR ||
+			    dlen < sizeof(data) || ds + dlen > size || ds + dlen > left)
+				goto invalid;
+
+			if (data.code_type == 1 && (!wanted || wanted == number)) {
+				/* A trimmed last image may omit its padding. */
+				if (size < left)
+					left = size;
+				offset = LITTLE_ENDIAN_WORD_FETCH(hdr->reserved);
+				if (!offset)
+					offset = ds + dlen;
+				if (offset < offsetof(rom_header_t, padd) ||
+				    (offset >= ds && offset < ds + dlen))
+					goto invalid;
+				if (offset < ds)
+					left = ds;
+				break;
+			}
+			if (number == wanted || (data.last_image_flag & 0x80))
+				goto missing;
+			if (size > left)
+				goto invalid;
+			image += size;
+			left -= size;
+			number++;
+		}
+	} else if (wanted > 1) {
+		goto missing;
+	}
+
+	if (offset > left || left - offset < 8)
+		goto invalid;
+	program = image + offset;
+	if ((program[0] < 0xf0 || program[0] > 0xf3) && program[0] != 0xfd)
+		goto invalid;
+	length = BIG_ENDIAN_LONG_FETCH((program + 4));
+	if (length < 9 || length > left - offset)
+		goto invalid;
+
+	if (prefix) {
+		program = image;
+		length += offset;
+	}
+	if (fwrite(program, 1, length, stdout) != length || fflush(stdout)) {
+		perror("romheaders: writing FCode");
+		return 1;
+	}
+	return 0;
+
+missing:
+	fprintf(stderr, "romheaders: no matching Open Firmware image\n");
+	return 1;
+invalid:
+	fprintf(stderr, "romheaders: invalid or truncated ROM or FCode header\n");
+	return 1;
+}
+
 int main(int argc, char **argv)
 {
-	char		*name=argv[1];
+	char		*name;
 	FILE		*romfile;
 	struct stat 	finfo;
 
@@ -214,16 +301,35 @@ int main(int argc, char **argv)
 	int i=1;
 	int status=0;	/*  1 if an image could not be decoded  */
 
-	if (argc!=2) {
-		printf ("\nUsage: %s <romimage.img>\n",argv[0]);
-		printf ("\n  romheaders dumps pci option rom headers "
-				"according to PCI \n"
-				"  specs 2.2 in human readable form\n\n");
-		return 1;
+	bool extract = false, prefix = false;
+	unsigned long wanted = 0;
+	int opt;
+
+	while ((opt = getopt(argc, argv, "xXi:")) != -1) {
+		char *end;
+
+		switch (opt) {
+		case 'x':
+		case 'X':
+			extract = true;
+			prefix = opt == 'X';
+			break;
+		case 'i':
+			errno = 0;
+			wanted = strtoul(optarg, &end, 10);
+			if (errno || *optarg < '0' || *optarg > '9' || *end || !wanted)
+				goto usage;
+			break;
+		default:
+			goto usage;
+		}
 	}
+	if (argc - optind != 1 || (wanted && !extract))
+		goto usage;
+	name = argv[optind];
 
 	if (stat(name,&finfo)) {
-		printf("Error while reading file information.\n");
+		fprintf(stderr, "Error while reading file information.\n");
 		return 1;
 	}
 
@@ -231,23 +337,29 @@ int main(int argc, char **argv)
 
 	rom=malloc(romlen);
 	if (!rom) {
-		printf("Out of memory.\n");
+		fprintf(stderr, "Out of memory.\n");
 		return 1;
 	}
 
-        romfile=fopen(name,"r");
+        romfile=fopen(name,"rb");
         if (!romfile) {
-		printf("Error while opening file\n");
+		fprintf(stderr, "Error while opening file\n");
 		return 1;
 	}
 
 	if (fread(rom, romlen, 1, romfile)!=1) {
-		printf("Error while reading file\n");
+		fprintf(stderr, "Error while reading file\n");
 		free(rom);
 		return 1;
 	}
 
 	fclose(romfile);
+
+	if (extract) {
+		status = extract_fcode((const u8 *)rom, romlen, wanted, prefix);
+		free(rom);
+		return status;
+	}
 
 	rom_header=(rom_header_t *)rom;
 
@@ -300,4 +412,8 @@ int main(int argc, char **argv)
 	} while ((char *)rom_header < rom + romlen);
 
 	return status;
+
+usage:
+	fprintf(stderr, "Usage: %s [-x|-X [-i image]] file\n", argv[0]);
+	return 1;
 }
