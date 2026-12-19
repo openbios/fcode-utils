@@ -148,3 +148,8 @@ finish-device
 fcode-end
 
 Same bytes
+: choose ( 0x800 )
+0 value v ( 0x80c )
+: unnamed-817 ( 0x817 )
+: late ( 0x830 )
+Same bytes with comments

@@ -85,7 +85,7 @@ static void print_copyright(bool is_error)
 static void usage(char *name)
 {
 	printf("usage: %s [OPTION]... [FCODE-FILE]...\n\n"
-	       "         -v, --verbose     print fcode numbers\n"
+	       "         -v, --verbose     print token numbers (definitions with -s)\n"
 	       "         -a, --all         don't stop at end0\n"
 	       "         -n, --linenumbers print line numbers\n"
 	       "         -o, --offsets     print byte offsets\n"
