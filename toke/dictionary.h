@@ -174,6 +174,7 @@ typedef enum fword_token {
       FCODE_V2 ,         /*   0xfe   */
       BINARY ,
       BINVAL ,
+      FCODE_FORMAT ,
       PCI_ARCH ,         /*  Value at offset 2 of the PCI ROM header  */
       PCI_ENTRY ,        /*  ...or the current position in the image  */
       PCI_DS_START ,     /*  Offset of the PCI Data Structure         */

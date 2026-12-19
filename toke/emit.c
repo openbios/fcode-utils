@@ -59,6 +59,7 @@
 #include "clflags.h"
 #include "errhandler.h"
 #include "stream.h"
+#include "checksum.h"
 #include "nextfcode.h"
 
 /* **************************************************************************
@@ -381,14 +382,8 @@ void finish_fcodehdr(void)
 	              fcode_body < ob_end ;
 		          checksum += *(fcode_body++) ) ;
 
-	    if (sun_style_checksum) {
-		/* SUN OPB on the SPARC (Enterprise) platforms (especially):
-                 * M3000, M4000, M9000 expects a checksum algorithm that is
-                 * not compliant with IEEE 1275-1994 section 5.2.2.5.
-		 */
-		checksum = (checksum & 0xffff) + (checksum >> 16);
-		checksum = (checksum & 0xffff) + (checksum >> 16);
-	    }
+	    if (sun_style_checksum)
+		checksum = sun_checksum(checksum);
 
 	    BIG_ENDIAN_WORD_STORE(fcode_hdr->checksum, 
 		    (u16)(checksum & 0xffff));
@@ -728,6 +723,16 @@ static bool before_pci_header( void)
 	return false;
     }
     return true;
+}
+
+void set_fcode_format(u32 format)
+{
+	if (fcode_hdr_ob_off == -1)
+		tokenization_error(TKERROR, "FCODE-FORMAT needs an FCode header.\n");
+	else if (format > 8)
+		tokenization_error(TKERROR, "FCode format must be 0 through 8.\n");
+	else
+		ostart[fcode_hdr_ob_off] = format;
 }
 
 void set_pci_ds_start( u32 offset)
