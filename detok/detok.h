@@ -78,6 +78,8 @@ extern bool verbose;
 extern bool decode_all;
 extern bool show_linenumbers;
 extern bool show_offsets;
+extern bool use_tabs;
+extern bool ignore_length;
 
 extern bool check_tok_seq;
 

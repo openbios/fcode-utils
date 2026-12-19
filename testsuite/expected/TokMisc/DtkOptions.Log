@@ -1,0 +1,85 @@
+toke -v DtkOptions.fth
+
+
+
+Tokenizing  DtkOptions.fth   Binary output to DtkOptions.fc 
+Advisory:  File DtkOptions.fth, Line 4.  FCODE-VERSION2 encountered; processing...
+Advisory:  File DtkOptions.fth, Line 7.  (Output Position = 31).  FCODE-END encountered; processing...
+toke: checksum is 0x084b (32 bytes).  Last assigned FCode = 0x800
+Tokenization Completed.  2 Advisories.
+toke: wrote 35 bytes to bytecode file 'DtkOptions.fc'
+=== detok -t
+start1   ( 16-bit offsets)
+  format:    0x08
+  checksum:  0x084b (Ok)
+  len:       0x0020 ( 32 bytes)
+named-token nested 0x800
+b(:) 
+	0 
+	b?branch 0x0009 ()
+		1 
+		b?branch 0x0004 ()
+			2 
+		b(>resolve) 
+	b(>resolve) 
+b(;) 
+end0 
+\  Detokenization finished normally after 32 bytes.
+\  Unexpected token, 0xa6, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.
+1 
+2 
+end0 
+\  Detokenization finished normally after 3 bytes.
+End of file.
+
+=== detok -a
+start1   ( 16-bit offsets)
+  format:    0x08
+  checksum:  0x084b (Ok)
+  len:       0x0020 ( 32 bytes)
+named-token nested 0x800
+b(:) 
+    0 
+    b?branch 0x0009 ()
+        1 
+        b?branch 0x0004 ()
+            2 
+        b(>resolve) 
+    b(>resolve) 
+b(;) 
+end0 
+\  Detokenization finished normally after 32 bytes.
+\  Unexpected token, 0xa6, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.
+1 
+2 
+end0 
+\  Detokenization finished normally after 3 bytes.
+End of file.
+
+=== detok -i -a
+start1   ( 16-bit offsets)
+  format:    0x08
+  checksum:  0x084b (Ok)
+  len:       0x0020 ( 32 bytes)
+\  Ignoring the FCode length.
+named-token nested 0x800
+b(:) 
+    0 
+    b?branch 0x0009 ()
+        1 
+        b?branch 0x0004 ()
+            2 
+        b(>resolve) 
+    b(>resolve) 
+b(;) 
+end0 
+1 
+2 
+end0 
+\  Detokenization finished normally after 35 bytes.
+End of file.
+

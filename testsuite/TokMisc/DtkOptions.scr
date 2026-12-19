@@ -1,0 +1,9 @@
+#!/bin/sh
+#
+#  detok -t indents with tabs; -i decodes past the FCode length,
+#  -a past the first end0.
+
+for opts in -t -a "-i -a"; do
+    echo "=== detok $opts"
+    detok $opts DtkOptions.fc
+done

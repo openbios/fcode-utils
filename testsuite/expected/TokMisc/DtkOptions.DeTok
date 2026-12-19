@@ -1,0 +1,26 @@
+\  
+     0: start1 ( 0x0f1 )   ( 16-bit offsets)
+     1:   format:    0x08
+     2:   checksum:  0x084b (Ok)
+     4:   len:       0x0020 ( 32 bytes)
+     8: named-token ( 0x0b6 ) nested 0x800
+    18: b(:) ( 0x0b7 ) 
+    19:     0 ( 0x0a5 ) 
+    20:     b?branch ( 0x014 ) 0x0009 (  dest = 30 )
+    23:         1 ( 0x0a6 ) 
+    24:         b?branch ( 0x014 ) 0x0004 (  dest = 29 )
+    27:             2 ( 0x0a7 ) 
+    28:         b(>resolve) ( 0x0b2 ) 
+    29:     b(>resolve) ( 0x0b2 ) 
+    30: b(;) ( 0x0c2 ) 
+    31: end0 ( 0x000 ) 
+\  Detokenization finished normally after 32 bytes.
+\  Unexpected token, 0xa6, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x0003 ( 3 bytes)
+     0: 1 ( 0x0a6 ) 
+     1: 2 ( 0x0a7 ) 
+     2: end0 ( 0x000 ) 
+\  Detokenization finished normally after 3 bytes.
+End of file.
+

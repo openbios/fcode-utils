@@ -3,7 +3,7 @@
 detok \- FCode detokenizer
 .SH SYNOPSIS
 .B detok
-[\fB\-vano\fR]
+[\fB\-vanoti\fR]
 [\fB\-f\fR\ \fIlist\fR]
 .I file ...
 .SH DESCRIPTION
@@ -32,6 +32,13 @@ Number the output lines.
 Print the byte offset of each token and the destination of each branch.
 Overrides
 .BR \-n .
+.TP
+.BR \-t ", " \-\-tabs
+Indent with tabs instead of four spaces.
+.TP
+.BR \-i ", " \-\-ignore\-length
+Decode to the end of the PCI image or the file, not to the length
+given in the FCode header.
 .TP
 .BR \-f ", " \-\-fcodes " \fIlist\fP"
 Read additional, vendor-specific FCodes from
