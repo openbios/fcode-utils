@@ -1,0 +1,35 @@
+#!/bin/sh
+#
+#  dump-pci-rom lists the images of a ROM, extracts one, and splits a ROM
+#  into its images, with their headers, listings and Forth source.
+
+for rom in PCIlayout.fc ../RomHeaders/MultiImage.rom; do
+    echo "=== dump-pci-rom -l $rom"
+    dump-pci-rom -l $rom
+done
+
+echo "=== dump-pci-rom -d PCIlayout.dump PCIlayout.fc"
+dump-pci-rom -d PCIlayout.dump PCIlayout.fc
+echo "exit status: $?"
+ls PCIlayout.dump
+
+echo "=== dump-pci-rom -d multi.dump ../RomHeaders/MultiImage.rom"
+dump-pci-rom -d multi.dump ../RomHeaders/MultiImage.rom
+echo "exit status: $?"
+ls multi.dump
+
+echo "=== dump-pci-rom -e 2 -L ../RomHeaders/MultiImage.rom"
+dump-pci-rom -e 2 -L ../RomHeaders/MultiImage.rom > image2.bin
+romheaders image2.bin | grep Last-Image
+cmp image2.bin multi.dump/image2.rom
+
+echo "=== dump-pci-rom -d plain.dump DumpPciRom.fc"
+dump-pci-rom -d plain.dump DumpPciRom.fc
+echo "exit status: $?"
+ls plain.dump
+
+echo "=== dump-pci-rom -e 9 PCIlayout.fc"
+dump-pci-rom -e 9 PCIlayout.fc
+echo "exit status: $?"
+
+rm -rf PCIlayout.dump multi.dump plain.dump image2.bin

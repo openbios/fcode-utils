@@ -1,0 +1,251 @@
+#!/bin/sh
+#
+#  dump-pci-rom - split a PCI expansion ROM into its images, dump their
+#                 headers and decompile the Open Firmware images
+#
+#  This program is part of the fcode-utils.
+#
+#  This program is free software; you can redistribute it and/or modify
+#  it under the terms of the GNU General Public License as published by
+#  the Free Software Foundation; version 2 of the License.
+#
+#  Usage:  dump-pci-rom [-v] [-d dir] file
+#          dump-pci-rom -l file
+#          dump-pci-rom -e image [-L] file > image.rom
+#
+#  It uses romheaders, detok and toke.  Set ROMHEADERS, DETOK and TOKE
+#  to use other binaries than the ones built next to this script or,
+#  if there are none, the ones in the PATH.
+#
+
+set -u
+
+usage() {
+	cat <<EOF
+Usage: dump-pci-rom [-v] [-d dir] file
+       dump-pci-rom -l file
+       dump-pci-rom -e image [-L] file > image.rom
+
+Without -l or -e, write into dir (default: file.dump):
+  headers.txt     the headers of all images (romheaders)
+  rom.fth         Forth source for the whole file (detok -s)
+  imageN.rom      image N
+  imageN.DeTok    its listing (detok), imageN.fc its FCode program
+  imageN.fth      and its Forth source, for Open Firmware images
+  imageN.hex      a hex dump, for other images
+  trailer.bin     the bytes after the last image, if any
+and check that toke turns each .fth file back into the same bytes.
+
+  -v        pass -v to detok
+  -d dir    the directory to write into
+  -l        list the images: number, offset, length, code type
+  -e image  write image to standard output
+  -L        with -e, mark the image as the last one
+  -h        show this help
+EOF
+	exit "$1"
+}
+
+#  The tools:  built next to this script, or in the PATH
+here=$(cd "$(dirname "$0")" && pwd)
+tool() {
+	if [ -x "$here/../$1/$1" ]; then
+		echo "$here/../$1/$1"
+	else
+		echo "$1"
+	fi
+}
+ROMHEADERS=${ROMHEADERS:-$(tool romheaders)}
+DETOK=${DETOK:-$(tool detok)}
+TOKE=${TOKE:-$(tool toke)}
+
+mode=dump
+dir=
+image=
+mark_last=false
+vflag=
+while getopts vd:le:Lh opt; do
+	case $opt in
+	v)	vflag=-v ;;
+	d)	dir=$OPTARG ;;
+	l)	mode=list ;;
+	e)	mode=extract; image=$OPTARG ;;
+	L)	mark_last=true ;;
+	h)	usage 0 ;;
+	*)	usage 2 >&2 ;;
+	esac
+done
+shift $((OPTIND - 1))
+[ $# -eq 1 ] || usage 2 >&2
+rom=$1
+
+if [ ! -r "$rom" ] || [ ! -f "$rom" ]; then
+	echo "dump-pci-rom: cannot read $rom" >&2
+	exit 1
+fi
+case $image in
+''|*[!0-9]*)
+	[ "$mode" = extract ] && { echo "dump-pci-rom: bad image number" \
+	    "$image" >&2; exit 2; } ;;
+esac
+
+size=$(wc -c < "$rom" | tr -d ' ')
+
+#  The images, one per line:  number offset length code-type data-pointer
+#      last-flag name.  The offsets come from adding up the image
+#      lengths; an image that goes past the end of the file is cut
+#      short, and the last image extends to the end of the file if
+#      its length is 0.
+images() {
+	"$ROMHEADERS" "$rom" 2>/dev/null | awk -v size="$size" '
+	function hex(s,    n, i, c) {
+		s = tolower(s); sub(/^0x/, "", s); n = 0
+		for (i = 1; i <= length(s); i++) {
+			c = index("0123456789abcdef", substr(s, i, 1))
+			if (c == 0) break
+			n = n * 16 + c - 1
+		}
+		return n
+	}
+	function flush() {
+		if (n == "" || ds == "" || type == "") return
+		len = blocks * 512
+		if (len == 0 && last) len = size - off
+		if (off + len > size) len = size - off
+		print n, off, len, type, ds, last, name
+		off += len
+		n = ""; ds = ""; type = ""
+	}
+	BEGIN { off = 0; n = "" }
+	/^Image [0-9]+:/ { flush(); n = $2; sub(/:/, "", n); next }
+	/^  Pointer to PCI Data Structure:/ { ds = hex($NF) }
+	/^  Image Length:/ { blocks = hex($3) }
+	/^  Code Type:/ {
+		type = hex($3); name = $0
+		sub(/^[^(]*\(/, "", name); sub(/\)$/, "", name)
+		gsub(/ /, "_", name)
+	}
+	/^  Last-Image Flag:/ { last = hex($3) >= 128 }
+	END { flush() }'
+}
+
+#  Copy len bytes from offset off of the file
+copy() {
+	if [ $(($1 % 512)) -eq 0 ] && [ $(($2 % 512)) -eq 0 ]; then
+		dd if="$rom" bs=512 skip=$(($1 / 512)) count=$(($2 / 512)) \
+		    2>/dev/null
+	else
+		dd if="$rom" bs=1 skip="$1" count="$2" 2>/dev/null
+	fi
+}
+
+#  Whether the file starts with a PCI ROM header
+is_pci_rom() {
+	[ "$(od -A n -t x1 -N 2 "$rom" | tr -d ' \n')" = 55aa ]
+}
+
+#  Turn Forth source back into bytes and compare them with a file
+roundtrip() {
+	out=$dir/.roundtrip.bin
+	rm -f "$out"
+	(cd "$dir" && "$TOKE" -o .roundtrip.bin "${1##*/}" > /dev/null 2>&1)
+	if cmp -s "$2" "$out"; then
+		echo "    ${1##*/}: toke gives the same bytes"
+		rm -f "$out"
+	else
+		echo "    ${1##*/}: toke does NOT give the same bytes"
+		rm -f "$out"
+		status=1
+	fi
+}
+
+status=0
+
+case $mode in
+list)
+	if ! is_pci_rom; then
+		echo "$rom has no PCI ROM header." >&2
+		exit 1
+	fi
+	printf '%-6s %-10s %-10s %s\n' image offset length "code type"
+	images | while read -r n off len type _ last name; do
+		printf '%-6s 0x%08x 0x%08x 0x%02x %s%s\n' "$n" "$off" "$len" \
+		    "$type" "$(echo "$name" | tr _ ' ')" \
+		    "$( [ "$last" = 1 ] && echo ', last image')"
+	done
+	exit 0
+	;;
+extract)
+	line=$(images | awk -v n="$image" '$1 == n')
+	if [ -z "$line" ]; then
+		echo "dump-pci-rom: there is no image $image in $rom" >&2
+		exit 1
+	fi
+	# shellcheck disable=SC2086	# split into the fields
+	set -- $line
+	if $mark_last; then
+		tmp=$(mktemp "${TMPDIR:-/tmp}/dump-pci-rom.XXXXXX") || exit 1
+		trap 'rm -f "$tmp"' EXIT
+		copy "$2" "$3" > "$tmp"
+		flag=$(od -A n -t u1 -j $(($5 + 0x15)) -N 1 "$tmp" | tr -d ' ')
+		printf '%b' "\\0$(printf '%03o' $((flag | 0x80)))" |
+		    dd of="$tmp" bs=1 seek=$(($5 + 0x15)) conv=notrunc 2>/dev/null
+		cat "$tmp"
+	else
+		copy "$2" "$3"
+	fi
+	exit 0
+	;;
+esac
+
+#  Dump everything
+[ -n "$dir" ] || dir=${rom##*/}.dump
+mkdir -p "$dir" || exit 1
+
+if ! is_pci_rom; then
+	#  A plain FCode program
+	echo "$rom: no PCI ROM header; decompiling it as FCode."
+	"$DETOK" $vflag "$rom" > "$dir/fcode.DeTok" 2>&1
+	"$DETOK" $vflag -s "$rom" > "$dir/fcode.fth" 2>&1
+	roundtrip "$dir/fcode.fth" "$rom"
+	exit $status
+fi
+
+"$ROMHEADERS" "$rom" > "$dir/headers.txt" 2>&1 || {
+	echo "romheaders found a problem in $rom; see $dir/headers.txt."
+	status=1
+}
+
+end=0
+images > "$dir/.images"
+while read -r n off len type _ _ name; do
+	name=$(echo "$name" | tr _ ' ')
+	printf 'Image %s at 0x%x, 0x%x bytes: %s\n' "$n" "$off" "$len" "$name"
+	copy "$off" "$len" > "$dir/image$n.rom"
+	if [ "$type" -eq 1 ]; then
+		"$DETOK" $vflag "$dir/image$n.rom" > "$dir/image$n.DeTok" 2>&1
+		if ! "$ROMHEADERS" -x -i "$n" "$rom" > "$dir/image$n.fc" \
+		    2>/dev/null; then
+			echo "    offset 2 does not point to an FCode program;" \
+			    "no image$n.fc"
+			rm -f "$dir/image$n.fc"
+		fi
+		"$DETOK" $vflag -s "$dir/image$n.rom" > "$dir/image$n.fth" 2>&1
+		roundtrip "$dir/image$n.fth" "$dir/image$n.rom"
+	else
+		od -A x -t x1 -v "$dir/image$n.rom" > "$dir/image$n.hex"
+	fi
+	end=$((off + len))
+done < "$dir/.images"
+rm -f "$dir/.images"
+
+if [ "$end" -lt "$size" ]; then
+	printf 'Trailer at 0x%x, 0x%x bytes\n' "$end" $((size - end))
+	copy "$end" $((size - end)) > "$dir/trailer.bin"
+fi
+
+"$DETOK" $vflag -s "$rom" > "$dir/rom.fth" 2>&1
+roundtrip "$dir/rom.fth" "$rom"
+
+echo "Results are in $dir."
+exit $status

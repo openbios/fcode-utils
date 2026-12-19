@@ -1,0 +1,92 @@
+.TH DUMP-PCI-ROM 1 2026-12-19 "fcode-utils"
+.SH NAME
+dump-pci-rom \- split a PCI expansion ROM into its images and decompile them
+.SH SYNOPSIS
+.B dump-pci-rom
+[\fB\-v\fR]
+[\fB\-d\fR\ \fIdir\fR]
+.I file
+.br
+.B dump-pci-rom
+.B \-l
+.I file
+.br
+.B dump-pci-rom
+.B \-e
+.I image
+[\fB\-L\fR]
+.I file
+.SH DESCRIPTION
+.I Dump-pci-rom
+splits a PCI expansion ROM into its images and writes into
+.I dir
+(by default
+.IB file .dump )
+the headers of all images from
+.BR romheaders (1)
+in
+.BR headers.txt ,
+each image in
+.BI image N .rom\fR,
+and Forth source for the whole file from
+.B detok \-s
+in
+.BR rom.fth .
+For an Open Firmware image it also writes the listing from
+.BR detok (1)
+in
+.BI image N .DeTok\fR,
+the FCode program in
+.BI image N .fc
+and Forth source in
+.BI image N .fth\fR;
+for other images a hex dump in
+.BI image N .hex\fR.
+Bytes after the last image go to
+.BR trailer.bin .
+It then checks that
+.BR toke (1)
+turns each
+.B .fth
+file back into the same bytes.
+A file without a PCI ROM header is decompiled as one FCode program.
+.PP
+The options are:
+.TP
+.B \-v
+Pass
+.B \-v
+to detok.
+.TP
+.BI \-d " dir"
+Write into
+.IR dir .
+.TP
+.B \-l
+List the images: number, offset, length and code type.
+.TP
+.BI \-e " image"
+Write the image with that number, counting from 1, to the standard
+output.
+.TP
+.B \-L
+With
+.BR \-e ,
+mark the image as the last one in the ROM.
+.SH ENVIRONMENT
+.TP
+.BR ROMHEADERS ", " DETOK ", " TOKE
+The programs to use.
+By default those built next to the script in the fcode-utils
+sources, or else those in the
+.BR PATH .
+.SH DIAGNOSTICS
+Exit status is 1 if romheaders finds a problem in
+.IR file ,
+if toke does not turn a
+.B .fth
+file back into the same bytes, or if there is no such
+.IR image ;
+2 for a usage error.
+.SH SEE ALSO
+romheaders(1), detok(1), toke(1)

@@ -36,10 +36,16 @@ all:
 	$(call submake,detok)
 	$(call submake,romheaders)
 
+prefix ?= /usr/local
+mandir ?= $(prefix)/share/man
+
 install:
 	$(call submake,toke) install
 	$(call submake,detok) install
 	$(call submake,romheaders) install
+	mkdir -p $(DESTDIR)$(prefix)/bin $(DESTDIR)$(mandir)/man1
+	cp scripts/dump-pci-rom $(DESTDIR)$(prefix)/bin/dump-pci-rom
+	cp scripts/dump-pci-rom.1 $(DESTDIR)$(mandir)/man1/dump-pci-rom.1
 
 clean:
 	$(call submake,toke) clean

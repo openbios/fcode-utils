@@ -107,6 +107,8 @@ for prog in toke detok romheaders; do
 	fi
 	ln -s "$(cd "$(dirname "$bin")" && pwd -P)/$prog" "$WORKDIR/bin/$prog"
 done
+# The scripts use the binaries above, through the PATH.
+ln -s "$TOPDIR/scripts/dump-pci-rom" "$WORKDIR/bin/dump-pci-rom"
 
 # Copy the tests, but not the expected results or the scripts.
 mkdir "$WORKDIR/tests"

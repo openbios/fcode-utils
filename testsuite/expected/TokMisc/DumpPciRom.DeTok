@@ -1,0 +1,16 @@
+\  
+     0: start1 ( 0x0f1 )   ( 16-bit offsets)
+     1:   format:    0x08
+     2:   checksum:  0x079d (Ok)
+     4:   len:       0x001d ( 29 bytes)
+     8: named-token ( 0x0b6 ) hello 0x800
+    17: b(:) ( 0x0b7 ) 
+    18:     b(") ( 0x012 ) ( len=5 )
+            " hello"
+    25:     type ( 0x090 ) 
+    26:     cr ( 0x092 ) 
+    27: b(;) ( 0x0c2 ) 
+    28: end0 ( 0x000 ) 
+\  Detokenization finished normally after 29 bytes.
+End of file.
+
