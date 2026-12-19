@@ -93,3 +93,5 @@ PCIlayout
 DtkReport , , , ./DtkReport.scr
 #  detok options to indent with tabs and to ignore the FCode length
 DtkOptions , , , ./DtkOptions.scr
+#  detok -s prints Forth source that toke turns back into the same bytes
+DtkSource , , , ./DtkSource.scr

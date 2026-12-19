@@ -1,0 +1,213 @@
+\  
+     0: start1 ( 0x0f1 )   ( 16-bit offsets)
+     1:   format:    0x08
+     2:   checksum:  0xbd9b (Ok)
+     4:   len:       0x0255 ( 597 bytes)
+     8: named-token ( 0x0b6 ) choose 0x800
+    18: b(:) ( 0x0b7 ) 
+    19:     b?branch ( 0x014 ) 0x0007 (  dest = 27 )
+    22:         1 ( 0x0a6 ) 
+    23:         bbranch ( 0x013 ) 0x0005 (  dest = 29 )
+    26:         b(>resolve) ( 0x0b2 ) 
+    27:         2 ( 0x0a7 ) 
+    28:     b(>resolve) ( 0x0b2 ) 
+    29: b(;) ( 0x0c2 ) 
+    30: named-token ( 0x0b6 ) count-down 0x801
+    44: b(:) ( 0x0b7 ) 
+    45:     b(<mark) ( 0x0b1 ) 
+    46:         dup ( 0x047 ) 
+    47:         b?branch ( 0x014 ) 0x0008 (  dest = 56 )
+    50:             1 ( 0x0a6 ) 
+    51:             - ( 0x01f ) 
+    52:             bbranch ( 0x013 ) 0xfff9 ( =dec -7  dest = 46 )
+    55:     b(>resolve) ( 0x0b2 ) 
+    56:     drop ( 0x046 ) 
+    57: b(;) ( 0x0c2 ) 
+    58: named-token ( 0x0b6 ) two-whiles 0x802
+    72: b(:) ( 0x0b7 ) 
+    73:     b(<mark) ( 0x0b1 ) 
+    74:         dup ( 0x047 ) 
+    75:         b?branch ( 0x014 ) 0x0013 ( =dec 19  dest = 95 )
+    78:             dup ( 0x047 ) 
+    79:             b(lit) ( 0x010 ) 0x5
+    84:             < ( 0x03a ) 
+    85:             b?branch ( 0x014 ) 0x0008 (  dest = 94 )
+    88:                 1 ( 0x0a6 ) 
+    89:                 - ( 0x01f ) 
+    90:                 bbranch ( 0x013 ) 0xffef ( =dec -17  dest = 74 )
+    93:         b(>resolve) ( 0x0b2 ) 
+    94:     b(>resolve) ( 0x0b2 ) 
+    95:     drop ( 0x046 ) 
+    96: b(;) ( 0x0c2 ) 
+    97: named-token ( 0x0b6 ) find-five 0x803
+   110: b(:) ( 0x0b7 ) 
+   111:     b(lit) ( 0x010 ) 0x10
+   116:     0 ( 0x0a5 ) 
+   117:     b(do) ( 0x017 ) 0x0011 ( =dec 17  dest = 135 )
+   120:         i ( 0x019 ) 
+   121:         b(lit) ( 0x010 ) 0x5
+   126:         = ( 0x03c ) 
+   127:         b?branch ( 0x014 ) 0x0004 (  dest = 132 )
+   130:             b(leave) ( 0x01b ) 
+   131:         b(>resolve) ( 0x0b2 ) 
+   132:     b(loop) ( 0x015 ) 0xfff3 ( =dec -13  dest = 120 )
+   135: b(;) ( 0x0c2 ) 
+   136: named-token ( 0x0b6 ) odd-ones 0x804
+   148: b(:) ( 0x0b7 ) 
+   149:     b(lit) ( 0x010 ) 0x10
+   154:     0 ( 0x0a5 ) 
+   155:     b(?do) ( 0x018 ) 0x000c ( =dec 12  dest = 168 )
+   158:         i ( 0x019 ) 
+   159:         b?branch ( 0x014 ) 0x0004 (  dest = 164 )
+   162:             b(leave) ( 0x01b ) 
+   163:         b(>resolve) ( 0x0b2 ) 
+   164:         2 ( 0x0a7 ) 
+   165:     b(+loop) ( 0x016 ) 0xfff8 ( =dec -8  dest = 158 )
+   168: b(;) ( 0x0c2 ) 
+   169: named-token ( 0x0b6 ) pick-one 0x805
+   181: b(:) ( 0x0b7 ) 
+   182:     b(case) ( 0x0c4 ) 
+   183:         1 ( 0x0a6 ) 
+   184:         b(of) ( 0x01c ) 0x000a ( =dec 10  dest = 195 )
+   187:             b(lit) ( 0x010 ) 0x10
+   192:         b(endof) ( 0x0c6 ) 0x0011 ( =dec 17  dest = 210 )
+   195:         2 ( 0x0a7 ) 
+   196:         b(of) ( 0x01c ) 0x000a ( =dec 10  dest = 207 )
+   199:             b(lit) ( 0x010 ) 0x20
+   204:         b(endof) ( 0x0c6 ) 0x0005 (  dest = 210 )
+   207:         drop ( 0x046 ) 
+   208:         0 ( 0x0a5 ) 
+   209:     b(endcase) ( 0x0c5 ) 
+   210: b(;) ( 0x0c2 ) 
+   211: named-token ( 0x0b6 ) forever 0x806
+   222: b(:) ( 0x0b7 ) 
+   223:     b(<mark) ( 0x0b1 ) 
+   224:         1 ( 0x0a6 ) 
+   225:         b?branch ( 0x014 ) 0xfffe ( =dec -2  dest = 224 )
+   228:     b(<mark) ( 0x0b1 ) 
+   229:         bbranch ( 0x013 ) 0xffff ( =dec -1  dest = 229 )
+   232: b(;) ( 0x0c2 ) 
+   233: named-token ( 0x0b6 ) nested 0x807
+   243: b(:) ( 0x0b7 ) 
+   244:     b(lit) ( 0x010 ) 0x10
+   249:     0 ( 0x0a5 ) 
+   250:     b(do) ( 0x017 ) 0x0015 ( =dec 21  dest = 272 )
+   253:         b(lit) ( 0x010 ) 0x5
+   258:         0 ( 0x0a5 ) 
+   259:         b(do) ( 0x017 ) 0x0009 (  dest = 269 )
+   262:             i ( 0x019 ) 
+   263:             j ( 0x01a ) 
+   264:             + ( 0x01e ) 
+   265:             drop ( 0x046 ) 
+   266:         b(loop) ( 0x015 ) 0xfffb ( =dec -5  dest = 262 )
+   269:     b(loop) ( 0x015 ) 0xffef ( =dec -17  dest = 253 )
+   272: b(;) ( 0x0c2 ) 
+   273: named-token ( 0x0b6 ) early 0x808
+   282: b(:) ( 0x0b7 ) 
+   283:     b(lit) ( 0x010 ) 0x10
+   288:     0 ( 0x0a5 ) 
+   289:     b(do) ( 0x017 ) 0x000e ( =dec 14  dest = 304 )
+   292:         i ( 0x019 ) 
+   293:         3 ( 0x0a8 ) 
+   294:         = ( 0x03c ) 
+   295:         b?branch ( 0x014 ) 0x0005 (  dest = 301 )
+   298:             unloop ( 0x089 ) 
+   299:             exit ( 0x033 ) 
+   300:         b(>resolve) ( 0x0b2 ) 
+   301:     b(loop) ( 0x015 ) 0xfff6 ( =dec -10  dest = 292 )
+   304: b(;) ( 0x0c2 ) 
+   305: named-token ( 0x0b6 ) strings 0x809
+   316: b(:) ( 0x0b7 ) 
+   317:     b(") ( 0x012 ) ( len=5 )
+            " plain"
+   324:     type ( 0x090 ) 
+   325:     b(") ( 0x012 ) ( len=0xd [13 bytes] )
+            " with ""quotes"""
+   340:     type ( 0x090 ) 
+   341:     b(") ( 0x012 ) ( len=7 )
+            " "( 00 ff )bytes"
+   350:     type ( 0x090 ) 
+   351: b(;) ( 0x0c2 ) 
+   352: named-token ( 0x0b6 ) numbers 0x80a
+   363: b(:) ( 0x0b7 ) 
+   364:     b(lit) ( 0x010 ) 0xa
+   369:     b(lit) ( 0x010 ) 0xf
+   374:     b(lit) ( 0x010 ) 0x5
+   379:     -1 ( 0x0a4 ) 
+   380:     0 ( 0x0a5 ) 
+   381: b(;) ( 0x0c2 ) 
+   382: named-token ( 0x0b6 ) self 0x80b
+   390: b(:) ( 0x0b7 ) 
+   391:     dup ( 0x047 ) 
+   392:     b?branch ( 0x014 ) 0x0007 (  dest = 400 )
+   395:         1 ( 0x0a6 ) 
+   396:         - ( 0x01f ) 
+   397:         self ( 0x80b ) 
+   399:     b(>resolve) ( 0x0b2 ) 
+   400: b(;) ( 0x0c2 ) 
+   401: 0 ( 0x0a5 ) 
+   402: named-token ( 0x0b6 ) v 0x80c
+   407: b(value) ( 0x0b8 ) 
+   408: named-token ( 0x0b6 ) set-v 0x80d
+   417: b(:) ( 0x0b7 ) 
+   418:     b(lit) ( 0x010 ) 0x5
+   423:     b(to) ( 0x0c3 ) v ( 0x80c ) 
+   426: b(;) ( 0x0c2 ) 
+   427: named-token ( 0x0b6 ) dd 0x80e
+   433: b(defer) ( 0x0bc ) 
+   434: b(') ( 0x011 ) choose ( 0x800 ) 
+   437: b(to) ( 0x0c3 ) dd ( 0x80e ) 
+   440: named-token ( 0x0b6 ) table 0x80f
+   449: b(create) ( 0x0bb ) 
+   450: 1 ( 0x0a6 ) 
+   451: c, ( 0x0d0 ) 
+   452: 2 ( 0x0a7 ) 
+   453: w, ( 0x0d1 ) 
+   454: 3 ( 0x0a8 ) 
+   455: l, ( 0x0d2 ) 
+   456: b(lit) ( 0x010 ) 0x4
+   461: , ( 0x0d3 ) 
+   462: b(lit) ( 0x010 ) 0x64
+   467: named-token ( 0x0b6 ) buf 0x810
+   474: b(buffer:) ( 0x0bd ) 
+   475: 0 ( 0x0a5 ) 
+   476: b(lit) ( 0x010 ) 0x4
+   481: named-token ( 0x0b6 ) >one 0x811
+   489: b(field) ( 0x0be ) 
+   490: b(lit) ( 0x010 ) 0x8
+   495: named-token ( 0x0b6 ) >two 0x812
+   503: b(field) ( 0x0be ) 
+   504: named-token ( 0x0b6 ) /pair 0x813
+   513: b(constant) ( 0x0ba ) 
+   514: named-token ( 0x0b6 ) var 0x814
+   521: b(variable) ( 0x0b9 ) 
+   522: 2 ( 0x0a7 ) 
+   523: named-token ( 0x0b6 ) two 0x815
+   530: b(constant) ( 0x0ba ) 
+   531: instance ( 0x0c0 ) 
+   532: named-token ( 0x0b6 ) per-instance 0x816
+   548: b(variable) ( 0x0b9 ) 
+   549: new-token ( 0x0b5 ) 0x817
+   552: b(:) ( 0x0b7 ) 
+   553:     choose ( 0x800 ) 
+   555: b(;) ( 0x0c2 ) 
+   556: external-token ( 0x0ca ) open 0x818
+   564: b(:) ( 0x0b7 ) 
+   565:     -1 ( 0x0a4 ) 
+   566: b(;) ( 0x0c2 ) 
+   567: external-token ( 0x0ca ) late 0x830
+\  Warning:  New token # out of sequence with previously assigned token #(s).
+   575: b(:) ( 0x0b7 ) 
+   576: b(;) ( 0x0c2 ) 
+   577: new-device ( 0x11f ) 
+   579: external-token ( 0x0ca ) inner 0x831
+   588: b(:) ( 0x0b7 ) 
+   589:     1 ( 0x0a6 ) 
+   590: b(;) ( 0x0c2 ) 
+   591: inner ( 0x831 ) 
+   593: drop ( 0x046 ) 
+   594: finish-device ( 0x127 ) 
+   596: end0 ( 0x000 ) 
+\  Detokenization finished normally after 597 bytes.
+End of file.
+

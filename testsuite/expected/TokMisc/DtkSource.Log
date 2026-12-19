@@ -1,0 +1,150 @@
+toke -v DtkSource.fth
+
+
+
+Tokenizing  DtkSource.fth   Binary output to DtkSource.fc 
+Advisory:  File DtkSource.fth, Line 4.  FCODE-VERSION2 encountered; processing...
+Advisory:  File DtkSource.fth, Line 37.  (Output Position = 567).  FCode-token Assignment Counter was 0x819; has been advanced to 0x830.
+Advisory:  File DtkSource.fth, Line 40.  (Output Position = 577).  Encountered new-device.  Starting new device-node.
+Advisory:  File DtkSource.fth, Line 43.  (Output Position = 594).  Encountered finish-device.  Resetting definitions of device node that started on line 40
+Advisory:  File DtkSource.fth, Line 43.  (Output Position = 594).  Resuming definitions since start of tokenization.
+Advisory:  File DtkSource.fth, Line 45.  (Output Position = 596).  FCODE-END encountered; processing...
+toke: checksum is 0xbd9b (597 bytes).  FCodes assigned:
+    From 0x800 to 0x818 in the range that started on line 4
+    From 0x830 to 0x831 in the range that started on line 37
+Tokenization Completed.  6 Advisories.
+toke: wrote 597 bytes to bytecode file 'DtkSource.fc'
+\  Forth source from detok -s;  toke turns it back into the same bytes
+start1
+headers
+: choose
+   if
+      1
+   else
+      2
+   then
+;
+: count-down
+   begin
+      dup
+   while
+      1 -
+   repeat
+   drop
+;
+: two-whiles
+   begin
+      dup
+   while
+      dup h# 5 <
+   while
+      1 -
+   repeat
+   then
+   drop
+;
+: find-five
+   h# 10 0
+   do
+      i h# 5 =
+      if
+         leave
+      then
+   loop
+;
+: odd-ones
+   h# 10 0
+   ?do
+      i
+      if
+         leave
+      then
+      2
+   +loop
+;
+: pick-one
+   case
+      1
+      of
+         h# 10
+      endof
+      2
+      of
+         h# 20
+      endof
+      drop 0
+   endcase
+;
+: forever
+   begin
+      1
+   until
+   begin
+   again
+;
+: nested
+   h# 10 0
+   do
+      h# 5 0
+      do
+         i j + drop
+      loop
+   loop
+;
+: early
+   h# 10 0
+   do
+      i 3 =
+      if
+         unloop exit
+      then
+   loop
+;
+: strings
+   " plain" type " with ""quotes""" type " "(00 ff)bytes" type
+;
+: numbers
+   h# a h# f h# 5 -1 0
+;
+: self
+   dup
+   if
+      1 - recurse
+   then
+;
+0 value v
+: set-v
+   h# 5 to v
+;
+defer dd
+['] choose to dd
+create table
+1 c, 2 w, 3 l, h# 4 ,
+h# 64 buffer: buf
+0
+h# 4 field >one
+h# 8 field >two
+constant /pair
+variable var
+2 constant two
+instance variable per-instance
+headerless
+: unnamed-817
+   choose
+;
+external
+: open
+   -1
+;
+tokenizer[ 830 next-fcode ]tokenizer
+: late
+;
+new-device
+   : inner
+      1
+   ;
+   inner drop
+finish-device
+fcode-end
+
+Same bytes

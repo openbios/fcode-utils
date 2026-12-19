@@ -257,6 +257,50 @@ range for programs, is also reported where it is defined.<br>
 </div>
 <ul style="margin-left: 40px;">
   <li><span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">-s</span></li>
+</ul>
+<div style="margin-left: 80px;">Source.&nbsp; Print Forth source
+instead of the listing.&nbsp; Tokenizing that source with&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">toke</span>&nbsp;
+gives the same bytes as the input, so a binary can be changed at the
+source level and built again.&nbsp; PCI headers become&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">pci-header</span>&nbsp;
+with the directives for the fields that differ from the defaults, the
+FCode blocks become&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">start1</span>&nbsp;
+...&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">fcode-end</span>&nbsp;
+and their branches become&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">if</span>&nbsp;
+<span style="font-family: courier new,courier,monospace; font-weight: bold;">else</span>&nbsp;
+<span style="font-family: courier new,courier,monospace; font-weight: bold;">then</span>&nbsp;
+<span style="font-family: courier new,courier,monospace; font-weight: bold;">begin</span>&nbsp;
+<span style="font-family: courier new,courier,monospace; font-weight: bold;">while</span>&nbsp;
+<span style="font-family: courier new,courier,monospace; font-weight: bold;">repeat</span>&nbsp;
+<span style="font-family: courier new,courier,monospace; font-weight: bold;">do</span>&nbsp;
+<span style="font-family: courier new,courier,monospace; font-weight: bold;">loop</span>&nbsp;
+<span style="font-family: courier new,courier,monospace; font-weight: bold;">case</span>&nbsp;
+and so on, where their offsets are the ones toke gives those
+words.&nbsp; What has no such form is written in&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">tokenizer[</span>&nbsp;
+...&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">]tokenizer</span>&nbsp;
+:&nbsp; bytes with&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">emit-byte</span>&nbsp;
+and tokens that toke would not find under their names with&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">emit-fcode</span>&nbsp;
+.&nbsp; An image that is not Open Firmware, and an FCode block whose
+header does not match its contents, are written byte by byte, after
+a remark that says why.&nbsp; Headerless definitions are named&nbsp;
+<span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">unnamed-</span><span
+ style="font-family: courier new,courier,monospace; font-style: italic;">nnn</span>&nbsp;
+after their token number.&nbsp; Of the other options only&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">-t</span>&nbsp;
+has an effect.<br>
+</div>
+<ul style="margin-left: 40px;">
+  <li><span
  style="font-family: courier new,courier,monospace; font-weight: bold;">-i</span></li>
 </ul>
 <div style="margin-left: 80px;">Ignore Length.&nbsp; Decode to the end

@@ -21,7 +21,9 @@
 #  image in the RomHeaders directory (its exit status is recorded at the end
 #  of the .RomHdr file); the results (.Log, .fc, .DeTok,
 #  .RomHdr, .fl, .fl.missing and .P files) are compared to the ones in the
-#  "expected" directory.  The exit status is non-zero if anything differs.
+#  "expected" directory.  Then every .fc file and .rom image is turned into
+#  Forth source with "detok -s", and toke must turn that source back into
+#  the same bytes.  The exit status is non-zero if anything differs.
 #
 #  TestArgs format (originally by David L. Paktor):
 #      Lines starting with  #  are comments, and are ignored.
@@ -241,6 +243,22 @@ for rom in $(find RomHeaders -name '*.rom' | LC_ALL=C sort); do
 	if $dtk; then
 		detok -v -o "$rom" > "${rom%.rom}.DeTok" 2>&1
 		echo "detok exit status: $?" >> "${rom%.rom}.DeTok"
+	fi
+	TESTS=$((TESTS + 1))
+done
+
+# Round trip: for every FCode file and ROM image, detok -s must print
+# source that toke turns back into the same bytes.  This runs outside
+# the tests directory, so it adds no result files.
+mkdir "$WORKDIR/roundtrip"
+for f in $(find . -type f \( -name '*.fc' -o -name '*.rom' \) | LC_ALL=C sort); do
+	[ -r "$f" ] || continue
+	n=$(echo "${f#./}" | tr / _)
+	detok -s "$f" > "$WORKDIR/roundtrip/$n.fth" 2>&1
+	(cd "$WORKDIR/roundtrip" && toke -o "$n.out" "$n.fth" > "$n.Log" 2>&1)
+	if ! cmp -s "$f" "$WORKDIR/roundtrip/$n.out"; then
+		echo "FAIL: ${f#./}: detok -s and toke do not give the same bytes"
+		FAILURES=$((FAILURES + 1))
 	fi
 	TESTS=$((TESTS + 1))
 done

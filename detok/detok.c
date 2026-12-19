@@ -45,6 +45,7 @@
 #include "stream.h"
 #include "addfcodes.h"
 #include "report.h"
+#include "forth.h"
 
 #define DETOK_VERSION "1.1.0"
 
@@ -88,6 +89,7 @@ static void usage(char *name)
 	       "         -n, --linenumbers print line numbers\n"
 	       "         -o, --offsets     print byte offsets\n"
 	       "         -r, --report      report the tokens defined and used\n"
+	       "         -s, --source      print Forth source for toke\n"
 	       "         -t, --tabs        indent with tabs\n"
 	       "         -i, --ignore-length  decode past the FCode length\n"
 	       "         -f, --fcodes      add FCodes from list-file\n"
@@ -97,7 +99,7 @@ static void usage(char *name)
 int main(int argc, char **argv)
 {
 	int c;
-	const char *optstring = "vhanortif:?";
+	const char *optstring = "vhanortisf:?";
 	int linenumbers = 0;
 	bool add_vfcodes = false;
 	char *vfc_filnam = NULL;
@@ -113,6 +115,7 @@ int main(int argc, char **argv)
 			{"linenumbers", 0, 0, 'n'},
 			{"offsets", 0, 0, 'o'},
 			{"report", 0, 0, 'r'},
+			{"source", 0, 0, 's'},
 			{"tabs", 0, 0, 't'},
 			{"ignore-length", 0, 0, 'i'},
 			{"fcodes", 1, 0, 'f'},
@@ -145,6 +148,9 @@ int main(int argc, char **argv)
 			break;
 		case 'r':
 			show_report = true;
+			break;
+		case 's':
+			forth_output = true;
 			break;
 		case 't':
 			use_tabs = true;
@@ -199,7 +205,10 @@ int main(int argc, char **argv)
 			optind++;
 			continue;
 		}
-		detokenize();
+		if (forth_output)
+			forth_detokenize();
+		else
+			detokenize();
 		close_stream();
 
 		optind++;
