@@ -89,3 +89,5 @@ DtkExitStat , , , ./DtkExitStat.scr
 RecPractice
 #  PCI header layout directives, BINARY and B#
 PCIlayout
+#  detok options to indent with tabs and to ignore the FCode length
+DtkOptions , , , ./DtkOptions.scr

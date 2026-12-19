@@ -55,6 +55,8 @@ bool verbose = false;
 bool decode_all = false;
 bool show_linenumbers = false;
 bool show_offsets = false;
+bool use_tabs = false;
+bool ignore_length = false;
 
 /*   Param is FALSE when beginning to detokenize,
  *       TRUE preceding error-exit   */
@@ -84,6 +86,8 @@ static void usage(char *name)
 	       "         -a, --all         don't stop at end0\n"
 	       "         -n, --linenumbers print line numbers\n"
 	       "         -o, --offsets     print byte offsets\n"
+	       "         -t, --tabs        indent with tabs\n"
+	       "         -i, --ignore-length  decode past the FCode length\n"
 	       "         -f, --fcodes      add FCodes from list-file\n"
 	       "         -h, --help        print this help text\n\n", name);
 }
@@ -91,7 +95,7 @@ static void usage(char *name)
 int main(int argc, char **argv)
 {
 	int c;
-	const char *optstring = "vhanof:?";
+	const char *optstring = "vhanotif:?";
 	int linenumbers = 0;
 	bool add_vfcodes = false;
 	char *vfc_filnam = NULL;
@@ -106,6 +110,8 @@ int main(int argc, char **argv)
 			{"all", 0, 0, 'a'},
 			{"linenumbers", 0, 0, 'n'},
 			{"offsets", 0, 0, 'o'},
+			{"tabs", 0, 0, 't'},
+			{"ignore-length", 0, 0, 'i'},
 			{"fcodes", 1, 0, 'f'},
 			{0, 0, 0, 0}
 		};
@@ -133,6 +139,12 @@ int main(int argc, char **argv)
 			linenumbers |= 2;
 			show_linenumbers = true;
 			show_offsets = true;
+			break;
+		case 't':
+			use_tabs = true;
+			break;
+		case 'i':
+			ignore_length = true;
 			break;
 		case 'f':
 			add_vfcodes = true;

@@ -77,7 +77,7 @@ static void decode_indent(void)
 		indent = 0;
 	}
 	for (i = 0; i < indent; i++)
-		printf("    ");
+		printf("%s", use_tabs ? "\t" : "    ");
 }
 
 /*  Print forth string ( [len] char[0] ... char[len] ) */
@@ -683,12 +683,25 @@ static void decode_fcode_block(void)
 	unsigned int fc_block_start;
 	unsigned int fc_block_end;
 
+	u8 *block_ptr = pc;
+
 	end_found = false;
 	fc_block_start = get_streampos();
 
 	decode_fcode_header();
 
 	fc_block_end = fc_block_start + fclen;
+
+	/*  Decode to the end of the PCI image, or else of the file  */
+	if (ignore_length) {
+		u8 *end = max;
+		if ((pci_image_end != NULL) && (pci_image_end < max))
+			end = pci_image_end;
+		if (end - block_ptr != fclen) {
+			fc_block_end = fc_block_start + (end - block_ptr);
+			printremark("Ignoring the FCode length.");
+		}
+	}
 
 	while ((!end_found || decode_all)
 	       && (get_streampos() < fc_block_end)) {
