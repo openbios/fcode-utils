@@ -42,6 +42,13 @@
  *
  **************************************************************************** */
 
+/* Sun, Writing FCode 3.x Programs, table D-1. These names are
+ * ordinary aliases for toke and preferred spellings for detok -2.
+ */
+#ifndef V2_ALIAS
+#define V2_ALIAS FCODE_ALIAS
+#endif
+
 	FCODE( 0x000, "end0",                    BUILTIN_FCODE )
 	FCODE( 0x010, "b(lit)",                  BUILTIN_FCODE )
 	FCODE( 0x011, "b(')",                    BUILTIN_FCODE )
@@ -66,11 +73,11 @@
 	FCODE( 0x024, "or",                      BUILTIN_FCODE )
 	FCODE( 0x025, "xor",                     BUILTIN_FCODE )
 	FCODE( 0x026, "invert",                  BUILTIN_FCODE )
-	FCODE_ALIAS( 0x026, "not",                     BUILTIN_FCODE )	/*  Synonym for "invert" */
+	V2_ALIAS( 0x026, "not",                     BUILTIN_FCODE )	/*  Synonym for "invert" */
 	FCODE( 0x027, "lshift",                  BUILTIN_FCODE )
-	FCODE_ALIAS( 0x027, "<<",                      BUILTIN_FCODE )	/*  Synonym for "lshift" */
+	V2_ALIAS( 0x027, "<<",                      BUILTIN_FCODE )	/*  Synonym for "lshift" */
 	FCODE( 0x028, "rshift",                  BUILTIN_FCODE )
-	FCODE_ALIAS( 0x028, ">>",                      BUILTIN_FCODE )	/*  Synonym for "rshift" */
+	V2_ALIAS( 0x028, ">>",                      BUILTIN_FCODE )	/*  Synonym for "rshift" */
 	FCODE( 0x029, ">>a",                     BUILTIN_FCODE )
 	FCODE( 0x02a, "/mod",                    BUILTIN_FCODE )
 	FCODE( 0x02b, "u/mod",                   BUILTIN_FCODE )
@@ -129,17 +136,17 @@
 	FCODE( 0x060, "la+",                     BUILTIN_FCODE )
 	FCODE( 0x061, "na+",                     BUILTIN_FCODE )
 	FCODE( 0x062, "char+",                   BUILTIN_FCODE )
-	FCODE_ALIAS( 0x062, "ca1+",                    BUILTIN_FCODE )	/*  Synonym for char+" */
+	V2_ALIAS( 0x062, "ca1+",                    BUILTIN_FCODE )	/*  Synonym for char+" */
 	FCODE( 0x063, "wa1+",                    BUILTIN_FCODE )
 	FCODE( 0x064, "la1+",                    BUILTIN_FCODE )
 	FCODE( 0x065, "cell+",                   BUILTIN_FCODE )
-	FCODE_ALIAS( 0x065, "na1+",                    BUILTIN_FCODE )	/*  Synonym for "cell+" */
+	V2_ALIAS( 0x065, "na1+",                    BUILTIN_FCODE )	/*  Synonym for "cell+" */
 	FCODE( 0x066, "chars",                   BUILTIN_FCODE )
-	FCODE_ALIAS( 0x066, "/c*",                     BUILTIN_FCODE )	/*  Synonym for "chars" */
+	V2_ALIAS( 0x066, "/c*",                     BUILTIN_FCODE )	/*  Synonym for "chars" */
 	FCODE( 0x067, "/w*",                     BUILTIN_FCODE )
 	FCODE( 0x068, "/l*",                     BUILTIN_FCODE )
 	FCODE( 0x069, "cells",                   BUILTIN_FCODE )
-	FCODE_ALIAS( 0x069, "/n*",                     BUILTIN_FCODE )	/*  Synonym for "cells" */
+	V2_ALIAS( 0x069, "/n*",                     BUILTIN_FCODE )	/*  Synonym for "cells" */
 	FCODE( 0x06a, "on",                      BUILTIN_FCODE )
 	FCODE( 0x06b, "off",                     BUILTIN_FCODE )
 	FCODE( 0x06c, "+!",                      BUILTIN_FCODE )
@@ -163,7 +170,7 @@
 	FCODE( 0x07e, "lbsplit",                 BUILTIN_FCODE )
 	FCODE( 0x07f, "bljoin",                  BUILTIN_FCODE )
 	FCODE( 0x080, "wbflip",                  BUILTIN_FCODE )
-	FCODE_ALIAS( 0x080, "flip",                    BUILTIN_FCODE )	/*  Synonym for "wbflip"  */
+	V2_ALIAS( 0x080, "flip",                    BUILTIN_FCODE )	/*  Synonym for "wbflip"  */
 	FCODE( 0x081, "upc",                     BUILTIN_FCODE )
 	FCODE( 0x082, "lcc",                     BUILTIN_FCODE )
 	FCODE( 0x083, "pack",                    BUILTIN_FCODE )
@@ -171,7 +178,7 @@
 	FCODE( 0x085, "body>",                   BUILTIN_FCODE )
 	FCODE( 0x086, ">body",                   BUILTIN_FCODE )
 	FCODE( 0x087, "fcode-revision",          BUILTIN_FCODE )
-	FCODE_ALIAS( 0x087, "version",                 BUILTIN_FCODE )	/*  Synonym for "fcode-revision" */
+	V2_ALIAS( 0x087, "version",                 BUILTIN_FCODE )	/*  Synonym for "fcode-revision" */
 	FCODE( 0x088, "span",                    BI_FCODE_VRBLE )
 	FCODE( 0x089, "unloop",                  BUILTIN_FCODE )
 	FCODE( 0x08a, "expect",                  BUILTIN_FCODE )
@@ -244,19 +251,19 @@
 	FCODE( 0x0cb, "$find",                   BUILTIN_FCODE )
 	FCODE( 0x0cc, "offset16",                BUILTIN_FCODE )
 	FCODE( 0x0cd, "evaluate",                BUILTIN_FCODE )
-	FCODE_ALIAS( 0x0cd, "eval",                    BUILTIN_FCODE )	/*  Synonym for "evaluate"  */
+	V2_ALIAS( 0x0cd, "eval",                    BUILTIN_FCODE )	/*  Synonym for "evaluate"  */
 	FCODE( 0x0d0, "c,",                      BUILTIN_FCODE )
 	FCODE( 0x0d1, "w,",                      BUILTIN_FCODE )
 	FCODE( 0x0d2, "l,",                      BUILTIN_FCODE )
 	FCODE( 0x0d3, ",",                       BUILTIN_FCODE )
 	FCODE( 0x0d4, "um*",                     BUILTIN_FCODE )
-	FCODE_ALIAS( 0x0d4, "u*x",                     BUILTIN_FCODE )	/*  Synonym for "um*" */
+	V2_ALIAS( 0x0d4, "u*x",                     BUILTIN_FCODE )	/*  Synonym for "um*" */
 	FCODE( 0x0d5, "um/mod",                  BUILTIN_FCODE )
-	FCODE_ALIAS( 0x0d5, "xu/mod",                  BUILTIN_FCODE )	/*  Synonym for "um/mod"  */
+	V2_ALIAS( 0x0d5, "xu/mod",                  BUILTIN_FCODE )	/*  Synonym for "um/mod"  */
 	FCODE( 0x0d8, "d+",                      BUILTIN_FCODE )
-	FCODE_ALIAS( 0x0d8, "x+",                      BUILTIN_FCODE )	/*  Synonym for "d+"  */
+	V2_ALIAS( 0x0d8, "x+",                      BUILTIN_FCODE )	/*  Synonym for "d+"  */
 	FCODE( 0x0d9, "d-",                      BUILTIN_FCODE )
-	FCODE_ALIAS( 0x0d9, "x-",                      BUILTIN_FCODE )	/*  Synonym for "d-"  */
+	V2_ALIAS( 0x0d9, "x-",                      BUILTIN_FCODE )	/*  Synonym for "d-"  */
 	FCODE( 0x0da, "get-token",               BUILTIN_FCODE )
 	FCODE( 0x0db, "set-token",               BUILTIN_FCODE )
 	FCODE( 0x0dc, "state",                   BI_FCODE_VRBLE )
@@ -278,24 +285,24 @@
 	FCODE( 0x106, ">physical",               OBSOLETE_FCODE )
 	FCODE( 0x10f, "my-params",               OBSOLETE_FCODE )
 	FCODE( 0x110, "property",                BUILTIN_FCODE )
-	FCODE_ALIAS( 0x110, "attribute",               BUILTIN_FCODE )	/*  Synonym for "property"  */
+	V2_ALIAS( 0x110, "attribute",               BUILTIN_FCODE )	/*  Synonym for "property"  */
 	FCODE( 0x111, "encode-int",              BUILTIN_FCODE )
-	FCODE_ALIAS( 0x111, "xdrint",                  BUILTIN_FCODE )	/*  Synonym for "encode-int"  */
+	V2_ALIAS( 0x111, "xdrint",                  BUILTIN_FCODE )	/*  Synonym for "encode-int"  */
 	FCODE( 0x112, "encode+",                 BUILTIN_FCODE )
-	FCODE_ALIAS( 0x112, "xdr+",                    BUILTIN_FCODE )	/*  Synonym for "encode+"  */
+	V2_ALIAS( 0x112, "xdr+",                    BUILTIN_FCODE )	/*  Synonym for "encode+"  */
 	FCODE( 0x113, "encode-phys",             BUILTIN_FCODE )
-	FCODE_ALIAS( 0x113, "xdrphys",                 BUILTIN_FCODE )	/*  Synonym for "encode-phys"  */
+	V2_ALIAS( 0x113, "xdrphys",                 BUILTIN_FCODE )	/*  Synonym for "encode-phys"  */
 	FCODE( 0x114, "encode-string",           BUILTIN_FCODE )
-	FCODE_ALIAS( 0x114, "xdrstring",               BUILTIN_FCODE )	/* Synonym for "encode-string" */
+	V2_ALIAS( 0x114, "xdrstring",               BUILTIN_FCODE )	/* Synonym for "encode-string" */
 	FCODE( 0x115, "encode-bytes",            BUILTIN_FCODE )
-	FCODE_ALIAS( 0x115, "xdrbytes",                BUILTIN_FCODE )	/*  Synonym for "encode-bytes" */
+	V2_ALIAS( 0x115, "xdrbytes",                BUILTIN_FCODE )	/*  Synonym for "encode-bytes" */
 	FCODE( 0x116, "reg",                     BUILTIN_FCODE )
 	FCODE( 0x117, "intr",                    OBSOLETE_FCODE )
 	FCODE( 0x118, "driver",                  OBSOLETE_FCODE )
 	FCODE( 0x119, "model",                   BUILTIN_FCODE )
 	FCODE( 0x11a, "device-type",             BUILTIN_FCODE )
 	FCODE( 0x11b, "parse-2int",              BUILTIN_FCODE )
-	FCODE_ALIAS( 0x11b, "decode-2int",             BUILTIN_FCODE )	/*  Synonym for "parse-2int" */
+	V2_ALIAS( 0x11b, "decode-2int",             BUILTIN_FCODE )	/*  Synonym for "parse-2int" */
 	FCODE( 0x11c, "is-install",              BUILTIN_FCODE )
 	FCODE( 0x11d, "is-remove",               BUILTIN_FCODE )
 	FCODE( 0x11e, "is-selftest",             BUILTIN_FCODE )
@@ -314,7 +321,7 @@
 	FCODE( 0x12a, "pop-package",             BUILTIN_FCODE )	/*  OFWG Recommended Practice  */
 	FCODE( 0x12b, "interpose",               BUILTIN_FCODE )
 	FCODE( 0x130, "map-low",                 BUILTIN_FCODE )
-	FCODE_ALIAS( 0x130, "map-sbus",                BUILTIN_FCODE )	/*  Synonym for "map-low"  */
+	V2_ALIAS( 0x130, "map-sbus",                BUILTIN_FCODE )	/*  Synonym for "map-low"  */
 	FCODE( 0x131, "sbus-intr>cpu",           BUILTIN_FCODE )
 	FCODE( 0x150, "#lines",                  BI_FCODE_VALUE )
 	FCODE( 0x151, "#columns",                BI_FCODE_VALUE )
@@ -402,17 +409,17 @@
 	FCODE( 0x218, "throw",                   BUILTIN_FCODE )
 	FCODE( 0x219, "user-abort",              BUILTIN_FCODE )
 	FCODE( 0x21a, "get-my-property",         BUILTIN_FCODE )
-	FCODE_ALIAS( 0x21a, "get-my-attribute",        BUILTIN_FCODE )	/*  Synonym for "get-my-property"  */
+	V2_ALIAS( 0x21a, "get-my-attribute",        BUILTIN_FCODE )	/*  Synonym for "get-my-property"  */
 	FCODE( 0x21b, "decode-int",              BUILTIN_FCODE )
-	FCODE_ALIAS( 0x21b, "xdrtoint",                BUILTIN_FCODE )	/*  Synonym for "decode-int"  */
+	V2_ALIAS( 0x21b, "xdrtoint",                BUILTIN_FCODE )	/*  Synonym for "decode-int"  */
 	FCODE( 0x21c, "decode-string",           BUILTIN_FCODE )
-	FCODE_ALIAS( 0x21c, "xdrtostring",             BUILTIN_FCODE )	/* Synonym for "decode-string" */
+	V2_ALIAS( 0x21c, "xdrtostring",             BUILTIN_FCODE )	/* Synonym for "decode-string" */
 	FCODE( 0x21d, "get-inherited-property",  BUILTIN_FCODE )
-	FCODE_ALIAS( 0x21d, "get-inherited-attribute", BUILTIN_FCODE )	/*  Synonym for "get-inherited-property"  */
+	V2_ALIAS( 0x21d, "get-inherited-attribute", BUILTIN_FCODE )	/*  Synonym for "get-inherited-property"  */
 	FCODE( 0x21e, "delete-property",         BUILTIN_FCODE )
-	FCODE_ALIAS( 0x21e, "delete-attribute",        BUILTIN_FCODE )	/*  Synonym for "delete-property"  */
+	V2_ALIAS( 0x21e, "delete-attribute",        BUILTIN_FCODE )	/*  Synonym for "delete-property"  */
 	FCODE( 0x21f, "get-package-property",    BUILTIN_FCODE )
-	FCODE_ALIAS( 0x21f, "get-package-attribute",   BUILTIN_FCODE )	/*  Synonym for "get-package-property"  */
+	V2_ALIAS( 0x21f, "get-package-attribute",   BUILTIN_FCODE )	/*  Synonym for "get-package-property"  */
 	FCODE( 0x220, "cpeek",                   BUILTIN_FCODE )
 	FCODE( 0x221, "wpeek",                   BUILTIN_FCODE )
 	FCODE( 0x222, "lpeek",                   BUILTIN_FCODE )
@@ -430,9 +437,9 @@
 	FCODE( 0x234, "rl@",                     BUILTIN_FCODE )
 	FCODE( 0x235, "rl!",                     BUILTIN_FCODE )
 	FCODE( 0x236, "wbflips",                 BUILTIN_FCODE )
-	FCODE_ALIAS( 0x236, "wflips",                  BUILTIN_FCODE )	/*  Synonym for "wbflips"  */
+	V2_ALIAS( 0x236, "wflips",                  BUILTIN_FCODE )	/*  Synonym for "wbflips"  */
 	FCODE( 0x237, "lwflips",                 BUILTIN_FCODE )
-	FCODE_ALIAS( 0x237, "lflips",                  BUILTIN_FCODE )	/*  Synonym for "lwflips"  */
+	V2_ALIAS( 0x237, "lflips",                  BUILTIN_FCODE )	/*  Synonym for "lwflips"  */
 	FCODE( 0x238, "probe",                   OBSOLETE_FCODE )
 	FCODE( 0x239, "probe-virtual",           OBSOLETE_FCODE )
 	FCODE( 0x23b, "child",                   BUILTIN_FCODE )
@@ -465,3 +472,5 @@
 	FCODE( 0x252, "xwflip",                  BUILTIN_FCODE )
 	FCODE( 0x253, "xwflips",                 BUILTIN_FCODE )
 	FCODE( 0x254, "xwsplit",                 BUILTIN_FCODE )
+
+#undef V2_ALIAS

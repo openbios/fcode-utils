@@ -4,6 +4,7 @@ detok \- FCode detokenizer
 .SH SYNOPSIS
 .B detok
 [\fB\-vanorsti\fR]
+[\fB\-2\fR|\fB\-3\fR]
 [\fB\-f\fR\ \fIlist\fR]
 .I file ...
 .SH DESCRIPTION
@@ -63,7 +64,7 @@ in
 Headerless definitions are named
 .BI unnamed\- nnn
 after their token number.
-Of the other options only
+Besides vocabulary selection, only
 .B \-t
 has an effect.
 .TP
@@ -83,6 +84,19 @@ lines starting with
 or
 .B \e
 are comments.
+.TP
+.BR \-2 ", " \-\-fcode2
+Use FCode 2.x names such as
+.B attribute
+and
+.BR xdrint .
+Source output keeps
+.BR u#> ", " u# " and " u#s
+because toke assigns different numbers to their older spellings.
+.TP
+.BR \-3 ", " \-\-fcode3
+Use FCode 3.x names (the default).
+These options select spellings, independently of the header format.
 .TP
 .BR \-h ", " \-\-help
 Print a summary of the options.

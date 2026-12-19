@@ -106,8 +106,11 @@ static void init_std_fcodes(void)
 		return;
 	for (indx = 0; indx < sizeof(std_fcodes) / sizeof(std_fcodes[0]);
 	     indx++) {
-		std_names[std_fcodes[indx].number] = std_fcodes[indx].name;
-		std_kinds[std_fcodes[indx].number] = std_fcodes[indx].kind;
+		u16 number = std_fcodes[indx].number;
+		const char *alias = fcode_v2 ? v2_alias(number) : NULL;
+
+		std_names[number] = alias ? alias : std_fcodes[indx].name;
+		std_kinds[number] = std_fcodes[indx].kind;
 	}
 }
 
@@ -1192,7 +1195,7 @@ static void out_op(struct op *op, bool in_colon)
 				ok = std_kinds[op->tok] == STD_VALUE
 				    || std_kinds[op->tok] == STD_DEFER;
 			if (ok) {
-				out_pair("to", name_of(op->tok));
+				out_pair(fcode_v2 ? "is" : "to", name_of(op->tok));
 			} else {
 				out_raw(op);
 			}

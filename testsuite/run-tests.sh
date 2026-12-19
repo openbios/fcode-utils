@@ -276,6 +276,12 @@ for f in $(find . -type f \( -name '*.fc' -o -name '*.rom' \) | LC_ALL=C sort); 
 	TESTS=$((TESTS + 1))
 done
 
+if ! (cd "$WORKDIR" && sh "$SRCDIR/vocabulary.sh"); then
+	echo "FAIL: FCode vocabulary"
+	FAILURES=$((FAILURES + 1))
+fi
+TESTS=$((TESTS + 1))
+
 # Collect the results: every result file created or changed by the tests.
 chmod -R u+rwX "$WORKDIR/tests"
 find . -type f -newer "$WORKDIR/.start" | sed 's#^\./##' | LC_ALL=C sort |

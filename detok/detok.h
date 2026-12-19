@@ -62,6 +62,7 @@ void init_dictionary(void);
 void reset_dictionary(void);
 void freeze_dictionary(void);
 char *lookup_token(u16 number);
+char *v2_alias(u16 number);
 
 void detokenize(void);
 
@@ -80,6 +81,7 @@ extern bool show_linenumbers;
 extern bool show_offsets;
 extern bool use_tabs;
 extern bool ignore_length;
+extern bool fcode_v2;
 
 extern bool check_tok_seq;
 
