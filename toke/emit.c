@@ -43,6 +43,7 @@
  *
  **************************************************************************** */
 
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -124,6 +125,42 @@ static bool fcode_written = false;
 
 /* **************************************************************************
  *
+ *      Settings for the layout of the next (or current) PCI image.
+ *          They return to their defaults after each  PCI-END .
+ *
+ *          pci_ds_start         Offset of the PCI Data Structure
+ *          pci_ds_len           Length of the PCI Data Structure
+ *          pci_arch             Value for offset 2 of the ROM header,
+ *                                   -1 if not given
+ *          pci_entry_off        Offset in the image given by PCI-ENTRY,
+ *                                   -1 if not given
+ *          pci_fcode_off        Offset in the image of its first
+ *                                   FCode header, -1 if none yet
+ *
+ *      And for the whole output:
+ *          rom_size             Size to pad the output to with 0xFF,
+ *                                   0 for no padding
+ *
+ *************************************************************************** */
+
+static u16 pci_ds_start = sizeof(rom_header_t);
+static u16 pci_ds_len = sizeof(pci_data_t);
+static long pci_arch = -1;
+static long pci_entry_off = -1;
+static long pci_fcode_off = -1;
+static u32 rom_size = 0;
+
+static void reset_pci_layout( void)
+{
+    pci_ds_start = sizeof(rom_header_t);
+    pci_ds_len = sizeof(pci_data_t);
+    pci_arch = -1;
+    pci_entry_off = -1;
+    pci_fcode_off = -1;
+}
+
+/* **************************************************************************
+ *
  *          Variables and Functions Imported, with
  *          Exposure as Limited as possible:
  *              ostart
@@ -157,6 +194,8 @@ void init_emit( void)
     pci_hdr_end_ob_off  =  0;
     fcode_written       = false;
     haveend             = false;   /*  Get this one too...  */
+    reset_pci_layout();
+    rom_size            =  0;
 }
 
 
@@ -212,7 +251,14 @@ static void emit_num32(u32 num)
 void user_emit_byte(u8 data)
 {
 	emit_byte( data);
-	fcode_written = true;
+	/*  Outside of an FCode block, e.g. between a PCI header and the
+	 *      FCode header, the byte is data that does not prevent a
+	 *      header from following.
+	 */
+	if ( fcode_start_ob_off != -1 )
+	{
+	    fcode_written = true;
+	}
 }
 
 void emit_offset(s16 offs)
@@ -259,6 +305,10 @@ void emit_fcodehdr(const char *starter_name)
 	fcode_header_t *fcode_hdr;
 
 	fcode_start_ob_off = opc;
+	if ( ( pci_hdr_ob_off != -1 ) && ( pci_fcode_off == -1 ) )
+	{
+	    pci_fcode_off = opc - pci_hdr_ob_off;
+	}
 	emit_token( starter_name );
 
 	fcode_hdr_ob_off = opc;
@@ -391,36 +441,22 @@ void finish_fcodehdr(void)
 static void emit_pci_rom_hdr(void)
 {
     rom_header_t *pci_hdr;
-    pci_hdr_ob_off = opc;
-    pci_hdr = (rom_header_t *)(ostart + pci_hdr_ob_off);
+    int j;
 
-    EMIT_STRUCT(rom_header_t);
+    pci_hdr_ob_off = opc;
+
+    /*  The ROM header, and zeros up to the PCI Data Structure  */
+    for ( j = 0; j < pci_ds_start; j++ ) emit_byte(0);
+    pci_hdr = (rom_header_t *)(ostart + pci_hdr_ob_off);
 	
 	/* PCI start signature */
     LITTLE_ENDIAN_WORD_STORE(pci_hdr->signature,0xaa55);
 	
-	/* Processor architecture */
-	/*  Note:
-	 *  The legacy code used to read:
-	 *
-	 *        pci_hdr->reserved[0] = 0x34;
-	 *
-	 *  I don't know what significance the literal  34  had, but
-	 *      by what might just be an odd coincidence, it is equal
-	 *      to the combined lengths of the  PCI-ROM-  and  PCI-Data-
-	 *      headers.
-	 *
-	 *  I suspect that it is more than merely an odd coincidence,
-	 *      and that the following would be preferable:
-	 */
+	/*  Offset 2, the pointer to the FCode, is set by  finish_pcihdr()  */
 
-    LITTLE_ENDIAN_WORD_STORE( pci_hdr->reserved ,
-	(sizeof(rom_header_t) + sizeof(pci_data_t)) ) ;
-
-	/* already handled padding */
 
 	/* pointer to start of PCI data structure */
-    LITTLE_ENDIAN_WORD_STORE(pci_hdr->data_ptr, sizeof(rom_header_t) );
+    LITTLE_ENDIAN_WORD_STORE(pci_hdr->data_ptr, pci_ds_start );
 
 }
 	
@@ -462,11 +498,13 @@ static void emit_pci_data_block(void)
     u32 class_id = dpop();
     u16 dev_id   = dpop();
     u16 vend_id  = dpop();
+    int j;
 
     pci_data_blk_ob_off = opc;
-    pci_data_blk = (pci_data_t *)(ostart + pci_data_blk_ob_off);
 
-    EMIT_STRUCT(pci_data_t);
+    /*  A longer data structure is filled with zeros  */
+    for ( j = 0; j < pci_ds_len; j++ ) emit_byte(0);
+    pci_data_blk = (pci_data_t *)(ostart + pci_data_blk_ob_off);
 
     BIG_ENDIAN_LONG_STORE(pci_data_blk->signature , PCI_DATA_HDR );
 
@@ -474,7 +512,7 @@ static void emit_pci_data_block(void)
     LITTLE_ENDIAN_WORD_STORE(pci_data_blk->device , dev_id );
     LITTLE_ENDIAN_TRIPLET_STORE(pci_data_blk->class_code , class_id );
 
-    LITTLE_ENDIAN_WORD_STORE(pci_data_blk->dlen ,  sizeof(pci_data_t) );
+    LITTLE_ENDIAN_WORD_STORE(pci_data_blk->dlen ,  pci_ds_len );
 
     pci_data_blk->drevision = PCI_DATA_STRUCT_REV ;
 
@@ -571,6 +609,27 @@ void finish_pcihdr(void)
 
 	pci_data_blk = (pci_data_t *)(ostart + pci_data_blk_ob_off);
 
+	/*  Offset 2 of the ROM header:  for Open Firmware images,
+	 *      the pointer to the FCode.  Unless given, it is the
+	 *      first FCode header in the image or else the end of
+	 *      the PCI Data Structure.
+	 */
+	{
+	    rom_header_t *pci_hdr =
+		(rom_header_t *)(ostart + pci_hdr_ob_off);
+	    long ptr = pci_ds_start + pci_ds_len;
+
+	    if ( pci_arch != -1 )
+	    {
+		ptr = pci_arch;
+	    } else if ( pci_entry_off != -1 ) {
+		ptr = pci_entry_off;
+	    } else if ( pci_fcode_off != -1 ) {
+		ptr = pci_fcode_off;
+	    }
+	    LITTLE_ENDIAN_WORD_STORE( pci_hdr->reserved, (u16)ptr );
+	}
+
 	/* fix up vpd */
 	LITTLE_ENDIAN_WORD_STORE(pci_data_blk->vpd, pci_vpd);
 
@@ -607,6 +666,8 @@ void finish_pcihdr(void)
 	pci_hdr_ob_off      = -1;
 	pci_data_blk_ob_off = -1;
 	pci_hdr_end_ob_off  =  0;
+	reset_pci_layout();
+	pci_vpd = 0;
 }
 
 
@@ -622,5 +683,133 @@ void finish_headers(void)
 {
 	if (fcode_hdr_ob_off != -1) finish_fcodehdr();
 	if (pci_hdr_ob_off != -1) finish_pcihdr();
+
+	if ( rom_size != 0 )
+	{
+	    if ( opc > rom_size )
+	    {
+		tokenization_error( TKERROR,
+		    "Output is %d bytes, larger than the ROM-SIZE "
+			"of %d bytes.\n", opc, rom_size);
+	    } else {
+		printf("Adding %d bytes of 0xFF padding to the ROM.\n",
+		    rom_size - opc);
+		while ( opc < rom_size )
+		    emit_byte(0xff);
+	    }
+	}
+}
+
+
+/* **************************************************************************
+ *
+ *      Settings for the PCI image, given by the directives
+ *
+ *          PCI-DATA-STRUCTURE-START    ( offset -- )
+ *          PCI-DATA-STRUCTURE-LENGTH   ( length -- )
+ *              Where the PCI Data Structure starts, and how long it is.
+ *              Only before PCI-HEADER.
+ *          PCI-ARCHITECTURE            ( value -- )
+ *              The value at offset 2 of the ROM header.
+ *          PCI-ENTRY                   ( -- )
+ *              Offset 2 of the ROM header points to the current
+ *              position.  Only after PCI-HEADER.
+ *          ROM-SIZE                    ( size -- )
+ *              Pad the output with 0xFF to this size.
+ *
+ **************************************************************************** */
+
+static bool before_pci_header( void)
+{
+    if ( pci_hdr_ob_off != -1 )
+    {
+	tokenization_error( TKERROR,
+	    "%s must come before PCI-HEADER.\n", strupr(statbuf));
+	return false;
+    }
+    return true;
+}
+
+void set_pci_ds_start( u32 offset)
+{
+    if ( ! before_pci_header() ) return;
+    if ( ( offset < offsetof(rom_header_t, padd) ) || ( offset > 0xffff ) )
+    {
+	tokenization_error( TKERROR,
+	    "PCI Data Structure offset 0x%x is not between 0x%x and 0xffff.\n",
+		offset, (unsigned int)offsetof(rom_header_t, padd));
+	return;
+    }
+    pci_ds_start = offset;
+    tokenization_error( INFO,
+	"PCI Data Structure offset=0x%04x\n", pci_ds_start);
+}
+
+void set_pci_ds_len( u32 length)
+{
+    if ( ! before_pci_header() ) return;
+    if ( ( length < sizeof(pci_data_t) ) || ( length > 0xffff ) )
+    {
+	tokenization_error( TKERROR,
+	    "PCI Data Structure length 0x%x is not between 0x%x and 0xffff.\n",
+		length, (unsigned int)sizeof(pci_data_t));
+	return;
+    }
+    pci_ds_len = length;
+    tokenization_error( INFO,
+	"PCI Data Structure length=0x%04x\n", pci_ds_len);
+}
+
+void set_pci_arch( u32 value)
+{
+    if ( pci_entry_off != -1 )
+    {
+	tokenization_error( TKERROR,
+	    "PCI-ARCHITECTURE cannot be used with PCI-ENTRY.\n");
+	return;
+    }
+    if ( value > 0xffff )
+    {
+	tokenization_error( TKERROR,
+	    "PCI-ARCHITECTURE value 0x%x is larger than 0xffff.\n", value);
+	return;
+    }
+    pci_arch = value;
+    tokenization_error( INFO,
+	"PCI ROM header offset 2=0x%04x\n", (unsigned int)pci_arch);
+}
+
+void set_pci_entry( void)
+{
+    long offset;
+
+    if ( pci_hdr_ob_off == -1 )
+    {
+	tokenization_error( TKERROR, "PCI-ENTRY without PCI-HEADER.\n");
+	return;
+    }
+    if ( pci_arch != -1 )
+    {
+	tokenization_error( TKERROR,
+	    "PCI-ENTRY cannot be used with PCI-ARCHITECTURE.\n");
+	return;
+    }
+    offset = opc - pci_hdr_ob_off;
+    if ( offset > 0xffff )
+    {
+	tokenization_error( TKERROR,
+	    "PCI-ENTRY at offset 0x%lx is not within 64K of the "
+		"start of the image.\n", offset);
+	return;
+    }
+    pci_entry_off = offset;
+    tokenization_error( INFO,
+	"Pointer to the FCode=0x%04x\n", (unsigned int)pci_entry_off);
+}
+
+void set_rom_size( u32 size)
+{
+    rom_size = size;
+    tokenization_error( INFO, "ROM size=0x%x\n", rom_size);
 }
 

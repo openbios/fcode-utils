@@ -1,0 +1,35 @@
+toke -v -i PCIlayoutErr.fth
+
+
+
+Tokenizing  PCIlayoutErr.fth   Binary output to PCIlayoutErr.fc 
+Error:  File PCIlayoutErr.fth, Line 6.  PCI-ENTRY without PCI-HEADER.
+Error:  File PCIlayoutErr.fth, Line 7.  PCI Data Structure offset 0x10 is not between 0x1a and 0xffff.
+Error:  File PCIlayoutErr.fth, Line 8.  PCI Data Structure offset 0x10000 is not between 0x1a and 0xffff.
+Error:  File PCIlayoutErr.fth, Line 9.  PCI Data Structure length 0x10 is not between 0x18 and 0xffff.
+Error:  File PCIlayoutErr.fth, Line 10.  VPD offset 0x10000 is larger than 0xffff.
+Error:  File PCIlayoutErr.fth, Line 11.  PCI-ARCHITECTURE value 0x10000 is larger than 0xffff.
+Advisory:  File PCIlayoutErr.fth, Line 12.  (Output Position = 52).  PCI header vendor id=0x1234, device id=0x5678, class=020000
+Error:  File PCIlayoutErr.fth, Line 13.  (Output Position = 52).  (PCI-Block Position = 0).  PCI-DATA-STRUCTURE-START must come before PCI-HEADER.
+Error:  File PCIlayoutErr.fth, Line 14.  (Output Position = 52).  (PCI-Block Position = 0).  PCI-DATA-STRUCTURE-LENGTH must come before PCI-HEADER.
+Advisory:  File PCIlayoutErr.fth, Line 15.  (Output Position = 52).  (PCI-Block Position = 0).  Pointer to the FCode=0x0034
+Error:  File PCIlayoutErr.fth, Line 16.  (Output Position = 52).  (PCI-Block Position = 0).  PCI-ARCHITECTURE cannot be used with PCI-ENTRY.
+Advisory:  File PCIlayoutErr.fth, Line 19.  (Output Position = 52).  (PCI-Block Position = 0).  FCODE-VERSION2 encountered; processing...
+Warning:  File PCIlayoutErr.fth, Line 20.  (Output Position = 64).  (PCI-Block Position = 12).  Applying B# to non-numeric value.  Ignoring.
+Advisory:  File PCIlayoutErr.fth, Line 21.  (Output Position = 70).  (PCI-Block Position = 18).  FCODE-END encountered; processing...
+toke: checksum is 0x0249 (19 bytes).  Last assigned FCode = 0x800
+Adding 441 bytes of zero padding to PCI image.
+
+Advisory:  File PCIlayoutErr.fth, Line 26.  (Output Position = 564).  PCI header vendor id=0x1234, device id=0x5678, class=020000
+Advisory:  File PCIlayoutErr.fth, Line 27.  (Output Position = 564).  (PCI-Block Position = 0).  FCODE-VERSION2 encountered; processing...
+Advisory:  File PCIlayoutErr.fth, Line 28.  (Output Position = 572).  (PCI-Block Position = 8).  FCODE-END encountered; processing...
+toke: checksum is 0x0000 (9 bytes).  No FCodes assigned.
+Advisory:  File PCIlayoutErr.fth, Line 29.  (Output Position = 573).  (PCI-Block Position = 9).  PCI ROM header offset 2=0x0100
+Error:  File PCIlayoutErr.fth, Line 29.  (Output Position = 573).  (PCI-Block Position = 9).  PCI-ENTRY cannot be used with PCI-ARCHITECTURE.
+Adding 451 bytes of zero padding to PCI image.
+
+Advisory:  File PCIlayoutErr.fth, Line 32.  (Output Position = 1024).  ROM size=0x10
+Error:  File PCIlayoutErr.fth, Line 33.  (Output Position = 1024).  Output is 1024 bytes, larger than the ROM-SIZE of 16 bytes.
+Tokenization Completed.  11 Errors, 1 Warning, 9 Advisories.
+Error-detection over-ridden; producing binary output.
+toke: wrote 1024 bytes to bytecode file 'PCIlayoutErr.fc'

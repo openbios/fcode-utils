@@ -1615,9 +1615,11 @@ static tic_fwt_hdr_t shared_words_list[] = {
 	SHARED_FWORD(DECIMAL,		"decimal") ,
 	SHARED_FWORD(HEX,		"hex") ,
 	SHARED_FWORD(OCTAL,		"octal") ,
+	SHARED_FWORD(BINARY,		"binary") ,
 	SH_FW_SK_WIL(HEXVAL,		"h#") ,
 	SH_FW_SK_WIL(DECVAL,		"d#") ,
 	SH_FW_SK_WIL(OCTVAL,		"o#") ,
+	SH_FW_SK_WIL(BINVAL,		"b#") ,
 
 	SH_FW_SK_WIL(ASC_NUM,		"a#") ,
 	SH_FW_SK_WIL(ASC_LEFT_NUM,	"al#") ,
@@ -1700,6 +1702,12 @@ static tic_fwt_hdr_t shared_words_list[] = {
 	SHARED_FWORD(ISLAST,	  "last-img") ,          /* Shorthand form  */
 	SHARED_FWORD(SETLAST,	  "set-last-image") ,
 	SHARED_FWORD(SETLAST,	  "set-last-img") ,      /* Shorthand form  */
+	SHARED_FWORD(PCI_ARCH,	  "pci-architecture") ,
+	SHARED_FWORD(PCI_ENTRY,	  "pci-entry") ,
+	SHARED_FWORD(PCI_DS_START,  "pci-data-structure-start") ,
+	SHARED_FWORD(PCI_DS_LEN,  "pci-data-structure-length") ,
+	SHARED_FWORD(PCI_VPD,	  "set-vpd-offset") ,
+	SHARED_FWORD(ROM_SIZE,	  "rom-size") ,
 
 	SH_FW_SK_WIL(SAVEIMG,	  "save-image") ,
 	SH_FW_SK_WIL(SAVEIMG,	  "save-img") ,          /* Shorthand form  */

@@ -119,6 +119,11 @@ void  finish_fcodehdr(void);
 void  emit_pcihdr(void);
 void  finish_pcihdr(void);
 void finish_headers(void);
+void set_pci_ds_start( u32 offset);
+void set_pci_ds_len( u32 length);
+void set_pci_arch( u32 value);
+void set_pci_entry( void);
+void set_rom_size( u32 size);
 void  emit_end0(void);
 void  emit_literal(u32 num);
 

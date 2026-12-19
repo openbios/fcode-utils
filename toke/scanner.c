@@ -4640,6 +4640,10 @@ void handle_internal( tic_param_t pfield)
 		base_change ( 0x08 );
 		break;
 
+	case BINARY:
+		base_change ( 0x02 );
+		break;
+
 	case OFFSET16:
 		if (!offs16)
 		{
@@ -4925,6 +4929,10 @@ void handle_internal( tic_param_t pfield)
 		base_val (8);
 		break;
 
+	case BINVAL:
+		base_val (2);
+		break;
+
 	case ASC_LEFT_NUM:
 		handy_toggle = false;
 	case ASC_NUM:
@@ -5108,6 +5116,41 @@ void handle_internal( tic_param_t pfield)
 			big_end_pci_image_rev ?
 			    ".  Will be saved in Big-Endian format."
 			    : ""  );
+		break;
+
+	case PCI_ARCH:
+		set_pci_arch( dpop() );
+		break;
+
+	case PCI_ENTRY:
+		set_pci_entry();
+		break;
+
+	case PCI_DS_START:
+		set_pci_ds_start( dpop() );
+		break;
+
+	case PCI_DS_LEN:
+		set_pci_ds_len( dpop() );
+		break;
+
+	case PCI_VPD:
+		{
+		    u32 val = dpop();
+		    if ( val > 0xffff )
+		    {
+			tokenization_error( TKERROR,
+			    "VPD offset 0x%x is larger than 0xffff.\n", val);
+		    } else {
+			pci_vpd = val;
+			tokenization_error( INFO,
+			    "PCI header VPD offset=0x%04x\n", pci_vpd);
+		    }
+		}
+		break;
+
+	case ROM_SIZE:
+		set_rom_size( dpop() );
 		break;
 
 	case NOTLAST:

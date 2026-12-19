@@ -1,0 +1,39 @@
+toke -v PCIlayout.fth
+
+
+
+Tokenizing  PCIlayout.fth   Binary output to PCIlayout.fc 
+Advisory:  File PCIlayout.fth, Line 9.  PCI Data Structure offset=0x0020
+Advisory:  File PCIlayout.fth, Line 10.  PCI Data Structure length=0x001c
+Advisory:  File PCIlayout.fth, Line 11.  PCI header VPD offset=0x0080
+Advisory:  File PCIlayout.fth, Line 12.  (Output Position = 60).  PCI header vendor id=0x1234, device id=0x5678, class=020000
+Advisory:  File PCIlayout.fth, Line 15.  (Output Position = 64).  (PCI-Block Position = 4).  PCI header not last image.
+Advisory:  File PCIlayout.fth, Line 17.  (Output Position = 64).  (PCI-Block Position = 4).  FCODE-VERSION2 encountered; processing...
+Advisory:  File PCIlayout.fth, Line 22.  (Output Position = 124).  (PCI-Block Position = 64).  FCODE-END encountered; processing...
+toke: checksum is 0x0e57 (61 bytes).  Last assigned FCode = 0x802
+Adding 387 bytes of zero padding to PCI image.
+Note:  PCI header is not last image.
+
+Advisory:  File PCIlayout.fth, Line 28.  (Output Position = 564).  PCI header vendor id=0x1234, device id=0x5678, class=020000
+Advisory:  File PCIlayout.fth, Line 31.  (Output Position = 564).  (PCI-Block Position = 0).  FCODE-VERSION2 encountered; processing...
+Advisory:  File PCIlayout.fth, Line 34.  (Output Position = 585).  (PCI-Block Position = 21).  FCODE-END encountered; processing...
+toke: checksum is 0x052e (22 bytes).  Last assigned FCode = 0x800
+Advisory:  File PCIlayout.fth, Line 36.  (Output Position = 586).  (PCI-Block Position = 22).  Pointer to the FCode=0x004a
+Advisory:  File PCIlayout.fth, Line 38.  (Output Position = 586).  (PCI-Block Position = 22).  FCODE-VERSION2 encountered; processing...
+Advisory:  File PCIlayout.fth, Line 41.  (Output Position = 611).  (PCI-Block Position = 47).  FCODE-END encountered; processing...
+toke: checksum is 0x04cd (26 bytes).  Last assigned FCode = 0x801
+Adding 412 bytes of zero padding to PCI image.
+Note:  PCI header is not last image.
+
+Advisory:  File PCIlayout.fth, Line 47.  (Output Position = 1024).  PCI ROM header offset 2=0x0ffe
+Advisory:  File PCIlayout.fth, Line 48.  (Output Position = 1076).  PCI header vendor id=0x1234, device id=0x5678, class=020000
+Advisory:  File PCIlayout.fth, Line 49.  (Output Position = 1076).  (PCI-Block Position = 0).  Last image for PCI header.
+Advisory:  File PCIlayout.fth, Line 52.  (Output Position = 1076).  (PCI-Block Position = 0).  FCODE-VERSION2 encountered; processing...
+Advisory:  File PCIlayout.fth, Line 54.  (Output Position = 1095).  (PCI-Block Position = 19).  FCODE-END encountered; processing...
+toke: checksum is 0x0457 (20 bytes).  Last assigned FCode = 0x800
+Adding 440 bytes of zero padding to PCI image.
+
+Advisory:  File PCIlayout.fth, Line 59.  (Output Position = 1536).  ROM size=0x1000
+Adding 2560 bytes of 0xFF padding to the ROM.
+Tokenization Completed.  19 Advisories.
+toke: wrote 4096 bytes to bytecode file 'PCIlayout.fc'
