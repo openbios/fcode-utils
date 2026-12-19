@@ -1,10 +1,10 @@
 name: Coverity Scan
 
-# Analyze the code on master, not every pull request: Coverity Scan
+# Analyze the code on main, not every pull request: Coverity Scan
 # limits how many builds a project may submit.
 on:
   push:
-    branches: [master]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
