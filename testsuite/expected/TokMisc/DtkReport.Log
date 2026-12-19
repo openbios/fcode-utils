@@ -1,0 +1,76 @@
+toke -v DtkReport.fth
+
+
+
+Tokenizing  DtkReport.fth   Binary output to DtkReport.fc 
+Advisory:  File DtkReport.fth, Line 4.  FCODE-VERSION2 encountered; processing...
+Advisory:  File DtkReport.fth, Line 28.  (Output Position = 70).  Emitting FCode value of 0xb3
+Advisory:  File DtkReport.fth, Line 28.  (Output Position = 71).  Emitting FCode value of 0x601
+Advisory:  File DtkReport.fth, Line 28.  (Output Position = 73).  Emitting FCode value of 0x5f0
+Advisory:  File DtkReport.fth, Line 28.  (Output Position = 75).  Emitting FCode value of 0x804
+Advisory:  File DtkReport.fth, Line 30.  (Output Position = 77).  FCODE-END encountered; processing...
+toke: checksum is 0x18fb (78 bytes).  Last assigned FCode = 0x802
+Tokenization Completed.  6 Advisories.
+toke: wrote 78 bytes to bytecode file 'DtkReport.fc'
+start1   ( 16-bit offsets)
+  format:    0x08
+  checksum:  0x18fb (Ok)
+  len:       0x004e ( 78 bytes)
+new-token 0x800
+b(:) 
+    1 
+    2 
+    + 
+    drop 
+b(;) 
+named-token second 0x801
+b(:) 
+    (unnamed-fcode) [0x800] 
+    (unnamed-fcode) [0x800] 
+b(;) 
+external-token third 0x802
+b(:) 
+    second 
+b(;) 
+named-token my-2dup 0x053
+\  Warning:  New token # might overlap previously assigned token #(s).
+\  Token 0x053 is defined outside the range for programs.
+b(:) 
+    over 
+    over 
+b(;) 
+new-token 0x801
+\  Warning:  New token # might overlap previously assigned token #(s).
+\  Token 0x801 is defined again.
+b(:) 
+b(;) 
+new-token 0x805
+\  Warning:  New token # out of sequence with previously assigned token #(s).
+b(:) 
+b(;) 
+set-token-table 
+ferror 
+ferror 
+ferror 
+end0 
+\  Detokenization finished normally after 78 bytes.
+\  Token report:
+\    5 tokens defined from 0x053 to 0x805
+\    6 definitions:  3 headerless, 2 named, 1 external
+\    Defined more than once:
+\      0x801
+\    Defined outside the range for programs:
+\      0x053
+\    Used but not defined:
+\      0x804
+\    Historical FCodes used:  1, 1 time
+\      set-token-table(1)
+\    Vendor-unique FCodes used:  1, 1 time
+\      0x601(1)
+\    Unassigned FCodes used:  1, 1 time
+\      0x5f0(1)
+\    Standard FCodes used:  11, 25 times
+\      end0(1)  +(1)  drop(1)  over(2)  1(1)  2(1)  new-token(3)
+\      named-token(2)  b(:)(6)  b(;)(6)  external-token(1)
+End of file.
+

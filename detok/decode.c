@@ -39,6 +39,7 @@
 #include "detok.h"
 #include "stream.h"
 #include "addfcodes.h"
+#include "report.h"
 
 static int indent;		/*  Current level of indentation   */
 
@@ -351,6 +352,7 @@ static void new_token(void)
 	token = next_token();
 	printf("0x%03x\n", token);
 	add_token(token, strdup(unnamed));
+	report_define(token, REPORT_HEADERLESS);
 }
 
 static void named_token(void)
@@ -358,6 +360,7 @@ static void named_token(void)
 	u16 token;
 	u8 len;
 	char *string;
+	u16 definer = fcode;	/*  named-token or external-token  */
 
 	output_token();
 	/* get forth string ( [len] [char0] ... [charn] ) */
@@ -365,6 +368,7 @@ static void named_token(void)
 	token = next_token();
 	printf("%s 0x%03x\n", string, token);
 	add_token(token, string);
+	report_define(token, definer == 0x0ca ? REPORT_EXTERNAL : REPORT_NAMED);
 }
 
 static void bquote(void)
@@ -481,6 +485,8 @@ static void decode_start(void)
 static void decode_token(u16 token)
 {
 	bool handy_flag = true;
+
+	report_use(token);
 	switch (token) {
 	case 0x0b5:
 		new_token();
@@ -687,6 +693,7 @@ static void decode_fcode_block(void)
 
 	end_found = false;
 	fc_block_start = get_streampos();
+	report_reset();
 
 	decode_fcode_header();
 
@@ -729,6 +736,7 @@ static void decode_fcode_block(void)
 		}
 		printremark(temp_bufr);
 	}
+	report_print();
 }
 
 /* **************************************************************************

@@ -3,7 +3,7 @@
 detok \- FCode detokenizer
 .SH SYNOPSIS
 .B detok
-[\fB\-vanoti\fR]
+[\fB\-vanorti\fR]
 [\fB\-f\fR\ \fIlist\fR]
 .I file ...
 .SH DESCRIPTION
@@ -32,6 +32,12 @@ Number the output lines.
 Print the byte offset of each token and the destination of each branch.
 Overrides
 .BR \-n .
+.TP
+.BR \-r ", " \-\-report
+After each FCode block, report the tokens it defines, those it defines
+twice or outside the range 0x800 to 0xfff, those it uses without
+defining them, and the FCodes it uses with the number of uses:
+historical, vendor-unique, unassigned and standard ones.
 .TP
 .BR \-t ", " \-\-tabs
 Indent with tabs instead of four spaces.
