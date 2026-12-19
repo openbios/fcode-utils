@@ -59,6 +59,7 @@ bool show_linenumbers = false;
 bool show_offsets = false;
 bool use_tabs = false;
 bool ignore_length = false;
+bool fcode_v2 = false;
 
 /*   Param is FALSE when beginning to detokenize,
  *       TRUE preceding error-exit   */
@@ -93,13 +94,15 @@ static void usage(char *name)
 	       "         -t, --tabs        indent with tabs\n"
 	       "         -i, --ignore-length  decode past the FCode length\n"
 	       "         -f, --fcodes      add FCodes from list-file\n"
+	       "         -2, --fcode2      use FCode 2.x names\n"
+	       "         -3, --fcode3      use FCode 3.x names (default)\n"
 	       "         -h, --help        print this help text\n\n", name);
 }
 
 int main(int argc, char **argv)
 {
 	int c;
-	const char *optstring = "vhanortisf:?";
+	const char *optstring = "vhanortisf:23?";
 	int linenumbers = 0;
 	bool add_vfcodes = false;
 	char *vfc_filnam = NULL;
@@ -119,6 +122,8 @@ int main(int argc, char **argv)
 			{"tabs", 0, 0, 't'},
 			{"ignore-length", 0, 0, 'i'},
 			{"fcodes", 1, 0, 'f'},
+			{"fcode2", 0, 0, '2'},
+			{"fcode3", 0, 0, '3'},
 			{0, 0, 0, 0}
 		};
 
@@ -161,6 +166,10 @@ int main(int argc, char **argv)
 		case 'f':
 			add_vfcodes = true;
 			vfc_filnam = optarg;
+			break;
+		case '2':
+		case '3':
+			fcode_v2 = c == '2';
 			break;
 		case 'h':
 		case '?':

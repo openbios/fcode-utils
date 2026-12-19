@@ -171,6 +171,37 @@ static const int dictionary_indx_max =
 
 static token_t *dictionary_reset_position;
 
+/* Only aliases that toke maps to the same number are safe in source. */
+char *v2_alias(u16 number)
+{
+	static char *const names[] = {
+#define FCODE(tok, nam, kind)
+#define FCODE_ALIAS(tok, nam, kind)
+#define V2_ALIAS(tok, nam, kind) [tok] = nam,
+#include "fcodes.h"
+#undef FCODE
+#undef FCODE_ALIAS
+	};
+
+	return number < sizeof(names) / sizeof(names[0]) ? names[number] : NULL;
+}
+
+/* Tables D-1 and D-2 of Writing FCode 3.x Programs. The pictured
+ * numeric words have different token numbers in FCode 3.x.
+ */
+static char *v2_listing_name(token_t *token)
+{
+	char *alias = v2_alias(token->fcode);
+
+	switch (token->fcode) {
+	case 0x097: return "#>";
+	case 0x099: return "#";
+	case 0x09a: return "#s";
+	case 0x0c3: return "b(is)";
+	default: return alias ? alias : token->name;
+	}
+}
+
 void init_dictionary(void)
 {
 	int indx;
@@ -179,6 +210,8 @@ void init_dictionary(void)
 	dictionary_reset_position = dictionary;
 
 	for (indx = 1; indx < dictionary_indx_max; indx++) {
+		if (fcode_v2)
+			detok_table[indx].name = v2_listing_name(&detok_table[indx]);
 		detok_table[indx].prev = &detok_table[indx - 1];
 	}
 }
