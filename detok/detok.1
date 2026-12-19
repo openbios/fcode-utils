@@ -23,6 +23,11 @@ The options are:
 .TP
 .BR \-v ", " \-\-verbose
 Also print the FCode number of each token.
+With
+.BR \-s ,
+put the number after each definition name as a Forth comment,
+for example
+.BR ": choose ( 0x800 )" .
 .TP
 .BR \-a ", " \-\-all
 Do not stop at
@@ -62,7 +67,9 @@ Headerless definitions are named
 after their token number.
 Of the other options only
 .B \-t
-has an effect.
+and
+.B \-v
+have an effect.
 .TP
 .BR \-t ", " \-\-tabs
 Indent with tabs instead of four spaces.

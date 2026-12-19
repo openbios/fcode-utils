@@ -7,3 +7,13 @@ cat DtkSource.out.fth
 toke -o DtkSource.out.fc DtkSource.out.fth > /dev/null 2>&1
 cmp DtkSource.fc DtkSource.out.fc && echo "Same bytes"
 rm -f DtkSource.out.fc
+
+# Use the assigned number even after a gap in the token sequence.
+detok -sv DtkSource.fc > DtkSource.out.fth
+grep -F ': choose ( 0x800 )' DtkSource.out.fth
+grep -F '0 value v ( 0x80c )' DtkSource.out.fth
+grep -F ': unnamed-817 ( 0x817 )' DtkSource.out.fth
+grep -F ': late ( 0x830 )' DtkSource.out.fth
+toke -o DtkSource.out.fc DtkSource.out.fth > /dev/null 2>&1 &&
+    cmp DtkSource.fc DtkSource.out.fc && echo "Same bytes with comments"
+rm -f DtkSource.out.fc

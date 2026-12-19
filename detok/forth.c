@@ -1113,6 +1113,12 @@ static int out_definition(int indx, int last)
 		prepare_definition(indx);
 	prepared = -1;
 	out_pair(definer_word(def->fc), name);
+	if (verbose) {
+		char comment[16];
+
+		snprintf(comment, sizeof(comment), "( 0x%03x )", op->tok);
+		out_word(comment);
+	}
 
 	switch (def->fc) {
 	case FC_COLON:
