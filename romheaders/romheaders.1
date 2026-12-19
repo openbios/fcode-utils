@@ -3,6 +3,7 @@
 romheaders \- print PCI option ROM headers
 .SH SYNOPSIS
 .B romheaders
+[\fB\-x\fR|\fB\-X\fR [\fB\-i\fR \fIimage\fR]]
 .I file
 .SH DESCRIPTION
 .I Romheaders
@@ -12,6 +13,26 @@ For each image in
 up to the one marked as the last, it prints the ROM header, the PCI
 data structure, and the platform-specific data of x86, Open Firmware
 and EFI images.
+.PP
+With
+.B \-x
+write the FCode program, including its eight-byte header, to standard
+output instead of printing headers. Use
+.B \-X
+to include the bytes from the start of the selected PCI image up to the
+program as well. Neither option copies trailing padding.
+For a raw FCode file both options copy the first program.
+.PP
+By default the first Open Firmware image is used.
+.BI \-i " image"
+selects a PCI image by number, counting all images from 1.
+Extraction follows the pointer at offset 2. A zero pointer selects
+the program immediately after the PCI data structure.
+.SH EXAMPLES
+.nf
+romheaders \-x \-i 2 card.rom > driver.fc
+romheaders \-X card.rom > driver.fcode
+.fi
 .SH SEE ALSO
 toke(1), detok(1)
 .br
@@ -21,6 +42,7 @@ UEFI Specification, section "PCI Option ROMs"
 .SH DIAGNOSTICS
 Exit status is 1 if
 .I file
-cannot be read or an image in it has an invalid header.
+cannot be read, an image in it has an invalid header, or the requested
+program cannot be extracted.
 .SH AUTHORS
 Stefan Reinauer, David L. Paktor
