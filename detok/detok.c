@@ -44,6 +44,7 @@
 #include "detok.h"
 #include "stream.h"
 #include "addfcodes.h"
+#include "report.h"
 
 #define DETOK_VERSION "1.1.0"
 
@@ -86,6 +87,7 @@ static void usage(char *name)
 	       "         -a, --all         don't stop at end0\n"
 	       "         -n, --linenumbers print line numbers\n"
 	       "         -o, --offsets     print byte offsets\n"
+	       "         -r, --report      report the tokens defined and used\n"
 	       "         -t, --tabs        indent with tabs\n"
 	       "         -i, --ignore-length  decode past the FCode length\n"
 	       "         -f, --fcodes      add FCodes from list-file\n"
@@ -95,7 +97,7 @@ static void usage(char *name)
 int main(int argc, char **argv)
 {
 	int c;
-	const char *optstring = "vhanotif:?";
+	const char *optstring = "vhanortif:?";
 	int linenumbers = 0;
 	bool add_vfcodes = false;
 	char *vfc_filnam = NULL;
@@ -110,6 +112,7 @@ int main(int argc, char **argv)
 			{"all", 0, 0, 'a'},
 			{"linenumbers", 0, 0, 'n'},
 			{"offsets", 0, 0, 'o'},
+			{"report", 0, 0, 'r'},
 			{"tabs", 0, 0, 't'},
 			{"ignore-length", 0, 0, 'i'},
 			{"fcodes", 1, 0, 'f'},
@@ -139,6 +142,9 @@ int main(int argc, char **argv)
 			linenumbers |= 2;
 			show_linenumbers = true;
 			show_offsets = true;
+			break;
+		case 'r':
+			show_report = true;
 			break;
 		case 't':
 			use_tabs = true;

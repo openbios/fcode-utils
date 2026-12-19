@@ -1,0 +1,43 @@
+\  
+     0: start1 ( 0x0f1 )   ( 16-bit offsets)
+     1:   format:    0x08
+     2:   checksum:  0x18fb (Ok)
+     4:   len:       0x004e ( 78 bytes)
+     8: new-token ( 0x0b5 ) 0x800
+    11: b(:) ( 0x0b7 ) 
+    12:     1 ( 0x0a6 ) 
+    13:     2 ( 0x0a7 ) 
+    14:     + ( 0x01e ) 
+    15:     drop ( 0x046 ) 
+    16: b(;) ( 0x0c2 ) 
+    17: named-token ( 0x0b6 ) second 0x801
+    27: b(:) ( 0x0b7 ) 
+    28:     (unnamed-fcode) [0x800] 
+    30:     (unnamed-fcode) [0x800] 
+    32: b(;) ( 0x0c2 ) 
+    33: external-token ( 0x0ca ) third 0x802
+    42: b(:) ( 0x0b7 ) 
+    43:     second ( 0x801 ) 
+    45: b(;) ( 0x0c2 ) 
+    46: named-token ( 0x0b6 ) my-2dup 0x053
+\  Warning:  New token # might overlap previously assigned token #(s).
+    56: b(:) ( 0x0b7 ) 
+    57:     over ( 0x048 ) 
+    58:     over ( 0x048 ) 
+    59: b(;) ( 0x0c2 ) 
+    60: new-token ( 0x0b5 ) 0x801
+\  Warning:  New token # might overlap previously assigned token #(s).
+    63: b(:) ( 0x0b7 ) 
+    64: b(;) ( 0x0c2 ) 
+    65: new-token ( 0x0b5 ) 0x805
+\  Warning:  New token # out of sequence with previously assigned token #(s).
+    68: b(:) ( 0x0b7 ) 
+    69: b(;) ( 0x0c2 ) 
+    70: set-token-table ( 0x0b3 ) 
+    71: ferror ( 0x601 ) 
+    73: ferror ( 0x5f0 ) 
+    75: ferror ( 0x804 ) 
+    77: end0 ( 0x000 ) 
+\  Detokenization finished normally after 78 bytes.
+End of file.
+

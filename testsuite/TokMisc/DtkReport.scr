@@ -1,0 +1,5 @@
+#!/bin/sh
+#
+#  detok -r reports the tokens an FCode block defines and uses.
+
+detok -r DtkReport.fc
