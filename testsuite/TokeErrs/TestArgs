@@ -115,3 +115,5 @@ FuncNameNoColon
 StrAtEOF
 #  A user message is not a printf format
 MsgFormat
+#  Errors in the PCI header layout directives
+PCIlayoutErr , , -i

@@ -172,6 +172,14 @@ typedef enum fword_token {
       FCODE_TIME ,       /*   0xfc   */
       FCODE_DATE ,       /*   0xfd   */
       FCODE_V2 ,         /*   0xfe   */
+      BINARY ,
+      BINVAL ,
+      PCI_ARCH ,         /*  Value at offset 2 of the PCI ROM header  */
+      PCI_ENTRY ,        /*  ...or the current position in the image  */
+      PCI_DS_START ,     /*  Offset of the PCI Data Structure         */
+      PCI_DS_LEN ,       /*  Length of the PCI Data Structure         */
+      PCI_VPD ,          /*  Pointer to Vital Product Data            */
+      ROM_SIZE ,         /*  Pad the output to this size              */
       FCODE_END = 0xff   /*   0xff   */
 }  fwtoken ;
 

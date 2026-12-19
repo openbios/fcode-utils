@@ -87,3 +87,5 @@ MemTestSuite
 DtkExitStat , , , ./DtkExitStat.scr
 #  FCodes assigned by OFWG recommended practices after IEEE 1275-1994
 RecPractice
+#  PCI header layout directives, BINARY and B#
+PCIlayout

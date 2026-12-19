@@ -10,23 +10,17 @@
 \    Code Type: 0x01 (Open Firmware)
 \    Image Length: 0x0001 blocks (512 bytes)
 \    Last PCI Image.
-
-\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x01cc ( 460 bytes)
-     0: b(") ( 0x012 ) ( len=0xd [13 bytes] )
-        " What is this?"
-    15: type ( 0x090 ) 
-\  Unexpected FCode-Block Starter.
-    16: start1 ( 0x0f1 )   ( 16-bit offsets)
-    17:   format:    0x08
-    18:   checksum:  0x0926 (Ok)
-    20:   len:       0x0024 ( 36 bytes)
-\    Ignoring length field.
-    24: named-token ( 0x0b6 ) bogo 0x800
-    32: b(:) ( 0x0b7 ) 
-    33:     b(") ( 0x012 ) ( len=0xf [15 bytes] )
+\    FCode Program at offset 0x0044 (68)
+     0: start1 ( 0x0f1 )   ( 16-bit offsets)
+     1:   format:    0x08
+     2:   checksum:  0x0926 (Ok)
+     4:   len:       0x0024 ( 36 bytes)
+     8: named-token ( 0x0b6 ) bogo 0x800
+    16: b(:) ( 0x0b7 ) 
+    17:     b(") ( 0x012 ) ( len=0xf [15 bytes] )
             " This is a test."
-    50: b(;) ( 0x0c2 ) 
-    51: end0 ( 0x000 ) 
-\  Detokenization finished prematurely after 52 of 460 bytes.
+    34: b(;) ( 0x0c2 ) 
+    35: end0 ( 0x000 ) 
+\  Detokenization finished normally after 36 bytes.
 \  PCI Image padded with 408 bytes of zero
 

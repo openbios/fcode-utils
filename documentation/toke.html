@@ -1863,6 +1863,36 @@ on top of the Stack during "Tokenizer Escape" mode.
 </p>
 <p style="margin-left: 40px;">The default setting for this field is
 TRUE.</p>
+<h4><big><a name="PCI_Image_Layout"></a>Layout of the PCI Image</big></h4>
+<p>These directives take their number, if any, from the top of the
+Data Stack, like the ones above.&nbsp; Except for&nbsp; <span style="font-family: courier new,courier,monospace; font-weight: bold;">rom-size</span>&nbsp;,
+they apply to one PCI image, and the defaults return after&nbsp; <span style="font-family: courier new,courier,monospace; font-weight: bold;">pci-end</span>&nbsp;.</p>
+<ul>
+  <li><span style="font-family: courier new,courier,monospace; font-weight: bold;">pci-data-structure-start</span>&nbsp; sets the offset of the PCI
+Data Structure in the image, at least 0x1A; the default is 0x1C.&nbsp; The
+bytes between the ROM header and the PCI Data Structure are zero.</li>
+  <li><span style="font-family: courier new,courier,monospace; font-weight: bold;">pci-data-structure-length</span>&nbsp; sets the length of the
+PCI Data Structure, at least 0x18, which is the default.&nbsp; Bytes beyond
+0x18 are zero.</li>
+</ul>
+<p>Both must be given before&nbsp; <span style="font-family: courier new,courier,monospace; font-weight: bold;">pci-header</span>&nbsp;.</p>
+<ul>
+  <li><span style="font-family: courier new,courier,monospace; font-weight: bold;">set-vpd-offset</span>&nbsp; sets the pointer to the Vital Product
+Data in the PCI Data Structure.&nbsp; The default is zero.</li>
+  <li><span style="font-family: courier new,courier,monospace; font-weight: bold;">pci-entry</span>&nbsp; makes offset 2 of the ROM header, the
+pointer to the FCode, point to the current position in the image.</li>
+  <li><span style="font-family: courier new,courier,monospace; font-weight: bold;">pci-architecture</span>&nbsp; sets offset 2 of the ROM header to
+the given number.</li>
+</ul>
+<p>Without&nbsp; <span style="font-family: courier new,courier,monospace; font-weight: bold;">pci-entry</span>&nbsp; or&nbsp; <span style="font-family: courier new,courier,monospace; font-weight: bold;">pci-architecture</span>&nbsp;,
+offset 2 points to the first FCode header in the image.&nbsp; Bytes written
+with&nbsp; <a href="#emit_byte"><span style="font-family: courier new,courier,monospace; font-weight: bold;">emit-byte</span></a>&nbsp; between&nbsp; <span style="font-family: courier new,courier,monospace; font-weight: bold;">pci-header</span>&nbsp;
+and the FCode header come before the FCode.</p>
+<ul>
+  <li><span style="font-family: courier new,courier,monospace; font-weight: bold;">rom-size</span>&nbsp; pads the output file with 0xFF bytes to
+the given size, after all images.&nbsp; It is an <a href="#An_ERROR">Error</a>
+if the output is already larger.</li>
+</ul>
 <h4><a class="mozTocH4" name="mozTocId410469"></a><big><a
  name="Binary_Output_File_Name"></a>Changing the name of the
 Binary Output File</big></h4>
@@ -2182,16 +2212,21 @@ directive </li>
 <h5 style="margin-left: 40px;"><a class="mozTocH5" name="mozTocId246601"></a><a
  name="The_h_d_and_o_directives_"></a><big>The&nbsp;
 <span style="font-family: courier new,courier,monospace;">h#</span>
-<span style="font-family: courier new,courier,monospace;">d#</span> and
-<span style="font-family: courier new,courier,monospace;">o#</span>
+<span style="font-family: courier new,courier,monospace;">d#</span>
+<span style="font-family: courier new,courier,monospace;">o#</span> and
+<span style="font-family: courier new,courier,monospace;">b#</span>
 directives</big></h5>
 <div style="margin-left: 40px;">The directives <span
  style="font-family: courier new,courier,monospace; font-weight: bold;">h#
-d#&nbsp;</span>and <span
- style="font-family: courier new,courier,monospace; font-weight: bold;">o#</span>&nbsp;&nbsp;
+d# o#&nbsp;</span>and <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">b#</span>&nbsp;&nbsp;
 convert the token immediately following to a
-number, in hex, decimal or
-octal, respectively.
+number, in hex, decimal, octal or
+binary, respectively.&nbsp; Likewise, the directive&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">binary</span>&nbsp;
+sets the radix to two, as&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">hex</span>&nbsp;
+sets it to sixteen.
 <p>If the token is present, but cannot be converted to a number using
 the
 appropriate radix, i.e., if the conversion fails, the
