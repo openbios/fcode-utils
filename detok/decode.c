@@ -38,6 +38,7 @@
 
 #include "detok.h"
 #include "stream.h"
+#include "checksum.h"
 #include "addfcodes.h"
 #include "report.h"
 
@@ -438,7 +439,8 @@ static void decode_two(void)
 static void decode_start(void)
 {
 	u8 fcformat;
-	u16 fcchecksum, checksum = 0;
+	u16 fcchecksum;
+	u32 checksum;
 
 	output_token();
 	printf("  ( %d-bit offsets)\n", offs16 ? 16 : 8);
@@ -456,11 +458,13 @@ static void decode_start(void)
 	fcchecksum = get_num16();	/*  Read the stored checksum  */
 	checksum = calc_checksum();	/*  Calculate the actual checksum  */
 
-	if (fcchecksum == checksum) {
+	if (fcchecksum == (u16)checksum) {
 		printf("  checksum:  0x%04x (Ok)\n", fcchecksum);
+	} else if (fcchecksum == sun_checksum(checksum)) {
+		printf("  checksum:  0x%04x (Ok, Sun style)\n", fcchecksum);
 	} else {
 		printf("  checksum should be:  0x%04x, but is 0x%04x\n",
-		       checksum, fcchecksum);
+		       (u16)checksum, fcchecksum);
 	}
 
 	token_streampos = get_streampos();

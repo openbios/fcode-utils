@@ -447,9 +447,9 @@ char *get_name(u8 * len)
  *
  **************************************************************************** */
 
-u16 calc_checksum(void)
+u32 calc_checksum(void)
 {
-	u16 retval = 0;
+	u32 retval = 0;
 	u8 *cksmptr;
 	u8 *save_pc;
 	u32 fc_blk_len;

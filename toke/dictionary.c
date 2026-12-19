@@ -1284,6 +1284,7 @@ static tic_fwt_hdr_t shared_words_list[] = {
 	SHARED_FWORD(ISLAST,	  "last-img") ,          /* Shorthand form  */
 	SHARED_FWORD(SETLAST,	  "set-last-image") ,
 	SHARED_FWORD(SETLAST,	  "set-last-img") ,      /* Shorthand form  */
+	SHARED_FWORD(FCODE_FORMAT, "fcode-format") ,
 	SHARED_FWORD(PCI_ARCH,	  "pci-architecture") ,
 	SHARED_FWORD(PCI_ENTRY,	  "pci-entry") ,
 	SHARED_FWORD(PCI_DS_START,  "pci-data-structure-start") ,

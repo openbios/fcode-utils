@@ -58,6 +58,7 @@
 
 #include "detok.h"
 #include "stream.h"
+#include "checksum.h"
 #include "pcihdr.h"
 #include "forth.h"
 
@@ -476,7 +477,7 @@ static bool usable_name(const u8 *name, unsigned int len)
 		"[flag]", "#flag", "[#flag]", "f[']", "abort\"", "{", "->",
 		/*  Words this output uses  */
 		"]tokenizer", "emit-byte", "emit-fcode", "next-fcode",
-		"fcode-reset", "fcode-end", "start0", "start1", "start2",
+		"fcode-format", "fcode-reset", "fcode-end", "start0", "start1", "start2",
 		"start4", "version1", "headerless", "headers", "external",
 		"instance", "recurse", "new-device", "finish-device",
 		"pci-header", "pci-header-end", "pci-architecture",
@@ -1377,7 +1378,7 @@ static void out_body(void)
  *      write its header, or NULL.
  */
 static const char *decode_block(unsigned int pos, unsigned int limit,
-				unsigned int *end)
+				unsigned int *end, bool *sun)
 {
 	u16 starter = in[pos];
 	u32 len, sum = 0;
@@ -1394,11 +1395,12 @@ static const char *decode_block(unsigned int pos, unsigned int limit,
 		sum += in[indx];
 	body_end = decode_body(pos + 8, *end, starter != FC_VERSION1, &ended);
 
-	if (in[pos + 1] != 0x08)
-		return "The format byte is not 8";
+	if (in[pos + 1] > 8)
+		return "The format byte is reserved";
 	if (*end != pos + len)
 		return "The FCode length is wrong";
-	if ((sum & 0xffff) != be16(pos + 2))
+	*sun = (u16)sum != be16(pos + 2);
+	if (*sun && sun_checksum(sum) != be16(pos + 2))
 		return "The checksum is wrong";
 	if (!ended || body_end != *end)
 		return "The FCode does not end with end0";
@@ -1412,7 +1414,8 @@ static unsigned int out_fcode_block(unsigned int pos, unsigned int limit,
 				    bool entry)
 {
 	unsigned int end;
-	const char *why = decode_block(pos, limit, &end);
+	bool sun;
+	const char *why = decode_block(pos, limit, &end, &sun);
 
 	if (entry) {
 		out_newline();
@@ -1434,11 +1437,22 @@ static unsigned int out_fcode_block(unsigned int pos, unsigned int limit,
 	}
 
 	out_newline();
+	if (sun)
+		out_line("[flag] Sun-Style-Checksum");
 	out_line(starter_name(in[pos]));
+	if (in[pos + 1] != 8) {
+		char text[48];
+
+		snprintf(text, sizeof(text), "tokenizer[ %x fcode-format ]tokenizer",
+			 in[pos + 1]);
+		out_line(text);
+	}
 	indent = 0;
 	out_body();
 	indent = 0;
 	out_line("fcode-end");
+	if (sun)
+		out_line("[flag] noSun-Style-Checksum");
 	return end;
 }
 
@@ -1479,6 +1493,7 @@ static unsigned int out_pci_image(unsigned int pos)
 	unsigned int at;
 	int arch = -1;		/*  For pci-architecture  */
 	bool entry = false;	/*  For pci-entry  */
+	bool sun;
 	bool directives;
 	char word[16];
 
@@ -1588,7 +1603,7 @@ static unsigned int out_pci_image(unsigned int pos)
 		 *      writes, so pci-entry  is needed if that is not the
 		 *      one offset 2 points to.
 		 */
-		if (arch < 0 && decode_block(fcode, image_end, &at) != NULL)
+		if (arch < 0 && decode_block(fcode, image_end, &at, &sun) != NULL)
 			entry = true;
 	}
 
