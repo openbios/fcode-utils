@@ -83,19 +83,26 @@ int init_stream(char *name)
 	FILE *infile;
 	struct stat finfo;
 
-	if (stat(name, &finfo))
-		return -1;
-
-	indata = malloc(finfo.st_size);
-	if (!indata)
-		return -1;
-
-	infile = fopen(name, "r");
+	/*  Take the size of the file that was opened, not of the name  */
+	infile = fopen(name, "rb");
 	if (!infile)
 		return -1;
 
+	if (fstat(fileno(infile), &finfo)) {
+		fclose(infile);
+		return -1;
+	}
+
+	indata = malloc(finfo.st_size);
+	if (!indata) {
+		fclose(infile);
+		return -1;
+	}
+
 	if (fread(indata, finfo.st_size, 1, infile) != 1) {
 		free(indata);
+		indata = NULL;
+		fclose(infile);
 		return -1;
 	}
 
@@ -167,6 +174,8 @@ void set_streampos(int pos)
  *               wasn't seen.  That is an "Unexpected" end-of-file.
  *
  **************************************************************************** */
+
+static void throw_eof(bool premature) __attribute__ ((noreturn));
 
 static void throw_eof(bool premature)
 {
