@@ -1,0 +1,6 @@
+#  Names of the Forth kernel of Apple's Open Firmware for detok -m -f:
+#  numbers past 0x7ff, a standard name that is skipped without a
+#  message, and a second name for a standard token, which is not.
+0x10ab 4
+0x0047 dup
+0x0027 <<

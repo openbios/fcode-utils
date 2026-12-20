@@ -180,6 +180,18 @@ static token_t mac_table[] = {
 	TOKEN_ENTRY(MAC_CODE_S, "code,s"),
 	TOKEN_ENTRY(MAC_LQBRANCH, "lb?branch"),
 	TOKEN_ENTRY(MAC_LBRANCH, "lbbranch"),
+#define PUSH(n) TOKEN_ENTRY(MAC_PUSHLOCALS + (n), "b(pushlocals)")
+	PUSH(0), PUSH(1), PUSH(2), PUSH(3), PUSH(4), PUSH(5), PUSH(6), PUSH(7),
+	PUSH(8),
+#undef PUSH
+#define LOCAL(n) TOKEN_ENTRY(MAC_LOCAL_FETCH + (n), "b(local@)")
+	LOCAL(0), LOCAL(1), LOCAL(2), LOCAL(3),
+	LOCAL(4), LOCAL(5), LOCAL(6), LOCAL(7),
+#undef LOCAL
+#define LOCAL(n) TOKEN_ENTRY(MAC_LOCAL_STORE + (n), "b(local!)")
+	LOCAL(0), LOCAL(1), LOCAL(2), LOCAL(3),
+	LOCAL(4), LOCAL(5), LOCAL(6), LOCAL(7),
+#undef LOCAL
 };
 
 static token_t *dictionary_reset_position;

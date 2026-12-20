@@ -30,5 +30,17 @@ b6 emit-byte  4 emit-byte  73 emit-byte  70 emit-byte  69 emit-byte
 6e emit-byte  f4 emit-byte  12 emit-byte  36 emit-byte  b7 emit-byte
 f4 emit-byte  12 emit-byte  34 emit-byte
 3 emit-byte  ff emit-byte  ff emit-byte  fb emit-byte  c2 emit-byte
+
+\  : swapper  { a b }  b a  -> a  a ;  as token 0x1237:  0x409 begins
+\  the locals and takes two from the stack, 0x411 and 0x410 fetch local
+\  1 and 0, 0x418 stores local 0.  Then a headerless definition:  0x407 begins
+\  them without any, 0x41f stores local 7.
+b6 emit-byte  7 emit-byte  73 emit-byte  77 emit-byte  61 emit-byte
+70 emit-byte  70 emit-byte  65 emit-byte  72 emit-byte
+f4 emit-byte  12 emit-byte  37 emit-byte  b7 emit-byte
+4 emit-byte  9 emit-byte  4 emit-byte  11 emit-byte  4 emit-byte  10 emit-byte
+4 emit-byte  18 emit-byte  4 emit-byte  10 emit-byte  c2 emit-byte
+b5 emit-byte  f4 emit-byte  12 emit-byte  38 emit-byte
+b7 emit-byte  4 emit-byte  7 emit-byte  4 emit-byte  1f emit-byte  c2 emit-byte
 ]tokenizer
 fcode-end

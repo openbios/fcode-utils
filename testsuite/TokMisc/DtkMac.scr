@@ -1,8 +1,9 @@
 #!/bin/sh
 #
-#  detok -m:  16-bit FCode numbers, code,s and long branches.
+#  detok -m:  16-bit FCode numbers, code,s, long branches, local
+#  variables, and kernel names from a list.
 
-for opts in -m "-m -o"; do
+for opts in -m "-m -o" "-m -f DtkMac.fcodes"; do
     echo "=== detok $opts"
     detok $opts DtkMac.fc
 done

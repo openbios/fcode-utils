@@ -463,6 +463,18 @@ static void code_s(void)
 	}
 }
 
+/*  The local variables of Apple's Open Firmware.  The token gives the
+ *      number:  of locals taken from the stack, or of the local.
+ */
+static void mac_local(u16 token)
+{
+	output_token();
+	if (token < MAC_LOCAL_FETCH)
+		printf("%d\n", token - MAC_PUSHLOCALS);
+	else
+		printf("%d\n", (token - MAC_LOCAL_FETCH) & 7);
+}
+
 static void decode_two(void)
 {
 	output_token();
@@ -621,6 +633,11 @@ static void decode_token(u16 token)
 	    }
 	    if (mac_fcode && token == MAC_CODE_S) {
 		code_s();
+		break;
+	    }
+	    if (mac_fcode && token > MAC_PUSHLOCALS
+		&& token < MAC_LOCALS_END) {
+		mac_local(token);
 		break;
 	    }
 	    if (mac_fcode &&
