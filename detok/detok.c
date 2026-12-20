@@ -7,7 +7,7 @@
  *  This program is part of a free implementation of the IEEE 1275-1994 
  *  Standard for Boot (Initialization Configuration) Firmware.
  *
- *  Copyright (C) 2001-2010 Stefan Reinauer
+ *  Copyright (C) 2001-2026 Stefan Reinauer
  *  Copyright (C) 2006 coresystems GmbH
  *
  *  This program is free software; you can redistribute it and/or modify
@@ -49,7 +49,7 @@
 
 #define DETOK_VERSION "1.1.0"
 
-#define CORE_COPYR   "(C) Copyright 2001-2010 Stefan Reinauer\n" \
+#define CORE_COPYR   "(C) Copyright 2001-2026 Stefan Reinauer\n" \
 		     "(C) Copyright 2006 coresystems GmbH"
 #define IBM_COPYR    "(C) Copyright 2005 IBM Corporation.  All Rights Reserved."
 

@@ -5,7 +5,7 @@
  *  This program is part of a free implementation of the IEEE 1275-1994
  *  Standard for Boot (Initialization Configuration) Firmware.
  *
- *  Copyright (C) 2001-2010 Stefan Reinauer
+ *  Copyright (C) 2001-2026 Stefan Reinauer
  *  Copyright (C) 2006 coresystems GmbH
  *
  *  This program is free software; you can redistribute it and/or modify
