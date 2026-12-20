@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 #
-#  Regression test suite for toke, detok and romheaders.
+#  Regression test suite for toke, detok, romheaders and macrom.
 #
 #  Usage:  run-tests.sh [options]
 #
-#    -b DIR, --bindir DIR   Directory holding the toke, detok and romheaders
-#                           binaries.  Default: the build directories of this
-#                           source tree.
+#    -b DIR, --bindir DIR   Directory holding the toke, detok, romheaders
+#                           and macrom binaries.  Default: the build
+#                           directories of this source tree.
 #    --builddir DIR         Use the binaries of a build with "make OBJDIR=DIR",
-#                           i.e. DIR/toke/toke, DIR/detok/detok and
-#                           DIR/romheaders/romheaders.
+#                           i.e. DIR/toke/toke, DIR/detok/detok,
+#                           DIR/romheaders/romheaders and DIR/macrom/macrom.
 #    -u, --update           Regenerate the expected results instead of
 #                           comparing against them.  Review the resulting
 #                           "git diff" before committing it!
@@ -95,7 +95,7 @@ trap cleanup EXIT
 # Make the binaries callable by bare name, so that argv[0] (which shows
 # up in usage and getopt messages) is always just "toke" etc.
 mkdir "$WORKDIR/bin"
-for prog in toke detok romheaders; do
+for prog in toke detok romheaders macrom; do
 	if [ -n "$BINDIR" ]; then
 		bin=$BINDIR/$prog
 	else

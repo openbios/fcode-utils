@@ -1,0 +1,50 @@
+.TH MACROM 1 2026-12-19 "fcode-utils"
+.SH NAME
+macrom \- list and unpack the Open Firmware in a PowerPC Mac boot ROM
+.SH SYNOPSIS
+.B macrom
+[\fB\-d\fR\ \fIdir\fR]
+.I file
+.SH DESCRIPTION
+.I Macrom
+lists the loader blocks in the boot ROM image
+.I file
+and the entries each describes: the loader block itself, raw data,
+LZSS-compressed data, and series of compressed items.
+A loader block holds the build date and the size of the ROM;
+the ROM may hold it twice.
+.PP
+In compressed data it finds the Forth kernel and the FCode program
+that builds Open Firmware, and counts the FCodes the kernel's
+dictionary names.
+For each item it shows the name, the PCI vendor and device or class
+code it is for, and the length of its FCode program.
+.PP
+The layout is that of the boot ROM of a 2005 Mac mini G4.
+.PP
+The option is:
+.TP
+.BI \-d " dir"
+Also unpack the entries of the first loader block into
+.IR dir :
+each entry in
+.BI entry N .bin\fR,
+the Forth kernel in
+.BR kernel.bin ,
+the FCodes it names in
+.BR kernel.fcodes ,
+a list for
+.BR "detok \-m \-f" ,
+the FCode program in
+.BR openfirmware.fc ,
+and the FCode program of each item in
+.IB NN \- name .fc\fR,
+or what follows its 16-byte prefix in
+.IB NN \- name .bin
+if that is not an FCode program.
+.SH DIAGNOSTICS
+Exit status is 1 if
+.I file
+cannot be read, holds no loader block, or a file cannot be written.
+.SH SEE ALSO
+dump-mac-rom(1), detok(1)

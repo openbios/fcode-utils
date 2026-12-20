@@ -4,6 +4,7 @@
 /toke/toke
 /detok/detok
 /romheaders/romheaders
+/macrom/macrom
 
 # Coverage
 *.gcda
