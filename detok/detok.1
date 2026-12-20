@@ -70,7 +70,9 @@ in
 .BR tokenizer[ " ... " ]tokenizer .
 Headerless definitions are named
 .BI unnamed\- nnn
-after their token number.
+after their token number, or with the name
+.B \-f
+gives the token.
 With
 .BR \-i ,
 an FCode block whose length in the header does not match is decoded up
@@ -81,6 +83,22 @@ to its
 write the actual length and checksum), and a PCI image whose length
 exceeds the file is still written with
 .BR pci\-header .
+With
+.BR \-m ,
+the source is for
+.BR "[flag] Mac\-FCode" :
+local variables are named
+.BR local_0 " and on,"
+machine code is written in 32-bit words between
+.B code
+or
+.B code,s
+and
+.BR end\-code ,
+and the names
+.B \-f
+gives tokens the FCode does not define are given with
+.BR fcode\-name .
 Besides vocabulary selection, only
 .BR \-i ,
 .B \-t

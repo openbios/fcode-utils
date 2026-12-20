@@ -222,3 +222,83 @@ toke: wrote 544 bytes to bytecode file 'TokMac.fc'
 \  Detokenization finished normally after 544 bytes.
 End of file.
 
+\  Reading additional FCodes from file:  TokMac.fcodes
+\  Line #14.  FCode number 0x44 is already defined as between  Ignoring.
+\  Forth source from detok -s;  toke turns it back into the same bytes
+[flag] Mac-FCode
+version1
+tokenizer[
+   10ab fcode-name 4
+]tokenizer
+tokenizer[ 1200 next-fcode ]tokenizer
+: double
+   dup 4 drop +
+;
+tokenizer[ 1234 emit-fcode ]tokenizer
+: tick-it
+   ['] 4
+;
+: swapper
+   { local_0 local_1 | local_2 }
+   local_1 local_0 -> local_2 local_2 local_0 local_1
+;
+: no-locals
+   { }
+;
+code m.check!
+   7c0802a6  \ mflr r0
+   4e800020  \ blr
+end-code
+create table
+code,s
+   12345678  \ .long 0x12345678
+   9abcdef0  \ stb r21,-8464(r28)
+end-code
+-1
+if
+   h# 1 drop
+else
+   h# 2 drop
+then
+-1
+if
+   -1
+   if
+      h# 3 drop
+   then
+then
+-1
+if
+   new-device
+      0 value in-if
+   finish-device
+then
+4 0
+do
+   i
+   if
+      h# 5 drop
+   then
+loop
+: far
+   if
+      h# 1 drop h# 2 drop h# 3 drop h# 4 drop h# 5 drop h# 6 drop h# 7
+      drop h# 8 drop h# 9 drop h# a drop h# b drop h# c drop h# d drop
+      h# e drop h# f drop h# 10 drop h# 11 drop h# 12 drop h# 13 drop
+      h# 14 drop h# 15 drop h# 16 drop h# 17 drop h# 18 drop h# 19 drop
+      h# 1a drop h# 1b drop h# 1c drop h# 1d drop h# 1e drop
+   then
+   begin
+      h# 1 drop h# 2 drop h# 3 drop h# 4 drop h# 5 drop h# 6 drop h# 7
+      drop h# 8 drop h# 9 drop h# a drop h# b drop h# c drop h# d drop
+      h# e drop h# f drop h# 10 drop h# 11 drop h# 12 drop h# 13 drop
+      h# 14 drop h# 15 drop h# 16 drop h# 17 drop h# 18 drop h# 19 drop
+      h# 1a drop h# 1b drop h# 1c drop h# 1d drop h# 1e drop
+   again
+;
+tokenizer[ 44 next-fcode ]tokenizer
+: unnamed-44
+;
+fcode-end
+
+toke gives the same bytes

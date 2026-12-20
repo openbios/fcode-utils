@@ -22,8 +22,8 @@
 #  of the .RomHdr file); the results (.Log, .fc, .DeTok,
 #  .RomHdr, .fl, .fl.missing and .P files) are compared to the ones in the
 #  "expected" directory.  Then every .fc file and .rom image is turned into
-#  Forth source with "detok -s", and toke must turn that source back into
-#  the same bytes.  The exit status is non-zero if anything differs.
+#  Forth source with "detok -s" and with "detok -m -s", and toke must turn
+#  that source back into the same bytes.  The exit status is non-zero if anything differs.
 #
 #  TestArgs format (originally by David L. Paktor):
 #      Lines starting with  #  are comments, and are ignored.
@@ -271,19 +271,22 @@ fi
 TESTS=$((TESTS + 1))
 
 # Round trip: for every FCode file and ROM image, detok -s must print
-# source that toke turns back into the same bytes.  This runs outside
+# source that toke turns back into the same bytes, and so must detok -m -s,
+# which reads it as the FCode of Apple's Open Firmware.  This runs outside
 # the tests directory, so it adds no result files.
 mkdir "$WORKDIR/roundtrip"
 for f in $(find . -type f \( -name '*.fc' -o -name '*.rom' \) | LC_ALL=C sort); do
 	[ -r "$f" ] || continue
-	n=$(echo "${f#./}" | tr / _)
-	detok -s "$f" > "$WORKDIR/roundtrip/$n.fth" 2>&1
-	(cd "$WORKDIR/roundtrip" && toke -o "$n.out" "$n.fth" > "$n.Log" 2>&1)
-	if ! cmp -s "$f" "$WORKDIR/roundtrip/$n.out"; then
-		echo "FAIL: ${f#./}: detok -s and toke do not give the same bytes"
-		FAILURES=$((FAILURES + 1))
-	fi
-	TESTS=$((TESTS + 1))
+	for m in "" -m; do
+		n=$(echo "${f#./}$m" | tr / _)
+		detok $m -s "$f" > "$WORKDIR/roundtrip/$n.fth" 2>&1
+		(cd "$WORKDIR/roundtrip" && toke -o "$n.out" "$n.fth" > "$n.Log" 2>&1)
+		if ! cmp -s "$f" "$WORKDIR/roundtrip/$n.out"; then
+			echo "FAIL: ${f#./}: detok $m -s and toke do not give the same bytes"
+			FAILURES=$((FAILURES + 1))
+		fi
+		TESTS=$((TESTS + 1))
+	done
 done
 
 # detok -s -i decompiles broken-length images into valid Forth for toke.

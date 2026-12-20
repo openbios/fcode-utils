@@ -298,7 +298,9 @@ match is kept with&nbsp; <span
 <span
  style="font-family: courier new,courier,monospace; font-weight: bold;">unnamed-</span><span
  style="font-family: courier new,courier,monospace; font-style: italic;">nnn</span>&nbsp;
-after their token number.&nbsp; With&nbsp; <span
+after their token number, or with the name&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">-f</span>&nbsp;
+gives the token.&nbsp; With&nbsp; <span
  style="font-family: courier new,courier,monospace; font-weight: bold;">-i</span>&nbsp;
 an FCode block whose length in the header does not match is decoded up
 to&nbsp; <span
@@ -307,7 +309,23 @@ and a truncated PCI image is still written with&nbsp; <span
  style="font-family: courier new,courier,monospace; font-weight: bold;">pci-header</span>&nbsp;
 so&nbsp; <span
  style="font-family: courier new,courier,monospace; font-weight: bold;">toke</span>&nbsp;
-writes the actual lengths and checksum.&nbsp; Of the other options only&nbsp; <span
+writes the actual lengths and checksum.&nbsp; With&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">-m</span>
+, the source is for the&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">Mac-FCode</span>&nbsp;
+flag of toke:&nbsp; local variables are named&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">local_0</span>&nbsp;
+and on, machine code is written in 32-bit words between&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">code</span>&nbsp;
+or&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">code,s</span>&nbsp;
+and&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">end-code</span>
+, and the names&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">-f</span>&nbsp;
+gives tokens the FCode does not define are given with&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">fcode-name</span>
+.&nbsp; Of the other options only&nbsp; <span
  style="font-family: courier new,courier,monospace; font-weight: bold;">-i</span>&nbsp;
 ,&nbsp; <span
  style="font-family: courier new,courier,monospace; font-weight: bold;">-t</span>&nbsp;

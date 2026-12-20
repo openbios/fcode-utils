@@ -81,6 +81,7 @@ void add_token(u16 number, char *name);
 void init_dictionary(void);
 void reset_dictionary(void);
 void freeze_dictionary(void);
+void added_tokens(void (*each)(u16 number, const char *name));
 char *lookup_token(u16 number);
 char *v2_alias(u16 number);
 

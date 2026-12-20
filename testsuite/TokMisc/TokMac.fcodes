@@ -1,0 +1,14 @@
+#  Names for detok -m -s -f:  for tokens of the Forth kernel, given with
+#  fcode-name, and for the definitions.  1+ is a word of toke, which
+#  would hide the token, so 0x1234 keeps emit-fcode.
+0x10ab 4
+0x1234 1+
+0x1200 double
+0x1201 tick-it
+0x1202 swapper
+0x1203 no-locals
+0x1204 m.check!
+0x1205 table
+0x1206 in-if
+0x1207 far
+0x0044 within-it

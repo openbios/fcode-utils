@@ -195,6 +195,7 @@ static token_t mac_table[] = {
 };
 
 static token_t *dictionary_reset_position;
+static token_t *builtin_end;	/*  The last of the built-in tokens  */
 
 /* Only aliases that toke maps to the same number are safe in source. */
 char *v2_alias(u16 number)
@@ -249,6 +250,17 @@ void init_dictionary(void)
 		dictionary = &mac_table[count - 1];
 		dictionary_reset_position = dictionary;
 	}
+	builtin_end = dictionary;
+}
+
+/*  The tokens the user added, the last added first  */
+void added_tokens(void (*each)(u16 number, const char *name))
+{
+	token_t *curr;
+
+	for (curr = dictionary; curr != NULL && curr != builtin_end;
+	     curr = curr->prev)
+		each(curr->fcode, curr->name);
 }
 
 void reset_dictionary(void)
