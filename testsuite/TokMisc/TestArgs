@@ -101,3 +101,5 @@ DtkOptions , , , ./DtkOptions.scr
 DtkSource , , , ./DtkSource.scr
 #  detok -s after the names of an earlier FCode block are gone
 DtkSourceBlocks , , , ./DtkSourceBlocks.scr
+#  detok -m reads the FCode of Apple's Open Firmware
+DtkMac , , , ./DtkMac.scr

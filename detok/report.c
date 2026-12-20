@@ -42,7 +42,7 @@
 #include "detok.h"
 #include "report.h"
 
-#define FCODE_COUNT       0x1000
+#define FCODE_COUNT       0x10000
 #define VENDOR_FIRST      0x600
 #define PROGRAM_FIRST     0x800
 #define LINE_WIDTH        72
@@ -97,16 +97,13 @@ void report_reset(void)
 
 void report_use(u16 number)
 {
-	if (number < FCODE_COUNT)
-		uses[number]++;
+	uses[number]++;
 }
 
 void report_define(u16 number, enum report_how how)
 {
 	char line[128];
 
-	if (number >= FCODE_COUNT)
-		return;
 	defined_as[how]++;
 	if (defined[number] < 255)
 		defined[number]++;

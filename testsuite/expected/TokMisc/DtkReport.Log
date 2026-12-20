@@ -33,7 +33,6 @@ b(:)
     second 
 b(;) 
 named-token my-2dup 0x053
-\  Warning:  New token # might overlap previously assigned token #(s).
 \  Token 0x053 is defined outside the range for programs.
 b(:) 
     over 

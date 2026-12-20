@@ -283,6 +283,8 @@ u16 next_token(void)
 	if (tok != 0x00 && tok < 0x10) {
 		tok <<= 8;
 		tok |= *(get_bytes(1));
+	} else if (tok == MAC_FCODE16 && mac_fcode) {
+		tok = get_num16();
 	}
 	fcode = tok;
 	return tok;
