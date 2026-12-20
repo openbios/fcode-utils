@@ -28,8 +28,8 @@ b(;)
 named-token m.check! 0x1235
 b(code) 
 code,s 0x8 bytes
-    7c0802a6
-    4e800020
+    7c0802a6  \ mflr r0
+    4e800020  \ blr
 named-token spin 0x1236
 b(:) 
     kword 
@@ -71,8 +71,8 @@ End of file.
     37: named-token m.check! 0x1235
     50: b(code) 
     51: code,s 0x8 bytes
-    56:     7c0802a6
-    60:     4e800020
+    56:     7c0802a6  \ mflr r0
+    60:     4e800020  \ blr
     64: named-token spin 0x1236
     73: b(:) 
     74:     kword 
@@ -116,8 +116,8 @@ b(;)
 named-token m.check! 0x1235
 b(code) 
 code,s 0x8 bytes
-    7c0802a6
-    4e800020
+    7c0802a6  \ mflr r0
+    4e800020  \ blr
 named-token spin 0x1236
 b(:) 
     kword 
