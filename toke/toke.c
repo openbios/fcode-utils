@@ -46,7 +46,7 @@
 #include "stack.h"
 #include "emit.h"
 
-#define TOKE_VERSION "1.1.0"
+#define TOKE_VERSION "1.2.0"
 
 #include "vocabfuncts.h"
 #include "scanner.h"
