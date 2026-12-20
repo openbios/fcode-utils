@@ -1589,6 +1589,21 @@ static unsigned int out_pci_image(unsigned int pos)
 		fcode = ds_end;
 	}
 
+	/*  With -i, if the FCode block does not fit inside image_end
+	 *      (and no next PCI image starts there), extend to in_len.
+	 */
+	if (ignore_length && !bad_pci_len && image_end < in_len
+	    && !is_rom_header(image_end)
+	    && fcode >= ds_end && fcode + 8 <= in_len
+	    && is_starter(in[fcode])
+	    && decode_block(fcode, image_end, &at, &sun, &checksum,
+			    &len_ignored) != NULL
+	    && decode_block(fcode, in_len, &at, &sun, &checksum,
+			    &len_ignored) == NULL) {
+		bad_pci_len = true;
+		image_end = in_len;
+	}
+
 	directives = ds >= offsetof(rom_header_t, padd)
 	    && dlen >= sizeof(pci_data_t)
 	    && (!bad_pci_len || ignore_length)

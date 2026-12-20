@@ -44,7 +44,32 @@ toke -o trunc.out trunc.fth > trunc.log
 romheaders trunc.out > trunc.hdr
 cmp huge.out trunc.out
 
-#  4. Genuinely truncated FCode (no end0 before EOF) must stay emit-byte
+#  4. PCI image length shorter than the FCode block inside the file
+#     (e.g. Image Length = 1 block = 512 bytes, but a ~650-byte FCode
+#     program extends past byte 512 in a 1024-byte file).
+{
+	s=$(printf '%0200d' 0 | tr '0' 'x')
+	printf 'tokenizer[ 8086 100e 20000 pci-header ]tokenizer\n'
+	printf 'start1\nheaders\n: pad\n'
+	printf '   " %s" drop\n' "$s"
+	printf '   " %s" drop\n' "$s"
+	printf '   " %s" drop\n' "$s"
+	printf ';\nfcode-end\npci-header-end\n'
+} > big.fth
+toke -o big.rom big.fth > big.log
+#  Shrink Image Length in PCIR from 2 blocks (1024) to 1 block (512)
+cp big.rom shortpci.rom
+printf '\001\000' | dd of=shortpci.rom bs=1 seek=$((0x1c + 0x10)) conv=notrunc 2>/dev/null
+detok -s -i shortpci.rom > shortpci.fth
+grep -q 'PCI image length (512) was ignored' shortpci.fth
+grep -q 'pci-header' shortpci.fth
+grep -q '^start1$' shortpci.fth
+grep -q '^pci-header-end$' shortpci.fth
+if grep -q 'emit-byte' shortpci.fth; then exit 1; fi
+toke -o shortpci.out shortpci.fth > shortpci.log
+cmp big.rom shortpci.out
+
+#  5. Genuinely truncated FCode (no end0 before EOF) must stay emit-byte
 printf '\361\010\000\000\000\000\000\040\265\010\000\267\022\002hi' > cut.fc
 detok -s -i cut.fc > cut.fth
 grep -q 'The FCode does not end with end0;  the FCode block follows byte by byte\.' cut.fth
