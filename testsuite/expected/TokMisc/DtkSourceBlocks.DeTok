@@ -1,0 +1,24 @@
+\  
+     0: start1 ( 0x0f1 )   ( 16-bit offsets)
+     1:   format:    0x08
+     2:   checksum:  0x050a (Ok)
+     4:   len:       0x0015 ( 21 bytes)
+     8: named-token ( 0x0b6 ) first 0x800
+    17: b(:) ( 0x0b7 ) 
+    18:     1 ( 0x0a6 ) 
+    19: b(;) ( 0x0c2 ) 
+    20: end0 ( 0x000 ) 
+\  Detokenization finished normally after 21 bytes.
+\  Subsequent FCode Block detected.  Detokenizing.
+    21: start1 ( 0x0f1 )   ( 16-bit offsets)
+    22:   format:    0x08
+    23:   checksum:  0x04c2 (Ok)
+    25:   len:       0x0017 ( 23 bytes)
+    29: named-token ( 0x0b6 ) second 0x801
+    39: b(:) ( 0x0b7 ) 
+    40:     first ( 0x800 ) 
+    42: b(;) ( 0x0c2 ) 
+    43: end0 ( 0x000 ) 
+\  Detokenization finished normally after 23 bytes.
+End of file.
+

@@ -1,0 +1,5 @@
+#!/bin/sh
+#
+#  detok -s uses the number of a token whose name toke has forgotten.
+
+detok -s DtkSourceBlocks.fc

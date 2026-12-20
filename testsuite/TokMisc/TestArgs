@@ -99,3 +99,5 @@ DtkReport , , , ./DtkReport.scr
 DtkOptions , , , ./DtkOptions.scr
 #  detok -s prints Forth source that toke turns back into the same bytes
 DtkSource , , , ./DtkSource.scr
+#  detok -s after the names of an earlier FCode block are gone
+DtkSourceBlocks , , , ./DtkSourceBlocks.scr
