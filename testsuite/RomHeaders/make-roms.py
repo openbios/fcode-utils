@@ -146,3 +146,26 @@ with open('DtkHugeFCodeLength.rom', 'wb') as f:
     image = bytearray(fcode_image(last=True))
     image[0x34 + 4:0x34 + 8] = struct.pack('>I', 0x80000013)
     f.write(image)
+
+# Files whose end does not match the end of the last image, which
+# romheaders reports without failing:
+
+# A ROM padded with 0xff to a flash chip size
+with open('Padded.rom', 'wb') as f:
+    f.write(x86_image(last=True) + b'\xff' * 1536)
+
+# A ROM padded with zeros
+with open('PaddedZero.rom', 'wb') as f:
+    f.write(ipxe_image(last=True) + bytes(512))
+
+# Bytes other than padding after the last image
+with open('ExtraBytes.rom', 'wb') as f:
+    f.write(efi_image(11, 0x8664, last=True) + b'\xff' * 14 + b'extra')
+
+# A last image cut short of its Image Length
+with open('TrimmedLast.rom', 'wb') as f:
+    f.write(x86_image() + ipxe_image(last=True)[:0x100])
+
+# Images that end with the file, but none has the last-image flag
+with open('NoLastFlag.rom', 'wb') as f:
+    f.write(x86_image() + ipxe_image())

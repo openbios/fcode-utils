@@ -230,6 +230,34 @@ static void dump_platform_extensions(u8 type, rom_header_t *data, size_t left)
 	}
 }
 
+/*  Compare the end of the last image with the end of the file.  end is
+ *  the offset at which the last image ends according to its Image
+ *  Length; last is false if no image has the last-image flag.
+ */
+static void dump_file_end(size_t end, bool last)
+{
+	if (end > romlen) {
+		printf("The last image ends %zu (0x%zx) bytes past the end "
+		       "of the file.\n", end - romlen, end - romlen);
+	} else if (end < romlen) {
+		const u8 *p = (const u8 *)rom + end;
+		size_t extra = romlen - end, indx;
+		bool all_00 = true, all_ff = true;
+
+		for (indx = 0; indx < extra; indx++) {
+			if (p[indx] != 0x00)
+				all_00 = false;
+			if (p[indx] != 0xff)
+				all_ff = false;
+		}
+		printf("File has %zu (0x%zx) extra bytes after the last "
+		       "image%s.\n", extra, extra,
+		       all_ff ? ", all 0xff" : all_00 ? ", all 0x00" : "");
+	}
+	if (!last)
+		printf("No image has the last-image flag set.\n");
+}
+
 /* Copy exactly one FCode program, optionally with its PCI prefix.
  * Check the complete range before writing anything to standard output.
  */
@@ -325,6 +353,8 @@ int main(int argc, char **argv)
 
 	int i=1;
 	int status=0;	/*  1 if an image could not be decoded  */
+	bool last = false;	/*  An image has the last-image flag  */
+	u32 ilen = 0;
 
 	bool extract = false, prefix = false;
 	unsigned long wanted = 0;
@@ -391,7 +421,6 @@ int main(int argc, char **argv)
 	do {
 		size_t left = romlen - ((char *)rom_header - rom);
 		u16 data_ptr;
-		u32 ilen;
 
 		printf("\nImage %d:\n",i);
 		if (left < sizeof(rom_header_t)) {
@@ -401,6 +430,9 @@ int main(int argc, char **argv)
 		}
 		if (!dump_rom_header(rom_header)) {
 			printf("Rom Header error occurred. Bailing out.\n");
+			if (i == 1)
+				printf("  Check for extra bytes before the "
+				       "option rom.\n");
 			status = 1;
 			break;
 		}
@@ -422,10 +454,12 @@ int main(int argc, char **argv)
 
 		dump_platform_extensions(pci_data->code_type, rom_header, left);
 
-		if (pci_data->last_image_flag & 0x80)
-			break;
-
 		ilen = LITTLE_ENDIAN_WORD_FETCH(pci_data->ilen);
+		if (pci_data->last_image_flag & 0x80) {
+			last = true;
+			break;
+		}
+
 		if (ilen == 0) {
 			printf("Image Length is 0, but this is not the last "
 					"image. Bailing out.\n");
@@ -436,6 +470,14 @@ int main(int argc, char **argv)
 		i++;
 	} while ((char *)rom_header < rom + romlen);
 
+	/*  Without the last-image flag, rom_header is already past the
+	 *  last image.
+	 */
+	if (status == 0)
+		dump_file_end((size_t)((char *)rom_header - rom) +
+			      (last ? (size_t)ilen * 512 : 0), last);
+
+	free(rom);
 	return status;
 
 usage:
