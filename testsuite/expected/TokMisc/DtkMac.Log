@@ -5,15 +5,15 @@ toke -v DtkMac.fth
 Tokenizing  DtkMac.fth   Binary output to DtkMac.fc 
 Advisory:  File DtkMac.fth, Line 4.  FCODE-VERSION1 encountered; processing...
 Advisory:  File DtkMac.fth, Line 4.  (Output Position = 8).  Using version1 header (8-bit offsets).
-Advisory:  File DtkMac.fth, Line 34.  (Output Position = 82).  FCODE-END encountered; processing...
-toke: checksum is 0x1e57 (83 bytes).  No FCodes assigned.
+Advisory:  File DtkMac.fth, Line 46.  (Output Position = 116).  FCODE-END encountered; processing...
+toke: checksum is 0x28cc (117 bytes).  No FCodes assigned.
 Tokenization Completed.  3 Advisories.
-toke: wrote 83 bytes to bytecode file 'DtkMac.fc'
+toke: wrote 117 bytes to bytecode file 'DtkMac.fc'
 === detok -m
 version1   ( 8-bit offsets)
   format:    0x08
-  checksum:  0x1e57 (Ok)
-  len:       0x0053 ( 83 bytes)
+  checksum:  0x28cc (Ok)
+  len:       0x0075 ( 117 bytes)
 1 
 external-token /c 0x05a
 b(constant) 
@@ -35,15 +35,28 @@ b(:)
     kword 
     lbbranch 0xfffb ( =dec -5)
 b(;) 
+named-token swapper 0x1237
+b(:) 
+    b(pushlocals) 2
+    b(local@) 1
+    b(local@) 0
+    b(local!) 0
+    b(local@) 0
+b(;) 
+new-token 0x1238
+b(:) 
+    b(pushlocals) 
+    b(local!) 7
+b(;) 
 end0 
-\  Detokenization finished normally after 83 bytes.
+\  Detokenization finished normally after 117 bytes.
 End of file.
 
 === detok -m -o
      0: version1   ( 8-bit offsets)
      1:   format:    0x08
-     2:   checksum:  0x1e57 (Ok)
-     4:   len:       0x0053 ( 83 bytes)
+     2:   checksum:  0x28cc (Ok)
+     4:   len:       0x0075 ( 117 bytes)
      8: 1 
      9: external-token /c 0x05a
     14: b(constant) 
@@ -65,7 +78,65 @@ End of file.
     74:     kword 
     77:     lbbranch 0xfffb ( =dec -5  dest = 74 )
     81: b(;) 
-    82: end0 
-\  Detokenization finished normally after 83 bytes.
+    82: named-token swapper 0x1237
+    94: b(:) 
+    95:     b(pushlocals) 2
+    97:     b(local@) 1
+    99:     b(local@) 0
+   101:     b(local!) 0
+   103:     b(local@) 0
+   105: b(;) 
+   106: new-token 0x1238
+   110: b(:) 
+   111:     b(pushlocals) 
+   113:     b(local!) 7
+   115: b(;) 
+   116: end0 
+\  Detokenization finished normally after 117 bytes.
+End of file.
+
+=== detok -m -f DtkMac.fcodes
+\  Reading additional FCodes from file:  DtkMac.fcodes
+\  Line #6.  FCode number 0x27 is already defined as lshift  Ignoring.
+version1   ( 8-bit offsets)
+  format:    0x08
+  checksum:  0x28cc (Ok)
+  len:       0x0075 ( 117 bytes)
+1 
+external-token /c 0x05a
+b(constant) 
+named-token kword 0x1234
+b(:) 
+    4 
+    dup 
+    lb?branch 0x0004 ()
+    1 
+    + 
+b(;) 
+named-token m.check! 0x1235
+b(code) 
+code,s 0x8 bytes
+    7c0802a6
+    4e800020
+named-token spin 0x1236
+b(:) 
+    kword 
+    lbbranch 0xfffb ( =dec -5)
+b(;) 
+named-token swapper 0x1237
+b(:) 
+    b(pushlocals) 2
+    b(local@) 1
+    b(local@) 0
+    b(local!) 0
+    b(local@) 0
+b(;) 
+new-token 0x1238
+b(:) 
+    b(pushlocals) 
+    b(local!) 7
+b(;) 
+end0 
+\  Detokenization finished normally after 117 bytes.
 End of file.
 

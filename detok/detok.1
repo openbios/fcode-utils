@@ -87,7 +87,10 @@ given in the FCode header.
 .BR \-f ", " \-\-fcodes " \fIlist\fP"
 Read additional, vendor-specific FCodes from
 .IR list .
-Each line holds a hexadecimal FCode number from 0x10 to 0x7ff and a name;
+Each line holds a hexadecimal FCode number from 0x10 to 0x7ff
+(0xffff with
+.BR \-m )
+and a name;
 lines starting with
 .B #
 or
@@ -117,7 +120,16 @@ It has FCode numbers of 16 bits after the byte 0xf4, machine code in
 (0x3fe) and
 .B lbbranch
 (0x3ff) with 16-bit offsets.
-It also uses the tokens of its Forth kernel and redefines standard ones.
+Its local variables are shown with their number:
+.B b(pushlocals)
+(0x407 to 0x40f) with the number it takes from the stack,
+.B b(local@)
+(0x410 to 0x417) and
+.B b(local!)
+(0x418 to 0x41f) with the number of the local.
+It also uses the tokens of its Forth kernel, whose names
+.B \-f
+can add, and redefines standard ones.
 .TP
 .BR \-h ", " \-\-help
 Print a summary of the options.

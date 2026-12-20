@@ -332,8 +332,17 @@ machine code in&nbsp; <span
  style="font-family: courier new,courier,monospace; font-weight: bold;">lb?branch</span>&nbsp;
 (0x3fe) and&nbsp; <span
  style="font-family: courier new,courier,monospace; font-weight: bold;">lbbranch</span>&nbsp;
-(0x3ff) with 16-bit offsets.&nbsp; It also uses the tokens of its
-Forth kernel and redefines standard ones.<br>
+(0x3ff) with 16-bit offsets.&nbsp; Its local variables are shown with
+their number:&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">b(pushlocals)</span>&nbsp;
+(0x407 to 0x40f) with the number it takes from the stack,&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">b(local@)</span>&nbsp;
+(0x410 to 0x417) and&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">b(local!)</span>&nbsp;
+(0x418 to 0x41f) with the number of the local.&nbsp; It also uses the
+tokens of its Forth kernel, whose names&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">-f</span>&nbsp;
+can add, and redefines standard ones.<br>
 </div>
 <ul style="margin-left: 40px;">
   <li><span style="font-family: courier new; font-weight: bold;">-f
@@ -391,7 +400,14 @@ Numbers smaller than <span
 are the leading-byte of a two-byte FCode, and numbers from <span
  style="font-family: courier new,courier,monospace; font-weight: bold;">0x800</span>
 and up are assigned by the tokenizer.&nbsp; Lines with numbers outside
-the permitted range will be ignored, and a message will be printed.</li>
+the permitted range will be ignored, and a message will be printed.&nbsp;
+With&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">-m</span>&nbsp;
+the range is&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">0x10..0xffff</span>,
+for the tokens of the Forth kernel of Apple's Open Firmware, and a
+line that gives a number the name it already has is skipped without a
+message.</li>
   <li>FCode numbers that are already assigned will not be permitted to
 be overwritten. &nbsp; Lines with numbers that are already assigned
 will be ignored, and a message will be printed.&nbsp; </li>

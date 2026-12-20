@@ -61,6 +61,16 @@ typedef struct token {
 #define MAC_LQBRANCH	0x3fe	/*  lb?branch:  16-bit offset  */
 #define MAC_LBRANCH	0x3ff	/*  lbbranch:  16-bit offset  */
 
+/*  Local variables of Apple's Open Firmware:  b(pushlocals) begins
+ *      them;  the seven tokens after it begin them and take 1 to 8 of
+ *      them from the stack.  Eight tokens each fetch and store local
+ *      0 to 7.  The kernel names only the first of each group.
+ */
+#define MAC_PUSHLOCALS	0x407
+#define MAC_LOCAL_FETCH	0x410
+#define MAC_LOCAL_STORE	0x418
+#define MAC_LOCALS_END	0x420
+
 
 /*  Prototypes for functions exported from
  *   detok.c  decode.c  printformats.c  pcihdr.c  and  dictionary.c

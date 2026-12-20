@@ -1,8 +1,8 @@
 \  
      0: version1 ( 0x0fd )   ( 8-bit offsets)
      1:   format:    0x08
-     2:   checksum:  0x1e57 (Ok)
-     4:   len:       0x0053 ( 83 bytes)
+     2:   checksum:  0x28cc (Ok)
+     4:   len:       0x0075 ( 117 bytes)
      8: 1 ( 0x0a6 ) 
      9: external-token ( 0x0ca ) /c 0x05a
     14: b(constant) ( 0x0ba ) 
@@ -11,13 +11,12 @@
         " "( b7 f4 10 ab )G"( 03 fe 00 04 a6 1e c2 b6 08 )m.check!"( f4 12 )5"( bf f8 00 00 00 08 )|"( 08 02 a6 )N"( 80 00 ) "( b6 04 )spin"( f4 12 )6"( b7 f4 12 )4"
     77: ferror ( 0x3ff ) 
     79: end1 ( 0x0ff ) 
-\  Detokenization finished prematurely after 80 of 83 bytes.
+\  Detokenization finished prematurely after 80 of 117 bytes.
 \  Unexpected token, 0xfb, after end of FCode block.
 
-\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x0003 ( 3 bytes)
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x0025 ( 37 bytes)
     80: ferror ( 0x0fb ) 
     81: b(;) ( 0x0c2 ) 
-    82: end0 ( 0x000 ) 
-\  Detokenization finished normally after 3 bytes.
-End of file.
+    82: named-token ( 0x0b6 ) swapper 0x0f4
+    92: b(") ( 0x012 ) Premature unexpected end of file.
 
