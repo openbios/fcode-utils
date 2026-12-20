@@ -123,6 +123,7 @@ void set_pci_ds_start( u32 offset);
 void set_pci_ds_len( u32 length);
 void set_pci_arch( u32 value);
 void set_fcode_format(u32 format);
+void set_fcode_checksum(u32 checksum);
 void set_pci_entry( void);
 void set_rom_size( u32 size);
 void  emit_end0(void);

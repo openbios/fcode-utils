@@ -1,0 +1,27 @@
+\  
+     0: start1 ( 0x0f1 )   ( 16-bit offsets)
+     1:   format:    0x08
+     2:   checksum should be:  0x079d, but is 0x1234
+     4:   len:       0x001d ( 29 bytes)
+     8: named-token ( 0x0b6 ) hello 0x800
+    17: b(:) ( 0x0b7 ) 
+    18:     b(") ( 0x012 ) ( len=5 )
+            " hello"
+    25:     type ( 0x090 ) 
+    26:     cr ( 0x092 ) 
+    27: b(;) ( 0x0c2 ) 
+    28: end0 ( 0x000 ) 
+\  Detokenization finished normally after 29 bytes.
+\  Subsequent FCode Block detected.  Detokenizing.
+    29: start1 ( 0x0f1 )   ( 16-bit offsets)
+    30:   format:    0x08
+    31:   checksum:  0x0560 (Ok)
+    33:   len:       0x0016 ( 22 bytes)
+    37: named-token ( 0x0b6 ) second 0x801
+    47: b(:) ( 0x0b7 ) 
+    48:     1 ( 0x0a6 ) 
+    49: b(;) ( 0x0c2 ) 
+    50: end0 ( 0x000 ) 
+\  Detokenization finished normally after 22 bytes.
+End of file.
+

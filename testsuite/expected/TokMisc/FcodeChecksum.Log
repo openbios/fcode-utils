@@ -1,0 +1,17 @@
+toke -v FcodeChecksum.fth
+
+
+
+Tokenizing  FcodeChecksum.fth   Binary output to FcodeChecksum.fc 
+Advisory:  File FcodeChecksum.fth, Line 5.  FCODE-VERSION2 encountered; processing...
+Advisory:  File FcodeChecksum.fth, Line 9.  (Output Position = 28).  FCODE-END encountered; processing...
+toke: checksum is 0x1234 (29 bytes).  Last assigned FCode = 0x800
+Advisory:  File FcodeChecksum.fth, Line 12.  (Output Position = 29).  FCODE-VERSION2 encountered; processing...
+Advisory:  File FcodeChecksum.fth, Line 14.  (Output Position = 50).  FCODE-END encountered; processing...
+toke: checksum is 0x0560 (22 bytes).  Last assigned FCode = 0x801
+Tokenization Completed.  4 Advisories.
+toke: wrote 51 bytes to bytecode file 'FcodeChecksum.fc'
+  checksum should be:  0x079d, but is 0x1234
+  checksum:  0x0560 (Ok)
+\  The checksum is wrong;  fcode-checksum keeps it.
+tokenizer[ 1234 fcode-checksum ]tokenizer

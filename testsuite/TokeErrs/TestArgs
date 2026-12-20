@@ -117,3 +117,5 @@ StrAtEOF
 MsgFormat
 #  Errors in the PCI header layout directives
 PCIlayoutErr , , -i
+#  Errors in fcode-checksum
+FcodeChecksumErr , , -i

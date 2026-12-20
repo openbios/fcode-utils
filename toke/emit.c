@@ -148,6 +148,7 @@ static u16 pci_ds_start = sizeof(rom_header_t);
 static u16 pci_ds_len = sizeof(pci_data_t);
 static long pci_arch = -1;
 static long pci_entry_off = -1;
+static long fcode_checksum = -1;	/*  Instead of the sum, or -1  */
 static long pci_fcode_off = -1;
 static u32 rom_size = 0;
 
@@ -194,6 +195,7 @@ void init_emit( void)
     opc                 =  0;
     pci_hdr_end_ob_off  =  0;
     fcode_written       = false;
+    fcode_checksum      = -1;
     haveend             = false;   /*  Get this one too...  */
     reset_pci_layout();
     rom_size            =  0;
@@ -384,6 +386,8 @@ void finish_fcodehdr(void)
 
 	    if (sun_style_checksum)
 		checksum = sun_checksum(checksum);
+	    if (fcode_checksum != -1)
+		checksum = fcode_checksum;
 
 	    BIG_ENDIAN_WORD_STORE(fcode_hdr->checksum, 
 		    (u16)(checksum & 0xffff));
@@ -402,6 +406,7 @@ void finish_fcodehdr(void)
 	fcode_hdr_ob_off   = -1;
 	fcode_body_ob_off  = -1;
 	fcode_written      = false;
+	fcode_checksum     = -1;
 	haveend=false;
 }
 
@@ -733,6 +738,23 @@ void set_fcode_format(u32 format)
 		tokenization_error(TKERROR, "FCode format must be 0 through 8.\n");
 	else
 		ostart[fcode_hdr_ob_off] = format;
+}
+
+/*  Write this checksum into the header of the current FCode block,
+ *      instead of the sum of its bytes.  For rebuilding FCode whose
+ *      header has a checksum that does not match.
+ */
+void set_fcode_checksum(u32 checksum)
+{
+	if (fcode_hdr_ob_off == -1)
+		tokenization_error(TKERROR,
+		    "FCODE-CHECKSUM needs an FCode header.\n");
+	else if (checksum > 0xffff)
+		tokenization_error(TKERROR,
+		    "FCode checksum 0x%x is not between 0 and 0xffff.\n",
+		    checksum);
+	else
+		fcode_checksum = checksum;
 }
 
 void set_pci_ds_start( u32 offset)

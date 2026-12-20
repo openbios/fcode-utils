@@ -1,0 +1,7 @@
+#!/bin/sh
+#
+#  detok reports the checksum as wrong, and detok -s keeps it with
+#  fcode-checksum.
+
+detok -a FcodeChecksum.fc | grep checksum
+detok -s FcodeChecksum.fc | grep -i checksum
