@@ -458,13 +458,13 @@ char *get_name(u8 * len)
  *
  **************************************************************************** */
 
-u32 calc_checksum(void)
+bool calc_checksum(u32 *checksum)
 {
 	u32 retval = 0;
 	u8 *cksmptr;
 	u8 *save_pc;
 	u32 fc_blk_len;
-	int indx;
+	u32 indx;
 
 	save_pc = pc;
 
@@ -472,10 +472,15 @@ u32 calc_checksum(void)
 	/*  The length includes the header;  less than that has no body  */
 	if (fc_blk_len <= 8) {
 		pc = save_pc;
-		return retval;
+		*checksum = retval;
+		return true;
 	}
 	/*  Make sure we have all our data  */
 	if (fc_blk_len - 8 > (u32) (max - pc)) {
+		if (ignore_length) {
+			pc = save_pc;
+			return false;
+		}
 		throw_eof(true);
 	}
 	cksmptr = get_bytes(fc_blk_len - 8);
@@ -485,7 +490,8 @@ u32 calc_checksum(void)
 	}
 
 	pc = save_pc;
-	return retval;
+	*checksum = retval;
+	return true;
 }
 
 
@@ -574,9 +580,16 @@ void adjust_for_pci_filler(void)
 				    "  Stopping.");
 			pc = max;
 		} else {
+			if (ignore_length && pci_image_end > max) {
+				printremark("PCI Image extends past end of file."
+					    "  Truncating filler.");
+				pci_image_end = max;
+			}
 			pci_filler_len = pci_image_end - pc;
-			pci_filler_ptr = get_bytes(pci_filler_len);
-			handle_pci_filler(pci_filler_ptr);
+			if (pci_filler_len > 0) {
+				pci_filler_ptr = get_bytes(pci_filler_len);
+				handle_pci_filler(pci_filler_ptr);
+			}
 		}
 		pci_image_found = false;
 	}

@@ -256,6 +256,13 @@ for rom in $(find RomHeaders -name '*.rom' | LC_ALL=C sort); do
 	TESTS=$((TESTS + 1))
 done
 
+# detok -i must decode images whose FCode or PCI length exceeds the file.
+if ! (cd "$WORKDIR" && sh "$SRCDIR/ignore-length.sh"); then
+	echo "FAIL: detok -i with oversized lengths"
+	FAILURES=$((FAILURES + 1))
+fi
+TESTS=$((TESTS + 1))
+
 # Legacy headers and Sun checksums must give source, not just raw bytes.
 if ! (cd "$WORKDIR" && sh "$SRCDIR/sun-header.sh"); then
 	echo "FAIL: Sun FCode headers"

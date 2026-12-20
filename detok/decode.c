@@ -66,7 +66,7 @@ u16 last_defined_token = 0;
 
 jmp_buf eof_exception;
 
-static int fclen;
+static u32 fclen;
 static const char *unnamed = "(unnamed-fcode)";
 
 static void decode_indent(void)
@@ -514,9 +514,10 @@ static void decode_start(void)
 	token_streampos = get_streampos();
 	decode_lines();
 	fcchecksum = get_num16();	/*  Read the stored checksum  */
-	checksum = calc_checksum();	/*  Calculate the actual checksum  */
 
-	if (fcchecksum == (u16)checksum) {
+	if (!calc_checksum(&checksum)) {
+		printf("  checksum:  0x%04x (not checked)\n", fcchecksum);
+	} else if (fcchecksum == (u16)checksum) {
 		printf("  checksum:  0x%04x (Ok)\n", fcchecksum);
 	} else if (fcchecksum == sun_checksum(checksum)) {
 		printf("  checksum:  0x%04x (Ok, Sun style)\n", fcchecksum);
@@ -528,7 +529,7 @@ static void decode_start(void)
 	token_streampos = get_streampos();
 	decode_lines();
 	fclen = get_num32();
-	printf("  len:       0x%04x ( %d bytes)\n", fclen, fclen);
+	printf("  len:       0x%04x ( %u bytes)\n", fclen, fclen);
 }
 
 
@@ -712,11 +713,11 @@ static void decode_fcode_header(void)
 			char temp_bufr[128] =
 			    "Invalid FCode Start Byte.  Ignoring FCode header.";
 			set_streampos(err_pos);
-			fclen = max - pc;
+			fclen = (u32)(max - pc);
 			printf("\n");
 			if (show_linenumbers) {
 				sprintf(&(temp_bufr[strlen(temp_bufr)]),
-					"  Remaining len = 0x%04x ( %d bytes)",
+					"  Remaining len = 0x%04x ( %u bytes)",
 					fclen, fclen);
 			}
 			printremark(temp_bufr);
@@ -780,7 +781,7 @@ static void decode_fcode_block(void)
 		u8 *end = max;
 		if ((pci_image_end != NULL) && (pci_image_end < max))
 			end = pci_image_end;
-		if (end - block_ptr != fclen) {
+		if ((u32)(end - block_ptr) != fclen) {
 			fc_block_end = fc_block_start + (end - block_ptr);
 			printremark("Ignoring the FCode length.");
 		}
