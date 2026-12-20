@@ -1,0 +1,195 @@
+toke -v DtkPpc.fth
+
+
+
+Tokenizing  DtkPpc.fth   Binary output to DtkPpc.fc 
+Advisory:  File DtkPpc.fth, Line 5.  FCODE-VERSION1 encountered; processing...
+Advisory:  File DtkPpc.fth, Line 5.  (Output Position = 8).  Using version1 header (8-bit offsets).
+Advisory:  File DtkPpc.fth, Line 186.  (Output Position = 720).  FCODE-END encountered; processing...
+toke: checksum is 0xfdac (721 bytes).  No FCodes assigned.
+Tokenization Completed.  3 Advisories.
+toke: wrote 721 bytes to bytecode file 'DtkPpc.fc'
+version1   ( 8-bit offsets)
+  format:    0x08
+  checksum:  0xfdac (Ok)
+  len:       0x02d1 ( 721 bytes)
+named-token ppc-forms 0x1200
+b(code) 
+code,s 0x2b4 bytes
+    3860fffb  \ li r3,-5
+    3c808000  \ lis r4,0x8000
+    38610010  \ addi r3,r1,16
+    3ca51234  \ addis r5,r5,0x1234
+    34c6ffff  \ addic. r6,r6,-1
+    20e80020  \ subfic r7,r8,32
+    1d2a000c  \ mulli r9,r10,12
+    7c3f0b78  \ mr r31,r1
+    7ce73b79  \ mr. r7,r7
+    7c832b78  \ or r3,r4,r5
+    60000000  \ nop
+    60638000  \ ori r3,r3,0x8000
+    6463ffff  \ oris r3,r3,0xffff
+    68840001  \ xori r4,r4,0x1
+    6c840002  \ xoris r4,r4,0x2
+    70c500ff  \ andi. r5,r6,0xff
+    74c58000  \ andis. r5,r6,0x8000
+    7c832838  \ and r3,r4,r5
+    7c832879  \ andc. r3,r4,r5
+    7eb4a8f8  \ not r20,r21
+    7c8328f8  \ nor r3,r4,r5
+    7c832bb8  \ nand r3,r4,r5
+    7c832a38  \ eqv r3,r4,r5
+    7c832b38  \ orc r3,r4,r5
+    7c002278  \ xor r0,r0,r4
+    7c832830  \ slw r3,r4,r5
+    7c832c30  \ srw r3,r4,r5
+    7c832e31  \ sraw. r3,r4,r5
+    7c831670  \ srawi r3,r4,2
+    5483402e  \ slwi r3,r4,8
+    5483843e  \ srwi r3,r4,16
+    5483043e  \ clrlwi r3,r4,16
+    54830026  \ clrrwi r3,r4,12
+    5483203e  \ rotlwi r3,r4,4
+    54832228  \ rlwinm r3,r4,4,8,20
+    5022d6ba  \ rlwimi r2,r1,26,26,29
+    5c83283e  \ rotlw r3,r4,r5
+    5c83281e  \ rlwnm r3,r4,r5,0,15
+    7c830774  \ extsb r3,r4
+    7c830735  \ extsh. r3,r4
+    7c830034  \ cntlzw r3,r4
+    7c642a14  \ add r3,r4,r5
+    7c642e15  \ addo. r3,r4,r5
+    7c642814  \ addc r3,r4,r5
+    7c642914  \ adde r3,r4,r5
+    7c640194  \ addze r3,r4
+    7c6401d4  \ addme r3,r4
+    7c642850  \ subf r3,r4,r5
+    7c642810  \ subfc r3,r4,r5
+    7c642910  \ subfe r3,r4,r5
+    7c640190  \ subfze r3,r4
+    7c6400d0  \ neg r3,r4
+    7c6429d6  \ mullw r3,r4,r5
+    7c642896  \ mulhw r3,r4,r5
+    7c642816  \ mulhwu r3,r4,r5
+    7c642bd6  \ divw r3,r4,r5
+    7c642b96  \ divwu r3,r4,r5
+    7c032000  \ cmpw r3,r4
+    7c832040  \ cmplw cr1,r3,r4
+    2f83ffff  \ cmpwi cr7,r3,-1
+    28031000  \ cmplwi r3,4096
+    80940000  \ lwz r4,0(r20)
+    8481fffc  \ lwzu r4,-4(r1)
+    88640001  \ lbz r3,1(r4)
+    8c640001  \ lbzu r3,1(r4)
+    a0640002  \ lhz r3,2(r4)
+    a8640002  \ lha r3,2(r4)
+    80600008  \ lwz r3,8(0)
+    9014000c  \ stw r0,12(r20)
+    9421fff0  \ stwu r1,-16(r1)
+    98640000  \ stb r3,0(r4)
+    b0640002  \ sth r3,2(r4)
+    bb61ffec  \ lmw r27,-20(r1)
+    bf61ffec  \ stmw r27,-20(r1)
+    7c40102e  \ lwzx r2,0,r2
+    7c64282e  \ lwzx r3,r4,r5
+    7c6428ae  \ lbzx r3,r4,r5
+    7c64292e  \ stwx r3,r4,r5
+    7c6429ee  \ stbux r3,r4,r5
+    7c60242c  \ lwbrx r3,0,r4
+    7c642f2c  \ sthbrx r3,r4,r5
+    7c602028  \ lwarx r3,0,r4
+    7c60212d  \ stwcx. r3,0,r4
+    7ca444aa  \ lswi r5,r4,8
+    c0230004  \ lfs f1,4(r3)
+    c8430008  \ lfd f2,8(r3)
+    d841fff8  \ stfd f2,-8(r1)
+    7c23242e  \ lfsx f1,r3,r4
+    7c2027ae  \ stfiwx f1,0,r4
+    fc22182a  \ fadd f1,f2,f3
+    ec221828  \ fsubs f1,f2,f3
+    fc2200f2  \ fmul f1,f2,f3
+    ec221824  \ fdivs f1,f2,f3
+    fc2220fa  \ fmadd f1,f2,f3,f4
+    ec2220fc  \ fnmsubs f1,f2,f3,f4
+    fc2220ee  \ fsel f1,f2,f3,f4
+    fc011000  \ fcmpu cr0,f1,f2
+    fc201090  \ fmr f1,f2
+    fc201050  \ fneg f1,f2
+    fc201210  \ fabs f1,f2
+    fc201018  \ frsp f1,f2
+    fc20101e  \ fctiwz f1,f2
+    fc00048e  \ mffs f0
+    fdfe058e  \ mtfsf 0xff,f0
+    ffe0004c  \ mtfsb1 31
+    48000010  \ b .+0x10
+    4bffffe1  \ bl .-0x20
+    48000102  \ ba 0x100
+    4bf00103  \ bla 0xfff00100
+    4e800020  \ blr
+    4e800021  \ blrl
+    4e800420  \ bctr
+    4e800421  \ bctrl
+    4182001c  \ beq .+0x1c
+    4086fff8  \ bne cr1,.-0x8
+    41a0fff8  \ blt- .-0x8
+    40a00040  \ bge+ .+0x40
+    418b0004  \ bso cr2,.+0x4
+    4200ffe8  \ bdnz .-0x18
+    42400008  \ bdz .+0x8
+    4002fff8  \ bdnzf eq,.-0x8
+    4d820020  \ beqlr
+    4c8a0020  \ bnelr cr2
+    4c800420  \ bgectr
+    42800000  \ bc 20,0,.+0x0
+    7c0802a6  \ mflr r0
+    7c0803a6  \ mtlr r0
+    7c6903a6  \ mtctr r3
+    7c6902a6  \ mfctr r3
+    7c6102a6  \ mfxer r3
+    7c70faa6  \ mfspr r3,1008
+    7c70fba6  \ mtspr 1008,r3
+    7c5342a6  \ mfsprg r2,3
+    7c1043a6  \ mtsprg 0,r0
+    7c7a02a6  \ mfsrr0 r3
+    7c7b03a6  \ mtsrr1 r3
+    7c7f42a6  \ mfpvr r3
+    7c7602a6  \ mfdec r3
+    7c7603a6  \ mtdec r3
+    7c1683a6  \ mtibatu 3,r0
+    7c3d82a6  \ mfdbatl r1,2
+    7c0000a6  \ mfmsr r0
+    7c000124  \ mtmsr r0
+    7c6e04a6  \ mfsr r3,14
+    7c6021e4  \ mtsrin r3,r4
+    7c6c42e6  \ mftb r3
+    7c8d42e6  \ mftbu r4
+    7c600026  \ mfcr r3
+    7c680120  \ mtcrf 0x80,r3
+    7c6ff120  \ mtcr r3
+    4c800000  \ mcrf cr1,cr0
+    4cc63182  \ crclr 6
+    4cc63242  \ crset 6
+    4c129382  \ crmove 0,18
+    4c221042  \ crnot 1,2
+    4c221b82  \ cror 1,2,3
+    7c0004ac  \ sync
+    4c00012c  \ isync
+    7c0006ac  \ eieio
+    7c0018ac  \ dcbf 0,r3
+    7c03206c  \ dcbst r3,r4
+    7c001fec  \ dcbz 0,r3
+    7c0007ac  \ icbi 0,r0
+    7c001bac  \ dcbi 0,r3
+    7c001a64  \ tlbie r3
+    7c00046c  \ tlbsync
+    4c000064  \ rfi
+    44000002  \ sc
+    7fe00008  \ trap
+    7c832008  \ tw 4,r3,r4
+    0fe00000  \ twi 31,r0,0
+    10000000  \ .long 0x10000000
+    7c00002c  \ .long 0x7c00002c
+end0 
+\  Detokenization finished normally after 721 bytes.
+End of file.
+

@@ -1,0 +1,5 @@
+#!/bin/sh
+#
+#  detok -m disassembles the PowerPC code of code,s.
+
+detok -m DtkPpc.fc

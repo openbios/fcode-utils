@@ -51,7 +51,7 @@ vpath %.c ../shared
 
 OBJS = $(addprefix $(O), \
 	addfcodes.o decode.o detok.o dictionary.o forth.o pcihdr.o \
-	printformats.o report.o stream.o classcodes.o)
+	ppcdis.o printformats.o report.o stream.o classcodes.o)
 
 all: $(O)$(PROGRAM)
 

@@ -1,0 +1,401 @@
+\  
+     0: version1 ( 0x0fd )   ( 8-bit offsets)
+     1:   format:    0x08
+     2:   checksum:  0xfdac (Ok)
+     4:   len:       0x02d1 ( 721 bytes)
+     8: named-token ( 0x0b6 ) ppc-forms 0x0f4
+    20: b(") ( 0x012 ) ( len=0 )
+        " "
+    22: b(code) ( 0x0bf ) 
+    23: ferror ( 0x0f8 ) 
+    24: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 25 of 721 bytes.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x02b8 ( 696 bytes)
+    25: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 1 of 696 bytes.
+\  Unexpected token, 0x2b4, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x02b7 ( 695 bytes)
+    26: ferror ( 0x2b4 ) 
+    28: 0> ( 0x038 ) 
+    29: la+ ( 0x060 ) 
+    30: end1 ( 0x0ff ) 
+\  Detokenization finished prematurely after 5 of 695 bytes.
+\  Unexpected token, 0xfb, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x02b2 ( 690 bytes)
+    31: ferror ( 0x0fb ) 
+    32: = ( 0x03c ) 
+    33: wbflip ( 0x080 ) 
+    34: wbflip ( 0x080 ) 
+    35: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 5 of 690 bytes.
+\  Unexpected token, 0x38, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x02ad ( 685 bytes)
+    36: 0> ( 0x038 ) 
+    37: na+ ( 0x061 ) 
+    38: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 3 of 685 bytes.
+\  Unexpected token, 0x10, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x02aa ( 682 bytes)
+    39: b(lit) ( 0x010 ) 0x3ca51234
+    44: 0= ( 0x034 ) 
+    45: b(endof) ( 0x0c6 ) 0xff ( =dec -1  dest = 45 )
+    47: end1 ( 0x0ff ) 
+\  Detokenization finished prematurely after 9 of 682 bytes.
+\  Unexpected token, 0x20, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x02a1 ( 673 bytes)
+    48: * ( 0x020 ) 
+    49: ferror ( 0x0e8 ) 
+    50: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 3 of 673 bytes.
+\  Unexpected token, 0x20, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x029e ( 670 bytes)
+    51: * ( 0x020 ) 
+    52: execute ( 0x01d ) 
+    53: /mod ( 0x02a ) 
+    54: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 4 of 670 bytes.
+\  Unexpected token, 0xc7c, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x029a ( 666 bytes)
+    55: ferror ( 0xc7c ) 
+    57: u<= ( 0x03f ) 
+    58: ferror ( 0xb78 ) 
+    60: lwsplit ( 0x07c ) 
+    61: ferror ( 0x0e7 ) 
+    62: > ( 0x03b ) 
+    63: fill ( 0x079 ) 
+    64: lwsplit ( 0x07c ) 
+    65: pack ( 0x083 ) 
+    66: u/mod ( 0x02b ) 
+    67: move ( 0x078 ) 
+    68: la+ ( 0x060 ) 
+    69: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 15 of 666 bytes.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x028b ( 651 bytes)
+    70: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 1 of 651 bytes.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x028a ( 650 bytes)
+    71: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 1 of 650 bytes.
+\  Unexpected token, 0x60, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x0289 ( 649 bytes)
+    72: la+ ( 0x060 ) 
+    73: wa1+ ( 0x063 ) 
+    74: wbflip ( 0x080 ) 
+    75: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 4 of 649 bytes.
+\  Unexpected token, 0x64, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x0285 ( 645 bytes)
+    76: la1+ ( 0x064 ) 
+    77: wa1+ ( 0x063 ) 
+    78: end1 ( 0x0ff ) 
+\  Detokenization finished prematurely after 3 of 645 bytes.
+\  Unexpected token, 0xff, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x0282 ( 642 bytes)
+    79: end1 ( 0x0ff ) 
+\  Detokenization finished prematurely after 1 of 642 bytes.
+\  Unexpected token, 0x68, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x0281 ( 641 bytes)
+    80: /l* ( 0x068 ) 
+    81: count ( 0x084 ) 
+    82: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 3 of 641 bytes.
+\  Unexpected token, 0x16c, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x027e ( 638 bytes)
+    83: char-height ( 0x16c ) 
+    85: count ( 0x084 ) 
+    86: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 4 of 638 bytes.
+\  Unexpected token, 0x270, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x027a ( 634 bytes)
+    87: ferror ( 0x270 ) 
+    89: b(endcase) ( 0x0c5 ) 
+    90: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 4 of 634 bytes.
+\  Unexpected token, 0xff, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x0276 ( 630 bytes)
+    91: end1 ( 0x0ff ) 
+\  Detokenization finished prematurely after 1 of 630 bytes.
+\  Unexpected token, 0x74, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x0275 ( 629 bytes)
+    92: w! ( 0x074 ) 
+    93: b(endcase) ( 0x0c5 ) 
+    94: wbflip ( 0x080 ) 
+    95: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 4 of 629 bytes.
+\  Unexpected token, 0x7c, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x0271 ( 625 bytes)
+    96: lwsplit ( 0x07c ) 
+    97: pack ( 0x083 ) 
+    98: rshift ( 0x028 ) 
+    99: 0> ( 0x038 ) 
+   100: lwsplit ( 0x07c ) 
+   101: pack ( 0x083 ) 
+   102: rshift ( 0x028 ) 
+   103: fill ( 0x079 ) 
+   104: lbsplit ( 0x07e ) 
+   105: set-table ( 0x0b4 ) 
+   106: 3 ( 0x0a8 ) 
+   107: ferror ( 0x0f8 ) 
+   108: lwsplit ( 0x07c ) 
+   109: pack ( 0x083 ) 
+   110: rshift ( 0x028 ) 
+   111: ferror ( 0x0f8 ) 
+   112: lwsplit ( 0x07c ) 
+   113: pack ( 0x083 ) 
+   114: u/mod ( 0x02b ) 
+   115: b(value) ( 0x0b8 ) 
+   116: lwsplit ( 0x07c ) 
+   117: pack ( 0x083 ) 
+   118: /mod ( 0x02a ) 
+   119: 0> ( 0x038 ) 
+   120: lwsplit ( 0x07c ) 
+   121: pack ( 0x083 ) 
+   122: u/mod ( 0x02b ) 
+   123: 0> ( 0x038 ) 
+   124: lwsplit ( 0x07c ) 
+   125: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 30 of 625 bytes.
+\  Unexpected token, 0x22, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x0253 ( 595 bytes)
+   126: mod ( 0x022 ) 
+   127: move ( 0x078 ) 
+   128: lwsplit ( 0x07c ) 
+   129: pack ( 0x083 ) 
+   130: rshift ( 0x028 ) 
+   131: >r ( 0x030 ) 
+   132: lwsplit ( 0x07c ) 
+   133: pack ( 0x083 ) 
+   134: negate ( 0x02c ) 
+   135: >r ( 0x030 ) 
+   136: lwsplit ( 0x07c ) 
+   137: pack ( 0x083 ) 
+   138: min ( 0x02e ) 
+   139: r> ( 0x031 ) 
+   140: lwsplit ( 0x07c ) 
+   141: pack ( 0x083 ) 
+   142: b(+loop) ( 0x016 ) 0x70 ( =dec 112  dest = 255 )
+   144: 2over ( 0x054 ) 
+   145: pack ( 0x083 ) 
+   146: u< ( 0x040 ) 
+   147: min ( 0x02e ) 
+   148: 2over ( 0x054 ) 
+   149: pack ( 0x083 ) 
+   150: count ( 0x084 ) 
+   151: u> ( 0x03e ) 
+   152: 2over ( 0x054 ) 
+   153: pack ( 0x083 ) 
+   154: ferror ( 0x43e ) 
+   156: 2over ( 0x054 ) 
+   157: pack ( 0x083 ) 
+   158: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 33 of 595 bytes.
+\  Unexpected token, 0x26, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x0232 ( 562 bytes)
+   159: invert ( 0x026 ) 
+   160: 2over ( 0x054 ) 
+   161: pack ( 0x083 ) 
+   162: * ( 0x020 ) 
+   163: u> ( 0x03e ) 
+   164: 2over ( 0x054 ) 
+   165: pack ( 0x083 ) 
+   166: mod ( 0x022 ) 
+   167: rshift ( 0x028 ) 
+   168: ?dup ( 0x050 ) 
+   169: mod ( 0x022 ) 
+   170: ferror ( 0x0d6 ) 
+   171: b(constant) ( 0x0ba ) 
+   172: /l ( 0x05c ) 
+   173: pack ( 0x083 ) 
+   174: rshift ( 0x028 ) 
+   175: u> ( 0x03e ) 
+   176: /l ( 0x05c ) 
+   177: pack ( 0x083 ) 
+   178: rshift ( 0x028 ) 
+   179: + ( 0x01e ) 
+   180: lwsplit ( 0x07c ) 
+   181: pack ( 0x083 ) 
+   182: ferror ( 0x774 ) 
+   184: lwsplit ( 0x07c ) 
+   185: pack ( 0x083 ) 
+   186: ferror ( 0x735 ) 
+   188: lwsplit ( 0x07c ) 
+   189: pack ( 0x083 ) 
+   190: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 32 of 562 bytes.
+\  Unexpected token, 0x34, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x0212 ( 530 bytes)
+   191: 0= ( 0x034 ) 
+   192: lwsplit ( 0x07c ) 
+   193: la1+ ( 0x064 ) 
+   194: /mod ( 0x02a ) 
+   195: b?branch ( 0x014 ) 0x7c ( =dec 124  dest = 320 )
+   197:     la1+ ( 0x064 ) 
+   198:     min ( 0x02e ) 
+   199: b(loop) ( 0x015 ) 0x7c ( =dec 124  dest = 324 )
+   201: la1+ ( 0x064 ) 
+   202: rshift ( 0x028 ) 
+   203: b?branch ( 0x014 ) 0x7c ( =dec 124  dest = 328 )
+   205:     la1+ ( 0x064 ) 
+   206:     >>a ( 0x029 ) 
+   207:     b?branch ( 0x014 ) 0x7c ( =dec 124  dest = 332 )
+   209:         la1+ ( 0x064 ) 
+   210:         ferror ( 0x194 ) 
+   212:         lwsplit ( 0x07c ) 
+   213:         la1+ ( 0x064 ) 
+   214:         ferror ( 0x1d4 ) 
+   216:         lwsplit ( 0x07c ) 
+   217:         la1+ ( 0x064 ) 
+   218:         rshift ( 0x028 ) 
+   219:         ?dup ( 0x050 ) 
+   220:         lwsplit ( 0x07c ) 
+   221:         la1+ ( 0x064 ) 
+   222:         rshift ( 0x028 ) 
+   223:         b(lit) ( 0x010 ) 0x7c642910
+   228:         lwsplit ( 0x07c ) 
+   229:         la1+ ( 0x064 ) 
+   230:         ferror ( 0x190 ) 
+   232:         lwsplit ( 0x07c ) 
+   233:         la1+ ( 0x064 ) 
+   234:         end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 44 of 530 bytes.
+\  Unexpected token, 0xd0, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x01e6 ( 486 bytes)
+   235: c, ( 0x0d0 ) 
+   236: lwsplit ( 0x07c ) 
+   237: la1+ ( 0x064 ) 
+   238: >>a ( 0x029 ) 
+   239: ferror ( 0x0d6 ) 
+   240: lwsplit ( 0x07c ) 
+   241: la1+ ( 0x064 ) 
+   242: rshift ( 0x028 ) 
+   243: <# ( 0x096 ) 
+   244: lwsplit ( 0x07c ) 
+   245: la1+ ( 0x064 ) 
+   246: rshift ( 0x028 ) 
+   247: b(+loop) ( 0x016 ) 0x7c ( =dec 124  dest = 372 )
+   249: la1+ ( 0x064 ) 
+   250: u/mod ( 0x02b ) 
+   251: ferror ( 0x0d6 ) 
+   252: lwsplit ( 0x07c ) 
+   253: la1+ ( 0x064 ) 
+   254: u/mod ( 0x02b ) 
+   255: <# ( 0x096 ) 
+   256: lwsplit ( 0x07c ) 
+   257: ferror ( 0x320 ) 
+   259: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 25 of 486 bytes.
+\  Unexpected token, 0x7c, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x01cd ( 461 bytes)
+   260: lwsplit ( 0x07c ) 
+   261: pack ( 0x083 ) 
+   262: * ( 0x020 ) 
+   263: u< ( 0x040 ) 
+   264: max ( 0x02f ) 
+   265: pack ( 0x083 ) 
+   266: end1 ( 0x0ff ) 
+\  Detokenization finished prematurely after 7 of 461 bytes.
+\  Unexpected token, 0xff, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x01c6 ( 454 bytes)
+   267: end1 ( 0x0ff ) 
+\  Detokenization finished prematurely after 1 of 454 bytes.
+\  Unexpected token, 0x28, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x01c5 ( 453 bytes)
+   268: rshift ( 0x028 ) 
+   269: ferror ( 0x310 ) 
+   271: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 4 of 453 bytes.
+\  Unexpected token, 0x80, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x01c1 ( 449 bytes)
+   272: wbflip ( 0x080 ) 
+   273: #line ( 0x094 ) 
+   274: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 3 of 449 bytes.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x01be ( 446 bytes)
+   275: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 1 of 446 bytes.
+\  Unexpected token, 0x84, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x01bd ( 445 bytes)
+   276: count ( 0x084 ) 
+   277: upc ( 0x081 ) 
+   278: end1 ( 0x0ff ) 
+\  Detokenization finished prematurely after 3 of 445 bytes.
+\  Unexpected token, 0xfc, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x01ba ( 442 bytes)
+   279: ferror ( 0x0fc ) 
+   280: span ( 0x088 ) 
+   281: la1+ ( 0x064 ) 
+   282: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 4 of 442 bytes.
+\  Unexpected token, 0x18c, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x01b6 ( 438 bytes)
+   283: ferror ( 0x18c ) 
+   285: la1+ ( 0x064 ) 
+   286: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 4 of 438 bytes.
+\  Unexpected token, 0x1a0, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x01b2 ( 434 bytes)
+   287: return-buffer ( 0x1a0 ) 
+   289: la1+ ( 0x064 ) 
+   290: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 4 of 434 bytes.
+\  Unexpected token, 0x2a8, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x01ae ( 430 bytes)
+   291: ferror ( 0x2a8 ) 
+   293: la1+ ( 0x064 ) 
+   294: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 4 of 430 bytes.
+\  Unexpected token, 0x280, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x01aa ( 426 bytes)
+   295: ferror ( 0x280 ) 
+   297: la+ ( 0x060 ) 
+   298: end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 4 of 426 bytes.
+\  Unexpected token, 0x890, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x01a6 ( 422 bytes)
+   299: ferror ( 0x890 ) 
+   301: b?branch ( 0x014 ) 0x00 (  dest = 302 )
+\  Error:  Unresolved offset.
+   303:     ferror ( 0xc94 ) 
+   305:     / ( 0x021 ) 
+   306:     end1 ( 0x0ff ) 
+\  Detokenization finished prematurely after 8 of 422 bytes.
+\  Subsequent FCode Block detected.  Detokenizing.
+   307: start0 ( 0x0f0 )   ( 16-bit offsets)
+   308:   format:    0x98
+   309: Premature unexpected end of file.
+

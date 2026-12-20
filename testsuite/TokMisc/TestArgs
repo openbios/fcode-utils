@@ -103,5 +103,7 @@ DtkSource , , , ./DtkSource.scr
 DtkSourceBlocks , , , ./DtkSourceBlocks.scr
 #  detok -m reads the FCode of Apple's Open Firmware
 DtkMac , , , ./DtkMac.scr
+#  detok -m disassembles the PowerPC code of code,s
+DtkPpc , , , ./DtkPpc.scr
 #  macrom and dump-mac-rom unpack and decompile a Mac boot ROM
 MacRom , , , ./MacRom.scr

@@ -41,6 +41,7 @@
 #include "checksum.h"
 #include "addfcodes.h"
 #include "report.h"
+#include "ppcdis.h"
 
 static int indent;		/*  Current level of indentation   */
 
@@ -451,7 +452,11 @@ static void code_s(void)
 		decode_lines();
 		decode_indent();
 		if (len - indx >= 4) {
-			printf("    %08x\n", get_num32());
+			u32 insn = get_num32();
+			char text[48];
+
+			ppc_disassemble(insn, text, sizeof(text));
+			printf("    %08x  \\ %s\n", insn, text);
 		} else {
 			u32 rest = len - indx;
 
