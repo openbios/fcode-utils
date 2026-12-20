@@ -56,7 +56,7 @@ u32 get_num32(void);
 s16 get_offset(void);
 u8 *get_string(u8 * len);
 char *get_name(u8 * len);
-u32 calc_checksum(void);
+bool calc_checksum(u32 *checksum);
 
 /*  External declarations for variables defined in   stream.c   */
 
