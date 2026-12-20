@@ -591,6 +591,34 @@ void adjust_for_pci_filler(void)
 				handle_pci_filler(pci_filler_ptr);
 			}
 		}
+		if (pci_last_image && !decode_all && pc < max) {
+			/*  Stop after the last PCI image unless another
+			 *  PCI ROM header follows immediately.
+			 */
+			if (max - pc < (int)sizeof(rom_header_t)
+			    || pc[0] != 0x55 || pc[1] != 0xaa) {
+				char temp_buf[80];
+				long rem = max - pc;
+				bool all_ff = true;
+				u8 *p;
+
+				for (p = pc; p < max; p++)
+					if (*p != 0xff) {
+						all_ff = false;
+						break;
+					}
+				if (all_ff)
+					sprintf(temp_buf,
+						"ROM padded with %ld bytes of 0xff",
+						rem);
+				else
+					sprintf(temp_buf,
+						"Ignoring %ld trailing bytes after last PCI image",
+						rem);
+				printremark(temp_buf);
+				pc = max;
+			}
+		}
 		pci_image_found = false;
 	}
 }

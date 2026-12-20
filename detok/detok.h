@@ -112,6 +112,7 @@ extern bool end_found;
 extern unsigned int linenum;
 
 extern u8 *pci_image_end;
+extern bool pci_last_image;
 extern unsigned int token_streampos;
 extern u16 last_defined_token;
 
