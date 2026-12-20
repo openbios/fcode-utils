@@ -87,6 +87,7 @@
  **************************************************************************** */
 
 u8 *pci_image_end = NULL;
+bool pci_last_image = false;
 
 /* **************************************************************************
  *
@@ -311,8 +312,9 @@ static void announce_pci_data_struct(pci_data_t * pci_data_ptr)
 		temp, pci_image_len);
 	printremark(temp_buf);
 
+	pci_last_image = (pci_data_ptr->last_image_flag & 0x80) != 0;
 	sprintf(temp_buf, "  %sast PCI Image.\n",
-		pci_data_ptr->last_image_flag && 0x80 != 0 ? "L" : "Not l");
+		pci_last_image ? "L" : "Not l");
 	printremark(temp_buf);
 
 }
@@ -425,6 +427,7 @@ int handle_pci_header(u8 * data_ptr, int avail)
 
 	data_struc_len = 0;
 	pci_image_end = NULL;
+	pci_last_image = false;
 
 	/*  Too short for a ROM header:  this is not a PCI image  */
 	if (avail < (int) sizeof(rom_header_t))
