@@ -290,8 +290,11 @@ words.&nbsp; What has no such form is written in&nbsp; <span
 and tokens that toke would not find under their names with&nbsp; <span
  style="font-family: courier new,courier,monospace; font-weight: bold;">emit-fcode</span>&nbsp;
 .&nbsp; An image that is not Open Firmware, and an FCode block whose
-header does not match its contents, are written byte by byte, after
-a remark that says why.&nbsp; Headerless definitions are named&nbsp;
+length in the header does not match its contents, are written byte by
+byte, after a remark that says why.&nbsp; A checksum that does not
+match is kept with&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">fcode-checksum</span>&nbsp;
+.&nbsp; Headerless definitions are named&nbsp;
 <span
  style="font-family: courier new,courier,monospace; font-weight: bold;">unnamed-</span><span
  style="font-family: courier new,courier,monospace; font-style: italic;">nnn</span>&nbsp;

@@ -91,6 +91,8 @@ RecPractice
 PCIlayout
 #  dump-pci-rom lists, extracts and decompiles the images of a ROM
 DumpPciRom , , , ./DumpPciRom.scr
+#  fcode-checksum keeps a checksum that does not match
+FcodeChecksum , , , ./FcodeChecksum.scr
 #  detok report of the tokens defined and used
 DtkReport , , , ./DtkReport.scr
 #  detok options to indent with tabs and to ignore the FCode length

@@ -47,6 +47,9 @@ After a start word, use
 .B tokenizer[ 3 fcode\-format ]tokenizer
 to set byte 1 of the current header to 3 for older firmware.
 Values 0 through 7 select legacy formats. The IEEE default is 8.
+.B tokenizer[ 1c38 fcode\-checksum ]tokenizer
+writes 0x1c38 into the checksum field of the current header instead of
+the sum, to rebuild FCode whose checksum does not match.
 Use
 .B [flag] Sun\-Style\-Checksum
 to fold carries into the checksum and

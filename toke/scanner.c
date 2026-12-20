@@ -5122,6 +5122,10 @@ void handle_internal( tic_param_t pfield)
 		set_fcode_format(dpop());
 		break;
 
+	case FCODE_CHECKSUM:
+		set_fcode_checksum(dpop());
+		break;
+
 	case PCI_ARCH:
 		set_pci_arch( dpop() );
 		break;
