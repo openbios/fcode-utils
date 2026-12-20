@@ -109,6 +109,7 @@ for prog in toke detok romheaders macrom; do
 done
 # The scripts use the binaries above, through the PATH.
 ln -s "$TOPDIR/scripts/dump-pci-rom" "$WORKDIR/bin/dump-pci-rom"
+ln -s "$TOPDIR/scripts/dump-mac-rom" "$WORKDIR/bin/dump-mac-rom"
 
 # Copy the tests, but not the expected results or the scripts.
 mkdir "$WORKDIR/tests"

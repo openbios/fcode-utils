@@ -1,0 +1,103 @@
+#!/bin/sh
+#
+#  dump-mac-rom - unpack the boot ROM of a PowerPC Mac and decompile
+#                 its Open Firmware
+#
+#  This program is part of the fcode-utils.
+#
+#  This program is free software; you can redistribute it and/or modify
+#  it under the terms of the GNU General Public License as published by
+#  the Free Software Foundation; version 2 of the License.
+#
+#  Usage:  dump-mac-rom [-v] [-d dir] file
+#
+#  It uses macrom and detok.  Set MACROM and DETOK to use other binaries
+#  than the ones built next to this script or, if there are none, the
+#  ones in the PATH.
+#
+
+set -u
+
+usage() {
+	cat <<EOF
+Usage: dump-mac-rom [-v] [-d dir] file
+
+Write into dir (default: file.dump):
+  layout.txt         the loader block and its entries (macrom)
+  entryN.bin         entry N, unpacked
+  kernel.bin         the Forth kernel
+  kernel.fcodes      the FCodes its dictionary names
+  openfirmware.fc    the FCode program that builds Open Firmware
+  NN-name.fc         the FCode program of a built-in device
+  NN-name.bin        an item without an FCode header
+  program.fcodes     the FCodes openfirmware.fc defines
+  all.fcodes         both lists, one name for each number
+  *.DeTok            the listing of each FCode program and item (detok -m)
+
+  -v        pass -v to detok
+  -d dir    the directory to write into
+  -h        show this help
+EOF
+	exit "$1"
+}
+
+#  The tools:  built next to this script, or in the PATH
+here=$(cd "$(dirname "$0")" && pwd)
+tool() {
+	if [ -x "$here/../$1/$1" ]; then
+		echo "$here/../$1/$1"
+	else
+		echo "$1"
+	fi
+}
+MACROM=${MACROM:-$(tool macrom)}
+DETOK=${DETOK:-$(tool detok)}
+
+dir=
+vflag=
+while getopts vd:h opt; do
+	case $opt in
+	v)	vflag=-v ;;
+	d)	dir=$OPTARG ;;
+	h)	usage 0 ;;
+	*)	usage 2 >&2 ;;
+	esac
+done
+shift $((OPTIND - 1))
+[ $# -eq 1 ] || usage 2 >&2
+rom=$1
+[ -r "$rom" ] || { echo "dump-mac-rom: cannot read $rom" >&2; exit 1; }
+dir=${dir:-$rom.dump}
+
+mkdir -p "$dir" || exit 1
+"$MACROM" -d "$dir" "$rom" > "$dir/layout.txt" || exit 1
+cat "$dir/layout.txt"
+cd "$dir" || exit 1
+
+#  The FCodes the Open Firmware program defines, from its listing:
+#  each definition is a line  named-token NAME 0xNUMBER  (or new-token,
+#  external-token).  Then one list with a name for each number, the
+#  kernel's first.
+names=
+if [ -f kernel.fcodes ]; then
+	names="-f kernel.fcodes"
+fi
+if [ -f openfirmware.fc ]; then
+	# shellcheck disable=SC2086
+	"$DETOK" -m $names openfirmware.fc |
+	awk '$1 == "named-token" || $1 == "external-token" { print $3, $2 }' \
+		> program.fcodes
+	awk '!/^#/ && !seen[$1]++' kernel.fcodes program.fcodes > all.fcodes
+	names="-f all.fcodes"
+fi
+
+status=0
+for f in openfirmware.fc [0-9][0-9]-*.fc [0-9][0-9]-*.bin; do
+	[ -f "$f" ] || continue
+	# shellcheck disable=SC2086
+	if ! "$DETOK" -m $vflag $names "$f" > "${f%.*}.DeTok"; then
+		echo "dump-mac-rom: detok failed on $f" >&2
+		status=1
+	fi
+done
+exit $status

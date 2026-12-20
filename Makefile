@@ -49,6 +49,8 @@ install:
 	mkdir -p $(DESTDIR)$(prefix)/bin $(DESTDIR)$(mandir)/man1
 	cp scripts/dump-pci-rom $(DESTDIR)$(prefix)/bin/dump-pci-rom
 	cp scripts/dump-pci-rom.1 $(DESTDIR)$(mandir)/man1/dump-pci-rom.1
+	cp scripts/dump-mac-rom $(DESTDIR)$(prefix)/bin/dump-mac-rom
+	cp scripts/dump-mac-rom.1 $(DESTDIR)$(mandir)/man1/dump-mac-rom.1
 
 clean:
 	$(call submake,toke) clean
