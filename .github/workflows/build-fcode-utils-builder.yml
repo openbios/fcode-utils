@@ -1,7 +1,13 @@
 name: Build fcode-utils-builder container
 
-# Run manually from Actions tab
-on: [workflow_dispatch]
+# Run manually from the Actions tab, and when the image changes on main.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - docker/Dockerfile.builder
+      - .github/workflows/build-fcode-utils-builder.yml
 
 env:
   REGISTRY: ghcr.io
@@ -30,6 +36,8 @@ jobs:
         uses: docker/metadata-action@v6
         with:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
+          # main.yml uses this tag, whichever branch the image is built from.
+          tags: type=raw,value=latest
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v7
