@@ -1,9 +1,10 @@
 #!/bin/sh
 #
 #  detok -m:  16-bit FCode numbers, code,s, long branches, local
-#  variables, and kernel names from a list.
+#  variables, and kernel names from a list.  With -s, the forms toke
+#  does not write are given as bytes.
 
-for opts in -m "-m -o" "-m -f DtkMac.fcodes"; do
+for opts in -m "-m -o" "-m -f DtkMac.fcodes" "-m -s -f DtkMac.fcodes"; do
     echo "=== detok $opts"
     detok $opts DtkMac.fc
 done

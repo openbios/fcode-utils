@@ -140,3 +140,40 @@ end0
 \  Detokenization finished normally after 117 bytes.
 End of file.
 
+=== detok -m -s -f DtkMac.fcodes
+\  Reading additional FCodes from file:  DtkMac.fcodes
+\  Line #6.  FCode number 0x27 is already defined as lshift  Ignoring.
+\  Forth source from detok -s;  toke turns it back into the same bytes
+[flag] Mac-FCode
+version1
+tokenizer[
+   10ab fcode-name 4
+]tokenizer
+external
+tokenizer[ 5a next-fcode ]tokenizer
+1 constant /c
+headers
+tokenizer[ 1234 next-fcode ]tokenizer
+: kword
+   4 dup tokenizer[ 3fe emit-fcode ]tokenizer tokenizer[ 0 emit-byte 4
+   emit-byte ]tokenizer 1 +
+;
+code m.check!
+   7c0802a6  \ mflr r0
+   4e800020  \ blr
+end-code
+: spin
+   kword tokenizer[ 3ff emit-fcode ]tokenizer tokenizer[ ff emit-byte fb
+   emit-byte ]tokenizer
+;
+: swapper
+   { local_0 local_1 }
+   local_1 local_0 -> local_0 local_0
+;
+headerless
+: unnamed-1238
+   { | local_0 local_1 local_2 local_3 local_4 local_5 local_6 local_7 }
+   -> local_7
+;
+fcode-end
+

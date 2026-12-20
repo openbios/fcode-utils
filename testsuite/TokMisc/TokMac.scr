@@ -1,5 +1,16 @@
 #!/bin/sh
 #
-#  The FCode that toke writes with the Mac-FCode flag, read by detok -m.
+#  The FCode that toke writes with the Mac-FCode flag, read by detok -m,
+#  and as source by detok -m -s, with names from a list.  toke turns that
+#  source back into the same bytes.
 
 detok -m -o TokMac.fc
+detok -m -s -f TokMac.fcodes TokMac.fc > TokMacSrc.fth
+cat TokMacSrc.fth
+toke TokMacSrc.fth > /dev/null 2>&1
+if cmp -s TokMac.fc TokMacSrc.fc; then
+    echo "toke gives the same bytes"
+else
+    echo "toke does not give the same bytes"
+fi
+rm -f TokMacSrc.fth TokMacSrc.fc
