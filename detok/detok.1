@@ -71,7 +71,18 @@ in
 Headerless definitions are named
 .BI unnamed\- nnn
 after their token number.
+With
+.BR \-i ,
+an FCode block whose length in the header does not match is decoded up
+to its
+.B end0
+(letting
+.B toke
+write the actual length and checksum), and a PCI image whose length
+exceeds the file is still written with
+.BR pci\-header .
 Besides vocabulary selection, only
+.BR \-i ,
 .B \-t
 and
 .B \-v
@@ -83,6 +94,13 @@ Indent with tabs instead of four spaces.
 .BR \-i ", " \-\-ignore\-length
 Decode to the end of the PCI image or the file, not to the length
 given in the FCode header.
+With
+.BR \-s ,
+decompile FCode blocks whose length in the header does not match up to
+.B end0
+and repair truncated PCI image lengths so
+.B toke
+writes valid headers.
 .TP
 .BR \-f ", " \-\-fcodes " \fIlist\fP"
 Read additional, vendor-specific FCodes from

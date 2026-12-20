@@ -580,11 +580,12 @@ static bool read_fcode(unsigned int *pos, unsigned int end, u16 *fc)
 }
 
 /*  Decode the body of an FCode block, from pos up to end.  An end0
- *      that ends it is not kept;  fcode-end writes it.  Return the
- *      position after the last whole operation.
+ *      that ends it is not kept;  fcode-end writes it.  If stop_at_end0
+ *      is true, stop at the first end0 instead of only at end.  Return
+ *      the position after the last whole operation.
  */
 static unsigned int decode_body(unsigned int pos, unsigned int end,
-				bool offs16, bool *ended)
+				bool offs16, bool stop_at_end0, bool *ended)
 {
 	*ended = false;
 	ops_count = 0;
@@ -602,7 +603,7 @@ static unsigned int decode_body(unsigned int pos, unsigned int end,
 		op->kind = OP_TOKEN;
 		switch (fc) {
 		case FC_END0:
-			if (pos == end) {
+			if (pos == end || stop_at_end0) {
 				*ended = true;
 				ops_count--;
 				return pos;
@@ -1396,30 +1397,51 @@ static void out_body(void)
 
 /*  Decode the FCode block at pos, which ends no later than limit,
  *      and set *end to the position after it.  Return why toke cannot
- *      write its header, or NULL.
+ *      write its header, or NULL.  With ignore_length, a block whose
+ *      header length does not match is decoded up to its end0 instead.
  */
 static const char *decode_block(unsigned int pos, unsigned int limit,
-				unsigned int *end, bool *sun, int *checksum)
+				unsigned int *end, bool *sun, int *checksum,
+				bool *len_ignored)
 {
 	u16 starter = in[pos];
 	u32 len, sum = 0;
 	unsigned int body_end, indx;
 	bool ended;
 
+	*len_ignored = false;
 	if (pos + 8 > limit) {
 		*end = limit;
 		return "The FCode header is cut short";
 	}
 	len = be32(pos + 4);
 	*end = (len >= 8 && len <= limit - pos) ? pos + len : limit;
-	for (indx = pos + 8; indx < *end; indx++)
-		sum += in[indx];
-	body_end = decode_body(pos + 8, *end, starter != FC_VERSION1, &ended);
-
 	if (in[pos + 1] > 8)
 		return "The format byte is reserved";
-	if (*end != pos + len)
-		return "The FCode length is wrong";
+
+	body_end = decode_body(pos + 8, *end, starter != FC_VERSION1, false,
+			       &ended);
+	if (*end != pos + len || !ended || body_end != *end) {
+		if (!ignore_length) {
+			if (*end != pos + len)
+				return "The FCode length is wrong";
+			return "The FCode does not end with end0";
+		}
+		body_end = decode_body(pos + 8, limit, starter != FC_VERSION1,
+				       true, &ended);
+		if (!ended) {
+			*end = limit;
+			return "The FCode does not end with end0";
+		}
+		*end = body_end;
+		*len_ignored = true;
+		*sun = false;
+		*checksum = -1;
+		return NULL;
+	}
+
+	for (indx = pos + 8; indx < *end; indx++)
+		sum += in[indx];
 	/*  A checksum that is neither the IEEE nor the Sun sum is kept
 	 *      with  fcode-checksum
 	 */
@@ -1429,8 +1451,6 @@ static const char *decode_block(unsigned int pos, unsigned int limit,
 		*sun = false;
 		*checksum = be16(pos + 2);
 	}
-	if (!ended || body_end != *end)
-		return "The FCode does not end with end0";
 	return NULL;
 }
 
@@ -1438,12 +1458,13 @@ static const char *decode_block(unsigned int pos, unsigned int limit,
  *      pci-entry  if entry is true.  Return the position after it.
  */
 static unsigned int out_fcode_block(unsigned int pos, unsigned int limit,
-				    bool entry)
+				    bool entry, bool *any_len_ignored)
 {
 	unsigned int end;
-	bool sun;
+	bool sun, len_ignored;
 	int checksum;
-	const char *why = decode_block(pos, limit, &end, &sun, &checksum);
+	const char *why = decode_block(pos, limit, &end, &sun, &checksum,
+				       &len_ignored);
 
 	if (entry) {
 		out_newline();
@@ -1462,6 +1483,18 @@ static unsigned int out_fcode_block(unsigned int pos, unsigned int limit,
 		out_bytes(pos, end - pos);
 		out_newline();
 		return end;
+	}
+
+	if (len_ignored) {
+		char text[128];
+
+		if (any_len_ignored != NULL)
+			*any_len_ignored = true;
+		snprintf(text, sizeof(text),
+			 "The FCode length (%u) was ignored (actual %u);  "
+			 "toke will write the actual length and checksum.",
+			 be32(pos + 4), end - pos);
+		out_remark(text);
 	}
 
 	out_newline();
@@ -1530,12 +1563,13 @@ static unsigned int out_pci_image(unsigned int pos)
 	unsigned int at;
 	int arch = -1;		/*  For pci-architecture  */
 	bool entry = false;	/*  For pci-entry  */
-	bool sun;
+	bool sun, len_ignored, any_len_ignored = false;
 	int checksum;
+	bool bad_pci_len = (ilen == 0 || image_end > in_len);
 	bool directives;
 	char word[16];
 
-	if (ilen == 0 || image_end > in_len)
+	if (bad_pci_len)
 		image_end = in_len;
 
 	/*  An image that is not Open Firmware, written as it is  */
@@ -1556,8 +1590,8 @@ static unsigned int out_pci_image(unsigned int pos)
 	}
 
 	directives = ds >= offsetof(rom_header_t, padd)
-	    && dlen >= sizeof(pci_data_t) && ilen != 0
-	    && pos + ilen <= in_len
+	    && dlen >= sizeof(pci_data_t)
+	    && (!bad_pci_len || ignore_length)
 	    && ds_end <= fcode && fcode + 8 <= image_end
 	    && is_starter(in[fcode])
 	    && all_zero(pos + 4, 0x14)
@@ -1578,6 +1612,15 @@ static unsigned int out_pci_image(unsigned int pos)
 		out_bytes(pos, fcode - pos);
 		out_newline();
 	} else {
+		if (bad_pci_len) {
+			char text[128];
+
+			snprintf(text, sizeof(text),
+				 "The PCI image length (%u) was ignored "
+				 "(file has %u);  toke will write the actual "
+				 "length.", ilen, image_end - pos);
+			out_remark(text);
+		}
 		out_newline();
 		out_word("tokenizer[");
 		if (ds != sizeof(rom_header_t)) {
@@ -1629,7 +1672,8 @@ static unsigned int out_pci_image(unsigned int pos)
 			u32 blen = (at + 8 <= fcode) ? be32(at + 4) : 0;
 			if (is_starter(in[at]) && blen >= 8
 			    && blen <= fcode - at) {
-				at = out_fcode_block(at, at + blen, false);
+				at = out_fcode_block(at, at + blen, false,
+						     &any_len_ignored);
 				entry = true;
 			} else {
 				out_bytes(at, fcode - at);
@@ -1642,15 +1686,15 @@ static unsigned int out_pci_image(unsigned int pos)
 		 *      one offset 2 points to.
 		 */
 		if (arch < 0
-		    && decode_block(fcode, image_end, &at, &sun, &checksum)
-		    != NULL)
+		    && decode_block(fcode, image_end, &at, &sun, &checksum,
+				    &len_ignored) != NULL)
 			entry = true;
 	}
 
 	/*  The FCode blocks in the image  */
 	at = fcode;
 	while (at + 8 <= image_end && is_starter(in[at])) {
-		at = out_fcode_block(at, image_end, entry);
+		at = out_fcode_block(at, image_end, entry, &any_len_ignored);
 		entry = false;
 	}
 
@@ -1668,7 +1712,7 @@ static unsigned int out_pci_image(unsigned int pos)
 		for (indx = at; indx < image_end; indx++)
 			if (in[indx] != 0)
 				keep = indx + 1;
-		if (image_end - keep >= 512)
+		if (!bad_pci_len && !any_len_ignored && image_end - keep >= 512)
 			keep = image_end - 511;
 		if (keep < at)
 			keep = at;
@@ -1693,14 +1737,17 @@ void forth_detokenize(void)
 	indent = 0;
 	reset_definitions();
 
-	printf("\\  Forth source from detok -s;  toke turns it back into"
-	       " the same bytes\n");
+	if (ignore_length)
+		printf("\\  Forth source from detok -s -i\n");
+	else
+		printf("\\  Forth source from detok -s;  toke turns it back into"
+		       " the same bytes\n");
 
 	while (pos < in_len) {
 		if (is_rom_header(pos)) {
 			pos = out_pci_image(pos);
 		} else if (pos + 8 <= in_len && is_starter(in[pos])) {
-			pos = out_fcode_block(pos, in_len, false);
+			pos = out_fcode_block(pos, in_len, false, NULL);
 		} else {
 			unsigned int indx;
 			bool all_ff = pos > 0;
