@@ -1,0 +1,36 @@
+toke -v MacRom.fth
+
+
+
+Tokenizing  MacRom.fth   Binary output to MacRom.fc 
+Advisory:  File MacRom.fth, Line 4.  FCODE-VERSION2 encountered; processing...
+Advisory:  File MacRom.fth, Line 6.  (Output Position = 13).  FCODE-END encountered; processing...
+toke: checksum is 0x0236 (14 bytes).  Last assigned FCode = 0x800
+Tokenization Completed.  2 Advisories.
+toke: wrote 14 bytes to bytecode file 'MacRom.fc'
+Loader block at 0x1000, dated 2026-12-19
+  Entry 1: the loader block, 0x100 bytes
+  Entry 2: compressed, at 0x2000, 218 bytes unpacked
+    Forth kernel: 0x7c bytes, 4 named FCodes
+    FCode program: at 0x7c, 0x5e bytes
+  Entry 3: items, at 0x4000
+    test-device                at 0x4000, 48 bytes unpacked, PCI 106b:0001, FCode 0x20 bytes
+    bare/item                  at 0x4053, 21 bytes unpacked, class 0c0310
+  Entry 4: data, at 0x6000, 0x40 bytes
+=== macrom -d
+00-test-device.fc
+01-bare_item.bin
+entry2.bin
+entry4.bin
+kernel.bin
+kernel.fcodes
+openfirmware.fc
+#  FCodes named by the Forth kernel, for  detok -m -f
+0x10ab 4
+0x047 dup
+0x027 lshift
+0x1207 true
+a6 a7 1e 46 00
+=== a file without a loader block
+macrom: no loader block found in MacRom.fth
+exit status: 1

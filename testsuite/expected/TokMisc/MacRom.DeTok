@@ -1,0 +1,12 @@
+\  
+     0: start1 ( 0x0f1 )   ( 16-bit offsets)
+     1:   format:    0x08
+     2:   checksum:  0x0236 (Ok)
+     4:   len:       0x000e ( 14 bytes)
+     8: new-token ( 0x0b5 ) 0x800
+    11: b(:) ( 0x0b7 ) 
+    12: b(;) ( 0x0c2 ) 
+    13: end0 ( 0x000 ) 
+\  Detokenization finished normally after 14 bytes.
+End of file.
+
