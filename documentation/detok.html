@@ -298,9 +298,22 @@ match is kept with&nbsp; <span
 <span
  style="font-family: courier new,courier,monospace; font-weight: bold;">unnamed-</span><span
  style="font-family: courier new,courier,monospace; font-style: italic;">nnn</span>&nbsp;
-after their token number.&nbsp; Of the other options only&nbsp; <span
+after their token number.&nbsp; With&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">-i</span>&nbsp;
+an FCode block whose length in the header does not match is decoded up
+to&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">end0</span>&nbsp;
+and a truncated PCI image is still written with&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">pci-header</span>&nbsp;
+so&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">toke</span>&nbsp;
+writes the actual lengths and checksum.&nbsp; Of the other options only&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">-i</span>&nbsp;
+,&nbsp; <span
  style="font-family: courier new,courier,monospace; font-weight: bold;">-t</span>&nbsp;
-has an effect.<br>
+and&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">-v</span>&nbsp;
+have an effect.<br>
 </div>
 <ul style="margin-left: 40px;">
   <li><span
@@ -310,7 +323,11 @@ has an effect.<br>
 of the PCI image, or of the file if there is no PCI header, instead of
 to the length given in the FCode header.&nbsp; Together with&nbsp; <span
  style="font-family: courier new,courier,monospace; font-weight: bold;">-a</span>&nbsp;
-this decodes everything after the FCode header.<br>
+this decodes everything after the FCode header.&nbsp; Together with&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">-s</span>&nbsp;
+this decompiles blocks whose header length does not match up to&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">end0</span>&nbsp;
+and repairs truncated PCI image lengths.<br>
 </div>
 <ul style="margin-left: 40px;">
   <li><span

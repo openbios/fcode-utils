@@ -278,6 +278,13 @@ for f in $(find . -type f \( -name '*.fc' -o -name '*.rom' \) | LC_ALL=C sort); 
 	TESTS=$((TESTS + 1))
 done
 
+# detok -s -i decompiles broken-length images into valid Forth for toke.
+if ! (cd "$WORKDIR" && sh "$SRCDIR/source-ignore-length.sh"); then
+	echo "FAIL: detok -s -i with broken lengths"
+	FAILURES=$((FAILURES + 1))
+fi
+TESTS=$((TESTS + 1))
+
 if ! (cd "$WORKDIR" && sh "$SRCDIR/vocabulary.sh"); then
 	echo "FAIL: FCode vocabulary"
 	FAILURES=$((FAILURES + 1))
