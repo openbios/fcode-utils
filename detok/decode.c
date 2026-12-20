@@ -178,8 +178,14 @@ static void output_token_name(void)
 {
 	char *tname;
 
-	/*  Run error detection only if last_defined_token was assigned  */
-	if ((fcode > last_defined_token) && (last_defined_token > 0)) {
+	/*  Run error detection only if last_defined_token was assigned.
+	 *      Only program tokens (0x800 and up) are screened:  an FCode
+	 *      program may also redefine standard tokens, which Apple's
+	 *      Open Firmware does.  Its FCode also uses the tokens of its
+	 *      Forth kernel, up to 0xffff, so there is nothing to screen.
+	 */
+	if ((fcode > last_defined_token) && (last_defined_token >= 0x800)
+	    && !mac_fcode) {
 		char temp_buf[80];
 		int buf_pos;
 		u8 top_byte = fcode >> 8;
@@ -417,6 +423,46 @@ static void decode_branch(void)
 		indent--;
 }
 
+/*  lbbranch  and  lb?branch  of Apple's Open Firmware have a 16-bit
+ *      offset even after  version1 , and no  b(>resolve)  or  b(<mark)
+ *      at their destination;  so they leave the indentation alone.
+ */
+static void decode_long_branch(void)
+{
+	bool was16 = offs16;
+
+	offs16 = true;
+	decode_offset();
+	offs16 = was16;
+}
+
+/*  code,s  of Apple's Open Firmware:  a 32-bit length, then that many
+ *      bytes of machine code, shown as 32-bit words.
+ */
+static void code_s(void)
+{
+	u32 len, indx;
+
+	output_token();
+	len = get_num32();
+	printf("0x%x bytes\n", len);
+	for (indx = 0; indx < len; indx += 4) {
+		token_streampos = get_streampos();
+		decode_lines();
+		decode_indent();
+		if (len - indx >= 4) {
+			printf("    %08x\n", get_num32());
+		} else {
+			u32 rest = len - indx;
+
+			printf("   ");
+			while (rest--)
+				printf(" %02x", get_num8());
+			printf("\n");
+		}
+	}
+}
+
 static void decode_two(void)
 {
 	output_token();
@@ -571,6 +617,15 @@ static void decode_token(u16 token)
 	    if ( token == *double_lit_code )
 	    {
 		double_length_literal();
+		break;
+	    }
+	    if (mac_fcode && token == MAC_CODE_S) {
+		code_s();
+		break;
+	    }
+	    if (mac_fcode &&
+		(token == MAC_LBRANCH || token == MAC_LQBRANCH)) {
+		decode_long_branch();
 		break;
 	    }
 

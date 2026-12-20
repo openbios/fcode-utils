@@ -60,6 +60,7 @@ bool show_offsets = false;
 bool use_tabs = false;
 bool ignore_length = false;
 bool fcode_v2 = false;
+bool mac_fcode = false;
 
 /*   Param is FALSE when beginning to detokenize,
  *       TRUE preceding error-exit   */
@@ -96,13 +97,14 @@ static void usage(char *name)
 	       "         -f, --fcodes      add FCodes from list-file\n"
 	       "         -2, --fcode2      use FCode 2.x names\n"
 	       "         -3, --fcode3      use FCode 3.x names (default)\n"
+	       "         -m, --mac         read the FCode of Apple's Open Firmware\n"
 	       "         -h, --help        print this help text\n\n", name);
 }
 
 int main(int argc, char **argv)
 {
 	int c;
-	const char *optstring = "vhanortisf:23?";
+	const char *optstring = "vhanortisf:23m?";
 	int linenumbers = 0;
 	bool add_vfcodes = false;
 	char *vfc_filnam = NULL;
@@ -124,6 +126,7 @@ int main(int argc, char **argv)
 			{"fcodes", 1, 0, 'f'},
 			{"fcode2", 0, 0, '2'},
 			{"fcode3", 0, 0, '3'},
+			{"mac", 0, 0, 'm'},
 			{0, 0, 0, 0}
 		};
 
@@ -170,6 +173,9 @@ int main(int argc, char **argv)
 		case '2':
 		case '3':
 			fcode_v2 = c == '2';
+			break;
+		case 'm':
+			mac_fcode = true;
 			break;
 		case 'h':
 		case '?':

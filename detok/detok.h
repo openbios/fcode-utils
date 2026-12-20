@@ -51,6 +51,16 @@ typedef struct token {
 /*  Macro for creating an entry in a token-table data-array  */
 #define TOKEN_ENTRY(num, name)   { name, (u16)num, (token_t *)NULL }
 
+/*  In the FCode of Apple's Open Firmware (detok -m), this byte comes
+ *      before a 16-bit FCode number.  It is not assigned in IEEE 1275.
+ */
+#define MAC_FCODE16	0xf4
+
+/*  FCodes of Apple's Open Firmware with no standard number  */
+#define MAC_CODE_S	0x0f8	/*  code,s:  32-bit length, machine code  */
+#define MAC_LQBRANCH	0x3fe	/*  lb?branch:  16-bit offset  */
+#define MAC_LBRANCH	0x3ff	/*  lbbranch:  16-bit offset  */
+
 
 /*  Prototypes for functions exported from
  *   detok.c  decode.c  printformats.c  pcihdr.c  and  dictionary.c
@@ -82,6 +92,7 @@ extern bool show_offsets;
 extern bool use_tabs;
 extern bool ignore_length;
 extern bool fcode_v2;
+extern bool mac_fcode;
 
 extern bool check_tok_seq;
 

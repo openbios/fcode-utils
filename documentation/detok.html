@@ -320,6 +320,22 @@ this decodes everything after the FCode header.<br>
 of four spaces.<br>
 </div>
 <ul style="margin-left: 40px;">
+  <li><span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">-m</span></li>
+</ul>
+<div style="margin-left: 80px;">Mac.&nbsp; Read the FCode of Apple's
+Open Firmware, as found in the boot ROMs of PowerPC Macintosh
+computers.&nbsp; It has FCode numbers of 16 bits after the byte 0xf4,
+machine code in&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">code,s</span>&nbsp;
+(0xf8) after a 32-bit length, and long branches&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">lb?branch</span>&nbsp;
+(0x3fe) and&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">lbbranch</span>&nbsp;
+(0x3ff) with 16-bit offsets.&nbsp; It also uses the tokens of its
+Forth kernel and redefines standard ones.<br>
+</div>
+<ul style="margin-left: 40px;">
   <li><span style="font-family: courier new; font-weight: bold;">-f
 &lt;FCode-List-File&gt;</span></li>
 </ul>

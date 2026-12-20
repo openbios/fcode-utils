@@ -138,7 +138,11 @@ void add_token(u16 number, char *name)
 
 	link_token( curr);
 
-	if (check_tok_seq) {
+	/*  Programs normally number their tokens from 0x800.  Below it,
+	 *      a program redefines a standard token, which is out of the
+	 *      sequence on purpose.
+	 */
+	if (check_tok_seq && number >= 0x800) {
 		/*  Error-check, but not for first time.  */
 		if ((number == last_defined_token + 1)
 		    || (last_defined_token == 0)) {
@@ -168,6 +172,15 @@ token_t detok_table[] = {
 
 static const int dictionary_indx_max =
     (sizeof(detok_table) / sizeof(token_t));
+
+/*  The FCodes of Apple's Open Firmware (detok -m) that have no
+ *      standard number, with the names its own dictionary gives them.
+ */
+static token_t mac_table[] = {
+	TOKEN_ENTRY(MAC_CODE_S, "code,s"),
+	TOKEN_ENTRY(MAC_LQBRANCH, "lb?branch"),
+	TOKEN_ENTRY(MAC_LBRANCH, "lbbranch"),
+};
 
 static token_t *dictionary_reset_position;
 
@@ -213,6 +226,16 @@ void init_dictionary(void)
 		if (fcode_v2)
 			detok_table[indx].name = v2_listing_name(&detok_table[indx]);
 		detok_table[indx].prev = &detok_table[indx - 1];
+	}
+
+	if (mac_fcode) {
+		int count = sizeof(mac_table) / sizeof(token_t);
+
+		mac_table[0].prev = dictionary;
+		for (indx = 1; indx < count; indx++)
+			mac_table[indx].prev = &mac_table[indx - 1];
+		dictionary = &mac_table[count - 1];
+		dictionary_reset_position = dictionary;
 	}
 }
 

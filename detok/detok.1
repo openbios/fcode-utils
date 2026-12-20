@@ -107,6 +107,18 @@ because toke assigns different numbers to their older spellings.
 Use FCode 3.x names (the default).
 These options select spellings, independently of the header format.
 .TP
+.BR \-m ", " \-\-mac
+Read the FCode of Apple's Open Firmware, as found in the boot ROMs of
+PowerPC Macintosh computers.
+It has FCode numbers of 16 bits after the byte 0xf4, machine code in
+.B code,s
+(0xf8) after a 32-bit length, and long branches
+.B lb?branch
+(0x3fe) and
+.B lbbranch
+(0x3ff) with 16-bit offsets.
+It also uses the tokens of its Forth kernel and redefines standard ones.
+.TP
 .BR \-h ", " \-\-help
 Print a summary of the options.
 .SH SEE ALSO
