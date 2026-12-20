@@ -56,6 +56,7 @@
 #include "strsubvocab.h"
 #include "nextfcode.h"
 #include "tracesyms.h"
+#include "vocabfuncts.h"
 
 #undef TOKZTEST     /*  Define for testing only; else undef   */
 #ifdef TOKZTEST         /*  For testing only   */
@@ -233,7 +234,8 @@ static void tokz_esc_emit_byte ( tic_param_t pfield )
  *              If the number is to be emitted, it can be any legal FCode
  *              token number down to  0x10 but if it is to be set, the
  *              legal minimum is 0x0800.
- *          In either case, 0x0fff is the legal maximum.
+ *          In either case, 0x0fff is the legal maximum, or 0xffff
+ *              for Apple's Open Firmware.
  *
  *      Error Detection:
  *          If the number on the stack is larger than 16 bits, truncate
@@ -263,7 +265,8 @@ static bool get_fcode_from_stack( u16 *the_num, bool setting_fc)
     if ( setting_fc )
     {
         the_action = "set next fcode to";
-	legal_minimum = 0x800;
+	/*  Apple's Open Firmware defines standard FCodes  */
+	legal_minimum = mac_fcode ? 0x10 : 0x800;
     }
     if ( test_fcode != num_on_stk )
     {
@@ -272,7 +275,7 @@ static bool get_fcode_from_stack( u16 *the_num, bool setting_fc)
 		"Truncating to 0x%03x.\n",
 		     strupr(statbuf), (unsigned int)num_on_stk, test_fcode);
     }
-    if ( ( test_fcode >= legal_minimum ) && ( test_fcode <= 0xfff ) )
+    if ( ( test_fcode >= legal_minimum ) && ( test_fcode <= FCODE_LIMIT ) )
     {
 	retval = true;
 	*the_num = test_fcode;
@@ -349,6 +352,39 @@ static void tokz_emit_fcode( tic_param_t pfield )
 	tokenization_error( INFO,
 	    "Emitting FCode value of 0x%x\n", test_fcode);
 	emit_fcode( test_fcode);
+    }
+}
+
+
+/* **************************************************************************
+ *
+ *      Function name:  tokz_esc_fcode_name
+ *      Synopsis:       Give the FCode number on the data-stack the name
+ *                          that follows, such as that of a token of the
+ *                          Forth kernel of Apple's Open Firmware.
+ *
+ *      Associated Tokenizer directive:          fcode-name
+ *
+ *      Process Explanation:
+ *          The name is found after all other words, so a name that is
+ *              already defined keeps its meaning.
+ *
+ **************************************************************************** */
+
+static void tokz_esc_fcode_name( tic_param_t pfield )
+{
+    u16 test_fcode;
+    signed long wlen = get_word();
+
+    if ( wlen <= 0 )
+    {
+	warn_unterm( TKERROR, "FCode-Name definition", lineno);
+	return;
+    }
+    if ( get_fcode_from_stack( &test_fcode, false) )
+    {
+	add_fcode_name( statbuf, test_fcode);
+	check_name_length( wlen );
     }
 }
 
@@ -579,6 +615,7 @@ static tic_hdr_t tokz_esc_vocab_tbl[] = {
     NO_PARAM_TIC( "emit-byte"  , tokz_esc_emit_byte                     ) ,
     NO_PARAM_TIC( "next-fcode" , tokz_esc_next_fcode                    ) ,
     NO_PARAM_TIC( "emit-fcode" , tokz_emit_fcode                        ) ,
+    NO_PARAM_TIC( "fcode-name" , tokz_esc_fcode_name                    ) ,
     NO_PARAM_TIC( "constant"   , create_constant                        ) ,
     NO_PARAM_TIC( "0="         , zero_equals                            ) ,
     NO_PARAM_TIC( "swap"       , tokz_esc_swap                          ) ,

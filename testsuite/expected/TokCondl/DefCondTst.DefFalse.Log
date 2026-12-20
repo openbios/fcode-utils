@@ -25,6 +25,7 @@ Special-Feature Flag settings:
 	NoLower-Case-Token-Names
 	NoBig-End-PCI-Rev-Level
 	  Ret-Stk-Interp
+	NoMac-FCode
 
 Tokenizing  DefCondTst.fth   Binary output to DefCondTst.DefFalse.fc   FLoad-list to DefCondTst.DefFalse.fl 
 Advisory:  File DefCondTst.fth, Line 6.  Tokenization-Condition is False; Ignoring.

@@ -140,6 +140,9 @@ typedef enum fword_token {
       GLOB_SCOPE ,
       DEV_SCOPE ,
 
+      CODE_DEF ,         /*  Apple's Open Firmware:   code  name  */
+      CODE_S ,           /*                           code,s       */
+
       /*  This value has to be adjusted
        *      so that  FCODE_END  comes
        *      out to be  0xff

@@ -177,6 +177,11 @@ static void dev_vocab_control_struct_check( void)
 {
     char *ccs_messg;
 
+    /*  Apple's FCode makes device nodes inside long IFs  */
+    if ( only_long_ifs() )
+    {
+        return;
+    }
     ccs_messg = safe_malloc(strlen(statbuf) + 32,
         "Device-Node control-structure check");
     

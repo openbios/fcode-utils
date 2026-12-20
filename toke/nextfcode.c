@@ -129,6 +129,9 @@
 
 u16  nextfcode;         /*  The next FCode-number to be assigned              */
 
+/*  nextfcode  went past 0xffff, the limit for Apple's Open Firmware  */
+static bool fcode_wrapped = false;
+
 /* **************************************************************************
  *
  *      Internal (Static) Structure:
@@ -291,6 +294,7 @@ void reset_fcode_ranges( void)
     }
     first_fcr_linenum = lineno;
     nextfcode         = FCODE_START;
+    fcode_wrapped     = false;
 }
 
 /* **************************************************************************
@@ -503,6 +507,7 @@ void set_next_fcode( u16  new_fcode)
 	    reset_fcode_ranges();   /*  Update file name and line number  */
 	    range_start = new_fcode;
 	    nextfcode = new_fcode;
+	    fcode_wrapped = false;
 
 	    /*  We are done here  */
 	    return;
@@ -534,6 +539,7 @@ void set_next_fcode( u16  new_fcode)
     current_fc_range = current_fc_range->fcr_next;
 
     nextfcode                         = new_fcode;
+    fcode_wrapped                     = false;
     current_fc_range->fcr_start       = nextfcode;
     current_fc_range->fcr_end         = 0;
                                   /*  Will be filled in by first assignment  */
@@ -632,7 +638,7 @@ static fcode_range_t *find_overlap( u16 test_fcode)
 
 void assigning_fcode( void)
 {
-    if ( nextfcode > FCODE_LIMIT )
+    if ( ( nextfcode > FCODE_LIMIT ) || fcode_wrapped )
     {
 	/*  Let's give a last summarization before we crap out */
 	tokenization_error( INFO, "%s", "");
@@ -702,4 +708,5 @@ void assigning_fcode( void)
 void bump_fcode( void)
 {
     nextfcode++;
+    fcode_wrapped = ( nextfcode == 0 );
 }

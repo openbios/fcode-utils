@@ -61,6 +61,19 @@ static const char* local_addr = "_{local}";       /* ( local# -- addr )       */
 /*  Switchable Fetch or Store operator to apply to  local_addr.   */
 static const char* local_op = "@";   /*  Initially Fetch  */
 
+/* **************************************************************************
+ *          Apple's Open Firmware has tokens for its eight Locals, and
+ *          its kernel drops them at the end of the routine:
+ *              b(pushlocals)   0x407 + the number of initialized Locals
+ *              b(local@)       0x410 + the Local-Number
+ *              b(local!)       0x418 + the Local-Number
+ **************************************************************************** */
+
+#define MAC_PUSHLOCALS   0x407
+#define MAC_LOCAL_FETCH  0x410
+#define MAC_LOCAL_STORE  0x418
+#define MAC_MAX_LOCALS   8
+
 
 /* **************************************************************************
  *
@@ -230,6 +243,16 @@ static void invoke_local( tic_param_t pfield )
 {
     char local_num_buf[14];
     int loc_num = (int)pfield.deflt_elem;
+
+    if ( mac_fcode )
+    {
+	if ( loc_num < MAC_MAX_LOCALS )
+	{
+	    emit_fcode( ( local_op[0] == '!' ? MAC_LOCAL_STORE
+			  : MAC_LOCAL_FETCH ) + loc_num );
+	}
+	return;
+    }
 
     int_to_str(loc_num, local_num_buf);
     sprintf( eval_buf, "%s %s %s", local_num_buf, local_addr, local_op );
@@ -517,6 +540,20 @@ static void activate_locals( void )
 {
     char ilocals_buf[14];
     char ulocals_buf[14];
+
+    if ( mac_fcode )
+    {
+	if ( num_ilocals + num_ulocals > MAC_MAX_LOCALS )
+	{
+	    tokenization_error ( TKERROR,
+		"Apple's Open Firmware has no more than %d Locals.\n",
+		    MAC_MAX_LOCALS );
+	    in_last_colon( true);
+	}else{
+	    emit_fcode( MAC_PUSHLOCALS + num_ilocals );
+	}
+	return;
+    }
      
     int_to_str(num_ilocals, ilocals_buf ); 
     int_to_str(num_ulocals, ulocals_buf );
@@ -631,6 +668,8 @@ static bool error_check_locals ( void )
 
 void declare_locals ( bool ignoring)
 {
+    bool declared = false;
+
     num_ilocals = 0;
     num_ulocals = 0;
     localno = 0;
@@ -649,6 +688,7 @@ void declare_locals ( bool ignoring)
 	   pc++ ;  /*  Get past the close-curly-brace  */
        }
     }else{
+       declared = true;
        if (gather_locals( true,  &num_ilocals ) )
        {
 	   gather_locals( false, &num_ulocals );
@@ -669,7 +709,8 @@ void declare_locals ( bool ignoring)
 
     /*  Don't do anything if no Locals were declared    */
     /*  This could happen if the  {  }  field is empty  */
-    if ( localno != 0 )
+    /*  Apple's Open Firmware begins the Locals even then.  */
+    if ( declared && ( ( localno != 0 ) || mac_fcode ) )
     {
 	activate_locals();
     }
@@ -894,7 +935,8 @@ void assign_local ( void )
 void finish_locals ( void )
 {
      /*    Don't do anything if Locals are not in use    */
-    if ( localno > 0 )
+     /*    Apple's Open Firmware drops them by itself    */
+    if ( ( localno > 0 ) && !mac_fcode )
     {
         char nlocals_buf[14];
      

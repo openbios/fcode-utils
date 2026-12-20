@@ -226,6 +226,11 @@ static void emit_byte(u8 data)
 
 void emit_fcode(u16 tok)
 {
+	/*  Apple's Open Firmware writes FCode numbers from 0x1000 up
+	 *      as 0xf4 and the number in 16 bits.
+	 */
+	if ( mac_fcode && tok >= 0x1000 )
+		emit_byte(0xf4);
 	if ((tok>>8))
 		emit_byte(tok>>8);
 
@@ -270,6 +275,26 @@ void emit_offset(s16 offs)
 	if (offs16)
 		emit_byte(offs>>8);
 	emit_byte(offs&0xff);
+}
+
+/*  An offset of 16 bits, whatever the setting:  of the long branches of
+ *      Apple's Open Firmware
+ */
+void emit_offset16(s16 offs)
+{
+	emit_byte(offs>>8);
+	emit_byte(offs&0xff);
+}
+
+/*  code,s  of Apple's Open Firmware:  a 32-bit length, then the bytes  */
+void emit_code_s(const u8 *code, u32 len)
+{
+	u32 indx;
+
+	emit_fcode(0x0f8);
+	emit_num32(len);
+	for (indx = 0; indx < len; indx++)
+		emit_byte(code[indx]);
 }
 
 void emit_literal(u32 num)

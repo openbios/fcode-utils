@@ -1,0 +1,224 @@
+toke -v TokMac.fth
+
+
+
+Tokenizing  TokMac.fth   Binary output to TokMac.fc 
+Advisory:  File TokMac.fth, Line 4.  Enabling:  Tokenize the FCode of Apple's Open Firmware
+Advisory:  File TokMac.fth, Line 5.  FCODE-VERSION1 encountered; processing...
+Advisory:  File TokMac.fth, Line 5.  (Output Position = 8).  Using version1 header (8-bit offsets).
+Warning:  File TokMac.fth, Line 11.  (Output Position = 8).  Duplicate definition:   true  already exists as a CONSTANT in Tokenizer-Escape mode.
+Advisory:  File TokMac.fth, Line 15.  (Output Position = 8).  FCode-token Assignment Counter was 0x800; has been advanced to 0x1200.
+Advisory:  File TokMac.fth, Line 17.  (Output Position = 20).  Emitting FCode value of 0x1234
+Advisory:  File TokMac.fth, Line 36.  (Output Position = 139).  Encountered new-device.  Starting new device-node.
+Advisory:  File TokMac.fth, Line 36.  (Output Position = 147).  Encountered finish-device.  Resetting definitions of device node
+Advisory:  File TokMac.fth, Line 36.  (Output Position = 147).  Resuming definitions since start of tokenization.
+Advisory:  File TokMac.fth, Line 47.  (Output Position = 539).  FCode-token Assignment Counter was 0x1208; has been reset to 0x44.
+Advisory:  File TokMac.fth, Line 49.  (Output Position = 543).  FCODE-END encountered; processing...
+toke: checksum is 0x5110 (544 bytes).  FCodes assigned:
+    From 0x1200 to 0x1207 in the range that started on line 15
+    From 0x44 to 0x44 in the range that started on line 47
+Tokenization Completed.  1 Warning, 10 Advisories.
+toke: wrote 544 bytes to bytecode file 'TokMac.fc'
+     0: version1   ( 8-bit offsets)
+     1:   format:    0x08
+     2:   checksum:  0x5110 (Ok)
+     4:   len:       0x0220 ( 544 bytes)
+     8: new-token 0x1200
+    12: b(:) 
+    13:     dup 
+    14:     ferror 
+    17:     drop 
+    18:     + 
+    19: b(;) 
+    20: ferror 
+    23: new-token 0x1201
+    27: b(:) 
+    28:     b(') ferror 
+    32: b(;) 
+    33: new-token 0x1202
+    37: b(:) 
+    38:     b(pushlocals) 2
+    40:     b(local@) 1
+    42:     b(local@) 0
+    44:     b(local!) 2
+    46:     b(local@) 2
+    48:     b(local@) 0
+    50:     b(local@) 1
+    52: b(;) 
+    53: new-token 0x1203
+    57: b(:) 
+    58:     b(pushlocals) 
+    60: b(;) 
+    61: new-token 0x1204
+    65: b(code) 
+    66: code,s 0x8 bytes
+    71:     7c0802a6  \ mflr r0
+    75:     4e800020  \ blr
+    79: new-token 0x1205
+    83: b(create) 
+    84: code,s 0x8 bytes
+    89:     12345678  \ .long 0x12345678
+    93:     9abcdef0  \ stb r21,-8464(r28)
+    97: -1 
+    98: lb?branch 0x000c ( =dec 12  dest = 112 )
+   102: b(lit) 0x1
+   107: drop 
+   108: lbbranch 0x0008 (  dest = 118 )
+   112: b(lit) 0x2
+   117: drop 
+   118: -1 
+   119: lb?branch 0x000d ( =dec 13  dest = 134 )
+   123: -1 
+   124: lb?branch 0x0008 (  dest = 134 )
+   128: b(lit) 0x3
+   133: drop 
+   134: -1 
+   135: lb?branch 0x000c ( =dec 12  dest = 149 )
+   139: new-device 
+   141: 0 
+   142: new-token 0x1206
+   146: b(value) 
+   147: finish-device 
+   149: ferror 
+   152: 0 
+   153: b(do) 0x0d ( =dec 13  dest = 167 )
+   155:     i 
+   156:     b?branch 0x08 (  dest = 165 )
+   158:         b(lit) 0x5
+   163:         drop 
+   164:     b(>resolve) 
+   165: b(loop) 0xf5 ( =dec -11  dest = 155 )
+   167: new-token 0x1207
+   171: b(:) 
+   172:     b?branch 0x7f ( =dec 127  dest = 300 )
+   174:         b(lit) 0x1
+   179:         drop 
+   180:         b(lit) 0x2
+   185:         drop 
+   186:         b(lit) 0x3
+   191:         drop 
+   192:         b(lit) 0x4
+   197:         drop 
+   198:         b(lit) 0x5
+   203:         drop 
+   204:         b(lit) 0x6
+   209:         drop 
+   210:         b(lit) 0x7
+   215:         drop 
+   216:         b(lit) 0x8
+   221:         drop 
+   222:         b(lit) 0x9
+   227:         drop 
+   228:         b(lit) 0xa
+   233:         drop 
+   234:         b(lit) 0xb
+   239:         drop 
+   240:         b(lit) 0xc
+   245:         drop 
+   246:         b(lit) 0xd
+   251:         drop 
+   252:         b(lit) 0xe
+   257:         drop 
+   258:         b(lit) 0xf
+   263:         drop 
+   264:         b(lit) 0x10
+   269:         drop 
+   270:         b(lit) 0x11
+   275:         drop 
+   276:         b(lit) 0x12
+   281:         drop 
+   282:         b(lit) 0x13
+   287:         drop 
+   288:         b(lit) 0x14
+   293:         drop 
+   294:         b(lit) 0x15
+   299:         drop 
+   300:         b(lit) 0x16
+   305:         drop 
+   306:         b(lit) 0x17
+   311:         drop 
+   312:         b(lit) 0x18
+   317:         drop 
+   318:         b(lit) 0x19
+   323:         drop 
+   324:         b(lit) 0x1a
+   329:         drop 
+   330:         b(lit) 0x1b
+   335:         drop 
+   336:         b(lit) 0x1c
+   341:         drop 
+   342:         b(lit) 0x1d
+   347:         drop 
+   348:         b(lit) 0x1e
+   353:         drop 
+   354:     b(>resolve) 
+   355:     b(<mark) 
+   356:         b(lit) 0x1
+   361:         drop 
+   362:         b(lit) 0x2
+   367:         drop 
+   368:         b(lit) 0x3
+   373:         drop 
+   374:         b(lit) 0x4
+   379:         drop 
+   380:         b(lit) 0x5
+   385:         drop 
+   386:         b(lit) 0x6
+   391:         drop 
+   392:         b(lit) 0x7
+   397:         drop 
+   398:         b(lit) 0x8
+   403:         drop 
+   404:         b(lit) 0x9
+   409:         drop 
+   410:         b(lit) 0xa
+   415:         drop 
+   416:         b(lit) 0xb
+   421:         drop 
+   422:         b(lit) 0xc
+   427:         drop 
+   428:         b(lit) 0xd
+   433:         drop 
+   434:         b(lit) 0xe
+   439:         drop 
+   440:         b(lit) 0xf
+   445:         drop 
+   446:         b(lit) 0x10
+   451:         drop 
+   452:         b(lit) 0x11
+   457:         drop 
+   458:         b(lit) 0x12
+   463:         drop 
+   464:         b(lit) 0x13
+   469:         drop 
+   470:         b(lit) 0x14
+   475:         drop 
+   476:         b(lit) 0x15
+   481:         drop 
+   482:         b(lit) 0x16
+   487:         drop 
+   488:         b(lit) 0x17
+   493:         drop 
+   494:         b(lit) 0x18
+   499:         drop 
+   500:         b(lit) 0x19
+   505:         drop 
+   506:         b(lit) 0x1a
+   511:         drop 
+   512:         b(lit) 0x1b
+   517:         drop 
+   518:         b(lit) 0x1c
+   523:         drop 
+   524:         b(lit) 0x1d
+   529:         drop 
+   530:         b(lit) 0x1e
+   535:         drop 
+   536:         bbranch 0x80 ( =dec -128  dest = 409 )
+   538: b(;) 
+   539: new-token 0x044
+   541: b(:) 
+   542: b(;) 
+   543: end0 
+\  Detokenization finished normally after 544 bytes.
+End of file.
+

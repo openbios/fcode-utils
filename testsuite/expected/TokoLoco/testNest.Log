@@ -22,6 +22,7 @@ Special-Feature Flag settings:
 	NoLower-Case-Token-Names
 	NoBig-End-PCI-Rev-Level
 	  Ret-Stk-Interp
+	NoMac-FCode
 
 Tokenizing  testNest.fth   Binary output to testNest.fc   FLoad-list to testNest.fl 
 Advisory:  File testNest.fth, Line 10.  FCODE-VERSION2 encountered; processing...

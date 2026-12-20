@@ -106,6 +106,7 @@ bool obso_fcode_warning = true;
 bool trace_conditionals = false;
 bool big_end_pci_image_rev = false;
 bool allow_ret_stk_interp = true;
+bool mac_fcode = false;
 
 /*  And one to trigger a "help" message  */
 bool clflag_help = false;
@@ -253,6 +254,11 @@ static const cl_flag_t cl_flags_list[] = {
         &allow_ret_stk_interp,
 	"\t\t",
 	    "Allow Return-Stack Operations during Interpretation" } ,
+
+  { "Mac-FCode",
+        &mac_fcode,
+	"\t\t",
+	    "Tokenize the FCode of Apple's Open Firmware" } ,
 
 
   /*  Keep the "help" pseudo-flag last in the list  */

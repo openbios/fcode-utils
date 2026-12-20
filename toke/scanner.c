@@ -39,6 +39,7 @@
 #include <string.h>
 #include <time.h>
 #include <ctype.h>
+#include <strings.h>
 
 #include "macros.h"
 #include "stack.h"
@@ -2533,6 +2534,9 @@ bool definer_name(fwtoken definer, char **reslt_ptr)
 	case CREATE:
 	    *reslt_ptr = "CREATE";
 	    break;
+	case CODE_DEF:
+	    *reslt_ptr = "CODE";
+	    break;
 	case FIELD:
 	    *reslt_ptr = "FIELD";
 	    break;
@@ -2716,7 +2720,7 @@ tic_hdr_t *lookup_word( char *stat_name, char **where_pt1, char **where_pt2 )
 	}
     }else{
 	/*  "Normal" tokenization mode  */
-	if ( ibm_locals )
+	if ( ibm_locals || mac_fcode )
 	{
 	    found = lookup_local( stat_name);
 	    if ( doing_lookup && ( found != NULL ) )
@@ -2738,6 +2742,11 @@ tic_hdr_t *lookup_word( char *stat_name, char **where_pt1, char **where_pt2 )
 	    }else{
 		/*  "Core vocabulary".  */
 		found = lookup_core_word( stat_name);
+		/*  Names given with  fcode-name  */
+		if ( found == NULL )
+		{
+		    found = lookup_fcode_name( stat_name);
+		}
 	    }
 	}
     }
@@ -2954,6 +2963,79 @@ static void not_in_dict( char *stat_name)
  *              course, restore it...)
  *
  **************************************************************************** */
+
+static void tokenized_word_error( char *stat_name);
+
+/* **************************************************************************
+ *
+ *      Function name:  code_s_body
+ *      Synopsis:       Read the machine code of Apple's Open Firmware,
+ *                          up to  end-code , and emit it with  code,s
+ *
+ *      Associated FORTH words:              code  code,s  end-code
+ *
+ *      Inputs:
+ *         Parameters:
+ *             emit_it       Whether to emit it, or only read it
+ *
+ *      Process Explanation:
+ *          The machine code is written as 32-bit hexadecimal words.
+ *              code,s  takes a 32-bit length, then the bytes.
+ *
+ **************************************************************************** */
+
+static void code_s_body( bool emit_it)
+{
+    u8 *code = NULL;
+    u32 len = 0, max = 0;
+    unsigned int start_line = lineno;
+
+    while ( true )
+    {
+	signed long wlen = get_word();
+	char *end;
+	unsigned long word;
+
+	if ( wlen <= 0 )
+	{
+	    warn_unterm( TKERROR, "Machine code", start_line);
+	    break;
+	}
+	if ( filter_comments( statbuf) )
+	{
+	    continue;
+	}
+	if ( strcasecmp( statbuf, "end-code") == 0 )
+	{
+	    break;
+	}
+	word = strtoul( statbuf, &end, 16);
+	if ( ( *end != 0 ) || ( wlen > 8 ) || !isxdigit( statbuf[0] ) )
+	{
+	    tokenization_error( TKERROR, "%s is not a 32-bit hexadecimal "
+		"word of machine code.\n", statbuf );
+	    continue;
+	}
+	if ( len == max )
+	{
+	    max = max ? 2 * max : 256;
+	    code = realloc( code, max);
+	    if ( code == NULL )
+	    {
+		tokenization_error( FATAL, "Out of memory.\n" );
+	    }
+	}
+	code[len++] = word >> 24;
+	code[len++] = word >> 16;
+	code[len++] = word >> 8;
+	code[len++] = word;
+    }
+    if ( emit_it )
+    {
+	emit_code_s( code, len);
+    }
+    free( code);
+}
 
 static void tokenized_word_error( char *stat_name)
 {
@@ -3242,8 +3324,10 @@ static bool create_word(fwtoken definer)
 	    strcat( defn_type_buffr, defn_type_name);
 	    strcat( defn_type_buffr, " definition");
 	}
-	/*  If in a control-structure, ERROR but continue processing  */
-	if ( control_stack_depth != 0 )
+	/*  If in a control-structure, ERROR but continue processing.
+	 *      Apple's FCode makes definitions inside long IFs.
+	 */
+	if ( ( control_stack_depth != 0 ) && !only_long_ifs() )
 	{
 	    announce_control_structs( TKERROR, defn_type_buffr, 0);
 	    /*  Leave the new token undefined.  */
@@ -4480,7 +4564,7 @@ void handle_internal( tic_param_t pfield)
 		    clear_control_structs_to_limit(
 			"End of colon-definition", last_colon_abs_token_no);
 
-		    if ( ibm_locals )
+		    if ( ibm_locals || mac_fcode )
 		    {
 			finish_locals();
 			forget_locals();
@@ -4497,6 +4581,30 @@ void handle_internal( tic_param_t pfield)
 		{
 		emit_token("b(create)");
 		}
+		break;
+
+	case CODE_DEF:
+		if ( !mac_fcode )
+		{
+		    tokenized_word_error( statbuf );
+		    break;
+		}
+		if ( create_word(tok) )
+		{
+		    emit_fcode(0x0bf);    /*  b(code)  */
+		    code_s_body( true);
+		}else{
+		    code_s_body( false);
+		}
+		break;
+
+	case CODE_S:
+		if ( !mac_fcode )
+		{
+		    tokenized_word_error( statbuf );
+		    break;
+		}
+		code_s_body( true);
 		break;
 
 	case DEFER:
@@ -4978,7 +5086,7 @@ void handle_internal( tic_param_t pfield)
 		     || noerrors )
 		{
 		    ret_stk_balance_rpt( NULL, false);
-		    if ( ibm_locals )
+		    if ( ibm_locals || mac_fcode )
 		    {
 			finish_locals ();
 		    }
@@ -5247,7 +5355,7 @@ void handle_internal( tic_param_t pfield)
 
 	default:
 	    /*  IBM-style Locals, under control of a switch  */
-	    if ( ibm_locals )
+	    if ( ibm_locals || mac_fcode )
 	    {
 		bool found_it = true;
 		switch (tok) {
@@ -5358,7 +5466,7 @@ void skip_string( tic_param_t pfield)
 
     default:
 	/*  IBM-style Locals, under control of a switch  */
-	if ( ibm_locals )
+	if ( ibm_locals || mac_fcode )
 	{
 	    bool found_it = true;
 	    switch (tok) {

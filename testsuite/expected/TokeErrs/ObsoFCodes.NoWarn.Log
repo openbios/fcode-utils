@@ -22,6 +22,7 @@ Special-Feature Flag settings:
 	NoLower-Case-Token-Names
 	NoBig-End-PCI-Rev-Level
 	  Ret-Stk-Interp
+	NoMac-FCode
 
 Tokenizing  ObsoFCodes.fth   Binary output to ObsoFCodes.NoWarn.fc 
 Advisory:  File ObsoFCodes.fth, Line 6.  FCODE-VERSION2 encountered; processing...

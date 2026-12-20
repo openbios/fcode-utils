@@ -105,6 +105,7 @@ Message:  File FlagSet.fth, Line 31.  Special-Feature Flag settings:
 	NoLower-Case-Token-Names
 	NoBig-End-PCI-Rev-Level
 	  Ret-Stk-Interp
+	NoMac-FCode
 
 Error:  File FlagSet.fth, Line 33.  Unknown Special-Feature Flag:  MoreGimmeMore!
 Error:  File FlagSet.fth, Line 34.  Unknown Special-Feature Flag:  noMorePleaseNoMore!

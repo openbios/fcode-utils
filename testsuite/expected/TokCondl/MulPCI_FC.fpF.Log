@@ -25,6 +25,7 @@ Special-Feature Flag settings:
 	NoLower-Case-Token-Names
 	NoBig-End-PCI-Rev-Level
 	  Ret-Stk-Interp
+	NoMac-FCode
 
 Tokenizing  MulPCI_FC.fth   Binary output to MulPCI_FC.fpF.fc   FLoad-list to MulPCI_FC.fpF.fl 
 Advisory:  File MulPCI_FC.fth, Line 6.  Tokenization-Condition is False; Ignoring.

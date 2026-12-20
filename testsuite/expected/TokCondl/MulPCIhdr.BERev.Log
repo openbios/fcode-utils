@@ -22,6 +22,7 @@ Special-Feature Flag settings:
 	NoLower-Case-Token-Names
 	  Big-End-PCI-Rev-Level
 	  Ret-Stk-Interp
+	NoMac-FCode
 
 Tokenizing  MulPCIhdr.fth   Binary output to MulPCIhdr.BERev.fc 
 Advisory:  File MulPCIhdr.fth, Line 10.  PCI header revision=0xf2a7.  Will be saved in Big-Endian format.

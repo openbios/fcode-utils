@@ -28,6 +28,7 @@ Message:  File DevNodAli.fth, Line 8.  Special-Feature Flag settings:
 	NoLower-Case-Token-Names
 	NoBig-End-PCI-Rev-Level
 	  Ret-Stk-Interp
+	NoMac-FCode
 
 Advisory:  File DevNodAli.fth, Line 10.  FCODE-VERSION2 encountered; processing...
 Advisory:  File DevNodAli.fth, Line 12.  (Output Position = 8).  FLOADing LocalValuesSupport.fth
