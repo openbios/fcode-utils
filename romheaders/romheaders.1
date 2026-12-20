@@ -1,4 +1,4 @@
-.TH ROMHEADERS 1 2026-12-18 "fcode-utils"
+.TH ROMHEADERS 1 2026-12-20 "fcode-utils"
 .SH NAME
 romheaders \- print PCI option ROM headers
 .SH SYNOPSIS
@@ -13,6 +13,9 @@ For each image in
 up to the one marked as the last, it prints the ROM header, the PCI
 data structure, and the platform-specific data of x86, Open Firmware
 and EFI images.
+It then reports bytes after the end of the last image, saying whether
+they are all 0xff or all 0x00, a last image that is longer than the
+rest of the file, and a file in which no image is marked as the last.
 .PP
 With
 .B \-x
@@ -44,5 +47,7 @@ Exit status is 1 if
 .I file
 cannot be read, an image in it has an invalid header, or the requested
 program cannot be extracted.
+Bytes after the last image, a short last image, or a missing last-image
+flag do not change the exit status.
 .SH AUTHORS
 Stefan Reinauer, David L. Paktor

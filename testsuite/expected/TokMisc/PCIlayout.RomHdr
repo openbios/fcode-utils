@@ -73,3 +73,4 @@ PCI Data Structure:
 Platform specific data for Open Firmware compliant rom:
   Pointer to FCode program: 0x0ffe
 
+File has 2560 (0xa00) extra bytes after the last image, all 0xff.
