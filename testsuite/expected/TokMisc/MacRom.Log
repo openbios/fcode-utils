@@ -31,6 +31,54 @@ openfirmware.fc
 0x027 lshift
 0x1207 true
 a6 a7 1e 46 00
+=== dump-mac-rom
+00-test-device.DeTok
+00-test-device.fc
+01-bare_item.DeTok
+01-bare_item.bin
+all.fcodes
+entry2.bin
+entry4.bin
+kernel.bin
+kernel.fcodes
+layout.txt
+openfirmware.DeTok
+openfirmware.fc
+program.fcodes
+0x05a /c
+0x1200 double
+0x10ab 4
+0x047 dup
+0x027 lshift
+0x1207 true
+0x05a /c
+0x1200 double
+version1   ( 8-bit offsets)
+  format:    0x08
+  checksum:  0x0806 (Ok)
+  len:       0x0020 ( 32 bytes)
+2 
+double 
+true 
+drop 
+drop 
+b(") ( len=0xb [11 bytes] )
+" test-device"
+drop 
+end0 
+\  Detokenization finished normally after 32 bytes.
+End of file.
+
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.
+1 
+2 
++ 
+drop 
+end0 
+\  Detokenization finished normally after 5 bytes.
+End of file.
+
 === a file without a loader block
 macrom: no loader block found in MacRom.fth
 exit status: 1

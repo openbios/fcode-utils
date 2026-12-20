@@ -1,7 +1,7 @@
 #!/bin/sh
 #
 #  macrom lists and unpacks MacRom.bin, a synthetic Mac boot ROM that
-#  make-macrom.py makes.
+#  make-macrom.py makes;  dump-mac-rom also decompiles what it unpacks.
 
 macrom MacRom.bin
 echo "=== macrom -d"
@@ -9,7 +9,12 @@ macrom -d MacRom.out MacRom.bin > /dev/null
 ls MacRom.out
 cat MacRom.out/kernel.fcodes
 od -An -tx1 MacRom.out/01-bare_item.bin | awk 'NF { $1 = $1; print }'
+echo "=== dump-mac-rom"
+dump-mac-rom -d MacRom.dump MacRom.bin > /dev/null
+ls MacRom.dump
+cat MacRom.dump/program.fcodes MacRom.dump/all.fcodes
+cat MacRom.dump/00-test-device.DeTok MacRom.dump/01-bare_item.DeTok
 echo "=== a file without a loader block"
 macrom MacRom.fth
 echo "exit status: $?"
-rm -rf MacRom.out
+rm -rf MacRom.out MacRom.dump

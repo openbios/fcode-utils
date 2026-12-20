@@ -1,0 +1,59 @@
+.TH DUMP-MAC-ROM 1 2026-12-19 "fcode-utils"
+.SH NAME
+dump-mac-rom \- unpack a PowerPC Mac boot ROM and decompile its Open Firmware
+.SH SYNOPSIS
+.B dump-mac-rom
+[\fB\-v\fR]
+[\fB\-d\fR\ \fIdir\fR]
+.I file
+.SH DESCRIPTION
+.I Dump-mac-rom
+unpacks the boot ROM image
+.I file
+with
+.BR macrom (1)
+into
+.I dir
+(by default
+.IB file .dump )
+and writes the listing of
+.B macrom
+in
+.BR layout.txt .
+.PP
+It takes the FCodes that
+.B openfirmware.fc
+defines from its listing into
+.BR program.fcodes ,
+and writes them after those of the Forth kernel in
+.BR all.fcodes ,
+with one name for each number.
+It then writes the listing of each FCode program and item, from
+.BR "detok \-m \-f all.fcodes" ,
+in a file named like it, ending in
+.BR .DeTok .
+.PP
+The options are:
+.TP
+.B \-v
+Pass
+.B \-v
+to detok.
+.TP
+.BI \-d " dir"
+Write into
+.IR dir .
+.SH ENVIRONMENT
+.TP
+.BR MACROM ", " DETOK
+The programs to use.
+By default those built next to the script in the fcode-utils
+sources, or else those in the
+.BR PATH .
+.SH DIAGNOSTICS
+Exit status is 1 if
+.I file
+cannot be read or unpacked, or if detok fails;
+2 for a usage error.
+.SH SEE ALSO
+macrom(1), detok(1)
