@@ -22,6 +22,7 @@ Special-Feature Flag settings:
 	NoLower-Case-Token-Names
 	NoBig-End-PCI-Rev-Level
 	  Ret-Stk-Interp
+	NoMac-FCode
 
 Tokenizing  TokBrkTst_01.fth   Binary output to TokBrkTst_01.alwyshdr.fc 
 Advisory:  File TokBrkTst_01.fth, Line 4.  FCODE-VERSION2 encountered; processing...

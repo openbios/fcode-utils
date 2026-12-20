@@ -109,6 +109,7 @@
 #include "errhandler.h"
 #include "flowcontrol.h"
 #include "stream.h"
+#include "clflags.h"
 
 /* **************************************************************************
  *
@@ -169,6 +170,8 @@ int control_stack_depth = 0;
  *         CASE_CSTAG              CASE OF ENDCASE
  *         OF_CSTAG                OF ENDOF
  *         ENDOF_CSTAG             ENDOF ENDCASE
+ *         LONGIF_CSTAG            IF ELSE THEN outside of a definition,
+ *                                     for Apple's Open Firmware
  *
  *   The numbers assigned are arbitrary; they were selected for a
  *       high unlikelihood of being encountered in normal usage,
@@ -183,6 +186,11 @@ int control_stack_depth = 0;
 #define CASE_CSTAG   0xC57Aca5e  /*  CSTA CASE      */
 #define OF_CSTAG     0xC57A90f0  /*  CSTAG OF (0)   */
 #define ENDOF_CSTAG  0xC57e6d0f  /*  CST ENDOF   */
+#define LONGIF_CSTAG 0xC5710291  /*  CST LONG IF  */
+
+/*  The long branches of Apple's Open Firmware  */
+#define MAC_LQBRANCH 0x3fe       /*  lb?branch  */
+#define MAC_LBRANCH  0x3ff       /*  lbbranch   */
 
 
 /* **************************************************************************
@@ -644,6 +652,17 @@ static void emit_fc_offset( int fc_offset)
     int fc_offs_s8  =  (s8)fc_offset;
     bool too_large_for_8  = ( fc_offset != fc_offs_s8 );
     bool too_large_for_16 = ( fc_offset != fc_offs_s16);
+
+    /*  Apple's tokenizer writes the largest 8-bit offset there is in
+     *      the direction of the branch when the offset does not fit.
+     *      Its Open Firmware finds the target of a branch in a
+     *      definition without the offset.
+     */
+    if ( mac_fcode && !offs16 && too_large_for_8 )
+    {
+	emit_offset( fc_offset > 0 ? 0x7f : -0x80 );
+	return;
+    }
 
     if ( too_large_for_16 || ( !offs16 && too_large_for_8 ) )
     {
@@ -1152,8 +1171,63 @@ static void resolve_forward( unsigned long cstag)
  *
  **************************************************************************** */
 
+/* **************************************************************************
+ *
+ *      Outside of a definition, Apple's Open Firmware takes  IF  ELSE
+ *          and  THEN  with long branches:  lb?branch  and  lbbranch
+ *          with 16-bit offsets, and no  b(>resolve) .  Inside a DO or
+ *          BEGIN or CASE structure the short ones are used, as in a
+ *          definition.  Its FCode makes definitions inside such IFs.
+ *
+ **************************************************************************** */
+
+bool only_long_ifs( void )
+{
+    cstag_group_t *cs;
+
+    if ( !mac_fcode || incolon )
+    {
+	return ( false );
+    }
+    for ( cs = control_stack; cs != NULL; cs = cs->prev )
+    {
+	if ( cs->cs_tag != LONGIF_CSTAG )
+	{
+	    return ( false );
+	}
+    }
+    return ( true );
+}
+
+static void mark_long_branch( void )
+{
+    push_cstag( LONGIF_CSTAG, (unsigned long)opc);
+    emit_offset16( 0 );
+}
+
+static void resolve_long_branch( void )
+{
+    int fc_offset = opc - control_stack->cs_datum;
+    int saved_opc = opc;
+
+    if ( fc_offset != (s16)fc_offset )
+    {
+	offset_too_large( true );
+    }
+    opc = control_stack->cs_datum;
+    emit_offset16( fc_offset );
+    opc = saved_opc;
+    pop_cstag();
+}
+
 void emit_if( void )
 {
+    if ( only_long_ifs() )
+    {
+	emit_fcode( MAC_LQBRANCH );
+	mark_long_branch();
+	return;
+    }
     emit_token("b?branch");
     mark_forward_branch( IF_CSTAG );
 }
@@ -1195,6 +1269,12 @@ void emit_if( void )
 
 void emit_then( void )
 {
+    if ( ( control_stack != NULL )
+	 && ( control_stack->cs_tag == LONGIF_CSTAG ) )
+    {
+	resolve_long_branch();
+	return;
+    }
     emit_token("b(>resolve)");
     if ( control_stack != NULL )
     {
@@ -1257,6 +1337,15 @@ void emit_then( void )
 
 void emit_else( void )
 {
+    if ( ( control_stack != NULL )
+	 && ( control_stack->cs_tag == LONGIF_CSTAG ) )
+    {
+	emit_fcode( MAC_LBRANCH );
+	mark_long_branch();
+	control_structure_swap();
+	resolve_long_branch();
+	return;
+    }
     if ( control_stack_depth > 0 )
     {
 	emit_token("bbranch");

@@ -65,6 +65,7 @@ void emit_of( void );
 void emit_endof( void );
 void emit_endcase( void );
 
+bool only_long_ifs( void );
 void announce_control_structs( int severity, char *call_cond,
 				          unsigned int abs_token_limit);
 void clear_control_structs_to_limit( char *call_cond,

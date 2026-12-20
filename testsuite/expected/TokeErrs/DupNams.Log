@@ -22,6 +22,7 @@ Special-Feature Flag settings:
 	NoLower-Case-Token-Names
 	NoBig-End-PCI-Rev-Level
 	  Ret-Stk-Interp
+	NoMac-FCode
 
 Tracing these symbols:   alley-oop   boop   croop   doop   drop   dup   foop   floop   gloop   _harpo   koop   loop   noop   poop   shtoop   zoop   fontbytes   blink-screen   base   bell
 Trace-Note:  drop (FCode token = 0x046) is a built-in word.

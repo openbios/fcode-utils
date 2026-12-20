@@ -113,6 +113,8 @@ void  emit_fcode(u16 tok);
 void  user_emit_byte(u8 data);
 
 void  emit_offset(s16 offs);
+void  emit_offset16(s16 offs);
+void  emit_code_s(const u8 *code, u32 len);
 void  emit_string(const char *string, signed int cnt);
 void  emit_fcodehdr(const char *starter_name);
 void  finish_fcodehdr(void);

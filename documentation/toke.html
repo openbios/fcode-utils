@@ -84,6 +84,7 @@ command</a></li>
           <ol>
             <li><a href="#mozTocId447545">constant</a></li>
             <li><a href="#mozTocId447911">emit-fcode</a></li>
+            <li><a href="#fcode_name">fcode-name</a></li>
           </ol>
           <li><a href="#mozTocId448277">Additional FORTH-compatible
 operations</a><br>
@@ -1024,6 +1025,64 @@ and&nbsp; <span
 in the "interpreting" state will generate an <a href="#An_ERROR">ERROR</a>
 Message.<br>
 </div>
+<ul>
+  <ul>
+    <li><span
+ style="font-family: courier new,courier,monospace; font-weight: bold;"><a
+ name="Mac_FCode"></a>Mac-FCode<br>
+      </span></li>
+  </ul>
+</ul>
+<div style="margin-left: 120px;">Tokenize the FCode of Apple's Open
+Firmware, as found in the boot ROMs of PowerPC Macintosh
+computers.&nbsp; FCode numbers go up to 0xffff;&nbsp; those from 0x1000
+up are written as 0xf4 and the number in 16 bits.&nbsp; Outside of a
+definition, and of&nbsp; <span
+ style="font-weight: bold; font-family: courier new,courier,monospace;">do</span>&nbsp;
+<span
+ style="font-weight: bold; font-family: courier new,courier,monospace;">begin</span>&nbsp;
+and&nbsp; <span
+ style="font-weight: bold; font-family: courier new,courier,monospace;">case</span>&nbsp;
+structures,&nbsp; <span
+ style="font-weight: bold; font-family: courier new,courier,monospace;">if</span>&nbsp;
+<span
+ style="font-weight: bold; font-family: courier new,courier,monospace;">else</span>&nbsp;
+and&nbsp; <span
+ style="font-weight: bold; font-family: courier new,courier,monospace;">then</span>&nbsp;
+take the long branches&nbsp; <span
+ style="font-weight: bold; font-family: courier new,courier,monospace;">lb?branch</span>&nbsp;
+(0x3fe) and&nbsp; <span
+ style="font-weight: bold; font-family: courier new,courier,monospace;">lbbranch</span>&nbsp;
+(0x3ff) with 16-bit offsets, and no&nbsp; <span
+ style="font-weight: bold; font-family: courier new,courier,monospace;">b(&gt;resolve)</span>,
+and definitions can be made inside them.&nbsp; <span
+ style="font-weight: bold; font-family: courier new,courier,monospace;">next-fcode</span>&nbsp;
+can set numbers from 0x10 up, for the standard FCodes Apple's Open
+Firmware defines.&nbsp; An 8-bit offset that does not fit is written as 0x7f or 0x80, the
+largest in the direction of the branch, as Apple's tokenizer does.&nbsp;
+Locals declared with&nbsp; <span
+ style="font-weight: bold; font-family: courier new,courier,monospace;">{</span>&nbsp;
+take Apple's tokens:&nbsp; 0x407 plus the number taken from the stack
+to begin them, 0x410 plus the number of a Local to fetch it, 0x418 plus
+the number to store it;&nbsp; there are at most eight, and nothing is
+written to drop them at the end.&nbsp; <span
+ style="font-weight: bold; font-family: courier new,courier,monospace;">code</span>&nbsp;
+<span style="font-style: italic;">name</span>&nbsp; followed by machine
+code in 32-bit hexadecimal words and&nbsp; <span
+ style="font-weight: bold; font-family: courier new,courier,monospace;">end-code</span>&nbsp;
+defines&nbsp; <span style="font-style: italic;">name</span>&nbsp; with&nbsp;
+<span
+ style="font-weight: bold; font-family: courier new,courier,monospace;">b(code)</span>&nbsp;
+and&nbsp; <span
+ style="font-weight: bold; font-family: courier new,courier,monospace;">code,s</span>
+(0xf8), which takes a 32-bit length and the bytes;&nbsp; <span
+ style="font-weight: bold; font-family: courier new,courier,monospace;">code,s</span>&nbsp;
+by itself compiles the words that follow up to&nbsp; <span
+ style="font-weight: bold; font-family: courier new,courier,monospace;">end-code</span>,
+as after&nbsp; <span
+ style="font-weight: bold; font-family: courier new,courier,monospace;">create</span>.&nbsp;
+Initially disabled.<br>
+</div>
 <p style="margin-left: 40px;">
 Also, the pseudo-Flag-name&nbsp; <span
  style="font-family: courier new,courier,monospace; font-weight: bold;">help</span>&nbsp;
@@ -1159,7 +1218,23 @@ supplied on the stack is
 outside the legal range
 specified by the IEEE-1275 Standard.&nbsp; Since this is sort of a
 "cheat",&nbsp; issue an <a href="#Advisories">Advisory</a> if the
-operation is successful.<br>
+operation is successful.&nbsp; With the&nbsp; <a href="#Mac_FCode">Mac-FCode</a>&nbsp;
+flag, the number may be up to 0xffff.<br>
+</p>
+<ul
+ style="font-family: courier new,courier,monospace; margin-left: 120px;">
+  <li><a name="fcode_name"></a><span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">fcode-name</span></li>
+</ul>
+<p style="margin-left: 160px;">Give the FCode number that was on the
+stack the name that follows, as in&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">10ab
+fcode-name 4</span>&nbsp; for a token of the Forth kernel of Apple's
+Open Firmware.&nbsp; Using the name emits the token.&nbsp; The name is
+found after all other words, also by&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">[']</span>
+, so a name that is already defined keeps its meaning; names given
+this way are kept to the end of the input file.<br>
 </p>
 <h4 style="margin-left: 40px;"><a name="mozTocId448277"></a>Additional
 FORTH-compatible operations</h4>

@@ -1,0 +1,38 @@
+\  
+     0: version1 ( 0x0fd )   ( 8-bit offsets)
+     1:   format:    0x08
+     2:   checksum:  0x5110 (Ok)
+     4:   len:       0x0220 ( 544 bytes)
+     8: new-token ( 0x0b5 ) 0x0f4
+    10: b(") ( 0x012 ) ( len=0 )
+        " "
+    12: b(:) ( 0x0b7 ) 
+    13:     dup ( 0x047 ) 
+    14:     (unnamed-fcode) [0x0f4] 
+    15:     b(lit) ( 0x010 ) 0xab461ec2
+    20:     (unnamed-fcode) [0x0f4] 
+    21:     b(") ( 0x012 ) ( len=0x34 [52 bytes] )
+            " "( b5 f4 12 01 b7 11 f4 10 ab c2 b5 f4 12 02 b7 04 09 04 11 04 10 04 1a 04 12 04 10 04 11 c2 b5 f4 12 03 b7 04 07 c2 b5 f4 12 04 bf f8 00 00 00 08 )|"( 08 02 a6 )"
+    75:     pick ( 0x04e ) 
+    76:     wbflip ( 0x080 ) 
+    77:     end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 78 of 544 bytes.
+\  Unexpected token, 0x20, after end of FCode block.
+
+\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x01d2 ( 466 bytes)
+    78: * ( 0x020 ) 
+    79: new-token ( 0x0b5 ) 0x0f4
+    81: b(") ( 0x012 ) ( len=5 )
+        " "( bb f8 00 00 00 )"
+    88: ferror ( 0x812 ) 
+    90: 0= ( 0x034 ) 
+    91: 2rot ( 0x056 ) 
+    92: move ( 0x078 ) 
+    93: u#s ( 0x09a ) 
+    94: b(defer) ( 0x0bc ) 
+    95: behavior ( 0x0de ) 
+\  Unexpected FCode-Block Starter.
+    96: start0 ( 0x0f0 )   ( 16-bit offsets)
+    97:   format:    0xa4
+    98: Premature unexpected end of file.
+

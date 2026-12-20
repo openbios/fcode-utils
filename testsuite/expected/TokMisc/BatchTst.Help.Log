@@ -35,4 +35,5 @@ Valid Special-Feature Flags are:
 	Lower-Case-Token-Names
 	Big-End-PCI-Rev-Level
 	Ret-Stk-Interp
+	Mac-FCode
 	help

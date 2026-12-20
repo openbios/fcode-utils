@@ -318,6 +318,28 @@ static void emit_fc_token( tic_param_t pfield)
 
 #define FC_TOKEN_FUNC  emit_fc_token
 
+/* **************************************************************************
+ *
+ *      Names given to FCode numbers with  fcode-name , such as those of
+ *          the tokens of the Forth kernel of Apple's Open Firmware.  They
+ *          are found after all other words, so they cannot hide one, and
+ *          are kept to the end of the input file.
+ *
+ **************************************************************************** */
+
+static tic_hdr_t *fcode_names = NULL;
+
+void add_fcode_name( char *name, u16 fc_token)
+{
+    add_tic_entry( strdup( name), FC_TOKEN_FUNC, (TIC_P_DEFLT_TYPE)fc_token,
+		       UNSPECIFIED, 0, true, NULL, &fcode_names );
+}
+
+tic_hdr_t *lookup_fcode_name( char *tname)
+{
+    return ( lookup_tic_entry( tname, fcode_names) );
+}
+
 #define BUILTIN_FCODE( tok, nam)   \
      VALPARAM_TIC(nam, FC_TOKEN_FUNC, tok , UNSPECIFIED, true )
 
@@ -573,6 +595,11 @@ tic_hdr_t *lookup_current( char *tname)
     if ( (retval == NULL) && !scope_is_global )
 {
 	retval = lookup_core_word( tname);
+    }
+    /*  Names given with  fcode-name  */
+    if ( retval == NULL )
+    {
+	retval = lookup_fcode_name( tname);
     }
     return ( retval );
 }
@@ -1098,6 +1125,8 @@ static tic_fwt_hdr_t fwords_list[] = {
 	BI_FWD_SKP_OW(CONST,		"constant") ,
 	BI_FWD_SKP_OW(CONTROL,		"control") ,
 	BI_FWD_SKP_OW(CREATE,		"create") ,
+	BI_FWD_SKP_OW(CODE_DEF,		"code") ,
+	BUILTIN_FWORD(CODE_S,		"code,s") ,
 
 	BI_FWD_SKP_OW(DEFER,		"defer") ,
 	BUILTIN_FWORD(CDO,		"?do") ,
@@ -1597,4 +1626,5 @@ void reset_vocabs( void )
 {
     reset_normal_vocabs();
     reset_tokz_esc();
+    reset_tic_vocab( &fcode_names, NULL );
 }

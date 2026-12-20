@@ -68,6 +68,7 @@
  *          force_tokens_case
  *          force_lower_case_tokens
  *          big_end_pci_image_rev
+ *          mac_fcode
  *          clflag_help
  *
  **************************************************************************** */
@@ -123,6 +124,7 @@ extern bool verbose_dup_warning;
 extern bool obso_fcode_warning;
 extern bool trace_conditionals;
 extern bool big_end_pci_image_rev;
+extern bool mac_fcode;
 
 extern bool force_tokens_case;
 extern bool force_lower_case_tokens;

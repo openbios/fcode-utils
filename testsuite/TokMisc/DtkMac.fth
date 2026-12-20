@@ -1,5 +1,5 @@
-\  detok -m reads the FCode of Apple's Open Firmware.  toke cannot
-\  write these forms, so they are given as bytes.
+\  detok -m reads the FCode of Apple's Open Firmware.  Some of these
+\  forms toke does not write, so they are given as bytes.
 
 fcode-version1
 tokenizer[

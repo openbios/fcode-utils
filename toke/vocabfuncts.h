@@ -59,6 +59,8 @@ extern bool define_token;
 
 tic_hdr_t *lookup_core_word( char *tname);
 bool create_core_alias( char *new_name, char *old_name);
+void add_fcode_name( char *name, u16 fc_token);
+tic_hdr_t *lookup_fcode_name( char *tname);
 
 void enter_global_scope( void );
 void resume_device_scope( void );

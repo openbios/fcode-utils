@@ -1,0 +1,5 @@
+#!/bin/sh
+#
+#  The FCode that toke writes with the Mac-FCode flag, read by detok -m.
+
+detok -m -o TokMac.fc

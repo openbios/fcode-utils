@@ -1,0 +1,23 @@
+toke -v TokMacErr.fth
+
+
+
+Tokenizing  TokMacErr.fth   Binary output to TokMacErr.fc 
+Advisory:  File TokMacErr.fth, Line 3.  FCODE-VERSION1 encountered; processing...
+Advisory:  File TokMacErr.fth, Line 3.  (Output Position = 8).  Using version1 header (8-bit offsets).
+Error:  File TokMacErr.fth, Line 5.  (Output Position = 8).  Word  code  is not in dictionary.
+Error:  File TokMacErr.fth, Line 5.  (Output Position = 8).  Word  no-flag  is not in dictionary.
+Error:  File TokMacErr.fth, Line 5.  (Output Position = 8).  Word  4e800020  is not in dictionary.
+Error:  File TokMacErr.fth, Line 5.  (Output Position = 8).  Word  end-code  is not in dictionary.
+Advisory:  File TokMacErr.fth, Line 6.  (Output Position = 8).  Enabling:  Tokenize the FCode of Apple's Open Firmware
+Error:  File TokMacErr.fth, Line 8.  (Output Position = 12).  blr is not a 32-bit hexadecimal word of machine code.
+Error:  File TokMacErr.fth, Line 8.  (Output Position = 12).  123456789 is not a 32-bit hexadecimal word of machine code.
+Error:  File TokMacErr.fth, Line 10.  (Output Position = 25).  Apple's Open Firmware has no more than 8 Locals.
+ in definition of  TOO-MANY 
+Error:  File TokMacErr.fth, Line 14.  (Output Position = 44).  COLON definition before completion of DO
+Error:  File TokMacErr.fth, Line 16.  (Output Position = 51).  Attempt to set next fcode to 0xf, which violates limit specified by IEEE-1275.  Disallowing.
+Error:  File TokMacErr.fth, Line 18.  (Output Position = 55).  Unterminated Machine code
+Warning:  File TokMacErr.fth, Line 19.  (Output Position = 64).  End-of-file encountered without END0 or FCODE-END.  Supplying END0
+toke: checksum is 0x1077 (65 bytes).  Last assigned FCode = 0x804
+Tokenization Completed.  10 Errors, 1 Warning, 3 Advisories.
+Suppressing binary output.

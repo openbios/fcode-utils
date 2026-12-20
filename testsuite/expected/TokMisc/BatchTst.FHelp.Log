@@ -28,4 +28,5 @@ Default   Flag-Name		  Feature:
  no    Lower-Case-Token-Names	Convert Token-Names to lower-Case
  no    Big-End-PCI-Rev-Level	Save the Vendor's Rev Level field of the PCI Header in Big-Endian format
        Ret-Stk-Interp		Allow Return-Stack Operations during Interpretation
+ no    Mac-FCode		Tokenize the FCode of Apple's Open Firmware
        help			Print this "Help" message for the Special-Feature Flags

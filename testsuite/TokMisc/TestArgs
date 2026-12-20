@@ -105,5 +105,9 @@ DtkSourceBlocks , , , ./DtkSourceBlocks.scr
 DtkMac , , , ./DtkMac.scr
 #  detok -m disassembles the PowerPC code of code,s
 DtkPpc , , , ./DtkPpc.scr
+#  toke writes the FCode of Apple's Open Firmware with the Mac-FCode flag
+TokMac , , , ./TokMac.scr
+#  Errors in the Forth for Apple's Open Firmware
+TokMacErr , , ,
 #  macrom and dump-mac-rom unpack and decompile a Mac boot ROM
 MacRom , , , ./MacRom.scr

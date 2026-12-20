@@ -59,6 +59,8 @@ void set_next_fcode( u16  new_fcode);
 void assigning_fcode( void);
 void bump_fcode( void);
 
+#include "clflags.h"
+
 /* **************************************************************************
  *
  *          Macros:
@@ -67,7 +69,8 @@ void bump_fcode( void);
  *                                      user-generated FCodes.
  *
  *          FCODE_LIMIT             Standard-specified maximum number for
- *                                      FCodes of any origin.
+ *                                      FCodes of any origin;  0xffff for
+ *                                      Apple's Open Firmware.
  *
  *      I know these are not likely to change, but I still feel better
  *          making them named symbols, just on General Principles...
@@ -75,6 +78,6 @@ void bump_fcode( void);
  **************************************************************************** */
 
 #define FCODE_START  0x0800
-#define FCODE_LIMIT  0x0fff
+#define FCODE_LIMIT  ( mac_fcode ? 0xffff : 0x0fff )
 
 #endif   /*  _TOKE_NEXTFCODE_H    */

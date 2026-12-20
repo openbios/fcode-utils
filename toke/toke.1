@@ -56,6 +56,54 @@ to fold carries into the checksum and
 .B [flag] noSun\-Style\-Checksum
 to restore the IEEE sum.
 .PP
+.B [flag] Mac\-FCode
+writes the FCode of Apple's Open Firmware, as in the boot ROMs of
+PowerPC Macintosh computers.
+FCode numbers go up to 0xffff;
+those from 0x1000 up are written as 0xf4 and the number in 16 bits.
+Outside of a definition, and of
+.BR do ,
+.B begin
+and
+.BR case ,
+.BR if ,
+.B else
+and
+.B then
+take the long branches
+.B lb?branch
+and
+.B lbbranch
+with 16-bit offsets, and definitions can be made inside them.
+.B next\-fcode
+can set numbers from 0x10 up, for the standard FCodes Apple's Open
+Firmware defines.
+An 8-bit offset that does not fit is written as 0x7f or 0x80, as
+Apple's tokenizer does.
+Locals declared with
+.B {
+take Apple's tokens; there are at most eight.
+.BI code " name"
+followed by machine code in 32-bit hexadecimal words and
+.B end\-code
+defines
+.I name
+with
+.B b(code)
+and
+.BR code,s ,
+and
+.B code,s
+by itself compiles the words up to
+.B end\-code
+after
+.BR create .
+.PP
+.B tokenizer[ 10ab fcode\-name 4 ]tokenizer
+names the token 0x10ab, as one of the Forth kernel of Apple's Open
+Firmware;
+the name is found after all other words.
+.PP
 The options are:
 .TP
 .BR \-v ", " \-\-verbose
