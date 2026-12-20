@@ -435,6 +435,18 @@ static const char *name_of(u16 number)
 	return NULL;
 }
 
+/*  fcode-end:  toke forgets the names defined so far, but goes on
+ *      with the token numbers
+ */
+static void forget_names(void)
+{
+	int indx;
+
+	for (indx = 0; indx < defs_count; indx++)
+		defs[indx].alive = false;
+	level = 0;
+}
+
 static void new_device(void)
 {
 	level++;
@@ -1475,6 +1487,7 @@ static unsigned int out_fcode_block(unsigned int pos, unsigned int limit,
 	out_body();
 	indent = 0;
 	out_line("fcode-end");
+	forget_names();
 	if (sun)
 		out_line("[flag] noSun-Style-Checksum");
 	return end;

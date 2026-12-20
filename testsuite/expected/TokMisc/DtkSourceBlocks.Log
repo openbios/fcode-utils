@@ -1,0 +1,27 @@
+toke -v DtkSourceBlocks.fth
+
+
+
+Tokenizing  DtkSourceBlocks.fth   Binary output to DtkSourceBlocks.fc 
+Advisory:  File DtkSourceBlocks.fth, Line 6.  FCODE-VERSION2 encountered; processing...
+Advisory:  File DtkSourceBlocks.fth, Line 9.  (Output Position = 20).  FCODE-END encountered; processing...
+toke: checksum is 0x050a (21 bytes).  Last assigned FCode = 0x800
+Advisory:  File DtkSourceBlocks.fth, Line 11.  (Output Position = 21).  FCODE-VERSION2 encountered; processing...
+Advisory:  File DtkSourceBlocks.fth, Line 12.  (Output Position = 40).  Emitting FCode value of 0x800
+Advisory:  File DtkSourceBlocks.fth, Line 13.  (Output Position = 43).  FCODE-END encountered; processing...
+toke: checksum is 0x04c2 (23 bytes).  Last assigned FCode = 0x801
+Tokenization Completed.  5 Advisories.
+toke: wrote 44 bytes to bytecode file 'DtkSourceBlocks.fc'
+\  Forth source from detok -s;  toke turns it back into the same bytes
+start1
+headers
+: first
+   1
+;
+fcode-end
+start1
+: second
+   tokenizer[ 800 emit-fcode ]tokenizer
+;
+fcode-end
+
