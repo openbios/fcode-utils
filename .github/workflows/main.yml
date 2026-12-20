@@ -28,12 +28,12 @@ jobs:
           images: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
 
       - name: Build fcode-utils
-        uses: docker://ghcr.io/openbios/fcode-utils-builder:master
+        uses: docker://ghcr.io/openbios/fcode-utils-builder:latest
         with:
           args: "bash -c \"mkdir -p $(pwd)/build-$(uname -m) && make && make DESTDIR=$(pwd)/build-$(uname -m) prefix= install\""
 
       - name: Copy localvalues
-        uses: docker://ghcr.io/openbios/fcode-utils-builder:master
+        uses: docker://ghcr.io/openbios/fcode-utils-builder:latest
         with:
           args: "bash -c \"cp -R localvalues build-$(uname -m)\""
 
@@ -49,6 +49,7 @@ jobs:
         with:
           context: .
           file: docker/Dockerfile
-          push: true
+          # Publish only main and release tags, not every branch.
+          push: ${{ github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/') }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
