@@ -40,30 +40,29 @@
 
 #include "types.h"
 
-#define  FATAL       0x80000000
-#define  TKERROR     0x04000000
-#define  WARNING     0x00200000
-#define  INFO        0x00010000
-#define  TRACER      0x00008000
-#define  MESSAGE     0x00000800
-#define  P_MESSAGE   0x00000040
-#define  FORCE_MSG   0x00000001
+#define FATAL	  0x80000000
+#define TKERROR	  0x04000000
+#define WARNING	  0x00200000
+#define INFO	  0x00010000
+#define TRACER	  0x00008000
+#define MESSAGE	  0x00000800
+#define P_MESSAGE 0x00000040
+#define FORCE_MSG 0x00000001
 
-void init_error_handler( void);
-void tokenization_error( int err_type, char* msg, ... )
+void init_error_handler(void);
+void tokenization_error(int err_type, char *msg, ...)
 #ifdef __GNUC__
-    __attribute__ ((format (printf, 2, 3)))
+	__attribute__((format(printf, 2, 3)))
 #endif
-    ;
-void started_at( char * saved_ifile, unsigned int saved_lineno);
-void print_started_at( char * saved_ifile, unsigned int saved_lineno);
-void just_started_at( char * saved_ifile, unsigned int saved_lineno);
-void where_started( char * saved_ifile, unsigned int saved_lineno);
-void just_where_started( char * saved_ifile, unsigned int saved_lineno);
-void in_last_colon( bool say_in );
-_PTR safe_malloc( size_t size, char *phrase);
-bool error_summary( void );   /*  Return TRUE if OK to produce output. */
-
+	;
+void started_at(char *saved_ifile, unsigned int saved_lineno);
+void print_started_at(char *saved_ifile, unsigned int saved_lineno);
+void just_started_at(char *saved_ifile, unsigned int saved_lineno);
+void where_started(char *saved_ifile, unsigned int saved_lineno);
+void just_where_started(char *saved_ifile, unsigned int saved_lineno);
+void in_last_colon(bool say_in);
+_PTR safe_malloc(size_t size, char *phrase);
+bool error_summary(void); /*  Return TRUE if OK to produce output. */
 
 /* **************************************************************************
  *
@@ -82,31 +81,29 @@ bool error_summary( void );   /*  Return TRUE if OK to produce output. */
  **************************************************************************** */
 
 #define ERRMSG_DESTINATION stderr
-#define FFLUSH_STDOUT  fflush( stdout);
+#define FFLUSH_STDOUT	   fflush(stdout);
 
 /*  We're no longer switching the above.
  *  The below is left here to show what had been done formerly.
  */
-#if -1     /*  Switchable error-message destination  */ 
-#else      /*  Switchable error-message destination  */
+#if - 1 /*  Switchable error-message destination  */
+#else	/*  Switchable error-message destination  */
 #define ERRMSG_DESTINATION stdout
-#define FFLUSH_STDOUT  /*  Don't need to do anything here  */
-#endif     /*  Switchable error-message destination  */
-
+#define FFLUSH_STDOUT	   /*  Don't need to do anything here  */
+#endif			   /*  Switchable error-message destination  */
 
 /* **************************************************************************
  *
  *     A necessary hack for systems that don't seem
  *         to have  strupr  and  strlwr
- *     Let's avoid a naming conflict, just in case... 
+ *     Let's avoid a naming conflict, just in case...
  *
  **************************************************************************** */
 
-extern char *strupper( char *strung);
+extern char *strupper(char *strung);
 #define strupr strupper
 
-extern char *strlower( char *strung);
+extern char *strlower(char *strung);
 #define strlwr strlower
 
-
-#endif  /*   _TOKE_ERRHANDLER_H   */
+#endif /*   _TOKE_ERRHANDLER_H   */

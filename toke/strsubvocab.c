@@ -58,7 +58,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#if defined(__linux__) && ! defined(__USE_BSD)
+#if defined(__linux__) && !defined(__USE_BSD)
 #define __USE_BSD
 #endif
 #include <string.h>
@@ -66,17 +66,16 @@
 #include "errhandler.h"
 #include "strsubvocab.h"
 
-
 /* **************************************************************************
  *
  *      Function name:  add_str_sub_entry
  *      Synopsis:       Add an entry to the given Str-Subst vocab
- *      
+ *
  *      Inputs:
  *         Parameters:         Pointer to:
  *             ename               space containing the name of the entry
  *             subst_str           space containing the substitution string
- *             *str_sub_vocab      the "tail" of the Str-Subst vocab-list 
+ *             *str_sub_vocab      the "tail" of the Str-Subst vocab-list
  *
  *      Outputs:
  *         Returned Value:          NONE
@@ -105,28 +104,24 @@
  *
  **************************************************************************** */
 
-void add_str_sub_entry( char *ename,
-                            char *subst_str,
-			        str_sub_vocab_t **str_sub_vocab )
+void add_str_sub_entry(char *ename, char *subst_str, str_sub_vocab_t **str_sub_vocab)
 {
-    str_sub_vocab_t *new_entry;
+	str_sub_vocab_t *new_entry;
 
-    new_entry = safe_malloc(sizeof(str_sub_vocab_t), "adding str_sub_entry");
-    new_entry->name   =  ename;
-    new_entry->alias  =  subst_str;
-    new_entry->next   = *str_sub_vocab;
+	new_entry = safe_malloc(sizeof(str_sub_vocab_t), "adding str_sub_entry");
+	new_entry->name = ename;
+	new_entry->alias = subst_str;
+	new_entry->next = *str_sub_vocab;
 
-    *str_sub_vocab = new_entry;
-
+	*str_sub_vocab = new_entry;
 }
-
 
 /* **************************************************************************
  *
  *      Function name:  lookup_str_sub
  *      Synopsis:       Look for a name in the given Str-Subst vocabulary.
  *                      Return a pointer to the structure if name was valid
- *      
+ *
  *      Inputs:
  *         Parameters:
  *             tname                The "target" name for which to look
@@ -138,20 +133,18 @@ void add_str_sub_entry( char *ename,
  *
  **************************************************************************** */
 
-str_sub_vocab_t *lookup_str_sub( char *tname, str_sub_vocab_t *str_sub_vocab )
+str_sub_vocab_t *lookup_str_sub(char *tname, str_sub_vocab_t *str_sub_vocab)
 {
-    str_sub_vocab_t *curr;
-    str_sub_vocab_t *retval = NULL;
+	str_sub_vocab_t *curr;
+	str_sub_vocab_t *retval = NULL;
 
-    for (curr = str_sub_vocab ; curr != NULL ; curr=curr->next)
-    {
-        if ( strcasecmp(tname, curr->name) == 0 )
-	{
-	    retval = curr;
-	    break;
+	for (curr = str_sub_vocab; curr != NULL; curr = curr->next) {
+		if (strcasecmp(tname, curr->name) == 0) {
+			retval = curr;
+			break;
+		}
 	}
-    }
-    return ( retval ) ;
+	return (retval);
 }
 
 /* **************************************************************************
@@ -159,7 +152,7 @@ str_sub_vocab_t *lookup_str_sub( char *tname, str_sub_vocab_t *str_sub_vocab )
  *      Function name:  exists_in_str_sub
  *      Synopsis:       Confirm whether a given name exists in a given
  *                          String-Substitution vocabulary
- *      
+ *
  *      Inputs:
  *         Parameters:
  *             tname                The "target" name for which to look
@@ -170,17 +163,14 @@ str_sub_vocab_t *lookup_str_sub( char *tname, str_sub_vocab_t *str_sub_vocab )
  *
  **************************************************************************** */
 
-bool exists_in_str_sub( char *tname, str_sub_vocab_t *str_sub_vocab )
+bool exists_in_str_sub(char *tname, str_sub_vocab_t *str_sub_vocab)
 {
-    bool retval = false;
-    str_sub_vocab_t *found = NULL;
+	bool retval = false;
+	str_sub_vocab_t *found = NULL;
 
-    found = lookup_str_sub( tname, str_sub_vocab );
-    if ( found != NULL )
-    {
-        retval = true;
-    }
-    return ( retval );
-
+	found = lookup_str_sub(tname, str_sub_vocab);
+	if (found != NULL) {
+		retval = true;
+	}
+	return (retval);
 }
-

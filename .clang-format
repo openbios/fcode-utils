@@ -1,0 +1,28 @@
+# Linux kernel style, as detok, romheaders and macrom were written in.
+# Check with clang-format 23.1.8, which CI uses: other versions format
+# some code differently.
+BasedOnStyle: LLVM
+IndentWidth: 8
+TabWidth: 8
+UseTab: Always
+ContinuationIndentWidth: 8
+ColumnLimit: 100
+BreakBeforeBraces: Linux
+BreakBeforeBinaryOperators: None
+IndentCaseLabels: false
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: None
+AllowShortBlocksOnASingleLine: Never
+AllowShortCaseLabelsOnASingleLine: false
+PointerAlignment: Right
+SpaceBeforeParens: ControlStatements
+SpaceAfterCStyleCast: true
+Cpp11BracedListStyle: false
+AlignConsecutiveMacros: Consecutive
+AlignEscapedNewlines: Left
+AlignTrailingComments: true
+# Indent comments with the code, but leave their text as it is.
+ReflowComments: IndentOnly
+BreakStringLiterals: false
+SortIncludes: Never

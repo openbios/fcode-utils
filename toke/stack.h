@@ -2,12 +2,12 @@
 #define _TOKE_STACK_H
 
 /*
- *                     OpenBIOS - free your system! 
+ *                     OpenBIOS - free your system!
  *                         ( FCode tokenizer )
- *                          
- *  stack.h - prototypes and defines for handling the stacks.  
- *  
- *  This program is part of a free implementation of the IEEE 1275-1994 
+ *
+ *  stack.h - prototypes and defines for handling the stacks.
+ *
+ *  This program is part of a free implementation of the IEEE 1275-1994
  *  Standard for Boot (Initialization Configuration) Firmware.
  *
  *  Copyright (C) 2001-2010 Stefan Reinauer
@@ -65,9 +65,9 @@ long dget(void);
 void clear_stack(void);
 void init_stack(void);
 
-bool min_stack_depth(int mindep);   /*  TRUE if no error  */
+bool min_stack_depth(int mindep); /*  TRUE if no error  */
 long stackdepth(void);
 void swap(void);
 void two_swap(void);
 
-#endif   /*  _TOKE_STACK_H    */
+#endif /*  _TOKE_STACK_H    */

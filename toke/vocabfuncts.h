@@ -35,10 +35,8 @@
  *
  **************************************************************************** */
 
-
 #include "types.h"
 #include "ticvocab.h"
-
 
 /* ************************************************************************** *
  *
@@ -49,43 +47,38 @@
 extern bool scope_is_global;
 extern bool define_token;
 
-
 /* ************************************************************************** *
  *
  *      Function Prototypes / Functions Exported:
  *
  **************************************************************************** */
 
+tic_hdr_t *lookup_core_word(char *tname);
+bool create_core_alias(char *new_name, char *old_name);
+void add_fcode_name(char *name, u16 fc_token);
+tic_hdr_t *lookup_fcode_name(char *tname);
 
-tic_hdr_t *lookup_core_word( char *tname);
-bool create_core_alias( char *new_name, char *old_name);
-void add_fcode_name( char *name, u16 fc_token);
-tic_hdr_t *lookup_fcode_name( char *tname);
+void enter_global_scope(void);
+void resume_device_scope(void);
 
-void enter_global_scope( void );
-void resume_device_scope( void );
+tic_hdr_t *lookup_current(char *name);
+bool exists_in_current(char *tname);
+tic_hdr_t *lookup_in_dev_node(char *tname);
+void add_to_current(char *name, TIC_P_DEFLT_TYPE fc_token, fwtoken definer);
+void hide_last_colon(void);
+void reveal_last_colon(void);
+bool create_current_alias(char *new_name, char *old_name);
 
-tic_hdr_t *lookup_current( char *name);
-bool exists_in_current( char *tname);
-tic_hdr_t *lookup_in_dev_node( char *tname);
-void add_to_current( char *name,
-                           TIC_P_DEFLT_TYPE fc_token,
-			       fwtoken definer);
-void hide_last_colon ( void );
-void reveal_last_colon ( void );
-bool create_current_alias( char *new_name, char *old_name );
+void emit_token(const char *fc_name);
+tic_hdr_t *lookup_token(char *tname);
+bool entry_is_token(tic_hdr_t *test_entry);
+void token_entry_warning(tic_hdr_t *t_entry);
 
-void emit_token( const char *fc_name);
-tic_hdr_t *lookup_token( char *tname);
-bool entry_is_token( tic_hdr_t *test_entry );
-void token_entry_warning( tic_hdr_t *t_entry);
+tic_hdr_t *lookup_shared_word(char *tname);
+tic_hdr_t *lookup_shared_f_exec_word(char *tname);
 
-tic_hdr_t *lookup_shared_word( char *tname);
-tic_hdr_t *lookup_shared_f_exec_word( char *tname);
+void init_dictionary(void);
+void reset_normal_vocabs(void);
+void reset_vocabs(void);
 
-void init_dictionary( void );
-void reset_normal_vocabs( void );
-void reset_vocabs( void );
-
-
-#endif   /*  _TOKE_VOCABFUNCTS_H    */
+#endif /*  _TOKE_VOCABFUNCTS_H    */

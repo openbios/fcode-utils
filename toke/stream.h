@@ -2,12 +2,12 @@
 #define _H_STREAM
 
 /*
- *                     OpenBIOS - free your system! 
+ *                     OpenBIOS - free your system!
  *                         ( FCode tokenizer )
- *                          
- *  stream.h - prototypes for streaming functions. 
- *  
- *  This program is part of a free implementation of the IEEE 1275-1994 
+ *
+ *  stream.h - prototypes for streaming functions.
+ *
+ *  This program is part of a free implementation of the IEEE 1275-1994
  *  Standard for Boot (Initialization Configuration) Firmware.
  *
  *  Copyright (C) 2001-2010 Stefan Reinauer
@@ -45,13 +45,12 @@
 extern u8 *start;
 extern u8 *pc;
 extern u8 *end;
-extern char		*iname;
-extern unsigned int lineno;         /* Line Number within current input file  */
-extern unsigned int abs_token_no;   /* Absolute Token Number in Source Input  */
+extern char *iname;
+extern unsigned int lineno;	  /* Line Number within current input file  */
+extern unsigned int abs_token_no; /* Absolute Token Number in Source Input  */
 
 /* output pointers */
-extern char *oname;         /* output file name  */
-
+extern char *oname; /* output file name  */
 
 /* **************************************************************************
  *
@@ -72,8 +71,7 @@ extern char *oname;         /* output file name  */
  *
  **************************************************************************** */
 
-#define OUTPUT_SIZE	131072
-
+#define OUTPUT_SIZE 131072
 
 /* **************************************************************************
  *
@@ -81,13 +79,13 @@ extern char *oname;         /* output file name  */
  *
  **************************************************************************** */
 
-void add_to_include_list( char *dir_compt);
-void display_include_list( void);
-FILE *open_expanded_file( const char *path_name, char *mode, char *for_what);
-bool init_stream( const char *name );
-void close_stream( _PTR dummy);
-void init_output( const char *inname, const char *outname );
+void add_to_include_list(char *dir_compt);
+void display_include_list(void);
+FILE *open_expanded_file(const char *path_name, char *mode, char *for_what);
+bool init_stream(const char *name);
+void close_stream(_PTR dummy);
+void init_output(const char *inname, const char *outname);
 bool close_output(void);
 void init_inbuf(char *inbuf, unsigned int buflen);
 
-#endif   /* _H_STREAM */
+#endif /* _H_STREAM */

@@ -44,9 +44,9 @@
  *          Structure Name:    device_node_t
  *                        Data for managing a device node; pointers
  *                            to vocabs, data for messaging.
- *                            
+ *
  *   Fields:
- *       parent_node         Pointer to similar data for parent node 
+ *       parent_node         Pointer to similar data for parent node
  *       line_no             Copy of Line Number where "new-device" was invoked
  *       ifile_name          Name of Input File where "new-device" was invoked
  *       tokens_vocab        Pointer to vocab for this device's tokens
@@ -54,12 +54,11 @@
  **************************************************************************** */
 
 typedef struct device_node {
-        struct device_node *parent_node ;
-	char *ifile_name ;
-	unsigned int line_no ;
-	tic_hdr_t *tokens_vocab ;
+	struct device_node *parent_node;
+	char *ifile_name;
+	unsigned int line_no;
+	tic_hdr_t *tokens_vocab;
 } device_node_t;
-
 
 /* ************************************************************************** *
  *
@@ -76,11 +75,11 @@ extern tic_hdr_t **current_definitions;
  *      Function Prototypes / Functions Exported:
  *
  **************************************************************************** */
-void new_device_vocab( void );
-void delete_device_vocab( void );
-void finish_device_vocab( void );
+void new_device_vocab(void);
+void delete_device_vocab(void);
+void finish_device_vocab(void);
 char *in_what_node(device_node_t *the_node);
-void show_node_start( void);
-bool exists_in_ancestor( char *m_name);
+void show_node_start(void);
+bool exists_in_ancestor(char *m_name);
 
-#endif   /*  _TOKE_DEVNODE_H    */
+#endif /*  _TOKE_DEVNODE_H    */

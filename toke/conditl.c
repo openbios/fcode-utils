@@ -98,7 +98,7 @@
  *      Function name:  is_a_then  /  is_an_else
  *      Synopsis:       Indicate whether the given name is one of the
  *                      [then] / [else]  synonyms
- *      
+ *
  *      Inputs:
  *         Parameters:
  *             a_word                        Word to test
@@ -110,7 +110,6 @@
  *          The functions are twins, hence bundling them like this...
  *
  **************************************************************************** */
-
 
 /* **************************************************************************
  *
@@ -128,28 +127,27 @@
  *
  **************************************************************************** */
 
-
-static bool is_a_type( char *tname, fwtoken fw_type)
+static bool is_a_type(char *tname, fwtoken fw_type)
 {
-    bool retval = false;
-    tic_fwt_hdr_t *found = (tic_fwt_hdr_t *)lookup_shared_f_exec_word( tname );
-    if ( found != NULL )
-    {
-        if ( (fwtoken)found->pfield.deflt_elem == fw_type )  retval = true;
-    }
-    return ( retval );
+	bool retval = false;
+	tic_fwt_hdr_t *found = (tic_fwt_hdr_t *) lookup_shared_f_exec_word(tname);
+	if (found != NULL) {
+		if ((fwtoken) found->pfield.deflt_elem == fw_type)
+			retval = true;
+	}
+	return (retval);
 }
 
-static bool is_a_then( char *a_word)
+static bool is_a_then(char *a_word)
 {
-    bool retval = is_a_type( a_word, CONDL_ENDER);
-    return ( retval );
+	bool retval = is_a_type(a_word, CONDL_ENDER);
+	return (retval);
 }
 
-static bool is_an_else( char *a_word)
+static bool is_an_else(char *a_word)
 {
-    bool retval = is_a_type( a_word, CONDL_ELSE);
-    return ( retval );
+	bool retval = is_a_type(a_word, CONDL_ELSE);
+	return (retval);
 }
 
 /* **************************************************************************
@@ -173,9 +171,8 @@ static bool already_ignoring = false;
  *      We'll call the word-list the "Conditionals Vocabulary Table",
  *          and refer to its entries as the "Conditionals Vocabulary",
  *          even though it isn't really a separate vocabulary...
- * 
+ *
  **************************************************************************** */
-
 
 /* **************************************************************************
  *
@@ -193,7 +190,7 @@ static bool already_ignoring = false;
  *          the "word" is strictly an input token, delimited by whitespace.
  *
  **************************************************************************** */
- 
+
 /* **************************************************************************
  *
  *      Function name:  skip_a_word
@@ -210,9 +207,9 @@ static bool already_ignoring = false;
  *
  **************************************************************************** */
 
-void skip_a_word( tic_param_t pfield )
+void skip_a_word(tic_param_t pfield)
 {
-    /* signed long wlen = */ get_word();
+	/* signed long wlen = */ get_word();
 }
 
 /* **************************************************************************
@@ -238,9 +235,9 @@ void skip_a_word( tic_param_t pfield )
  *          get_word_in_line() will check and report if no word on same line.
  *
  **************************************************************************** */
-void skip_a_word_in_line( tic_param_t pfield )
+void skip_a_word_in_line(tic_param_t pfield)
 {
-    /* bool isokay = */ get_word_in_line( statbuf);
+	/* bool isokay = */ get_word_in_line(statbuf);
 }
 
 /* **************************************************************************
@@ -271,16 +268,14 @@ void skip_a_word_in_line( tic_param_t pfield )
  *
  **************************************************************************** */
 
-void skip_two_words_in_line( tic_param_t pfield )
+void skip_two_words_in_line(tic_param_t pfield)
 {
-    char *func_cpy = strupr( strdup( statbuf));
-    if ( get_word_in_line( func_cpy) )
-    {
-        /* bool isokay = */ get_word_in_line( func_cpy);
-    }
-    free( func_cpy);
+	char *func_cpy = strupr(strdup(statbuf));
+	if (get_word_in_line(func_cpy)) {
+		/* bool isokay = */ get_word_in_line(func_cpy);
+	}
+	free(func_cpy);
 }
-
 
 /* **************************************************************************
  *
@@ -310,7 +305,7 @@ void skip_two_words_in_line( tic_param_t pfield )
  *              expand Macros, among other things.
  *         Rather than create special cases here for each one, we have
  *              added an "ign_funct" pointer to those words where this
- *              is relevant, including Conditional Operators. 
+ *              is relevant, including Conditional Operators.
  *          Save the state of  already_ignoring  and set it to TRUE
  *              Execute the "Ignoring" Function associated with the entry
  *              Restore  already_ignoring  to its previous state.
@@ -319,22 +314,20 @@ void skip_two_words_in_line( tic_param_t pfield )
  *
  **************************************************************************** */
 
-static void ignore_one_word( char *tname)
+static void ignore_one_word(char *tname)
 {
-    tic_bool_hdr_t *found = (tic_bool_hdr_t *)lookup_word( tname, NULL, NULL);
-    if ( found != NULL )
-    {
-        if ( found->ign_func != NULL )
-	{
-	    bool save_already_ignoring = already_ignoring;
-	    already_ignoring = true ;
-	    tic_found = (tic_hdr_t *)found;
+	tic_bool_hdr_t *found = (tic_bool_hdr_t *) lookup_word(tname, NULL, NULL);
+	if (found != NULL) {
+		if (found->ign_func != NULL) {
+			bool save_already_ignoring = already_ignoring;
+			already_ignoring = true;
+			tic_found = (tic_hdr_t *) found;
 
-	    found->ign_func( found->pfield);
+			found->ign_func(found->pfield);
 
-	    already_ignoring = save_already_ignoring;
+			already_ignoring = save_already_ignoring;
+		}
 	}
-    }
 }
 
 /* **************************************************************************
@@ -343,7 +336,7 @@ static void ignore_one_word( char *tname)
  *      Synopsis:       Conduct tokenization while a Conditional-Tokenization
  *                          operator is in effect.  This is the core of the
  *                          implementation of Conditional-Tokenization.
- *      
+ *
  *      Inputs:
  *         Parameters:
  *             cond             The state of the Condition-Flag that the
@@ -371,12 +364,12 @@ static void ignore_one_word( char *tname)
  *             Just prior to exit from routine.
  *         Printout:
  *             ADVISORY messages, if "Trace-Conditionals" flag was selected.
- *             
+ *
  *         Global Behavior:
  *            Tokenization happens, or inputs are ignored, as necessary.
  *
  *      Error Detection:
- *          End-of-file encountered on reading a word    
+ *          End-of-file encountered on reading a word
  *              ERROR.  Conditional Operators must be balanced within a file
  *          More than one [ELSE] encountered:  ERROR if processing segment;
  *              if ignoring, WARNING.
@@ -386,7 +379,7 @@ static void ignore_one_word( char *tname)
  *              but not source files.
  *          If the word is a [THEN], we are done.
  *          If the word is an [ELSE], then, if we are not Already Ignoring,
- *                  invert the sense of whether we are ignoring source input. 
+ *                  invert the sense of whether we are ignoring source input.
  *              If this is not the only [ELSE] in the block, report an Error
  *                  and disregard it.
  *          If we are ignoring source input, for whatever reason, we still
@@ -422,112 +415,100 @@ static void ignore_one_word( char *tname)
  *
  **************************************************************************** */
 
-static void conditionally_tokenize( bool cond, bool alr_ign )
+static void conditionally_tokenize(bool cond, bool alr_ign)
 {
-    
-    signed long wlen;
 
-    /*  Note:  The following variables *must* remain within
-     *      the scope of this routine; a distinct instance
-     *      is needed each time this routine is re-entered
-     *     (aka "a nested call").
-     */
-    bool ignoring;
-    bool first_else = true;  /*  The "else" we see is the first.  */
-    bool not_done = true;
-    unsigned int cond_strt_lineno = lineno;
-    char *cond_strt_ifile_nam = strdup( iname);
+	signed long wlen;
 
-    ignoring = ( cond == false ) || ( alr_ign != false ) ;
-
-    if ( trace_conditionals )
-    {
-        char *cond_val = cond ? "True" : "False" ;
-	char *cond_junct = alr_ign ? ", but Already " : "; ";
-	char *processg = ignoring ? "Ignoring" : "Processing" ;
-	tokenization_error( INFO,
-	    "Tokenization-Condition is %s%s%s.\n",
-		cond_val, cond_junct, processg);
-    }
-
-    while ( not_done )
-    {
-        wlen = get_word();
-	if ( wlen == 0 )
-	{
-	    continue;
-	}
-
-	if ( wlen < 0 )
-	{
-	    tokenization_error( TKERROR,
-	        "Conditional without conclusion; started");
-	    just_where_started( cond_strt_ifile_nam, cond_strt_lineno);
-	    not_done = false ;
-	    continue;
-	}
-
-	if ( is_a_then ( statbuf ) )
-	{
-	    if ( trace_conditionals )
-	    {
-		tokenization_error( INFO,
-		    "Concluding Conditional");
-		just_started_at( cond_strt_ifile_nam, cond_strt_lineno);
-	    }
-	    not_done = false ;
-	    continue;
-	}
-
-	if ( is_an_else( statbuf ) )
-	{
-	    if ( ! alr_ign )
-	    {
-		if ( first_else )
-		{
-		    ignoring = !ignoring;
-		}
-	    }
-
-	    if ( ! first_else )
-	    {
-		int severity = ignoring ? WARNING : TKERROR ;
-		char *the_scop = ignoring ? "(ignored)" : "the" ;
-		tokenization_error( severity, "Multiple %s directives "
-		    "within %s scope of the Conditional",
-			 strupr(statbuf), the_scop);
-		just_started_at( cond_strt_ifile_nam, cond_strt_lineno);
-	    }else{
-		first_else = false;
-		if ( trace_conditionals )
-		{
-		    char *when_enc = alr_ign ? "While already" : "Now" ;
-		    char *processg = alr_ign ? "ignoring" :
-				    ignoring ? "Ignoring" : "Processing" ;
-		    char *enc       = alr_ign ? ", e" : ".  E" ;
-
-		    tokenization_error( INFO,
-			"%s %s%sncountered %s belonging to Conditional",
-			    when_enc, processg, enc, strupr(statbuf) );
-		    just_started_at( cond_strt_ifile_nam, cond_strt_lineno);
-		}
-	    }
-
-	    continue;
-	}
-
-	/*  If we are ignoring source input, for whatever reason, we still
-	 *      need to be sensitive to the nesting of Conditional Operators
-	 *      and some other commands and directives, as indicated...
+	/*  Note:  The following variables *must* remain within
+	 *      the scope of this routine; a distinct instance
+	 *      is needed each time this routine is re-entered
+	 *     (aka "a nested call").
 	 */
-	if ( ignoring )
-	{
-	    ignore_one_word( statbuf );
-	}else{
-	    /*  And if we're not ignoring source input, process it! */
-	    tokenize_one_word ( wlen );
+	bool ignoring;
+	bool first_else = true; /*  The "else" we see is the first.  */
+	bool not_done = true;
+	unsigned int cond_strt_lineno = lineno;
+	char *cond_strt_ifile_nam = strdup(iname);
+
+	ignoring = (cond == false) || (alr_ign != false);
+
+	if (trace_conditionals) {
+		char *cond_val = cond ? "True" : "False";
+		char *cond_junct = alr_ign ? ", but Already " : "; ";
+		char *processg = ignoring ? "Ignoring" : "Processing";
+		tokenization_error(INFO, "Tokenization-Condition is %s%s%s.\n", cond_val,
+				   cond_junct, processg);
 	}
-    }
+
+	while (not_done) {
+		wlen = get_word();
+		if (wlen == 0) {
+			continue;
+		}
+
+		if (wlen < 0) {
+			tokenization_error(TKERROR, "Conditional without conclusion; started");
+			just_where_started(cond_strt_ifile_nam, cond_strt_lineno);
+			not_done = false;
+			continue;
+		}
+
+		if (is_a_then(statbuf)) {
+			if (trace_conditionals) {
+				tokenization_error(INFO, "Concluding Conditional");
+				just_started_at(cond_strt_ifile_nam, cond_strt_lineno);
+			}
+			not_done = false;
+			continue;
+		}
+
+		if (is_an_else(statbuf)) {
+			if (!alr_ign) {
+				if (first_else) {
+					ignoring = !ignoring;
+				}
+			}
+
+			if (!first_else) {
+				int severity = ignoring ? WARNING : TKERROR;
+				char *the_scop = ignoring ? "(ignored)" : "the";
+				tokenization_error(severity,
+						   "Multiple %s directives "
+						   "within %s scope of the Conditional",
+						   strupr(statbuf), the_scop);
+				just_started_at(cond_strt_ifile_nam, cond_strt_lineno);
+			} else {
+				first_else = false;
+				if (trace_conditionals) {
+					char *when_enc = alr_ign ? "While already" : "Now";
+					char *processg = alr_ign    ? "ignoring"
+							 : ignoring ? "Ignoring"
+								    : "Processing";
+					char *enc = alr_ign ? ", e" : ".  E";
+
+					tokenization_error(
+						INFO,
+						"%s %s%sncountered %s belonging to Conditional",
+						when_enc, processg, enc, strupr(statbuf));
+					just_started_at(cond_strt_ifile_nam, cond_strt_lineno);
+				}
+			}
+
+			continue;
+		}
+
+		/*  If we are ignoring source input, for whatever reason, we still
+		 *      need to be sensitive to the nesting of Conditional Operators
+		 *      and some other commands and directives, as indicated...
+		 */
+		if (ignoring) {
+			ignore_one_word(statbuf);
+		} else {
+			/*  And if we're not ignoring source input, process it! */
+			tokenize_one_word(wlen);
+		}
+	}
 }
 
 /* **************************************************************************
@@ -537,7 +518,7 @@ static void conditionally_tokenize( bool cond, bool alr_ign )
  *          the "Conditionals Vocabulary".
  *
  *      Each one takes, as an argument, the "parameter field" pointer,
- *          which, in all cases, points to the local  already_ignoring 
+ *          which, in all cases, points to the local  already_ignoring
  *          flag, passed as an int to satisfy C's strong-typing.  The
  *          routine will internally recast it as a  bool .
  *
@@ -586,28 +567,23 @@ static void conditionally_tokenize( bool cond, bool alr_ign )
  *
  *      Process Explanation:
  *          The supplied  exist_funct()  will test for the existence of
- *              the word, now read into  statbuf , in the appropriate 
+ *              the word, now read into  statbuf , in the appropriate
  *              venue.
  *          We only call the  exist_funct()  if we are not already ignoring.
  *
  **************************************************************************** */
 
-static void conditional_word_in_line( bool alr_ign,
-                                          bool exist_test,
-                                              bool (*exist_funct)(char *) )
+static void conditional_word_in_line(bool alr_ign, bool exist_test, bool (*exist_funct)(char *))
 {
-    if ( get_word_in_line( statbuf) )
-    {
-	bool cond = false;
-	if ( !alr_ign )
-	{
-	    bool exists = exist_funct( statbuf);
-	    cond = ( exists == exist_test);
+	if (get_word_in_line(statbuf)) {
+		bool cond = false;
+		if (!alr_ign) {
+			bool exists = exist_funct(statbuf);
+			cond = (exists == exist_test);
+		}
+		conditionally_tokenize(cond, alr_ign);
 	}
-	conditionally_tokenize( cond, alr_ign );
-    }
 }
-
 
 /* **************************************************************************
  *
@@ -624,10 +600,10 @@ static void conditional_word_in_line( bool alr_ign,
  *
  **************************************************************************** */
 
-static void if_exists( tic_param_t pfield )
+static void if_exists(tic_param_t pfield)
 {
-    bool alr_ign = *pfield.bool_ptr;
-    conditional_word_in_line( alr_ign, true, exists_in_current );
+	bool alr_ign = *pfield.bool_ptr;
+	conditional_word_in_line(alr_ign, true, exists_in_current);
 }
 
 /* **************************************************************************
@@ -646,10 +622,10 @@ static void if_exists( tic_param_t pfield )
  *
  **************************************************************************** */
 
-static void if_not_exist( tic_param_t pfield )
+static void if_not_exist(tic_param_t pfield)
 {
-    bool alr_ign = *pfield.bool_ptr;
-    conditional_word_in_line( alr_ign, false, exists_in_current );
+	bool alr_ign = *pfield.bool_ptr;
+	conditional_word_in_line(alr_ign, false, exists_in_current);
 }
 
 /* **************************************************************************
@@ -663,10 +639,10 @@ static void if_not_exist( tic_param_t pfield )
  *
  **************************************************************************** */
 
-static void if_defined( tic_param_t pfield )
+static void if_defined(tic_param_t pfield)
 {
-    bool alr_ign = *pfield.bool_ptr;
-    conditional_word_in_line( alr_ign, true, exists_as_user_symbol );
+	bool alr_ign = *pfield.bool_ptr;
+	conditional_word_in_line(alr_ign, true, exists_as_user_symbol);
 }
 
 /* **************************************************************************
@@ -680,12 +656,11 @@ static void if_defined( tic_param_t pfield )
  *
  **************************************************************************** */
 
-static void if_not_defined( tic_param_t pfield )
+static void if_not_defined(tic_param_t pfield)
 {
-    bool alr_ign = *pfield.bool_ptr;
-    conditional_word_in_line( alr_ign, false, exists_as_user_symbol );
+	bool alr_ign = *pfield.bool_ptr;
+	conditional_word_in_line(alr_ign, false, exists_as_user_symbol);
 }
-
 
 /* **************************************************************************
  *
@@ -704,20 +679,18 @@ static void if_not_defined( tic_param_t pfield )
  *
  **************************************************************************** */
 
-static void if_from_stack( tic_param_t pfield )
+static void if_from_stack(tic_param_t pfield)
 {
-    bool alr_ign = *pfield.bool_ptr;
-    bool cond = false;
+	bool alr_ign = *pfield.bool_ptr;
+	bool cond = false;
 
-    if ( ! alr_ign )
-    {
-        long num = dpop();
-	if (num != 0)
-	{
-	    cond = true;
+	if (!alr_ign) {
+		long num = dpop();
+		if (num != 0) {
+			cond = true;
+		}
 	}
-    }
-    conditionally_tokenize( cond, alr_ign );
+	conditionally_tokenize(cond, alr_ign);
 }
 
 /*  For future functions, use  conditl.BlankTemplate.c  */
@@ -729,27 +702,18 @@ static void if_from_stack( tic_param_t pfield )
  *
  **************************************************************************** */
 
-#define ADD_CONDL(str, func )   BUILTIN_BOOL_TIC(str, func, already_ignoring )
+#define ADD_CONDL(str, func) BUILTIN_BOOL_TIC(str, func, already_ignoring)
 
 static tic_bool_hdr_t conditionals_vocab_tbl[] = {
-    ADD_CONDL ("[ifexist]"   , if_exists      ) ,
-    ADD_CONDL ("[ifexists]"  , if_exists      ) ,
-    ADD_CONDL ("#ifexist"    , if_exists      ) ,
-    ADD_CONDL ("#ifexists"   , if_exists      ) ,
-    ADD_CONDL ("[#ifexist]"  , if_exists      ) ,
-    ADD_CONDL ("[#ifexists]" , if_exists      ) ,
-    ADD_CONDL ("[ifnexist]"  , if_not_exist   ) ,
-    ADD_CONDL ("#ifnexist"   , if_not_exist   ) ,
-    ADD_CONDL ("[#ifnexist]" , if_not_exist   ) ,
-    ADD_CONDL ("[ifdef]"     , if_defined     ) ,
-    ADD_CONDL ("#ifdef"      , if_defined     ) ,
-    ADD_CONDL ("[#ifdef]"    , if_defined     ) ,
-    ADD_CONDL ("[ifndef]"    , if_not_defined ) ,
-    ADD_CONDL ("#ifndef"     , if_not_defined ) ,
-    ADD_CONDL ("[#ifndef]"   , if_not_defined ) ,
-    ADD_CONDL ("[if]"        , if_from_stack  )
+	ADD_CONDL("[ifexist]", if_exists),	ADD_CONDL("[ifexists]", if_exists),
+	ADD_CONDL("#ifexist", if_exists),	ADD_CONDL("#ifexists", if_exists),
+	ADD_CONDL("[#ifexist]", if_exists),	ADD_CONDL("[#ifexists]", if_exists),
+	ADD_CONDL("[ifnexist]", if_not_exist),	ADD_CONDL("#ifnexist", if_not_exist),
+	ADD_CONDL("[#ifnexist]", if_not_exist), ADD_CONDL("[ifdef]", if_defined),
+	ADD_CONDL("#ifdef", if_defined),	ADD_CONDL("[#ifdef]", if_defined),
+	ADD_CONDL("[ifndef]", if_not_defined),	ADD_CONDL("#ifndef", if_not_defined),
+	ADD_CONDL("[#ifndef]", if_not_defined), ADD_CONDL("[if]", if_from_stack)
 };
-
 
 /* **************************************************************************
  *
@@ -760,13 +724,11 @@ static tic_bool_hdr_t conditionals_vocab_tbl[] = {
  *
  **************************************************************************** */
 
-void init_conditionals_vocab( tic_hdr_t **tic_vocab_ptr )
+void init_conditionals_vocab(tic_hdr_t **tic_vocab_ptr)
 {
-    static const int conditionals_vocab_max_indx =
-	 sizeof(conditionals_vocab_tbl)/sizeof(tic_bool_hdr_t);
+	static const int conditionals_vocab_max_indx =
+		sizeof(conditionals_vocab_tbl) / sizeof(tic_bool_hdr_t);
 
-    init_tic_vocab( (tic_hdr_t *)conditionals_vocab_tbl,
-                        conditionals_vocab_max_indx,
-                            tic_vocab_ptr );
+	init_tic_vocab((tic_hdr_t *) conditionals_vocab_tbl, conditionals_vocab_max_indx,
+		       tic_vocab_ptr);
 }
-
