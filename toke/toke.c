@@ -394,7 +394,7 @@ int main(int argc, char **argv)
 			"with multiple input file names.\n"
 			"Please either remove output-file-name specification,\n"
 			"or use multiple commands.\n");
-	        exit ( -2 );
+	        exit ( 1 );
 	    }
 		}
 
