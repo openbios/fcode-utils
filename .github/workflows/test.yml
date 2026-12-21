@@ -55,6 +55,20 @@ jobs:
           chmod -R u+w .
           test -z "$(git status --porcelain --ignored)"
 
+  format:
+    name: clang-format
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout fcode-utils
+        uses: actions/checkout@v7
+
+      # Other versions format some code differently.
+      - name: Install clang-format 23.1.8
+        run: pipx install clang-format==23.1.8
+
+      - name: Check formatting
+        run: git ls-files '*.c' '*.h' | xargs clang-format --dry-run --Werror
+
   big-endian:
     name: linux/s390x (64-bit big-endian)
     runs-on: ubuntu-latest

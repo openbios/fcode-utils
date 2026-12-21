@@ -36,6 +36,12 @@ review the diff before committing it. To test on another architecture
 
   testsuite/docker-test.sh linux/s390x
 
+The C sources are formatted as .clang-format describes. Format them with
+clang-format 23.1.8, the version CI checks them with, which
+"pip install clang-format==23.1.8" installs:
+
+  git ls-files '*.c' '*.h' | xargs clang-format -i
+
 NOTE: all parts of the OpenBIOS FCODE suite are GPL v2, except the localvalues
 implementation and parts of the documentation which are released under the 
 Common Public License (CPL) version 1.0 
