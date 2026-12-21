@@ -46,15 +46,14 @@
 
 #include "detok.h"
 
-
 /* **************************************************************************
  *
  *      Function name:  printremark ( string )
  *      Synopsis:       Print the given string as a series of "Remark" lines,
  *                      (i.e., preceded by backslash-space)
- *      
+ *
  *      Inputs:
- *          Parameters:     
+ *          Parameters:
  *              str     Pointer to the start of the string,
  *                      however long it may be.  The string
  *                      may have any number of embedded new-lines.
@@ -66,11 +65,11 @@
  *                       is the standard delimiter for a "remark", i.e.
  *                       the entire line is ignored as a comment.  The
  *                       second space is "just" for aesthetics.
- *      
+ *
  *      Process Explanation:
  *          Parse the input string for new-lines.  Print each separately.
  *          Do not alter the input string.
- *      
+ *
  *
  *      Still to be done:
  *          Define a routine, call it  PrintComment , to print the given
@@ -86,12 +85,12 @@
 
 void printremark(char *str)
 {
-	char *strtmp;		/*  Temporary pointer to current substring    */
-	int substrlen;		/*  Length of current substring               */
-	char *substrend;	/*  Pointer to end of current substring       */
-	char *strend;		/*  Pointer to end of given string            */
+	char *strtmp;	 /*  Temporary pointer to current substring    */
+	int substrlen;	 /*  Length of current substring               */
+	char *substrend; /*  Pointer to end of current substring       */
+	char *strend;	 /*  Pointer to end of given string            */
 
-	char *strbfr;		/*  Temporary substring buffer                */
+	char *strbfr; /*  Temporary substring buffer                */
 
 	/*  Guarantee that the malloc will be big enough.  */
 	strbfr = (char *) malloc(strlen((char *) str) + 1);
@@ -100,14 +99,13 @@ void printremark(char *str)
 		exit(-1);
 	}
 
-
 	strtmp = str;
 	strend = &str[strlen(str)];
 
 	/* ******************************************************************
 	 *
 	 *      Isolate the current substring; allow that the given
-	 *      string might not be terminated with a new-line. 
+	 *      string might not be terminated with a new-line.
 	 *
 	 *      The  strend  pointer provides a convenient means to
 	 *      test for when we've reached the end.
@@ -120,7 +118,7 @@ void printremark(char *str)
 
 		strncpy(strbfr, strtmp, substrlen);
 		/* **********************************************************
-		 * 
+		 *
 		 *  strncpy() does not append a terminating null character,
 		 *  so we have to.
 		 *
@@ -130,7 +128,6 @@ void printremark(char *str)
 		printf("\\  %s\n", strbfr);
 
 		strtmp = &strtmp[substrlen + (substrend ? 1 : 0)];
-
 	}
 
 	free(strbfr);

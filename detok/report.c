@@ -42,27 +42,27 @@
 #include "detok.h"
 #include "report.h"
 
-#define FCODE_COUNT       0x10000
-#define VENDOR_FIRST      0x600
-#define PROGRAM_FIRST     0x800
-#define LINE_WIDTH        72
+#define FCODE_COUNT   0x10000
+#define VENDOR_FIRST  0x600
+#define PROGRAM_FIRST 0x800
+#define LINE_WIDTH    72
 
 bool show_report = false;
 
 static unsigned int uses[FCODE_COUNT];
-static unsigned char defined[FCODE_COUNT];   /*  Times defined, max. 255  */
-static unsigned int defined_as[3];           /*  By  report_how  */
+static unsigned char defined[FCODE_COUNT]; /*  Times defined, max. 255  */
+static unsigned int defined_as[3];	   /*  By  report_how  */
 
 /*  FCodes the Standard lists as historical  */
-#define FCODE( tok, nam, kind)        kind( tok)
-#define FCODE_ALIAS( tok, nam, kind)
-#define BUILTIN_FCODE( tok)
-#define BI_FCODE_VALUE( tok)
-#define BI_FCODE_VRBLE( tok)
-#define BI_FCODE_DEFER( tok)
-#define BI_FCODE_CONST( tok)
-#define OBSOLETE_FCODE( tok)          tok,
-#define OBSOLETE_VALUE( tok)          tok,
+#define FCODE(tok, nam, kind) kind(tok)
+#define FCODE_ALIAS(tok, nam, kind)
+#define BUILTIN_FCODE(tok)
+#define BI_FCODE_VALUE(tok)
+#define BI_FCODE_VRBLE(tok)
+#define BI_FCODE_DEFER(tok)
+#define BI_FCODE_CONST(tok)
+#define OBSOLETE_FCODE(tok) tok,
+#define OBSOLETE_VALUE(tok) tok,
 static const u16 historical[] = {
 #include "fcodes.h"
 };
@@ -70,8 +70,8 @@ static const u16 historical[] = {
 #undef FCODE_ALIAS
 
 /*  FCodes the Standard assigns  */
-#define FCODE( tok, nam, kind)        tok,
-#define FCODE_ALIAS( tok, nam, kind)
+#define FCODE(tok, nam, kind) tok,
+#define FCODE_ALIAS(tok, nam, kind)
 static const u16 assigned[] = {
 #include "fcodes.h"
 };
@@ -111,14 +111,14 @@ void report_define(u16 number, enum report_how how)
 		return;
 
 	if (defined[number] == 2) {
-		snprintf(line, sizeof(line),
-			 "Token 0x%03x is defined again.", number);
+		snprintf(line, sizeof(line), "Token 0x%03x is defined again.", number);
 		printremark(line);
 	}
 	if (number < PROGRAM_FIRST) {
 		snprintf(line, sizeof(line),
 			 "Token 0x%03x is defined outside the range "
-			 "for programs.", number);
+			 "for programs.",
+			 number);
 		printremark(line);
 	}
 }
@@ -140,8 +140,7 @@ static void list_add(struct list_line *ll, const char *entry)
 	if (ll->len == 0) {
 		ll->len = snprintf(ll->text, sizeof(ll->text), "    %s", entry);
 	} else {
-		ll->len += snprintf(ll->text + ll->len,
-				    sizeof(ll->text) - ll->len, "  %s", entry);
+		ll->len += snprintf(ll->text + ll->len, sizeof(ll->text) - ll->len, "  %s", entry);
 	}
 	if (ll->len >= sizeof(ll->text))
 		ll->len = sizeof(ll->text) - 1;
@@ -160,8 +159,7 @@ static enum category category_of(u16 number)
 {
 	if (number >= VENDOR_FIRST)
 		return VENDOR;
-	if (in_list(number, historical,
-		    sizeof(historical) / sizeof(historical[0])))
+	if (in_list(number, historical, sizeof(historical) / sizeof(historical[0])))
 		return HISTORICAL;
 	if (in_list(number, assigned, sizeof(assigned) / sizeof(assigned[0])))
 		return STANDARD;
@@ -179,8 +177,7 @@ static bool in_number_list(unsigned int number, enum number_list which)
 	case OUTSIDE:
 		return defined[number] && (number < PROGRAM_FIRST);
 	case UNDEFINED:
-		return uses[number] && !defined[number]
-		    && (number >= PROGRAM_FIRST);
+		return uses[number] && !defined[number] && (number >= PROGRAM_FIRST);
 	}
 	return false;
 }
@@ -234,17 +231,16 @@ void report_print(void)
 	if (count == 0) {
 		printremark("  No tokens defined.");
 	} else {
-		unsigned int defs = defined_as[REPORT_HEADERLESS]
-		    + defined_as[REPORT_NAMED] + defined_as[REPORT_EXTERNAL];
+		unsigned int defs = defined_as[REPORT_HEADERLESS] + defined_as[REPORT_NAMED] +
+				    defined_as[REPORT_EXTERNAL];
 
-		snprintf(line, sizeof(line),
-			 "  %u token%s defined from 0x%03x to 0x%03x",
-			 count, count == 1 ? "" : "s", first, last);
+		snprintf(line, sizeof(line), "  %u token%s defined from 0x%03x to 0x%03x", count,
+			 count == 1 ? "" : "s", first, last);
 		printremark(line);
 		snprintf(line, sizeof(line),
 			 "  %u definition%s:  %u headerless, %u named, "
-			 "%u external", defs, defs == 1 ? "" : "s",
-			 defined_as[REPORT_HEADERLESS],
+			 "%u external",
+			 defs, defs == 1 ? "" : "s", defined_as[REPORT_HEADERLESS],
 			 defined_as[REPORT_NAMED], defined_as[REPORT_EXTERNAL]);
 		printremark(line);
 	}
@@ -264,8 +260,8 @@ void report_print(void)
 		}
 		if (kinds == 0)
 			continue;
-		snprintf(line, sizeof(line), "  %s:  %u, %u time%s",
-			 titles[cat], kinds, times, times == 1 ? "" : "s");
+		snprintf(line, sizeof(line), "  %s:  %u, %u time%s", titles[cat], kinds, times,
+			 times == 1 ? "" : "s");
 		printremark(line);
 		for (number = 0; number < PROGRAM_FIRST; number++) {
 			if (uses[number] && (category_of(number) == cat)) {
@@ -273,12 +269,11 @@ void report_print(void)
 				char *name = lookup_token(number);
 
 				if (strcmp(name, "ferror") == 0) {
-					snprintf(entry, sizeof(entry),
-						 "0x%03x(%u)", number,
+					snprintf(entry, sizeof(entry), "0x%03x(%u)", number,
 						 uses[number]);
 				} else {
-					snprintf(entry, sizeof(entry), "%s(%u)",
-						 name, uses[number]);
+					snprintf(entry, sizeof(entry), "%s(%u)", name,
+						 uses[number]);
 				}
 				list_add(&ll, entry);
 			}

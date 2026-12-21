@@ -45,10 +45,8 @@
 #include "types.h"
 #include "pcihdr.h"
 
-
-char *rom=NULL;
-size_t romlen=0;
-
+char *rom = NULL;
+size_t romlen = 0;
 
 /*  Prototypes for functions exported from  devsupp/pci/classcodes.c   */
 
@@ -63,61 +61,57 @@ char *pci_code_type_name(unsigned char code);
  */
 
 static bool dump_rom_header(rom_header_t *data)
-{   /*  Return TRUE for "no problem"  */
+{ /*  Return TRUE for "no problem"  */
 	const u16 pci_header_signature = 0x55aa;
-	u16 sig=BIG_ENDIAN_WORD_FETCH(data->signature);
+	u16 sig = BIG_ENDIAN_WORD_FETCH(data->signature);
 	int i;
 
-	printf ("PCI Expansion ROM Header:\n");
+	printf("PCI Expansion ROM Header:\n");
 
-	printf ("  Signature: 0x%04x (%s)\n",
-			sig, sig == pci_header_signature ? "Ok":"Not Ok");
+	printf("  Signature: 0x%04x (%s)\n", sig, sig == pci_header_signature ? "Ok" : "Not Ok");
 
-	printf ("  CPU unique data:");
-	for (i=0;i<16;i++) {
-		printf(" 0x%02x",data->reserved[i]);
-		if (i==7) printf("\n                  ");
+	printf("  CPU unique data:");
+	for (i = 0; i < 16; i++) {
+		printf(" 0x%02x", data->reserved[i]);
+		if (i == 7)
+			printf("\n                  ");
 	}
 
-	printf ("\n  Pointer to PCI Data Structure: 0x%04x\n\n",
-				LITTLE_ENDIAN_WORD_FETCH(data->data_ptr));
+	printf("\n  Pointer to PCI Data Structure: 0x%04x\n\n",
+	       LITTLE_ENDIAN_WORD_FETCH(data->data_ptr));
 
-	return ( (sig == pci_header_signature) );
+	return ((sig == pci_header_signature));
 }
 
 static bool dump_pci_data(pci_data_t *data)
-{   /*  Return TRUE for "no problem"  */
-	const u32 pci_data_hdr = PCI_DATA_HDR ;
+{ /*  Return TRUE for "no problem"  */
+	const u32 pci_data_hdr = PCI_DATA_HDR;
 
-	u32 sig      = BIG_ENDIAN_LONG_FETCH(data->signature);
-	u32 classcode= CLASS_CODE_FETCH(data->class_code);
-	u32 dlen     = (u32)LITTLE_ENDIAN_WORD_FETCH(data->dlen);
-	u32 ilen     = (u32)LITTLE_ENDIAN_WORD_FETCH(data->ilen);
+	u32 sig = BIG_ENDIAN_LONG_FETCH(data->signature);
+	u32 classcode = CLASS_CODE_FETCH(data->class_code);
+	u32 dlen = (u32) LITTLE_ENDIAN_WORD_FETCH(data->dlen);
+	u32 ilen = (u32) LITTLE_ENDIAN_WORD_FETCH(data->ilen);
 
 	printf("PCI Data Structure:\n");
-	printf("  Signature: 0x%04x '%c%c%c%c' ", sig,
-			sig>>24,(sig>>16)&0xff, (sig>>8)&0xff, sig&0xff);
-	printf("(%s)\n", sig == pci_data_hdr ?"Ok":"Not Ok");
+	printf("  Signature: 0x%04x '%c%c%c%c' ", sig, sig >> 24, (sig >> 16) & 0xff,
+	       (sig >> 8) & 0xff, sig & 0xff);
+	printf("(%s)\n", sig == pci_data_hdr ? "Ok" : "Not Ok");
 
 	printf("  Vendor ID: 0x%04x\n", LITTLE_ENDIAN_WORD_FETCH(data->vendor));
 	printf("  Device ID: 0x%04x\n", LITTLE_ENDIAN_WORD_FETCH(data->device));
-	printf("  Vital Product Data:  0x%04x\n",
-	                                   LITTLE_ENDIAN_WORD_FETCH(data->vpd));
+	printf("  Vital Product Data:  0x%04x\n", LITTLE_ENDIAN_WORD_FETCH(data->vpd));
 	printf("  PCI Data Structure Length: 0x%04x (%d bytes)\n", dlen, dlen);
 	printf("  PCI Data Structure Revision: 0x%02x\n", data->drevision);
-	printf("  Class Code: 0x%06x (%s)\n",classcode,
-					 pci_device_class_name(classcode));
-	printf("  Image Length: 0x%04x blocks (%d bytes)\n", ilen, ilen*512);
+	printf("  Class Code: 0x%06x (%s)\n", classcode, pci_device_class_name(classcode));
+	printf("  Image Length: 0x%04x blocks (%d bytes)\n", ilen, ilen * 512);
 	printf("  Revision Level of Code/Data: 0x%04x\n",
-			(u32)LITTLE_ENDIAN_WORD_FETCH(data->irevision));
-	printf("  Code Type: 0x%02x (%s)\n", data->code_type,
-					  pci_code_type_name(data->code_type) );
-	printf("  Last-Image Flag: 0x%02x (%slast image in rom)\n",
-			data->last_image_flag,
-			data->last_image_flag&0x80?"":"not ");
+	       (u32) LITTLE_ENDIAN_WORD_FETCH(data->irevision));
+	printf("  Code Type: 0x%02x (%s)\n", data->code_type, pci_code_type_name(data->code_type));
+	printf("  Last-Image Flag: 0x%02x (%slast image in rom)\n", data->last_image_flag,
+	       data->last_image_flag & 0x80 ? "" : "not ");
 	printf("  Reserved: 0x%04x\n\n", little_word(data->reserved_2));
 
-	return ( (sig==PCI_DATA_HDR) );
+	return ((sig == PCI_DATA_HDR));
 }
 
 /*  The bytes of an x86 option rom, up to its initialization size, add
@@ -126,13 +120,14 @@ static bool dump_pci_data(pci_data_t *data)
  */
 static void dump_x86_checksum(rom_header_t *data, size_t left)
 {
-	const u8 *bytes = (const u8 *)data;
+	const u8 *bytes = (const u8 *) data;
 	size_t size = data->reserved[0] * 512, indx;
 	u8 sum = 0;
 
 	if (size == 0 || size > left) {
 		printf("  Checksum: not checked, the initialization size "
-		       "is %s\n", size == 0 ? "0" : "past the end of the file");
+		       "is %s\n",
+		       size == 0 ? "0" : "past the end of the file");
 		return;
 	}
 	for (indx = 0; indx < size; indx++)
@@ -153,8 +148,8 @@ static void dump_platform_extensions(u8 type, rom_header_t *data, size_t left)
 	switch (type) {
 	case 0x00:
 		printf("Platform specific data for x86 compliant option rom:\n");
-		printf("  Initialization Size: 0x%02x (%d bytes)\n",
-				data->reserved[0], data->reserved[0]*512);
+		printf("  Initialization Size: 0x%02x (%d bytes)\n", data->reserved[0],
+		       data->reserved[0] * 512);
 		dump_x86_checksum(data, left);
 
 		/* We do a hack here - implement a jump disasm to be able
@@ -170,35 +165,36 @@ static void dump_platform_extensions(u8 type, rom_header_t *data, size_t left)
 			 */
 			break;
 		case 0xe9: /* jump */
-			entry = ((data->reserved[3]<<8)|data->reserved[2]) + 3;
+			entry = ((data->reserved[3] << 8) | data->reserved[2]) + 3;
 			/* jump is 3 bytes, so add them */
 			break;
 		default:
-			entry=0;
+			entry = 0;
 			break;
 		}
 
 		if (entry) {
 			/* 0x55aa rom signature plus 1 byte len */
 			entry += 3;
-			printf( "  Entry point for INIT function:"
-				" 0x%x\n\n",entry);
+			printf("  Entry point for INIT function:"
+			       " 0x%x\n\n",
+			       entry);
 		} else
-			printf( "  Unable to determine entry point for INIT"
-				" function. Please report.\n\n");
+			printf("  Unable to determine entry point for INIT"
+			       " function. Please report.\n\n");
 
 		break;
 	case 0x01:
 		printf("Platform specific data for Open Firmware compliant rom:\n");
 		printf("  Pointer to FCode program: 0x%04x\n\n",
-				data->reserved[1]<<8|data->reserved[0]);
+		       data->reserved[1] << 8 | data->reserved[0]);
 		break;
 	case 0x03:
-		efidata = (efirom_header_t *)data;
+		efidata = (efirom_header_t *) data;
 		efi_sig = LITTLE_ENDIAN_LONG_FETCH(efidata->efi_signature);
 		if (efi_sig != efi_header_signature) {
 			printf("EFI signature 0x%08x is not 0x%08x.\n", efi_sig,
-					efi_header_signature);
+			       efi_header_signature);
 			printf("  This is not a valid EFI option rom.\n\n");
 			break;
 		}
@@ -207,18 +203,15 @@ static void dump_platform_extensions(u8 type, rom_header_t *data, size_t left)
 		init_size = LITTLE_ENDIAN_WORD_FETCH(efidata->initialization_size);
 
 		printf("Platform specific data for EFI compliant option rom:\n");
-		printf("  Initialization Size: 0x%04x (%d bytes)\n",
-				init_size, init_size * 512);
+		printf("  Initialization Size: 0x%04x (%d bytes)\n", init_size, init_size * 512);
 		printf("  EFI Signature: 0x%08x\n", efi_sig);
-		printf("  EFI Subsystem: %d (%s)\n",
-				subsystem, efi_subsystem_name(subsystem));
-		printf("  EFI Machine Type: 0x%04x (%s)\n",
-				machine, efi_machine_type_name(machine));
+		printf("  EFI Subsystem: %d (%s)\n", subsystem, efi_subsystem_name(subsystem));
+		printf("  EFI Machine Type: 0x%04x (%s)\n", machine,
+		       efi_machine_type_name(machine));
 		printf("  EFI Image is %scompressed\n",
-				LITTLE_ENDIAN_WORD_FETCH(efidata->compression_type) ?
-				"" : "not ");
+		       LITTLE_ENDIAN_WORD_FETCH(efidata->compression_type) ? "" : "not ");
 		printf("  EFI Image Header Offset: 0x%04x\n\n",
-				LITTLE_ENDIAN_WORD_FETCH(efidata->efi_image_header_offset));
+		       LITTLE_ENDIAN_WORD_FETCH(efidata->efi_image_header_offset));
 		break;
 	case 0xff:
 		/*  Not assigned by the PCI specs, but used by iPXE  */
@@ -238,9 +231,10 @@ static void dump_file_end(size_t end, bool last)
 {
 	if (end > romlen) {
 		printf("The last image ends %zu (0x%zx) bytes past the end "
-		       "of the file.\n", end - romlen, end - romlen);
+		       "of the file.\n",
+		       end - romlen, end - romlen);
 	} else if (end < romlen) {
-		const u8 *p = (const u8 *)rom + end;
+		const u8 *p = (const u8 *) rom + end;
 		size_t extra = romlen - end, indx;
 		bool all_00 = true, all_ff = true;
 
@@ -251,8 +245,11 @@ static void dump_file_end(size_t end, bool last)
 				all_ff = false;
 		}
 		printf("File has %zu (0x%zx) extra bytes after the last "
-		       "image%s.\n", extra, extra,
-		       all_ff ? ", all 0xff" : all_00 ? ", all 0x00" : "");
+		       "image%s.\n",
+		       extra, extra,
+		       all_ff	? ", all 0xff"
+		       : all_00 ? ", all 0x00"
+				: "");
 	}
 	if (!last)
 		printf("No image has the last-image flag set.\n");
@@ -261,8 +258,7 @@ static void dump_file_end(size_t end, bool last)
 /* Copy exactly one FCode program, optionally with its PCI prefix.
  * Check the complete range before writing anything to standard output.
  */
-static int extract_fcode(const u8 *image, size_t left, unsigned long wanted,
-			 bool prefix)
+static int extract_fcode(const u8 *image, size_t left, unsigned long wanted, bool prefix)
 {
 	size_t offset = 0;
 	u32 length;
@@ -272,15 +268,15 @@ static int extract_fcode(const u8 *image, size_t left, unsigned long wanted,
 		unsigned long number = 1;
 
 		for (;;) {
-			const rom_header_t *hdr = (const rom_header_t *)image;
+			const rom_header_t *hdr = (const rom_header_t *) image;
 			pci_data_t data;
 			size_t ds, dlen, size;
 
-			if (left < sizeof(*hdr) ||
-			    BIG_ENDIAN_WORD_FETCH(hdr->signature) != 0x55aa)
+			if (left < sizeof(*hdr) || BIG_ENDIAN_WORD_FETCH(hdr->signature) != 0x55aa)
 				goto invalid;
 			ds = LITTLE_ENDIAN_WORD_FETCH(hdr->data_ptr);
-			if (ds < offsetof(rom_header_t, padd) || ds > left || left - ds < sizeof(data))
+			if (ds < offsetof(rom_header_t, padd) || ds > left ||
+			    left - ds < sizeof(data))
 				goto invalid;
 			memcpy(&data, image + ds, sizeof(data));
 			size = LITTLE_ENDIAN_WORD_FETCH(data.ilen) * 512;
@@ -344,16 +340,16 @@ invalid:
 
 int main(int argc, char **argv)
 {
-	char		*name;
-	FILE		*romfile;
-	struct stat 	finfo;
+	char *name;
+	FILE *romfile;
+	struct stat finfo;
 
-	rom_header_t	*rom_header;
-	pci_data_t	*pci_data;
+	rom_header_t *rom_header;
+	pci_data_t *pci_data;
 
-	int i=1;
-	int status=0;	/*  1 if an image could not be decoded  */
-	bool last = false;	/*  An image has the last-image flag  */
+	int i = 1;
+	int status = 0;	   /*  1 if an image could not be decoded  */
+	bool last = false; /*  An image has the last-image flag  */
 	u32 ilen = 0;
 
 	bool extract = false, prefix = false;
@@ -383,26 +379,26 @@ int main(int argc, char **argv)
 		goto usage;
 	name = argv[optind];
 
-	if (stat(name,&finfo)) {
+	if (stat(name, &finfo)) {
 		fprintf(stderr, "Error while reading file information.\n");
 		return 1;
 	}
 
-	romlen=finfo.st_size;
+	romlen = finfo.st_size;
 
-	rom=malloc(romlen);
+	rom = malloc(romlen);
 	if (!rom) {
 		fprintf(stderr, "Out of memory.\n");
 		return 1;
 	}
 
-        romfile=fopen(name,"rb");
-        if (!romfile) {
+	romfile = fopen(name, "rb");
+	if (!romfile) {
 		fprintf(stderr, "Error while opening file\n");
 		return 1;
 	}
 
-	if (fread(rom, romlen, 1, romfile)!=1) {
+	if (fread(rom, romlen, 1, romfile) != 1) {
 		fprintf(stderr, "Error while reading file\n");
 		free(rom);
 		return 1;
@@ -411,18 +407,18 @@ int main(int argc, char **argv)
 	fclose(romfile);
 
 	if (extract) {
-		status = extract_fcode((const u8 *)rom, romlen, wanted, prefix);
+		status = extract_fcode((const u8 *) rom, romlen, wanted, prefix);
 		free(rom);
 		return status;
 	}
 
-	rom_header=(rom_header_t *)rom;
+	rom_header = (rom_header_t *) rom;
 
 	do {
-		size_t left = romlen - ((char *)rom_header - rom);
+		size_t left = romlen - ((char *) rom_header - rom);
 		u16 data_ptr;
 
-		printf("\nImage %d:\n",i);
+		printf("\nImage %d:\n", i);
 		if (left < sizeof(rom_header_t)) {
 			printf("Rom Header is truncated. Bailing out.\n");
 			status = 1;
@@ -440,11 +436,11 @@ int main(int argc, char **argv)
 		data_ptr = LITTLE_ENDIAN_WORD_FETCH(rom_header->data_ptr);
 		if (data_ptr > left || left - data_ptr < sizeof(pci_data_t)) {
 			printf("PCI Data Structure is outside of the file. "
-					"Bailing out.\n");
+			       "Bailing out.\n");
 			status = 1;
 			break;
 		}
-		pci_data = (pci_data_t *)((char *)rom_header + data_ptr);
+		pci_data = (pci_data_t *) ((char *) rom_header + data_ptr);
 
 		if (!dump_pci_data(pci_data)) {
 			printf("PCI Data error occurred. Bailing out.\n");
@@ -462,20 +458,21 @@ int main(int argc, char **argv)
 
 		if (ilen == 0) {
 			printf("Image Length is 0, but this is not the last "
-					"image. Bailing out.\n");
+			       "image. Bailing out.\n");
 			status = 1;
 			break;
 		}
-		rom_header = (rom_header_t *)((char *)rom_header + ilen*512);
+		rom_header = (rom_header_t *) ((char *) rom_header + ilen * 512);
 		i++;
-	} while ((char *)rom_header < rom + romlen);
+	} while ((char *) rom_header < rom + romlen);
 
 	/*  Without the last-image flag, rom_header is already past the
 	 *  last image.
 	 */
 	if (status == 0)
-		dump_file_end((size_t)((char *)rom_header - rom) +
-			      (last ? (size_t)ilen * 512 : 0), last);
+		dump_file_end((size_t) ((char *) rom_header - rom) +
+				      (last ? (size_t) ilen * 512 : 0),
+			      last);
 
 	free(rom);
 	return status;

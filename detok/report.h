@@ -24,4 +24,4 @@ void report_use(u16 number);
 void report_define(u16 number, enum report_how how);
 void report_print(void);
 
-#endif				/*  _UTILS_DETOK_REPORT_H  */
+#endif /*  _UTILS_DETOK_REPORT_H  */

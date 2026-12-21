@@ -37,7 +37,7 @@
 #include "detok.h"
 
 bool check_tok_seq = true;
-static token_t *dictionary;	/*  Initialize dynamically to accommodate AIX  */
+static token_t *dictionary; /*  Initialize dynamically to accommodate AIX  */
 
 static char *fcerror = "ferror";
 
@@ -75,9 +75,9 @@ char *lookup_token(u16 number)
  *
  **************************************************************************** */
 
-void link_token( token_t *curr_token)
+void link_token(token_t *curr_token)
 {
-	curr_token->prev  = dictionary;
+	curr_token->prev = dictionary;
 
 	dictionary = curr_token;
 }
@@ -119,7 +119,7 @@ void link_token( token_t *curr_token)
  *          Memory will be allocated for the entry itself; its fields will
  *              be entered and the pointer-to-the-tail-of-the-vocabulary
  *              will be updated to point to the new entry.
- *          Error-check and update  last_defined_token  
+ *          Error-check and update  last_defined_token
  *
  **************************************************************************** */
 
@@ -134,9 +134,9 @@ void add_token(u16 number, char *name)
 	}
 
 	curr->name = name;
-	curr->fcode=number;
+	curr->fcode = number;
 
-	link_token( curr);
+	link_token(curr);
 
 	/*  Programs normally number their tokens from 0x800.  Below it,
 	 *      a program redefines a standard token, which is out of the
@@ -144,34 +144,31 @@ void add_token(u16 number, char *name)
 	 */
 	if (check_tok_seq && number >= 0x800) {
 		/*  Error-check, but not for first time.  */
-		if ((number == last_defined_token + 1)
-		    || (last_defined_token == 0)) {
+		if ((number == last_defined_token + 1) || (last_defined_token == 0)) {
 			last_defined_token = number;
 		} else {
 			if (number <= last_defined_token) {
 				printremark("Warning:  New token # might overlap "
-						"previously assigned token #(s).");
+					    "previously assigned token #(s).");
 			} else {
 				printremark("Warning:  New token # out of sequence with "
-				     		"previously assigned token #(s).");
+					    "previously assigned token #(s).");
 				/*  It's increasing; update it.  */
 				last_defined_token = number;
 			}
 		}
 	}
-
 }
 
 token_t detok_table[] = {
-#define FCODE( tok, nam, kind)        TOKEN_ENTRY( tok, nam),
-#define FCODE_ALIAS( tok, nam, kind)
+#define FCODE(tok, nam, kind) TOKEN_ENTRY(tok, nam),
+#define FCODE_ALIAS(tok, nam, kind)
 #include "fcodes.h"
 #undef FCODE
 #undef FCODE_ALIAS
 };
 
-static const int dictionary_indx_max =
-    (sizeof(detok_table) / sizeof(token_t));
+static const int dictionary_indx_max = (sizeof(detok_table) / sizeof(token_t));
 
 /*  The FCodes of Apple's Open Firmware (detok -m) that have no
  *      standard number, with the names its own dictionary gives them.
@@ -181,21 +178,40 @@ static token_t mac_table[] = {
 	TOKEN_ENTRY(MAC_LQBRANCH, "lb?branch"),
 	TOKEN_ENTRY(MAC_LBRANCH, "lbbranch"),
 #define PUSH(n) TOKEN_ENTRY(MAC_PUSHLOCALS + (n), "b(pushlocals)")
-	PUSH(0), PUSH(1), PUSH(2), PUSH(3), PUSH(4), PUSH(5), PUSH(6), PUSH(7),
+	PUSH(0),
+	PUSH(1),
+	PUSH(2),
+	PUSH(3),
+	PUSH(4),
+	PUSH(5),
+	PUSH(6),
+	PUSH(7),
 	PUSH(8),
 #undef PUSH
 #define LOCAL(n) TOKEN_ENTRY(MAC_LOCAL_FETCH + (n), "b(local@)")
-	LOCAL(0), LOCAL(1), LOCAL(2), LOCAL(3),
-	LOCAL(4), LOCAL(5), LOCAL(6), LOCAL(7),
+	LOCAL(0),
+	LOCAL(1),
+	LOCAL(2),
+	LOCAL(3),
+	LOCAL(4),
+	LOCAL(5),
+	LOCAL(6),
+	LOCAL(7),
 #undef LOCAL
 #define LOCAL(n) TOKEN_ENTRY(MAC_LOCAL_STORE + (n), "b(local!)")
-	LOCAL(0), LOCAL(1), LOCAL(2), LOCAL(3),
-	LOCAL(4), LOCAL(5), LOCAL(6), LOCAL(7),
+	LOCAL(0),
+	LOCAL(1),
+	LOCAL(2),
+	LOCAL(3),
+	LOCAL(4),
+	LOCAL(5),
+	LOCAL(6),
+	LOCAL(7),
 #undef LOCAL
 };
 
 static token_t *dictionary_reset_position;
-static token_t *builtin_end;	/*  The last of the built-in tokens  */
+static token_t *builtin_end; /*  The last of the built-in tokens  */
 
 /* Only aliases that toke maps to the same number are safe in source. */
 char *v2_alias(u16 number)
@@ -220,11 +236,16 @@ static char *v2_listing_name(token_t *token)
 	char *alias = v2_alias(token->fcode);
 
 	switch (token->fcode) {
-	case 0x097: return "#>";
-	case 0x099: return "#";
-	case 0x09a: return "#s";
-	case 0x0c3: return "b(is)";
-	default: return alias ? alias : token->name;
+	case 0x097:
+		return "#>";
+	case 0x099:
+		return "#";
+	case 0x09a:
+		return "#s";
+	case 0x0c3:
+		return "b(is)";
+	default:
+		return alias ? alias : token->name;
 	}
 }
 
@@ -258,8 +279,7 @@ void added_tokens(void (*each)(u16 number, const char *name))
 {
 	token_t *curr;
 
-	for (curr = dictionary; curr != NULL && curr != builtin_end;
-	     curr = curr->prev)
+	for (curr = dictionary; curr != NULL && curr != builtin_end; curr = curr->prev)
 		each(curr->fcode, curr->name);
 }
 
