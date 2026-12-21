@@ -1,0 +1,9 @@
+\  
+     0: start1 ( 0x0f1 )   ( 16-bit offsets)
+     1:   format:    0x08
+     2:   checksum:  0x0000 (Ok)
+     4:   len:       0x0009 ( 9 bytes)
+     8: end0 ( 0x000 ) 
+\  Detokenization finished normally after 9 bytes.
+End of file.
+

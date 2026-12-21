@@ -1,0 +1,15 @@
+toke -v TokExitStat.fth
+
+
+
+Tokenizing  TokExitStat.fth   Binary output to TokExitStat.fc 
+Advisory:  File TokExitStat.fth, Line 2.  FCODE-VERSION2 encountered; processing...
+Advisory:  File TokExitStat.fth, Line 3.  (Output Position = 8).  FCODE-END encountered; processing...
+toke: checksum is 0x0000 (9 bytes).  No FCodes assigned.
+Tokenization Completed.  2 Advisories.
+toke: wrote 9 bytes to bytecode file 'TokExitStat.fc'
+toke TokExitStat.fth: exit status 0
+toke NoSuchFile.fth: exit status 1
+toke TokExitStat.fth NoSuchFile.fth: exit status 1
+toke NoSuchFile.fth TokExitStat.fth: exit status 1
+toke -i NoSuchFile.fth: exit status 1
