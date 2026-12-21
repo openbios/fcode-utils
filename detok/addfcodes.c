@@ -53,7 +53,6 @@
  *
  **************************************************************************** */
 
-
 /* **************************************************************************
  *
  *          Global Variables Imported
@@ -61,7 +60,6 @@
  *              stream_max            Size of the file buffer.
  *
  **************************************************************************** */
-
 
 /* **************************************************************************
  *
@@ -71,7 +69,7 @@
  *              export Global Variables, each of which is a pointer
  *              to the address of the FCode field of the entry in
  *              the Special Functions List for that function.
- *              
+ *
  *                Variable                 Associated Name
  *              double_lit_code          double-literal
  *
@@ -104,11 +102,11 @@ static u8 *vfc_buf_end;
 
 /*  Special Functions List  */
 /*  Initial fcode-field value of  -1  guarantees they won't be used  */
-token_t spcl_func_list[]  =  {
-	TOKEN_ENTRY( -1, "double(lit)" ),  /*  Entry  [0]  */
+token_t spcl_func_list[] = {
+	TOKEN_ENTRY(-1, "double(lit)"), /*  Entry  [0]  */
 };
 
-static const int spcl_func_count = (sizeof(spcl_func_list)/sizeof(token_t)) ;
+static const int spcl_func_count = (sizeof(spcl_func_list) / sizeof(token_t));
 
 /*  Global Variables for "special function" identification  */
 /*  Each is a pointer to the FCode field of the entry in
@@ -116,7 +114,6 @@ static const int spcl_func_count = (sizeof(spcl_func_list)/sizeof(token_t)) ;
  */
 
 u16 *double_lit_code = &spcl_func_list[0].fcode;
-
 
 /* **************************************************************************
  *
@@ -165,28 +162,28 @@ static void skip_whitespace(char **string_line_ptr)
  *
  *      Process Explanation:
  *          Comments begin with a pound-sign  ('#') or a backslash  ('\')
- *          Comment-lines or blank or empty lines will be skipped. 
+ *          Comment-lines or blank or empty lines will be skipped.
  *
  **************************************************************************** */
 
 static bool get_next_vfc_line(void)
 {
-	bool retval = false;	/*  TRUE = not at end yet  */
+	bool retval = false; /*  TRUE = not at end yet  */
 	while (vfc_remainder < vfc_buf_end) {
-		current_vfc_line = (char *)vfc_remainder;
-		vfc_remainder = (u8 *)strchr((const char *)current_vfc_line, '\n');
+		current_vfc_line = (char *) vfc_remainder;
+		vfc_remainder = (u8 *) strchr((const char *) current_vfc_line, '\n');
 		*vfc_remainder = 0;
 		vfc_remainder++;
 		vfc_line_no++;
-		skip_whitespace((char **)&current_vfc_line);
+		skip_whitespace((char **) &current_vfc_line);
 		if (*current_vfc_line == 0)
-			continue;	/*  Blank line */
+			continue; /*  Blank line */
 		if (*current_vfc_line == '#')
-			continue;	/*  Comment  */
+			continue; /*  Comment  */
 		if (*current_vfc_line == '\\')
-			continue;	/*  Comment  */
+			continue; /*  Comment  */
 		retval = true;
-		break;		/*  Found something  */
+		break; /*  Found something  */
 	}
 	return (retval);
 }
@@ -219,9 +216,7 @@ static void vfc_splash(char *vf_file_name)
 		/*  Temporary substring buffer                */
 		/*  Guarantee that the malloc will be big enough.  */
 		char *strbfr = malloc(strlen(vf_file_name) + 65);
-		sprintf(strbfr,
-			"Reading additional FCodes from file:  %s\n",
-			vf_file_name);
+		sprintf(strbfr, "Reading additional FCodes from file:  %s\n", vf_file_name);
 		printremark(strbfr);
 		free(strbfr);
 		did_not_splash = false;
@@ -278,12 +273,12 @@ static void vfc_splash(char *vf_file_name)
  *              printed even if the name matches the one on the line.
  *          Names may not be longer than 31 characters.
  *          Certain names will be reserved for special functions.
- *              Those names will be entered in the  detok_table 
- *              with a value of  -1  and again in the static 
+ *              Those names will be entered in the  detok_table
+ *              with a value of  -1  and again in the static
  *              table associated with this function, below, to
  *              supply the variable that will be used to match
  *              the name with the special function.
- *             
+ *
  *
  **************************************************************************** */
 
@@ -298,9 +293,7 @@ bool add_fcodes_from_list(char *vf_file_name)
 
 	if (init_stream(vf_file_name) != 0) {
 		char *strbfr = malloc(strlen(vf_file_name) + 65);
-		sprintf(strbfr,
-			"Could not open Additional FCodes file:  %s\n",
-			vf_file_name);
+		sprintf(strbfr, "Could not open Additional FCodes file:  %s\n", vf_file_name);
 		printremark(strbfr);
 		free(strbfr);
 		exit(1);
@@ -322,36 +315,31 @@ bool add_fcodes_from_list(char *vf_file_name)
 		 */
 
 		/*    Start with a lower-case  0x    */
-		scan_result = sscanf(current_vfc_line, "0x%x %32s",
-				     &vs_fc_number, vs_fc_name);
+		scan_result = sscanf(current_vfc_line, "0x%x %32s", &vs_fc_number, vs_fc_name);
 
-		if (scan_result != 2) {	/*  Allow a capital  0X   */
-			scan_result = sscanf(current_vfc_line, "0X%x %32s",
-					     &vs_fc_number, vs_fc_name);
+		if (scan_result != 2) { /*  Allow a capital  0X   */
+			scan_result =
+				sscanf(current_vfc_line, "0X%x %32s", &vs_fc_number, vs_fc_name);
 		}
-		if (scan_result != 2) {	/*  Try it without the  0x   */
-			scan_result = sscanf(current_vfc_line, "%x %32s",
-					     &vs_fc_number, vs_fc_name);
+		if (scan_result != 2) { /*  Try it without the  0x   */
+			scan_result =
+				sscanf(current_vfc_line, "%x %32s", &vs_fc_number, vs_fc_name);
 		}
 
-		if (scan_result != 2) {	/*  That's it... */
-			char *strbfr =
-			    malloc(strlen(current_vfc_line) + 65);
+		if (scan_result != 2) { /*  That's it... */
+			char *strbfr = malloc(strlen(current_vfc_line) + 65);
 			vfc_splash(vf_file_name);
-			sprintf(strbfr,
-				"Line #%d, invalid format.  Ignoring:  %s\n",
-				vfc_line_no, current_vfc_line);
+			sprintf(strbfr, "Line #%d, invalid format.  Ignoring:  %s\n", vfc_line_no,
+				current_vfc_line);
 			printremark(strbfr);
 			free(strbfr);
 			continue;
 		}
 
-		if ((vs_fc_number < 0x10)
-		    || (vs_fc_number > (mac_fcode ? 0xffff : 0x7ff))) {
+		if ((vs_fc_number < 0x10) || (vs_fc_number > (mac_fcode ? 0xffff : 0x7ff))) {
 			char *strbfr = malloc(85);
 			vfc_splash(vf_file_name);
-			sprintf(strbfr,
-				"Line #%d, FCode number out of range:  0x%x  Ignoring.\n",
+			sprintf(strbfr, "Line #%d, FCode number out of range:  0x%x  Ignoring.\n",
 				vfc_line_no, vs_fc_number);
 			printremark(strbfr);
 			free(strbfr);
@@ -378,20 +366,22 @@ bool add_fcodes_from_list(char *vf_file_name)
 			bool found_spf = false;
 			int indx;
 			for (indx = 0; indx < spcl_func_count; indx++) {
-				if ( strcmp( vs_fc_name, spcl_func_list[indx].name) == 0 ) {
+				if (strcmp(vs_fc_name, spcl_func_list[indx].name) == 0) {
 					char strbuf[90];
 					found_spf = true;
 					spcl_func_list[indx].fcode = vs_fc_number;
-					link_token( &spcl_func_list[indx]);
+					link_token(&spcl_func_list[indx]);
 					added_fc_count++;
-					sprintf( strbuf,  "Added Special Function FCode "
-						 "number 0x%03x, name %s\n", vs_fc_number, vs_fc_name);
-					printremark( strbuf);
+					sprintf(strbuf,
+						"Added Special Function FCode "
+						"number 0x%03x, name %s\n",
+						vs_fc_number, vs_fc_name);
+					printremark(strbuf);
 					break;
 				}
 			}
 
-			if (found_spf) 
+			if (found_spf)
 				continue;
 		}
 
@@ -403,9 +393,8 @@ bool add_fcodes_from_list(char *vf_file_name)
 	}
 
 	if (verbose) {
-		char strbfr[32]; 
-		sprintf(strbfr,
-			"Added %d FCode numbers\n", added_fc_count);
+		char strbfr[32];
+		sprintf(strbfr, "Added %d FCode numbers\n", added_fc_count);
 		printremark(strbfr);
 	}
 

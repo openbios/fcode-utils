@@ -1,10 +1,10 @@
 /*
- *                     OpenBIOS - free your system! 
+ *                     OpenBIOS - free your system!
  *                        ( FCode detokenizer )
- *                          
- *  stream.h - prototypes for fcode streaming functions. 
- *  
- *  This program is part of a free implementation of the IEEE 1275-1994 
+ *
+ *  stream.h - prototypes for fcode streaming functions.
+ *
+ *  This program is part of a free implementation of the IEEE 1275-1994
  *  Standard for Boot (Initialization Configuration) Firmware.
  *
  *  Copyright (C) 2001-2026 Stefan Reinauer
@@ -37,7 +37,6 @@
 
 /*  Prototypes for functions exported from  stream.c     */
 
-
 int init_stream(char *name);
 void close_stream(void);
 bool more_to_go(void);
@@ -54,8 +53,8 @@ u8 get_num8(void);
 u16 get_num16(void);
 u32 get_num32(void);
 s16 get_offset(void);
-u8 *get_string(u8 * len);
-char *get_name(u8 * len);
+u8 *get_string(u8 *len);
+char *get_name(u8 *len);
 bool calc_checksum(u32 *checksum);
 
 /*  External declarations for variables defined in   stream.c   */
@@ -65,4 +64,4 @@ extern u8 *indata;
 extern u8 *pc;
 extern u8 *max;
 
-#endif				/*  _UTILS_DETOK_STREAM_H    */
+#endif /*  _UTILS_DETOK_STREAM_H    */

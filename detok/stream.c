@@ -1,10 +1,10 @@
 /*
- *                     OpenBIOS - free your system! 
+ *                     OpenBIOS - free your system!
  *                        ( FCode detokenizer )
- *                          
+ *
  *  stream.c - FCode program bytecode streaming from file.
- *  
- *  This program is part of a free implementation of the IEEE 1275-1994 
+ *
+ *  This program is part of a free implementation of the IEEE 1275-1994
  *  Standard for Boot (Initialization Configuration) Firmware.
  *
  *  Copyright (C) 2001-2026 Stefan Reinauer
@@ -77,7 +77,6 @@ u8 *indata;
 static u8 *fc_start;
 static bool pci_image_found = false;
 
-
 int init_stream(char *name)
 {
 	FILE *infile;
@@ -131,7 +130,6 @@ void init_fcode_block(void)
 	linenum = 1;
 }
 
-
 void close_stream(void)
 {
 	free(indata);
@@ -148,7 +146,6 @@ void set_streampos(int pos)
 	pc = fc_start + pos;
 }
 
-
 /* **************************************************************************
  *
  *      Function name:  throw_eof
@@ -157,8 +154,8 @@ void set_streampos(int pos)
  *
  *      Inputs:
  *         Parameters:
- *             premature              TRUE iff end-of-file was out-of-sync 
- *         Global/Static Variables:        
+ *             premature              TRUE iff end-of-file was out-of-sync
+ *         Global/Static Variables:
  *                  end_found         Indicates if normal end of fcode was read.
  *                  eof_exception     Long-Jump environment to which to jump.
  *
@@ -175,7 +172,7 @@ void set_streampos(int pos)
  *
  **************************************************************************** */
 
-static void throw_eof(bool premature) __attribute__ ((noreturn));
+static void throw_eof(bool premature) __attribute__((noreturn));
 
 static void throw_eof(bool premature)
 {
@@ -214,7 +211,7 @@ static void throw_eof(bool premature)
  *             pc                Incremented by the number of bytes requested
  *
  *      Exception:
- *          When end-of-file is reached, or is about to be exceeded,    
+ *          When end-of-file is reached, or is about to be exceeded,
  *              throw an end-of-file exception.
  *
  *      Process Explanation:
@@ -226,7 +223,7 @@ static void throw_eof(bool premature)
  *          If the requested number of bytes puts us just even with MAX,
  *              we have neither reached nor over-run the input stream, so
  *              there's no call to our EOF-handling routine needed at all.
- *          Only if the requested number of bytes puts us past MAX have we 
+ *          Only if the requested number of bytes puts us past MAX have we
  *              over-run our input stream with a "premature" condition.
  *
  *      Extraneous Remarks:
@@ -251,7 +248,6 @@ static u8 *get_bytes(int nbytes)
 	return retval;
 }
 
-
 /* **************************************************************************
  *
  *       Function name:  more_to_go
@@ -266,7 +262,6 @@ bool more_to_go(void)
 	retval = !(pc == max);
 	return retval;
 }
-
 
 /* **************************************************************************
  *
@@ -368,7 +363,7 @@ s16 get_offset(void)
  *
  **************************************************************************** */
 
-u8 *get_string(u8 * len)
+u8 *get_string(u8 *len)
 {
 	u8 *retval;
 
@@ -377,7 +372,6 @@ u8 *get_string(u8 * len)
 
 	return retval;
 }
-
 
 /* **************************************************************************
  *
@@ -392,7 +386,7 @@ u8 *get_string(u8 * len)
  *             pc                        "Where we are" in the file-stream
  *
  *      Outputs:
- *         Returned Value: 
+ *         Returned Value:
  *             Pointer to allocated memory containing a copy of the string
  *         Supplied Pointers:
  *             *len                      Length of the name
@@ -413,13 +407,13 @@ u8 *get_string(u8 * len)
  *
  **************************************************************************** */
 
-char *get_name(u8 * len)
+char *get_name(u8 *len)
 {
 	char *str_start;
 	char *retval;
 	u8 sav_byt;
 
-	str_start = (char *)get_string(len);
+	str_start = (char *) get_string(len);
 
 	sav_byt = *pc;
 	*pc = 0;
@@ -438,12 +432,12 @@ char *get_name(u8 * len)
  *
  *      Inputs:
  *         Parameters:             NONE
- *         Global/Static Variables:     
+ *         Global/Static Variables:
  *             pc      Pointer to "where we are" in the file-stream
  *
  *      Outputs:
  *         Returned Value:        Calculated checksum.
- *         Global/Static Variables:  
+ *         Global/Static Variables:
  *             pc     Reset to value upon entry
  *
  *      Process Explanation:
@@ -468,7 +462,7 @@ bool calc_checksum(u32 *checksum)
 
 	save_pc = pc;
 
-	fc_blk_len = get_num32();	/* Read len */
+	fc_blk_len = get_num32(); /* Read len */
 	/*  The length includes the header;  less than that has no body  */
 	if (fc_blk_len <= 8) {
 		pc = save_pc;
@@ -494,15 +488,14 @@ bool calc_checksum(u32 *checksum)
 	return true;
 }
 
-
 /* **************************************************************************
  *
  *      Function name:  adjust_for_pci_header
- *      Synopsis:   Skip the PCI Header.  Adjust the pointer to 
+ *      Synopsis:   Skip the PCI Header.  Adjust the pointer to
  *                  the start of FCode in the file-stream,
  *                  and our pointer to "where we are" in the FCode,
  *                  by the size of the PCI header.
- *      
+ *
  *      Inputs:
  *              Parameters:     NONE
  *              Global/Static Variables:    (Pointer to:)
@@ -516,7 +509,7 @@ bool calc_checksum(u32 *checksum)
  *                  fc_start               Likewise.
  *                  pci_image_found        Set or cleared as appropriate.
  *                  last_defined_token     Re-initialized
- *      
+ *
  *      Process Explanation:
  *          Call handle_pci_header to get the size of the PCI header,
  *              if any, and increment  pc  and  fc_start  by the number
@@ -595,8 +588,8 @@ void adjust_for_pci_filler(void)
 			/*  Stop after the last PCI image unless another
 			 *  PCI ROM header follows immediately.
 			 */
-			if (max - pc < (int)sizeof(rom_header_t)
-			    || pc[0] != 0x55 || pc[1] != 0xaa) {
+			if (max - pc < (int) sizeof(rom_header_t) || pc[0] != 0x55 ||
+			    pc[1] != 0xaa) {
 				char temp_buf[80];
 				long rem = max - pc;
 				bool all_ff = true;
@@ -608,9 +601,7 @@ void adjust_for_pci_filler(void)
 						break;
 					}
 				if (all_ff)
-					sprintf(temp_buf,
-						"ROM padded with %ld bytes of 0xff",
-						rem);
+					sprintf(temp_buf, "ROM padded with %ld bytes of 0xff", rem);
 				else
 					sprintf(temp_buf,
 						"Ignoring %ld trailing bytes after last PCI image",

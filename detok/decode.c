@@ -1,10 +1,10 @@
 /*
- *                     OpenBIOS - free your system! 
+ *                     OpenBIOS - free your system!
  *                        ( FCode detokenizer )
- *                          
- *  decode.c - contains output wrappers for fcode words.  
- *  
- *  This program is part of a free implementation of the IEEE 1275-1994 
+ *
+ *  decode.c - contains output wrappers for fcode words.
+ *
+ *  This program is part of a free implementation of the IEEE 1275-1994
  *  Standard for Boot (Initialization Configuration) Firmware.
  *
  *  Copyright (C) 2001-2026 Stefan Reinauer
@@ -43,7 +43,7 @@
 #include "report.h"
 #include "ppcdis.h"
 
-static int indent;		/*  Current level of indentation   */
+static int indent; /*  Current level of indentation   */
 
 /* **************************************************************************
  *
@@ -57,12 +57,12 @@ static int indent;		/*  Current level of indentation   */
  *
  **************************************************************************** */
 
-static bool ended_okay = true;	/*  FALSE if finished prematurely  */
+static bool ended_okay = true; /*  FALSE if finished prematurely  */
 
 bool offs16 = true;
 unsigned int linenum;
 bool end_found = false;
-unsigned int token_streampos;	/*  Streampos() of currently-gotten token  */
+unsigned int token_streampos; /*  Streampos() of currently-gotten token  */
 u16 last_defined_token = 0;
 
 jmp_buf eof_exception;
@@ -89,7 +89,7 @@ static void pretty_print_string(void)
 	u8 len;
 	u8 *strptr;
 	int indx;
-	bool in_parens = false;	/*  Are we already inside parentheses?  */
+	bool in_parens = false; /*  Are we already inside parentheses?  */
 
 	strptr = get_string(&len);
 
@@ -129,7 +129,7 @@ static void pretty_print_string(void)
 static void decode_lines(void)
 {
 	if (show_linenumbers) {
-		printf("%6d: ",show_offsets ? token_streampos : linenum++);
+		printf("%6d: ", show_offsets ? token_streampos : linenum++);
 	}
 }
 
@@ -145,7 +145,7 @@ static void decode_lines(void)
  *             last_defined_token     Used to screen invalid tokens.
  *             token_streampos        Location of token just retrieved
  *         Global/Static Constants:
- *             unnamed                Namefield of headerless token 
+ *             unnamed                Namefield of headerless token
  *
  *      Outputs:
  *         Printout:
@@ -171,7 +171,7 @@ static void decode_lines(void)
  *              indent are printed in the  output_token()  routine, which
  *              calls this one.
  *          Add Error Detection
- *          
+ *
  *
  **************************************************************************** */
 
@@ -185,8 +185,7 @@ static void output_token_name(void)
 	 *      Open Firmware does.  Its FCode also uses the tokens of its
 	 *      Forth kernel, up to 0xffff, so there is nothing to screen.
 	 */
-	if ((fcode > last_defined_token) && (last_defined_token >= 0x800)
-	    && !mac_fcode) {
+	if ((fcode > last_defined_token) && (last_defined_token >= 0x800) && !mac_fcode) {
 		char temp_buf[80];
 		int buf_pos;
 		u8 top_byte = fcode >> 8;
@@ -196,14 +195,12 @@ static void output_token_name(void)
 		if (top_byte < 10) {
 			sprintf(&temp_buf[buf_pos], " %02x", top_byte);
 		} else {
-			sprintf(&temp_buf[buf_pos], "0x%02x ( =dec %d)",
-				top_byte, top_byte);
+			sprintf(&temp_buf[buf_pos], "0x%02x ( =dec %d)", top_byte, top_byte);
 		}
 		printremark(temp_buf);
 		set_streampos(token_streampos + 1);
 		return;
 	}
-
 
 	tname = lookup_token(fcode);
 	printf("%s ", tname);
@@ -248,7 +245,6 @@ static void output_token(void)
 	output_token_name();
 }
 
-
 /* **************************************************************************
  *
  *      Function name:  decode_offset
@@ -260,7 +256,7 @@ static void output_token(void)
  *         Global/Static Variables:
  *             show_offsets            Whether to show offsets in full detail
  *             offs16                  Whether 16- (or 8-) -bit offsets
- *             stream_max              Maximum valid destimation      
+ *             stream_max              Maximum valid destimation
  *         Local Static Variables:
  *
  *      Outputs:
@@ -317,9 +313,7 @@ static s16 decode_offset(void)
 	 *      theoretically possible, so we'll treat it as valid.
 	 *  An offset of zero is also, of course, invalid.
 	 */
-	invalid_dest = ((dest <= 0)
-			       || (dest > stream_max)
-			       || (offs == 0));
+	invalid_dest = ((dest <= 0) || (dest > stream_max) || (offs == 0));
 
 	/*  Show the offset in hex and again as a signed decimal number.   */
 	if (offs16) {
@@ -339,8 +333,7 @@ static s16 decode_offset(void)
 		if (offs == 0) {
 			printremark("Error:  Unresolved offset.");
 		} else {
-			printremark
-			    ("Error:  Invalid offset.  Ignoring...");
+			printremark("Error:  Invalid offset.  Ignoring...");
 			set_streampos(streampos);
 		}
 	}
@@ -368,7 +361,7 @@ static void named_token(void)
 	u16 token;
 	u8 len;
 	char *string;
-	u16 definer = fcode;	/*  named-token or external-token  */
+	u16 definer = fcode; /*  named-token or external-token  */
 
 	output_token();
 	/* get forth string ( [len] [char0] ... [charn] ) */
@@ -494,7 +487,7 @@ static void decode_two(void)
  *      Synopsis:       Display the (known valid) FCode block Header
  *
  *      Outputs:
- *         Global/Static Variables:    
+ *         Global/Static Variables:
  *             fclen         Length of the FCode block as shown in its Header
  *
  **************************************************************************** */
@@ -513,22 +506,21 @@ static void decode_start(void)
 	fcformat = get_num8();
 	printf("  format:    0x%02x\n", fcformat);
 
-
 	/* Check for checksum correctness. */
 
 	token_streampos = get_streampos();
 	decode_lines();
-	fcchecksum = get_num16();	/*  Read the stored checksum  */
+	fcchecksum = get_num16(); /*  Read the stored checksum  */
 
 	if (!calc_checksum(&checksum)) {
 		printf("  checksum:  0x%04x (not checked)\n", fcchecksum);
-	} else if (fcchecksum == (u16)checksum) {
+	} else if (fcchecksum == (u16) checksum) {
 		printf("  checksum:  0x%04x (Ok)\n", fcchecksum);
 	} else if (fcchecksum == sun_checksum(checksum)) {
 		printf("  checksum:  0x%04x (Ok, Sun style)\n", fcchecksum);
 	} else {
-		printf("  checksum should be:  0x%04x, but is 0x%04x\n",
-		       (u16)checksum, fcchecksum);
+		printf("  checksum should be:  0x%04x, but is 0x%04x\n", (u16) checksum,
+		       fcchecksum);
 	}
 
 	token_streampos = get_streampos();
@@ -536,7 +528,6 @@ static void decode_start(void)
 	fclen = get_num32();
 	printf("  len:       0x%04x ( %u bytes)\n", fclen, fclen);
 }
-
 
 /* **************************************************************************
  *
@@ -559,8 +550,8 @@ static void decode_token(u16 token)
 	case 0x0b5:
 		new_token();
 		break;
-	case 0x0b6:		/*   Named Token  */
-	case 0x0ca:		/*   External Token  */
+	case 0x0b6: /*   Named Token  */
+	case 0x0ca: /*   External Token  */
 		named_token();
 		break;
 	case 0x012:
@@ -572,91 +563,86 @@ static void decode_token(u16 token)
 	case 0x0cc:
 		offset16();
 		break;
-	case 0x013:		/* bbranch */
-	case 0x014:		/* b?branch */
+	case 0x013: /* bbranch */
+	case 0x014: /* b?branch */
 		decode_branch();
 		break;
-	case 0x0b7:		/* b(:) */
-	case 0x0b1:		/* b(<mark) */
-	case 0x0c4:		/* b(case) */
+	case 0x0b7: /* b(:) */
+	case 0x0b1: /* b(<mark) */
+	case 0x0c4: /* b(case) */
 		decode_default();
 		indent++;
 		break;
-	case 0x0c2:		/* b(;) */
-	case 0x0b2:		/* b(>resolve) */
-	case 0x0c5:		/* b(endcase) */
+	case 0x0c2: /* b(;) */
+	case 0x0b2: /* b(>resolve) */
+	case 0x0c5: /* b(endcase) */
 		indent--;
 		decode_default();
 		break;
-	case 0x015:		/* b(loop) */
-	case 0x016:		/* b(+loop) */
-	case 0x0c6:		/* b(endof) */
+	case 0x015: /* b(loop) */
+	case 0x016: /* b(+loop) */
+	case 0x0c6: /* b(endof) */
 		indent--;
 		decode_offset();
 		break;
-	case 0x017:		/* b(do) */
-	case 0x018:		/* b/?do) */
-	case 0x01c:		/* b(of) */
+	case 0x017: /* b(do) */
+	case 0x018: /* b/?do) */
+	case 0x01c: /* b(of) */
 		decode_offset();
 		indent++;
 		break;
-	case 0x011:		/* b(') */
-	case 0x0c3:		/* b(to) */
+	case 0x011: /* b(') */
+	case 0x0c3: /* b(to) */
 		decode_two();
 		break;
-	case 0x0fd:		/* version1 */
+	case 0x0fd: /* version1 */
 		handy_flag = false;
-	case 0x0f0:		/* start0 */
-	case 0x0f1:		/* start1 */
-	case 0x0f2:		/* start2 */
-	case 0x0f3:		/* start4 */
+	case 0x0f0: /* start0 */
+	case 0x0f1: /* start1 */
+	case 0x0f2: /* start2 */
+	case 0x0f3: /* start4 */
 		offs16 = handy_flag;
 		printremark("Unexpected FCode-Block Starter.");
 		decode_start();
 		printremark("  Ignoring length field.");
 		break;
-	case 0:		/* end0  */
-	case 0xff:		/* end1  */
+	case 0:	   /* end0  */
+	case 0xff: /* end1  */
 		end_found = true;
 		decode_default();
 		break;
 
-#if  0  /*  Fooey on C's petty limitations!  */
+#if 0  /*  Fooey on C's petty limitations!  */
         /*  I'd like to be able to do this:  */
 	/*  Special Functions  */
 	case *double_lit_code:
 		double_length_literal();
 		break;
-#endif  /*  Fooey on C's petty limitations!  */
+#endif /*  Fooey on C's petty limitations!  */
 
-	default:
-	{
-	    /*  Have to do this clumsy thing instead  */
-	    if ( token == *double_lit_code )
-	    {
-		double_length_literal();
-		break;
-	    }
-	    if (mac_fcode && token == MAC_CODE_S) {
-		code_s();
-		break;
-	    }
-	    if (mac_fcode && token > MAC_PUSHLOCALS
-		&& token < MAC_LOCALS_END) {
-		mac_local(token);
-		break;
-	    }
-	    if (mac_fcode &&
-		(token == MAC_LBRANCH || token == MAC_LQBRANCH)) {
-		decode_long_branch();
-		break;
-	    }
+	default: {
+		/*  Have to do this clumsy thing instead  */
+		if (token == *double_lit_code) {
+			double_length_literal();
+			break;
+		}
+		if (mac_fcode && token == MAC_CODE_S) {
+			code_s();
+			break;
+		}
+		if (mac_fcode && token > MAC_PUSHLOCALS && token < MAC_LOCALS_END) {
+			mac_local(token);
+			break;
+		}
+		if (mac_fcode && (token == MAC_LBRANCH || token == MAC_LQBRANCH)) {
+			decode_long_branch();
+			break;
+		}
 
 		decode_default();
 	}
+	}
 }
-}
-
 
 /* **************************************************************************
  *
@@ -666,7 +652,7 @@ static void decode_token(u16 token)
  *
  *      Inputs:
  *         Parameters:          NONE
- *         Global/Static Variables:        
+ *         Global/Static Variables:
  *             stream_max       Length of input stream
  *
  *      Outputs:
@@ -675,7 +661,7 @@ static void decode_token(u16 token)
  *             offs16           FALSE if Starter was version1, TRUE for all
  *                                  other valid Starters, otherwise unchanged.
  *             fclen            On error, gets set to reach end of input stream
- *                                  Otherwise, gets set by  decode_start() 
+ *                                  Otherwise, gets set by  decode_start()
  *         Printout:
  *             On error, print a new-line to finish previous token's line.
  *
@@ -704,29 +690,26 @@ static void decode_fcode_header(void)
 	token = next_token();
 
 	switch (token) {
-	case 0x0fd:		/* version1 */
+	case 0x0fd: /* version1 */
 		new_offs16 = false;
-	case 0x0f0:		/* start0 */
-	case 0x0f1:		/* start1 */
-	case 0x0f2:		/* start2 */
-	case 0x0f3:		/* start4 */
+	case 0x0f0: /* start0 */
+	case 0x0f1: /* start1 */
+	case 0x0f2: /* start2 */
+	case 0x0f3: /* start4 */
 		offs16 = new_offs16;
 		decode_start();
 		break;
-	default:
-		{
-			char temp_bufr[128] =
-			    "Invalid FCode Start Byte.  Ignoring FCode header.";
-			set_streampos(err_pos);
-			fclen = (u32)(max - pc);
-			printf("\n");
-			if (show_linenumbers) {
-				sprintf(&(temp_bufr[strlen(temp_bufr)]),
-					"  Remaining len = 0x%04x ( %u bytes)",
-					fclen, fclen);
-			}
-			printremark(temp_bufr);
+	default: {
+		char temp_bufr[128] = "Invalid FCode Start Byte.  Ignoring FCode header.";
+		set_streampos(err_pos);
+		fclen = (u32) (max - pc);
+		printf("\n");
+		if (show_linenumbers) {
+			sprintf(&(temp_bufr[strlen(temp_bufr)]),
+				"  Remaining len = 0x%04x ( %u bytes)", fclen, fclen);
 		}
+		printremark(temp_bufr);
+	}
 	}
 }
 
@@ -786,14 +769,13 @@ static void decode_fcode_block(void)
 		u8 *end = max;
 		if ((pci_image_end != NULL) && (pci_image_end < max))
 			end = pci_image_end;
-		if ((u32)(end - block_ptr) != fclen) {
+		if ((u32) (end - block_ptr) != fclen) {
 			fc_block_end = fc_block_start + (end - block_ptr);
 			printremark("Ignoring the FCode length.");
 		}
 	}
 
-	while ((!end_found || decode_all)
-	       && (get_streampos() < fc_block_end)) {
+	while ((!end_found || decode_all) && (get_streampos() < fc_block_end)) {
 		token = next_token();
 		decode_token(token);
 	}
@@ -806,14 +788,12 @@ static void decode_fcode_block(void)
 		 *      by an "Unexpected FCode-Block Starter"
 		 */
 		if (get_streampos() == fc_block_end) {
-			sprintf(temp_bufr,
-				"Detokenization finished normally after %d bytes.",
+			sprintf(temp_bufr, "Detokenization finished normally after %d bytes.",
 				fc_block_end - fc_block_start);
 		} else {
 			sprintf(temp_bufr,
 				"Detokenization finished prematurely after %d of %d bytes.",
-				get_streampos() - fc_block_start,
-				fc_block_end - fc_block_start);
+				get_streampos() - fc_block_start, fc_block_end - fc_block_start);
 			ended_okay = false;
 		}
 		printremark(temp_bufr);
@@ -858,26 +838,22 @@ static bool another_fcode_block(void)
 	set_streampos(token_streampos);
 
 	switch (token) {
-	case 0x0fd:		/* version1 */
-	case 0x0f0:		/* start0 */
-	case 0x0f1:		/* start1 */
-	case 0x0f2:		/* start2 */
-	case 0x0f3:		/* start4 */
+	case 0x0fd: /* version1 */
+	case 0x0f0: /* start0 */
+	case 0x0f1: /* start1 */
+	case 0x0f2: /* start2 */
+	case 0x0f3: /* start4 */
 		retval = true;
-		printremark
-		    ("Subsequent FCode Block detected.  Detokenizing.");
+		printremark("Subsequent FCode Block detected.  Detokenizing.");
 		break;
-	case 0:		/* Start of a zero-fill field  */
+	case 0: /* Start of a zero-fill field  */
 		/* retval already = FALSE .  Nothing else to be done.  */
 		break;
-	default:
-		{
-			char temp_bufr[80];
-			sprintf(temp_bufr,
-				"Unexpected token, 0x%02x, after end of FCode block.",
-				token);
-			printremark(temp_bufr);
-		}
+	default: {
+		char temp_bufr[80];
+		sprintf(temp_bufr, "Unexpected token, 0x%02x, after end of FCode block.", token);
+		printremark(temp_bufr);
+	}
 	}
 	return (retval);
 }
@@ -885,8 +861,8 @@ static bool another_fcode_block(void)
 /* **************************************************************************
  *
  *      Function name:  detokenize
- *      Synopsis:       Detokenize one input file 
- *                      
+ *      Synopsis:       Detokenize one input file
+ *
  *
  *
  **************************************************************************** */
@@ -913,9 +889,6 @@ void detokenize(void)
 			} while (another_fcode_block());
 
 			adjust_for_pci_filler();
-
 		}
 	}
-
-
 }

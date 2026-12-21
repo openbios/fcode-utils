@@ -2,12 +2,12 @@
 #define _UTILS_DETOK_DETOK_H
 
 /*
- *                     OpenBIOS - free your system! 
+ *                     OpenBIOS - free your system!
  *                        ( FCode detokenizer )
- *                          
- *  detok.h - detokenizer base macros.  
- *  
- *  This program is part of a free implementation of the IEEE 1275-1994 
+ *
+ *  detok.h - detokenizer base macros.
+ *
+ *  This program is part of a free implementation of the IEEE 1275-1994
  *  Standard for Boot (Initialization Configuration) Firmware.
  *
  *  Copyright (C) 2001-2026 Stefan Reinauer
@@ -49,17 +49,17 @@ typedef struct token {
 } token_t;
 
 /*  Macro for creating an entry in a token-table data-array  */
-#define TOKEN_ENTRY(num, name)   { name, (u16)num, (token_t *)NULL }
+#define TOKEN_ENTRY(num, name) { name, (u16) num, (token_t *) NULL }
 
 /*  In the FCode of Apple's Open Firmware (detok -m), this byte comes
  *      before a 16-bit FCode number.  It is not assigned in IEEE 1275.
  */
-#define MAC_FCODE16	0xf4
+#define MAC_FCODE16 0xf4
 
 /*  FCodes of Apple's Open Firmware with no standard number  */
-#define MAC_CODE_S	0x0f8	/*  code,s:  32-bit length, machine code  */
-#define MAC_LQBRANCH	0x3fe	/*  lb?branch:  16-bit offset  */
-#define MAC_LBRANCH	0x3ff	/*  lbbranch:  16-bit offset  */
+#define MAC_CODE_S   0x0f8 /*  code,s:  32-bit length, machine code  */
+#define MAC_LQBRANCH 0x3fe /*  lb?branch:  16-bit offset  */
+#define MAC_LBRANCH  0x3ff /*  lbbranch:  16-bit offset  */
 
 /*  Local variables of Apple's Open Firmware:  b(pushlocals) begins
  *      them;  the seven tokens after it begin them and take 1 to 8 of
@@ -67,10 +67,9 @@ typedef struct token {
  *      0 to 7.  The kernel names only the first of each group.
  */
 #define MAC_PUSHLOCALS	0x407
-#define MAC_LOCAL_FETCH	0x410
-#define MAC_LOCAL_STORE	0x418
+#define MAC_LOCAL_FETCH 0x410
+#define MAC_LOCAL_STORE 0x418
 #define MAC_LOCALS_END	0x420
-
 
 /*  Prototypes for functions exported from
  *   detok.c  decode.c  printformats.c  pcihdr.c  and  dictionary.c
@@ -89,9 +88,8 @@ void detokenize(void);
 
 void printremark(char *str);
 
-int handle_pci_header(u8 * data_ptr, int avail);
-void handle_pci_filler(u8 * filler_ptr);
-
+int handle_pci_header(u8 *data_ptr, int avail);
+void handle_pci_filler(u8 *filler_ptr);
 
 /*  External declarations for variables defined in or used by
  *   detok.c  decode.c  printformats.c  pcihdr.c  and  dictionary.c
@@ -117,4 +115,4 @@ extern bool pci_last_image;
 extern unsigned int token_streampos;
 extern u16 last_defined_token;
 
-#endif				/*  _UTILS_DETOK_DETOK_H    */
+#endif /*  _UTILS_DETOK_DETOK_H    */

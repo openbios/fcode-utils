@@ -18,4 +18,4 @@
 
 void ppc_disassemble(u32 insn, char *buf, size_t size);
 
-#endif				/*  _UTILS_DETOK_PPCDIS_H  */
+#endif /*  _UTILS_DETOK_PPCDIS_H  */

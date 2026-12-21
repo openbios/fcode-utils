@@ -58,10 +58,9 @@
  *
  *          handle_pci_filler
  *          Skip past "filler" between blocks in multi-PCI-image files.
- *              
+ *
  *
  **************************************************************************** */
-
 
 /* **************************************************************************
  *
@@ -77,7 +76,6 @@
 #include <stdio.h>
 
 #include "detok.h"
-
 
 /* **************************************************************************
  *
@@ -98,15 +96,14 @@ bool pci_last_image = false;
 
 static int pci_image_len = 0;
 
-
 /* **************************************************************************
  *
  *      Function name:  is_pci_header ( rom_header_t *pci_rom_hdr )
  *      Synopsis:   Indicate whether given pointer is pointing to
  *                  something that might be a valid PCI header
- *      
+ *
  *      Inputs:
- *          Parameters:     
+ *          Parameters:
  *              pci_rom_hdr    pointer to start of data-stream to examine.
  *                          Treat as pointer to rom_header_t
  *
@@ -137,7 +134,7 @@ static int pci_image_len = 0;
  *
  **************************************************************************** */
 
-static int is_pci_header(rom_header_t * pci_rom_hdr)
+static int is_pci_header(rom_header_t *pci_rom_hdr)
 {
 	const u16 pci_header_signature = 0x55aa;
 	int retval;
@@ -155,11 +152,11 @@ static int is_pci_header(rom_header_t * pci_rom_hdr)
  *      Function name:  is_pci_data_struct ( pci_data_t *pci_data_ptr )
  *      Synopsis:       Indicate whether given pointer is pointing to
  *                      a valid PCI Data Structure
- *      
+ *
  *      Inputs:
- *          Parameters:     
+ *          Parameters:
  *              pci_data_ptr    pointer to start of data-stream to examine.
- *                          Treat as pointer to pci_data_t 
+ *                          Treat as pointer to pci_data_t
  *
  *      Outputs:
  *          Returned Value: An integer.
@@ -182,7 +179,7 @@ static int is_pci_header(rom_header_t * pci_rom_hdr)
  *      Process Explanation:
  *          Examine "signature" location for known value "PCIR"
  *          If a match, return value of "dlen" (Data Structure Length) field.
- *      
+ *
  *      Revision History:
  *          Created Tue, 01 Feb 2005 by David L. Paktor
  *
@@ -196,7 +193,7 @@ static int is_pci_header(rom_header_t * pci_rom_hdr)
  *
  **************************************************************************** */
 
-static int is_pci_data_struct(pci_data_t * pci_data_ptr)
+static int is_pci_data_struct(pci_data_t *pci_data_ptr)
 {
 	int retval;
 
@@ -208,13 +205,12 @@ static int is_pci_data_struct(pci_data_t * pci_data_ptr)
 	return (retval);
 }
 
-
 /* **************************************************************************
  *
  *      Function name:  announce_pci_hdr ( rom_header_t *pci_rom_hdr )
  *      Synopsis:       Print indication that the PCI header was found,
  *                      and other details, formatted as FORTH remarks.
- *      
+ *
  *      Inputs:
  *              Parameters:
  *                      pci_rom_hdr        Pointer to start of PCI header.
@@ -225,15 +221,14 @@ static int is_pci_data_struct(pci_data_t * pci_data_ptr)
  *
  **************************************************************************** */
 
-static void announce_pci_hdr(rom_header_t * pci_rom_hdr)
+static void announce_pci_hdr(rom_header_t *pci_rom_hdr)
 {
 	char temp_buf[80];
 	u32 temp;
 
 	printremark("PCI Header identified");
 	temp = (u32) LITTLE_ENDIAN_WORD_FETCH(pci_rom_hdr->data_ptr);
-	sprintf(temp_buf, "  Offset to Data Structure = 0x%04x (%d)\n",
-		temp, temp);
+	sprintf(temp_buf, "  Offset to Data Structure = 0x%04x (%d)\n", temp, temp);
 	printremark(temp_buf);
 }
 
@@ -243,17 +238,17 @@ static void announce_pci_hdr(rom_header_t * pci_rom_hdr)
  *      Synopsis:       Print indication that the PCI Data Structure
  *                      was found, and some additional details.
  *                      Format as FORTH remarks.
- *      
+ *
  *      Inputs:
  *          Parameters:
  *              pci_data_ptr        Pointer to start of PCI Data Structure.
  *
  *      Outputs:
- *          Returned Value: NONE    
- *          Global/Static Variables:    
+ *          Returned Value: NONE
+ *          Global/Static Variables:
  *              pci_image_len      Updated to byte-length of current PCI image
  *          Printout:       (See Synopsis)
- *      
+ *
  *      Process Explanation:
  *          Extract some details, format and print them,
  *              using the syntax of FORTH remarks.
@@ -265,7 +260,7 @@ static void announce_pci_hdr(rom_header_t * pci_rom_hdr)
  *
  **************************************************************************** */
 
-static void announce_pci_data_struct(pci_data_t * pci_data_ptr)
+static void announce_pci_data_struct(pci_data_t *pci_data_ptr)
 {
 	char temp_buf[80];
 	u32 temp;
@@ -276,17 +271,14 @@ static void announce_pci_data_struct(pci_data_t * pci_data_ptr)
 	sprintf(temp_buf, "  Data Structure Length = 0x%04x (%d)\n", temp, temp);
 	printremark(temp_buf);
 
-	sprintf(temp_buf, "  Vendor ID: 0x%04x\n",
-		LITTLE_ENDIAN_WORD_FETCH(pci_data_ptr->vendor));
+	sprintf(temp_buf, "  Vendor ID: 0x%04x\n", LITTLE_ENDIAN_WORD_FETCH(pci_data_ptr->vendor));
 	printremark(temp_buf);
 
-	sprintf(temp_buf, "  Device ID: 0x%04x\n",
-		LITTLE_ENDIAN_WORD_FETCH(pci_data_ptr->device));
+	sprintf(temp_buf, "  Device ID: 0x%04x\n", LITTLE_ENDIAN_WORD_FETCH(pci_data_ptr->device));
 	printremark(temp_buf);
 
 	temp = (u32) CLASS_CODE_FETCH(pci_data_ptr->class_code);
-	sprintf(temp_buf, "  Class Code: 0x%06x  (%s)",
-		temp, pci_device_class_name(temp));
+	sprintf(temp_buf, "  Class Code: 0x%06x  (%s)", temp, pci_device_class_name(temp));
 	printremark(temp_buf);
 
 	temp = (u32) LITTLE_ENDIAN_WORD_FETCH(pci_data_ptr->vpd);
@@ -301,24 +293,19 @@ static void announce_pci_data_struct(pci_data_t * pci_data_ptr)
 		printremark(temp_buf);
 	}
 
-	sprintf(temp_buf, "  Code Type: 0x%02x (%s)\n",
-		pci_data_ptr->code_type,
+	sprintf(temp_buf, "  Code Type: 0x%02x (%s)\n", pci_data_ptr->code_type,
 		pci_code_type_name(pci_data_ptr->code_type));
 	printremark(temp_buf);
 
 	temp = (u32) LITTLE_ENDIAN_WORD_FETCH(pci_data_ptr->ilen);
 	pci_image_len = temp * 512;
-	sprintf(temp_buf, "  Image Length: 0x%04x blocks (%d bytes)\n",
-		temp, pci_image_len);
+	sprintf(temp_buf, "  Image Length: 0x%04x blocks (%d bytes)\n", temp, pci_image_len);
 	printremark(temp_buf);
 
 	pci_last_image = (pci_data_ptr->last_image_flag & 0x80) != 0;
-	sprintf(temp_buf, "  %sast PCI Image.\n",
-		pci_last_image ? "L" : "Not l");
+	sprintf(temp_buf, "  %sast PCI Image.\n", pci_last_image ? "L" : "Not l");
 	printremark(temp_buf);
-
 }
-
 
 /* **************************************************************************
  *
@@ -346,8 +333,7 @@ static void announce_pci_data_struct(pci_data_t * pci_data_ptr)
  *
  **************************************************************************** */
 
-static int fcode_offset(rom_header_t * pci_rom_hdr,
-			pci_data_t * pci_data_ptr, int after_data)
+static int fcode_offset(rom_header_t *pci_rom_hdr, pci_data_t *pci_data_ptr, int after_data)
 {
 	char temp_buf[80];
 	int offset;
@@ -356,12 +342,11 @@ static int fcode_offset(rom_header_t * pci_rom_hdr,
 		return after_data;
 
 	offset = LITTLE_ENDIAN_WORD_FETCH(pci_rom_hdr->reserved);
-	if (offset < (int)sizeof(rom_header_t) || offset >= pci_image_len)
+	if (offset < (int) sizeof(rom_header_t) || offset >= pci_image_len)
 		return after_data;
 
 	if (offset != after_data) {
-		sprintf(temp_buf, "  FCode Program at offset 0x%04x (%d)\n",
-			offset, offset);
+		sprintf(temp_buf, "  FCode Program at offset 0x%04x (%d)\n", offset, offset);
 		printremark(temp_buf);
 	}
 	return offset;
@@ -372,11 +357,11 @@ static int fcode_offset(rom_header_t * pci_rom_hdr,
  *      Function name:  handle_pci_header
  *      Synopsis:       Handle PCI Header/Data at beginning of FCode file;
  *                      facilitate "skipping" over to actual FCode data.
- *      
+ *
  *      Inputs:
- *          Parameters:     
+ *          Parameters:
  *              data_ptr           Pointer to start of data-stream to examine.
- *          Global/Static Variables:        
+ *          Global/Static Variables:
  *              pci_image_len      Length (in bytes) of current PCI image
  *
  *      Outputs:
@@ -392,7 +377,7 @@ static int fcode_offset(rom_header_t * pci_rom_hdr,
  *                                          returned error indication.
  *                                         (Not Implemented Yet.  See
  *                                          under "Still to be done".)
- *          Global/Static Variables:        
+ *          Global/Static Variables:
  *              pci_image_end           Pointer to just after the end of
  *                                          the current PCI image
  *          Printout:       As FORTH remarks, print indications that the
@@ -400,11 +385,11 @@ static int fcode_offset(rom_header_t * pci_rom_hdr,
  *
  *      Error Detection:        (Condition)     (Action)
  *              (See under "Still to be done".)
- *      
+ *
  *      Process Explanation:
  *          Use the various support routines defined below.
- *      
- *      
+ *
+ *
  *      Revision History:
  *
  *      Updated Wed, 09 Feb 2005 by David L. Paktor
@@ -419,11 +404,11 @@ static int fcode_offset(rom_header_t * pci_rom_hdr,
  *
  **************************************************************************** */
 
-int handle_pci_header(u8 * data_ptr, int avail)
+int handle_pci_header(u8 *data_ptr, int avail)
 {
 	int hdrlen;
 	int data_struc_len;
-	/*  int retval;  *//*  Not needed until we handle error cases...  */
+	/*  int retval;  */ /*  Not needed until we handle error cases...  */
 
 	data_struc_len = 0;
 	pci_image_end = NULL;
@@ -434,7 +419,7 @@ int handle_pci_header(u8 * data_ptr, int avail)
 		return 0;
 
 	hdrlen = is_pci_header((rom_header_t *) data_ptr);
-	/*  retval = hdrlen;  *//*  Not needed yet...  */
+	/*  retval = hdrlen;  */ /*  Not needed yet...  */
 	if (hdrlen < 0) {
 		/*  Handle error case...  */
 		/*  Leave null for now...  */
@@ -447,7 +432,7 @@ int handle_pci_header(u8 * data_ptr, int avail)
 				printremark("PCI Data Structure is outside of the file");
 				return hdrlen < avail ? hdrlen : avail;
 			}
-			data_struc_len = is_pci_data_struct((pci_data_t *) & data_ptr[hdrlen]);
+			data_struc_len = is_pci_data_struct((pci_data_t *) &data_ptr[hdrlen]);
 			/*
 			 *  A Data Structure Length of Zero would be an error
 			 *  that could be detected by  is_pci_data_struct()
@@ -456,19 +441,18 @@ int handle_pci_header(u8 * data_ptr, int avail)
 				/*  Handle error case...  */
 				/*  Leave null for now...  */
 				/*  It might need to do a premature EXIT here...  */
-				/*  retval = -1;   *//*  Not needed yet...  */
+				/*  retval = -1;   */ /*  Not needed yet...  */
 			} else {
-				announce_pci_data_struct((pci_data_t *) & data_ptr[hdrlen]);
+				announce_pci_data_struct((pci_data_t *) &data_ptr[hdrlen]);
 				pci_image_end = data_ptr + pci_image_len;
 				return fcode_offset((rom_header_t *) data_ptr,
-						    (pci_data_t *) & data_ptr[hdrlen],
+						    (pci_data_t *) &data_ptr[hdrlen],
 						    hdrlen + data_struc_len);
 			}
 		}
 	}
 	return (hdrlen + data_struc_len);
 }
-
 
 /* **************************************************************************
  *
@@ -479,7 +463,7 @@ int handle_pci_header(u8 * data_ptr, int avail)
  *      Inputs:
  *         Parameters:
  *             filler_ptr         Pointer to start of PCI-filler in data-stream
- *         Global/Static Variables:    
+ *         Global/Static Variables:
  *             pci_image_end      Pointer to just after the end of
  *                                          the current PCI image
  *
@@ -503,7 +487,7 @@ int handle_pci_header(u8 * data_ptr, int avail)
  *
  **************************************************************************** */
 
-void handle_pci_filler(u8 * filler_ptr)
+void handle_pci_filler(u8 *filler_ptr)
 {
 	u8 *scan_ptr;
 	int filler_len;
@@ -516,8 +500,7 @@ void handle_pci_filler(u8 * filler_ptr)
 		return;
 	filler_byte = *filler_ptr;
 
-	for (scan_ptr = filler_ptr;
-	     scan_ptr < pci_image_end; filler_byte = *(++scan_ptr)) {
+	for (scan_ptr = filler_ptr; scan_ptr < pci_image_end; filler_byte = *(++scan_ptr)) {
 		if (filler_byte != 0) {
 			all_zero = false;
 			break;
@@ -527,9 +510,10 @@ void handle_pci_filler(u8 * filler_ptr)
 	if (all_zero) {
 		sprintf(temp_buf, "PCI Image padded with %d bytes of zero", filler_len);
 	} else {
-		sprintf(temp_buf, "PCI Image padding-field of %d bytes "
+		sprintf(temp_buf,
+			"PCI Image padding-field of %d bytes "
 			"had first non-zero byte at offset %ld",
-			filler_len, (unsigned long)(scan_ptr - filler_ptr));
+			filler_len, (unsigned long) (scan_ptr - filler_ptr));
 	}
 	printremark(temp_buf);
 }

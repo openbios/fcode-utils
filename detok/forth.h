@@ -19,4 +19,4 @@ extern bool forth_output;
 
 void forth_detokenize(void);
 
-#endif				/*  _UTILS_DETOK_FORTH_H  */
+#endif /*  _UTILS_DETOK_FORTH_H  */

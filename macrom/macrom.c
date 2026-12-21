@@ -59,8 +59,8 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-#define ITEM_HEADER     32
-#define ITEM_PREFIX     16
+#define ITEM_HEADER 32
+#define ITEM_PREFIX 16
 
 static unsigned char *rom;
 static size_t romlen;
@@ -68,8 +68,8 @@ static const char *outdir;
 
 static unsigned long be32(const unsigned char *p)
 {
-	return ((unsigned long)p[0] << 24) | ((unsigned long)p[1] << 16) |
-	    ((unsigned long)p[2] << 8) | p[3];
+	return ((unsigned long) p[0] << 24) | ((unsigned long) p[1] << 16) |
+	       ((unsigned long) p[2] << 8) | p[3];
 }
 
 static void *xmalloc(size_t size)
@@ -84,8 +84,7 @@ static void *xmalloc(size_t size)
 }
 
 /*  Unpack LZSS data;  return the result and its length in *outlen  */
-static unsigned char *lzss(const unsigned char *in, size_t inlen,
-			   size_t *outlen)
+static unsigned char *lzss(const unsigned char *in, size_t inlen, size_t *outlen)
 {
 	unsigned char ring[4096];
 	unsigned int r = 0xfee, flags = 0;
@@ -144,14 +143,13 @@ static size_t fcode_at(const unsigned char *p, size_t avail)
 		return 0;
 	for (i = 8; i < len; i++)
 		sum += p[i];
-	if ((sum & 0xffff) != ((unsigned long)p[2] << 8 | p[3]))
+	if ((sum & 0xffff) != ((unsigned long) p[2] << 8 | p[3]))
 		return 0;
 	return len;
 }
 
 /*  Write a file in the output directory  */
-static void write_file(const char *name, const unsigned char *data,
-		       size_t len)
+static void write_file(const char *name, const unsigned char *data, size_t len)
 {
 	char path[1024];
 	FILE *f;
@@ -159,8 +157,7 @@ static void write_file(const char *name, const unsigned char *data,
 	snprintf(path, sizeof(path), "%s/%s", outdir, name);
 	f = fopen(path, "wb");
 	if (!f || fwrite(data, 1, len, f) != len || fclose(f) != 0) {
-		fprintf(stderr, "macrom: cannot write %s: %s\n", path,
-			strerror(errno));
+		fprintf(stderr, "macrom: cannot write %s: %s\n", path, strerror(errno));
 		exit(1);
 	}
 }
@@ -207,7 +204,7 @@ static int kernel_names(const unsigned char *k, size_t klen, FILE *list)
 		seen[tok / 8] |= 1 << (tok % 8);
 		count++;
 		if (list)
-			fprintf(list, "0x%03x %.*s\n", tok, (int)n, k + p + 9);
+			fprintf(list, "0x%03x %.*s\n", tok, (int) n, k + p + 9);
 	}
 	return count;
 }
@@ -219,8 +216,7 @@ static void unpack_entry(int indx, size_t start, size_t inlen, int extract)
 	unsigned char *data = lzss(rom + start, inlen, &len);
 	char name[32];
 
-	printf("  Entry %d: compressed, at 0x%zx, %zu bytes unpacked\n",
-	       indx, start, len);
+	printf("  Entry %d: compressed, at 0x%zx, %zu bytes unpacked\n", indx, start, len);
 	/*  The FCode program is the largest valid one;  the kernel is
 	 *      before it.
 	 */
@@ -236,8 +232,7 @@ static void unpack_entry(int indx, size_t start, size_t inlen, int extract)
 	if (p < len) {
 		int names = kernel_names(data, p, NULL);
 
-		printf("    Forth kernel: 0x%zx bytes, %d named FCodes\n", p,
-		       names);
+		printf("    Forth kernel: 0x%zx bytes, %d named FCodes\n", p, names);
 		printf("    FCode program: at 0x%zx, 0x%zx bytes\n", p, fclen);
 	}
 	if (!extract) {
@@ -255,12 +250,11 @@ static void unpack_entry(int indx, size_t start, size_t inlen, int extract)
 		snprintf(path, sizeof(path), "%s/kernel.fcodes", outdir);
 		list = fopen(path, "w");
 		if (!list) {
-			fprintf(stderr, "macrom: cannot write %s: %s\n",
-				path, strerror(errno));
+			fprintf(stderr, "macrom: cannot write %s: %s\n", path, strerror(errno));
 			exit(1);
 		}
 		fprintf(list, "#  FCodes named by the Forth kernel, "
-			"for  detok -m -f\n");
+			      "for  detok -m -f\n");
 		kernel_names(data, p, list);
 		fclose(list);
 	}
@@ -295,41 +289,34 @@ static void unpack_items(int indx, size_t start, int extract)
 	printf("  Entry %d: items, at 0x%zx\n", indx, start);
 	for (p = start; (len = item_at(p)) != 0; p += len, n++) {
 		size_t outlen, fclen = 0;
-		unsigned char *data = lzss(rom + p + ITEM_HEADER,
-					   len - ITEM_HEADER, &outlen);
-		const char *name = (const char *)rom + p + 4;
+		unsigned char *data = lzss(rom + p + ITEM_HEADER, len - ITEM_HEADER, &outlen);
+		const char *name = (const char *) rom + p + 4;
 		char file[64], *c;
 
-		printf("    %-26s at 0x%zx, %zu bytes unpacked", name, p,
-		       outlen);
+		printf("    %-26s at 0x%zx, %zu bytes unpacked", name, p, outlen);
 		if (outlen >= ITEM_PREFIX) {
 			unsigned long id = be32(data + 4);
 			unsigned long class = be32(data + 8);
 
 			if (id != 0xffffffffUL)
-				printf(", PCI %04lx:%04lx", id & 0xffff,
-				       id >> 16);
+				printf(", PCI %04lx:%04lx", id & 0xffff, id >> 16);
 			if (class != 0xffffffffUL)
 				printf(", class %06lx", class);
-			fclen = fcode_at(data + ITEM_PREFIX,
-					 outlen - ITEM_PREFIX);
+			fclen = fcode_at(data + ITEM_PREFIX, outlen - ITEM_PREFIX);
 		}
 		if (fclen)
 			printf(", FCode 0x%zx bytes", fclen);
 		printf("\n");
 
 		if (extract) {
-			snprintf(file, sizeof(file), "%02d-%s.%s", n, name,
-				 fclen ? "fc" : "bin");
+			snprintf(file, sizeof(file), "%02d-%s.%s", n, name, fclen ? "fc" : "bin");
 			for (c = file; *c; c++)
-				if (!isalnum((unsigned char)*c) &&
-				    !strchr(".,-_+", *c))
+				if (!isalnum((unsigned char) *c) && !strchr(".,-_+", *c))
 					*c = '_';
 			if (fclen)
 				write_file(file, data + ITEM_PREFIX, fclen);
 			else if (outlen > ITEM_PREFIX)
-				write_file(file, data + ITEM_PREFIX,
-					   outlen - ITEM_PREFIX);
+				write_file(file, data + ITEM_PREFIX, outlen - ITEM_PREFIX);
 			else
 				write_file(file, data, outlen);
 		}
@@ -367,39 +354,34 @@ static void list_block(size_t o, int extract)
 	unsigned long date = be32(rom + base);
 	int indx;
 
-	printf("Loader block at 0x%zx, dated %04lx-%02lx-%02lx\n", o,
-	       date >> 16, (date >> 8) & 0xff, date & 0xff);
+	printf("Loader block at 0x%zx, dated %04lx-%02lx-%02lx\n", o, date >> 16,
+	       (date >> 8) & 0xff, date & 0xff);
 	for (indx = 1; base + 8 * indx + 8 <= romlen; indx++) {
 		unsigned long off = be32(rom + base + 8 * indx);
 		unsigned long len = be32(rom + base + 8 * indx + 4);
 		size_t start = base + (off & ~1UL);
 
-		if (len == 0 || len > romlen || (off & ~1UL) >= romlen
-		    || start >= romlen)
+		if (len == 0 || len > romlen || (off & ~1UL) >= romlen || start >= romlen)
 			break;
 		if (!(off & 1)) {
 			if (len > romlen - start)
 				break;
-			printf("  Entry %d: data, at 0x%zx, 0x%lx bytes\n",
-			       indx, start, len);
+			printf("  Entry %d: data, at 0x%zx, 0x%lx bytes\n", indx, start, len);
 			if (extract) {
 				char name[32];
 
-				snprintf(name, sizeof(name), "entry%d.bin",
-					 indx);
+				snprintf(name, sizeof(name), "entry%d.bin", indx);
 				write_file(name, rom + start, len);
 			}
 			continue;
 		}
-		start &= ~(size_t)31;
+		start &= ~(size_t) 31;
 		if (start == o)
-			printf("  Entry %d: the loader block, 0x%lx bytes\n",
-			       indx, len);
+			printf("  Entry %d: the loader block, 0x%lx bytes\n", indx, len);
 		else if (item_at(start))
 			unpack_items(indx, start, extract);
 		else
-			unpack_entry(indx, start,
-				     len < romlen - start ? len : romlen - start,
+			unpack_entry(indx, start, len < romlen - start ? len : romlen - start,
 				     extract);
 	}
 }
@@ -454,8 +436,7 @@ int main(int argc, char **argv)
 	fclose(f);
 
 	if (outdir && mkdir(outdir, 0777) && errno != EEXIST) {
-		fprintf(stderr, "macrom: cannot create %s: %s\n", outdir,
-			strerror(errno));
+		fprintf(stderr, "macrom: cannot create %s: %s\n", outdir, strerror(errno));
 		return 1;
 	}
 
@@ -466,8 +447,7 @@ int main(int argc, char **argv)
 		blocks++;
 	}
 	if (!blocks) {
-		fprintf(stderr, "macrom: no loader block found in %s\n",
-			argv[optind]);
+		fprintf(stderr, "macrom: no loader block found in %s\n", argv[optind]);
 		return 1;
 	}
 	free(rom);

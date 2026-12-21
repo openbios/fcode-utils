@@ -47,20 +47,20 @@
 #include "ppcdis.h"
 
 /*  The fields of an instruction  */
-#define OP(i)     ((i) >> 26)
-#define RD(i)     (((i) >> 21) & 31)
-#define RA(i)     (((i) >> 16) & 31)
-#define RB(i)     (((i) >> 11) & 31)
-#define RC(i)     (((i) >> 6) & 31)
-#define MB(i)     (((i) >> 6) & 31)
-#define ME(i)     (((i) >> 1) & 31)
-#define XO(i)     (((i) >> 1) & 0x3ff)
-#define SIMM(i)   ((int)(s16)((i) & 0xffff))
-#define UIMM(i)   ((i) & 0xffff)
-#define RCBIT(i)  ((i) & 1)
-#define OEBIT(i)  (((i) >> 10) & 1)
-#define CRFD(i)   (((i) >> 23) & 7)
-#define CRFS(i)   (((i) >> 18) & 7)
+#define OP(i)	 ((i) >> 26)
+#define RD(i)	 (((i) >> 21) & 31)
+#define RA(i)	 (((i) >> 16) & 31)
+#define RB(i)	 (((i) >> 11) & 31)
+#define RC(i)	 (((i) >> 6) & 31)
+#define MB(i)	 (((i) >> 6) & 31)
+#define ME(i)	 (((i) >> 1) & 31)
+#define XO(i)	 (((i) >> 1) & 0x3ff)
+#define SIMM(i)	 ((int) (s16) ((i) & 0xffff))
+#define UIMM(i)	 ((i) & 0xffff)
+#define RCBIT(i) ((i) & 1)
+#define OEBIT(i) (((i) >> 10) & 1)
+#define CRFD(i)	 (((i) >> 23) & 7)
+#define CRFS(i)	 (((i) >> 18) & 7)
 
 static char *out;
 static size_t room;
@@ -154,8 +154,7 @@ static void branch_cond(u32 insn, enum bc_kind kind)
 	char suffix[8];
 	bool odd;
 
-	if ((kind == BC_CTR && !(bo & 4))
-	    || (kind != BC_REL && (insn & 0x0000f800))) {
+	if ((kind == BC_CTR && !(bo & 4)) || (kind != BC_REL && (insn & 0x0000f800))) {
 		/*  bcctr that decrements the CTR is invalid  */
 		dot_long(insn);
 		return;
@@ -170,15 +169,13 @@ static void branch_cond(u32 insn, enum bc_kind kind)
 	 *      Otherwise, and for a hint where CTR and a bit are tested,
 	 *      the fields are written as they are, as for a branch always.
 	 */
-	odd = ((bo & 0x14) == 0x14 && (bo != 20 || bi != 0))
-	    || ((bo & 0x14) == 0x04 && (bo & 0x02))
-	    || ((bo & 0x14) == 0x10 && ((bo & 0x08) || bi != 0))
-	    || ((bo & 0x14) == 0 && (bo & 1));
+	odd = ((bo & 0x14) == 0x14 && (bo != 20 || bi != 0)) ||
+	      ((bo & 0x14) == 0x04 && (bo & 0x02)) ||
+	      ((bo & 0x14) == 0x10 && ((bo & 0x08) || bi != 0)) || ((bo & 0x14) == 0 && (bo & 1));
 
 	if (odd || (bo & 0x14) == 0x14) {
 		if (kind == BC_REL) {
-			put("bc%s%s %d,%d,", lk ? "l" : "", aa ? "a" : "", bo,
-			    bi);
+			put("bc%s%s %d,%d,", lk ? "l" : "", aa ? "a" : "", bo, bi);
 			if (aa)
 				put("0x%x", (u32) disp);
 			else
@@ -193,8 +190,8 @@ static void branch_cond(u32 insn, enum bc_kind kind)
 
 	if ((bo & 0x14) == 0x04) {
 		/*  On a bit of the condition register  */
-		put("b%s%s%s ", (bo & 8) ? cond_names[bi % 4]
-		    : not_cond_names[bi % 4], suffix, hint);
+		put("b%s%s%s ", (bo & 8) ? cond_names[bi % 4] : not_cond_names[bi % 4], suffix,
+		    hint);
 		if (kind == BC_REL) {
 			crf_comma(bi / 4);
 		} else if (bi / 4 != 0) {
@@ -205,8 +202,7 @@ static void branch_cond(u32 insn, enum bc_kind kind)
 		put("bd%sz%s%s ", (bo & 2) ? "" : "n", suffix, hint);
 	} else {
 		/*  On both  */
-		put("bd%sz%s%s ", (bo & 2) ? "" : "n", (bo & 8) ? "t" : "f",
-		    suffix);
+		put("bd%sz%s%s ", (bo & 2) ? "" : "n", (bo & 8) ? "t" : "f", suffix);
 		cr_bit(bi);
 		if (kind == BC_REL)
 			put(",");
@@ -323,119 +319,73 @@ static void op19(u32 insn)
  **************************************************************************** */
 
 enum xform {
-	X_DAB,			/*  lwzx rD,rA,rB:  rA may be 0  */
-	X_FAB,			/*  lfsx frD,rA,rB  */
-	X_ASB,			/*  and rA,rS,rB  */
-	X_AS,			/*  extsh rA,rS  */
-	X_AB,			/*  dcbf rA,rB:  rA may be 0  */
-	X_B,			/*  tlbie rB  */
-	X_D,			/*  mfmsr rD  */
-	X_S,			/*  mtmsr rS  */
-	X_NONE,			/*  sync  */
-	XO_DAB,			/*  add rD,rA,rB  */
-	XO_DA,			/*  neg rD,rA  */
-	XO_DAB_NO_OE,		/*  mulhw rD,rA,rB  */
-	X_SPECIAL		/*  Handled one by one  */
+	X_DAB,	      /*  lwzx rD,rA,rB:  rA may be 0  */
+	X_FAB,	      /*  lfsx frD,rA,rB  */
+	X_ASB,	      /*  and rA,rS,rB  */
+	X_AS,	      /*  extsh rA,rS  */
+	X_AB,	      /*  dcbf rA,rB:  rA may be 0  */
+	X_B,	      /*  tlbie rB  */
+	X_D,	      /*  mfmsr rD  */
+	X_S,	      /*  mtmsr rS  */
+	X_NONE,	      /*  sync  */
+	XO_DAB,	      /*  add rD,rA,rB  */
+	XO_DA,	      /*  neg rD,rA  */
+	XO_DAB_NO_OE, /*  mulhw rD,rA,rB  */
+	X_SPECIAL     /*  Handled one by one  */
 };
 
 static const struct {
 	u16 xo;
 	const char *name;
 	enum xform form;
-	bool rc;		/*  Whether the Rc bit may be set  */
+	bool rc; /*  Whether the Rc bit may be set  */
 } ops31[] = {
-	{ 0, "cmp", X_SPECIAL, false },
-	{ 4, "tw", X_SPECIAL, false },
-	{ 8, "subfc", XO_DAB, true },
-	{ 10, "addc", XO_DAB, true },
-	{ 11, "mulhwu", XO_DAB_NO_OE, true },
-	{ 19, "mfcr", X_D, false },
-	{ 20, "lwarx", X_DAB, false },
-	{ 23, "lwzx", X_DAB, false },
-	{ 24, "slw", X_ASB, true },
-	{ 26, "cntlzw", X_AS, true },
-	{ 28, "and", X_ASB, true },
-	{ 32, "cmpl", X_SPECIAL, false },
-	{ 40, "subf", XO_DAB, true },
-	{ 54, "dcbst", X_AB, false },
-	{ 55, "lwzux", X_DAB, false },
-	{ 60, "andc", X_ASB, true },
-	{ 75, "mulhw", XO_DAB_NO_OE, true },
-	{ 83, "mfmsr", X_D, false },
-	{ 86, "dcbf", X_AB, false },
-	{ 87, "lbzx", X_DAB, false },
-	{ 104, "neg", XO_DA, true },
-	{ 119, "lbzux", X_DAB, false },
-	{ 124, "nor", X_ASB, true },
-	{ 136, "subfe", XO_DAB, true },
-	{ 138, "adde", XO_DAB, true },
-	{ 144, "mtcrf", X_SPECIAL, false },
-	{ 146, "mtmsr", X_S, false },
-	{ 150, "stwcx.", X_SPECIAL, true },
-	{ 151, "stwx", X_DAB, false },
-	{ 183, "stwux", X_DAB, false },
-	{ 200, "subfze", XO_DA, true },
-	{ 202, "addze", XO_DA, true },
-	{ 210, "mtsr", X_SPECIAL, false },
-	{ 215, "stbx", X_DAB, false },
-	{ 232, "subfme", XO_DA, true },
-	{ 234, "addme", XO_DA, true },
-	{ 235, "mullw", XO_DAB, true },
-	{ 242, "mtsrin", X_SPECIAL, false },
-	{ 246, "dcbtst", X_AB, false },
-	{ 247, "stbux", X_DAB, false },
-	{ 266, "add", XO_DAB, true },
-	{ 278, "dcbt", X_AB, false },
-	{ 279, "lhzx", X_DAB, false },
-	{ 284, "eqv", X_ASB, true },
-	{ 306, "tlbie", X_B, false },
-	{ 310, "eciwx", X_DAB, false },
-	{ 311, "lhzux", X_DAB, false },
-	{ 316, "xor", X_ASB, true },
-	{ 339, "mfspr", X_SPECIAL, false },
-	{ 343, "lhax", X_DAB, false },
-	{ 370, "tlbia", X_NONE, false },
-	{ 371, "mftb", X_SPECIAL, false },
-	{ 375, "lhaux", X_DAB, false },
-	{ 407, "sthx", X_DAB, false },
-	{ 412, "orc", X_ASB, true },
-	{ 438, "ecowx", X_DAB, false },
-	{ 439, "sthux", X_DAB, false },
-	{ 444, "or", X_SPECIAL, true },
-	{ 459, "divwu", XO_DAB, true },
-	{ 467, "mtspr", X_SPECIAL, false },
-	{ 470, "dcbi", X_AB, false },
-	{ 476, "nand", X_ASB, true },
-	{ 491, "divw", XO_DAB, true },
-	{ 512, "mcrxr", X_SPECIAL, false },
-	{ 533, "lswx", X_DAB, false },
-	{ 534, "lwbrx", X_DAB, false },
-	{ 535, "lfsx", X_FAB, false },
-	{ 536, "srw", X_ASB, true },
-	{ 566, "tlbsync", X_NONE, false },
-	{ 567, "lfsux", X_FAB, false },
-	{ 595, "mfsr", X_SPECIAL, false },
-	{ 597, "lswi", X_SPECIAL, false },
-	{ 598, "sync", X_NONE, false },
-	{ 599, "lfdx", X_FAB, false },
-	{ 631, "lfdux", X_FAB, false },
-	{ 659, "mfsrin", X_SPECIAL, false },
-	{ 661, "stswx", X_DAB, false },
-	{ 662, "stwbrx", X_DAB, false },
-	{ 663, "stfsx", X_FAB, false },
-	{ 695, "stfsux", X_FAB, false },
-	{ 725, "stswi", X_SPECIAL, false },
-	{ 727, "stfdx", X_FAB, false },
-	{ 759, "stfdux", X_FAB, false },
-	{ 790, "lhbrx", X_DAB, false },
-	{ 792, "sraw", X_ASB, true },
-	{ 824, "srawi", X_SPECIAL, true },
-	{ 854, "eieio", X_NONE, false },
-	{ 918, "sthbrx", X_DAB, false },
-	{ 922, "extsh", X_AS, true },
-	{ 954, "extsb", X_AS, true },
-	{ 982, "icbi", X_AB, false },
-	{ 983, "stfiwx", X_FAB, false },
+	{ 0, "cmp", X_SPECIAL, false },	      { 4, "tw", X_SPECIAL, false },
+	{ 8, "subfc", XO_DAB, true },	      { 10, "addc", XO_DAB, true },
+	{ 11, "mulhwu", XO_DAB_NO_OE, true }, { 19, "mfcr", X_D, false },
+	{ 20, "lwarx", X_DAB, false },	      { 23, "lwzx", X_DAB, false },
+	{ 24, "slw", X_ASB, true },	      { 26, "cntlzw", X_AS, true },
+	{ 28, "and", X_ASB, true },	      { 32, "cmpl", X_SPECIAL, false },
+	{ 40, "subf", XO_DAB, true },	      { 54, "dcbst", X_AB, false },
+	{ 55, "lwzux", X_DAB, false },	      { 60, "andc", X_ASB, true },
+	{ 75, "mulhw", XO_DAB_NO_OE, true },  { 83, "mfmsr", X_D, false },
+	{ 86, "dcbf", X_AB, false },	      { 87, "lbzx", X_DAB, false },
+	{ 104, "neg", XO_DA, true },	      { 119, "lbzux", X_DAB, false },
+	{ 124, "nor", X_ASB, true },	      { 136, "subfe", XO_DAB, true },
+	{ 138, "adde", XO_DAB, true },	      { 144, "mtcrf", X_SPECIAL, false },
+	{ 146, "mtmsr", X_S, false },	      { 150, "stwcx.", X_SPECIAL, true },
+	{ 151, "stwx", X_DAB, false },	      { 183, "stwux", X_DAB, false },
+	{ 200, "subfze", XO_DA, true },	      { 202, "addze", XO_DA, true },
+	{ 210, "mtsr", X_SPECIAL, false },    { 215, "stbx", X_DAB, false },
+	{ 232, "subfme", XO_DA, true },	      { 234, "addme", XO_DA, true },
+	{ 235, "mullw", XO_DAB, true },	      { 242, "mtsrin", X_SPECIAL, false },
+	{ 246, "dcbtst", X_AB, false },	      { 247, "stbux", X_DAB, false },
+	{ 266, "add", XO_DAB, true },	      { 278, "dcbt", X_AB, false },
+	{ 279, "lhzx", X_DAB, false },	      { 284, "eqv", X_ASB, true },
+	{ 306, "tlbie", X_B, false },	      { 310, "eciwx", X_DAB, false },
+	{ 311, "lhzux", X_DAB, false },	      { 316, "xor", X_ASB, true },
+	{ 339, "mfspr", X_SPECIAL, false },   { 343, "lhax", X_DAB, false },
+	{ 370, "tlbia", X_NONE, false },      { 371, "mftb", X_SPECIAL, false },
+	{ 375, "lhaux", X_DAB, false },	      { 407, "sthx", X_DAB, false },
+	{ 412, "orc", X_ASB, true },	      { 438, "ecowx", X_DAB, false },
+	{ 439, "sthux", X_DAB, false },	      { 444, "or", X_SPECIAL, true },
+	{ 459, "divwu", XO_DAB, true },	      { 467, "mtspr", X_SPECIAL, false },
+	{ 470, "dcbi", X_AB, false },	      { 476, "nand", X_ASB, true },
+	{ 491, "divw", XO_DAB, true },	      { 512, "mcrxr", X_SPECIAL, false },
+	{ 533, "lswx", X_DAB, false },	      { 534, "lwbrx", X_DAB, false },
+	{ 535, "lfsx", X_FAB, false },	      { 536, "srw", X_ASB, true },
+	{ 566, "tlbsync", X_NONE, false },    { 567, "lfsux", X_FAB, false },
+	{ 595, "mfsr", X_SPECIAL, false },    { 597, "lswi", X_SPECIAL, false },
+	{ 598, "sync", X_NONE, false },	      { 599, "lfdx", X_FAB, false },
+	{ 631, "lfdux", X_FAB, false },	      { 659, "mfsrin", X_SPECIAL, false },
+	{ 661, "stswx", X_DAB, false },	      { 662, "stwbrx", X_DAB, false },
+	{ 663, "stfsx", X_FAB, false },	      { 695, "stfsux", X_FAB, false },
+	{ 725, "stswi", X_SPECIAL, false },   { 727, "stfdx", X_FAB, false },
+	{ 759, "stfdux", X_FAB, false },      { 790, "lhbrx", X_DAB, false },
+	{ 792, "sraw", X_ASB, true },	      { 824, "srawi", X_SPECIAL, true },
+	{ 854, "eieio", X_NONE, false },      { 918, "sthbrx", X_DAB, false },
+	{ 922, "extsh", X_AS, true },	      { 954, "extsb", X_AS, true },
+	{ 982, "icbi", X_AB, false },	      { 983, "stfiwx", X_FAB, false },
 	{ 1014, "dcbz", X_AB, false },
 };
 
@@ -444,8 +394,8 @@ static const struct {
 	u16 spr;
 	const char *name;
 } sprs[] = {
-	{ 1, "xer" }, { 8, "lr" }, { 9, "ctr" }, { 18, "dsisr" },
-	{ 19, "dar" }, { 22, "dec" }, { 25, "sdr1" }, { 26, "srr0" },
+	{ 1, "xer" },	{ 8, "lr" },	{ 9, "ctr" },	{ 18, "dsisr" },
+	{ 19, "dar" },	{ 22, "dec" },	{ 25, "sdr1" }, { 26, "srr0" },
 	{ 27, "srr1" }, { 282, "ear" }, { 287, "pvr" },
 };
 
@@ -501,8 +451,7 @@ static void op31(u32 insn)
 
 	for (indx = 0; indx < sizeof(ops31) / sizeof(ops31[0]); indx++) {
 		enum xform form = ops31[indx].form;
-		bool xo9 = form == XO_DAB || form == XO_DA
-		    || form == XO_DAB_NO_OE;
+		bool xo9 = form == XO_DAB || form == XO_DA || form == XO_DAB_NO_OE;
 
 		if ((xo9 ? (xo & 0x1ff) : xo) != ops31[indx].xo)
 			continue;
@@ -565,8 +514,8 @@ static void op31(u32 insn)
 		case XO_DA:
 			if (reserved(insn, 0x0000f800))
 				return;
-			put("%s%s%s r%d,r%d", name, OEBIT(insn) ? "o" : "",
-			    RCBIT(insn) ? "." : "", d, a);
+			put("%s%s%s r%d,r%d", name, OEBIT(insn) ? "o" : "", RCBIT(insn) ? "." : "",
+			    d, a);
 			return;
 		case X_SPECIAL:
 			break;
@@ -625,17 +574,16 @@ static void op31(u32 insn)
 		case 467:
 			move_spr(insn, true);
 			return;
-		case 371:
-			{
-				int tbr = a | (b << 5);
+		case 371: {
+			int tbr = a | (b << 5);
 
-				if (tbr == 268)
-					put("mftb r%d", d);
-				else if (tbr == 269)
-					put("mftbu r%d", d);
-				else
-					put("mftb r%d,%d", d, tbr);
-			}
+			if (tbr == 268)
+				put("mftb r%d", d);
+			else if (tbr == 269)
+				put("mftbu r%d", d);
+			else
+				put("mftb r%d,%d", d, tbr);
+		}
 			return;
 		case 444:
 			if (d == b) {
@@ -723,14 +671,11 @@ static void op_float(u32 insn, bool single)
 	case 28:
 	case 29:
 	case 30:
-	case 31:
-		{
-			static const char *names[] =
-			    { "fmsub", "fmadd", "fnmsub", "fnmadd" };
-			put("%s%s%s f%d,f%d,f%d,f%d", names[ME(insn) - 28], s, rc,
-			    d, a, c, b);
-			return;
-		}
+	case 31: {
+		static const char *names[] = { "fmsub", "fmadd", "fnmsub", "fnmadd" };
+		put("%s%s%s f%d,f%d,f%d,f%d", names[ME(insn) - 28], s, rc, d, a, c, b);
+		return;
+	}
 	}
 	if (name != NULL) {
 		if (c == 0) {
@@ -781,8 +726,7 @@ static void op_float(u32 insn, bool single)
 	case 32:
 		if (RCBIT(insn) || (insn & 0x00600000))
 			break;
-		put("fcmp%s cr%d,f%d,f%d", XO(insn) ? "o" : "u", CRFD(insn), a,
-		    b);
+		put("fcmp%s cr%d,f%d,f%d", XO(insn) ? "o" : "u", CRFD(insn), a, b);
 		return;
 	case 12:
 		put("frsp%s f%d,f%d", rc, d, b);
@@ -881,11 +825,9 @@ static void rotate(u32 insn)
  *
  **************************************************************************** */
 
-static const char *mem_names[] = {
-	"lwz", "lwzu", "lbz", "lbzu", "stw", "stwu", "stb", "stbu",
-	"lhz", "lhzu", "lha", "lhau", "sth", "sthu", "lmw", "stmw",
-	"lfs", "lfsu", "lfd", "lfdu", "stfs", "stfsu", "stfd", "stfdu"
-};
+static const char *mem_names[] = { "lwz", "lwzu", "lbz", "lbzu", "stw",	 "stwu",  "stb",  "stbu",
+				   "lhz", "lhzu", "lha", "lhau", "sth",	 "sthu",  "lmw",  "stmw",
+				   "lfs", "lfsu", "lfd", "lfdu", "stfs", "stfsu", "stfd", "stfdu" };
 
 void ppc_disassemble(u32 insn, char *buf, size_t size)
 {
@@ -966,13 +908,10 @@ void ppc_disassemble(u32 insn, char *buf, size_t size)
 	case 26:
 	case 27:
 	case 28:
-	case 29:
-		{
-			static const char *names[] = { "ori", "oris", "xori",
-				"xoris", "andi.", "andis."
-			};
-			put("%s r%d,r%d,0x%x", names[op - 24], a, d, UIMM(insn));
-		}
+	case 29: {
+		static const char *names[] = { "ori", "oris", "xori", "xoris", "andi.", "andis." };
+		put("%s r%d,r%d,0x%x", names[op - 24], a, d, UIMM(insn));
+	}
 		return;
 	case 31:
 		op31(insn);
@@ -985,8 +924,7 @@ void ppc_disassemble(u32 insn, char *buf, size_t size)
 		return;
 	}
 	if (op >= 32 && op <= 55) {
-		put("%s %s%d,%d(", mem_names[op - 32], op >= 48 ? "f" : "r", d,
-		    SIMM(insn));
+		put("%s %s%d,%d(", mem_names[op - 32], op >= 48 ? "f" : "r", d, SIMM(insn));
 		reg_or_0(a);
 		put(")");
 		return;

@@ -70,9 +70,9 @@
 
 bool forth_output = false;
 
-#define FCODE_COUNT     0x10000
-#define PROGRAM_FIRST   0x800
-#define LINE_WIDTH      72
+#define FCODE_COUNT   0x10000
+#define PROGRAM_FIRST 0x800
+#define LINE_WIDTH    72
 
 /* **************************************************************************
  *
@@ -82,20 +82,20 @@ bool forth_output = false;
 
 enum std_kind { STD_NONE, STD_PLAIN, STD_VALUE, STD_DEFER, STD_OTHER };
 
-#define FCODE( tok, nam, kind)        { tok, nam, kind##_KIND, false },
-#define FCODE_ALIAS( tok, nam, kind)  { tok, nam, kind##_KIND, true },
-#define BUILTIN_FCODE_KIND      STD_PLAIN
-#define BI_FCODE_VALUE_KIND     STD_VALUE
-#define BI_FCODE_VRBLE_KIND     STD_OTHER
-#define BI_FCODE_DEFER_KIND     STD_DEFER
-#define BI_FCODE_CONST_KIND     STD_OTHER
-#define OBSOLETE_FCODE_KIND     STD_PLAIN
-#define OBSOLETE_VALUE_KIND     STD_VALUE
+#define FCODE(tok, nam, kind)	    { tok, nam, kind##_KIND, false },
+#define FCODE_ALIAS(tok, nam, kind) { tok, nam, kind##_KIND, true },
+#define BUILTIN_FCODE_KIND	    STD_PLAIN
+#define BI_FCODE_VALUE_KIND	    STD_VALUE
+#define BI_FCODE_VRBLE_KIND	    STD_OTHER
+#define BI_FCODE_DEFER_KIND	    STD_DEFER
+#define BI_FCODE_CONST_KIND	    STD_OTHER
+#define OBSOLETE_FCODE_KIND	    STD_PLAIN
+#define OBSOLETE_VALUE_KIND	    STD_VALUE
 static const struct {
 	u16 number;
 	const char *name;
 	enum std_kind kind;
-	bool alias;		/*  Another name toke knows  */
+	bool alias; /*  Another name toke knows  */
 } std_fcodes[] = {
 #include "fcodes.h"
 };
@@ -111,8 +111,7 @@ static void init_std_fcodes(void)
 
 	if (std_names[0] != NULL)
 		return;
-	for (indx = 0; indx < sizeof(std_fcodes) / sizeof(std_fcodes[0]);
-	     indx++) {
+	for (indx = 0; indx < sizeof(std_fcodes) / sizeof(std_fcodes[0]); indx++) {
 		u16 number = std_fcodes[indx].number;
 		const char *alias = fcode_v2 ? v2_alias(number) : NULL;
 
@@ -124,51 +123,51 @@ static void init_std_fcodes(void)
 }
 
 /*  FCodes with a special meaning for the decoder  */
-#define FC_END0         0x000
-#define FC_LIT          0x010
-#define FC_TICK         0x011
-#define FC_STRING       0x012
-#define FC_BBRANCH      0x013
-#define FC_QBRANCH      0x014
-#define FC_LOOP         0x015
-#define FC_PLOOP        0x016
-#define FC_DO           0x017
-#define FC_QDO          0x018
-#define FC_LEAVE        0x01b
-#define FC_OF           0x01c
-#define FC_MARK         0x0b1
-#define FC_RESOLVE      0x0b2
-#define FC_NEW_TOKEN    0x0b5
-#define FC_NAMED_TOKEN  0x0b6
-#define FC_COLON        0x0b7
-#define FC_VALUE        0x0b8
-#define FC_VARIABLE     0x0b9
-#define FC_CONSTANT     0x0ba
-#define FC_CREATE       0x0bb
-#define FC_DEFER        0x0bc
-#define FC_BUFFER       0x0bd
-#define FC_FIELD        0x0be
-#define FC_SEMICOLON    0x0c2
-#define FC_TO           0x0c3
-#define FC_CASE         0x0c4
-#define FC_ENDCASE      0x0c5
-#define FC_ENDOF        0x0c6
-#define FC_OFFSET16     0x0cc
-#define FC_EXT_TOKEN    0x0ca
-#define FC_START0       0x0f0
-#define FC_START1       0x0f1
-#define FC_START2       0x0f2
-#define FC_START4       0x0f3
-#define FC_VERSION1     0x0fd
-#define FC_END1         0x0ff
-#define FC_I            0x019
-#define FC_J            0x01a
-#define FC_UNLOOP       0x089
-#define FC_INSTANCE     0x0c0
-#define FC_EXIT         0x033
-#define FC_NEW_DEVICE   0x11f
-#define FC_FINISH_DEV   0x127
-#define FC_CODE         0x0bf
+#define FC_END0	       0x000
+#define FC_LIT	       0x010
+#define FC_TICK	       0x011
+#define FC_STRING      0x012
+#define FC_BBRANCH     0x013
+#define FC_QBRANCH     0x014
+#define FC_LOOP	       0x015
+#define FC_PLOOP       0x016
+#define FC_DO	       0x017
+#define FC_QDO	       0x018
+#define FC_LEAVE       0x01b
+#define FC_OF	       0x01c
+#define FC_MARK	       0x0b1
+#define FC_RESOLVE     0x0b2
+#define FC_NEW_TOKEN   0x0b5
+#define FC_NAMED_TOKEN 0x0b6
+#define FC_COLON       0x0b7
+#define FC_VALUE       0x0b8
+#define FC_VARIABLE    0x0b9
+#define FC_CONSTANT    0x0ba
+#define FC_CREATE      0x0bb
+#define FC_DEFER       0x0bc
+#define FC_BUFFER      0x0bd
+#define FC_FIELD       0x0be
+#define FC_SEMICOLON   0x0c2
+#define FC_TO	       0x0c3
+#define FC_CASE	       0x0c4
+#define FC_ENDCASE     0x0c5
+#define FC_ENDOF       0x0c6
+#define FC_OFFSET16    0x0cc
+#define FC_EXT_TOKEN   0x0ca
+#define FC_START0      0x0f0
+#define FC_START1      0x0f1
+#define FC_START2      0x0f2
+#define FC_START4      0x0f3
+#define FC_VERSION1    0x0fd
+#define FC_END1	       0x0ff
+#define FC_I	       0x019
+#define FC_J	       0x01a
+#define FC_UNLOOP      0x089
+#define FC_INSTANCE    0x0c0
+#define FC_EXIT	       0x033
+#define FC_NEW_DEVICE  0x11f
+#define FC_FINISH_DEV  0x127
+#define FC_CODE	       0x0bf
 
 static bool is_starter(u16 fc)
 {
@@ -211,8 +210,8 @@ static bool is_branch(u16 fc)
 
 static bool is_control(u16 fc)
 {
-	return is_branch(fc) || fc == FC_LEAVE || fc == FC_MARK
-	    || fc == FC_RESOLVE || fc == FC_CASE || fc == FC_ENDCASE;
+	return is_branch(fc) || fc == FC_LEAVE || fc == FC_MARK || fc == FC_RESOLVE ||
+	       fc == FC_CASE || fc == FC_ENDCASE;
 }
 
 static bool is_definer(u16 fc)
@@ -249,7 +248,7 @@ static const char *definer_word(u16 fc)
  *
  **************************************************************************** */
 
-static const u8 *in;		/*  The whole file  */
+static const u8 *in; /*  The whole file  */
 static unsigned int in_len;
 
 static unsigned int le16(unsigned int pos)
@@ -264,8 +263,8 @@ static unsigned int be16(unsigned int pos)
 
 static u32 be32(unsigned int pos)
 {
-	return ((u32) in[pos] << 24) | ((u32) in[pos + 1] << 16)
-	    | ((u32) in[pos + 2] << 8) | in[pos + 3];
+	return ((u32) in[pos] << 24) | ((u32) in[pos + 1] << 16) | ((u32) in[pos + 2] << 8) |
+	       in[pos + 3];
 }
 
 /* **************************************************************************
@@ -363,19 +362,19 @@ enum prog_kind { PK_NONE, PK_COLON, PK_VALUE, PK_DEFER, PK_OTHER };
 struct definition {
 	char *name;
 	u16 number;
-	int level;		/*  Of new-device  */
+	int level; /*  Of new-device  */
 	bool alive;
 };
 
 static struct definition *defs;
 static int defs_count, defs_max;
-static int level;		/*  Depth of new-device  */
+static int level; /*  Depth of new-device  */
 static enum prog_kind prog_kinds[FCODE_COUNT];
-static bool assigned[FCODE_COUNT];	/*  Since the last fcode-reset  */
-static unsigned int next_number;	/*  The number toke assigns next  */
-static int header_mode;		/*  0 headerless, 1 headers, 2 external  */
-static bool last_image;		/*  toke's setting for the next image  */
-static unsigned int image_rev;	/*  toke's setting for pci-revision  */
+static bool assigned[FCODE_COUNT]; /*  Since the last fcode-reset  */
+static unsigned int next_number;   /*  The number toke assigns next  */
+static int header_mode;		   /*  0 headerless, 1 headers, 2 external  */
+static bool last_image;		   /*  toke's setting for the next image  */
+static unsigned int image_rev;	   /*  toke's setting for pci-revision  */
 
 static void reset_definitions(void)
 {
@@ -414,40 +413,31 @@ static void add_definition(const char *name, u16 number)
 static bool toke_word(const char *name)
 {
 	static const char *words[] = {
-		"\"", "#defined", "#else", "#endif", "#flag", "#flags",
-		"#message", "#message\"", "#then", "'", "(", "(.)", "(u.)",
-		"+loop", "->", ".\"", ".(", ".d", ".h", "1+", "1-", "2+",
-		"2-", "3drop", "3dup", ":", ";", "?", "?do", "?leave",
+		"\"", "#defined", "#else", "#endif", "#flag", "#flags", "#message", "#message\"",
+		"#then", "'", "(", "(.)", "(u.)", "+loop", "->", ".\"", ".(", ".d", ".h", "1+",
+		"1-", "2+", "2-", "3drop", "3dup", ":", ";", "?", "?do", "?leave",
 		/*  Directives in brackets  */
-		"[#defined]", "[#else]", "[#endif]", "[#flag]", "[#flags]",
-		"[#message]", "[#then]", "[']", "[char]", "[defined]",
-		"[else]", "[endif]", "[fcode-date]", "[fcode-time]",
-		"[flag]", "[flags]", "[function-name]", "[input-file-name]",
-		"[line-number]", "[macro]", "[message]", "[then]", "\\",
+		"[#defined]", "[#else]", "[#endif]", "[#flag]", "[#flags]", "[#message]", "[#then]",
+		"[']", "[char]", "[defined]", "[else]", "[endif]", "[fcode-date]", "[fcode-time]",
+		"[flag]", "[flags]", "[function-name]", "[input-file-name]", "[line-number]",
+		"[macro]", "[message]", "[then]", "\\",
 		/*  Other words  */
-		"a#", "abort\"", "accept", "again", "al#", "alias", "allot",
-		"ascii", "b#", "begin", "binary", "blank", "buffer:",
-		"carret", "case", "char", "code", "code,s", "constant",
-		"control", "create", "d#", "decimal", "decode-bytes",
-		"defer", "device-definitions", "do", "else", "encode-file",
-		"endcase", "endif", "endof", "erase", "external", "f[",
-		"f[']", "false", "fcode-checksum", "fcode-end",
-		"fcode-format", "fcode-pop", "fcode-push", "fcode-reset",
-		"fcode-version1", "fcode-version2", "fcode-version3",
-		"field", "fliteral", "fload", "global-definitions", "h#",
-		"headerless", "headers", "hex", "if", "is", "last-image",
-		"last-img", "leave", "linefeed", "loop", "memory-test-issue",
-		"multi-line", "name", "not-last-image", "not-last-img", "o#",
-		"octal", "of", "overload", "pci-architecture",
-		"pci-code-revision", "pci-data-structure-length",
-		"pci-data-structure-start", "pci-end", "pci-entry",
-		"pci-header", "pci-header-end", "pci-revision", "recurse",
-		"recursive", "repeat", "reset-symbols", "rom-size", "s\"",
-		"s.", "save-image", "save-img", "set-last-image",
-		"set-last-img", "set-rev-level", "set-vpd-offset",
-		"show-flags", "space", "spaces", "struct", "then", "to",
-		"tokenizer[", "true", "until", "value", "variable", "while",
-		"{", NULL
+		"a#", "abort\"", "accept", "again", "al#", "alias", "allot", "ascii", "b#", "begin",
+		"binary", "blank", "buffer:", "carret", "case", "char", "code", "code,s",
+		"constant", "control", "create", "d#", "decimal", "decode-bytes", "defer",
+		"device-definitions", "do", "else", "encode-file", "endcase", "endif", "endof",
+		"erase", "external", "f[", "f[']", "false", "fcode-checksum", "fcode-end",
+		"fcode-format", "fcode-pop", "fcode-push", "fcode-reset", "fcode-version1",
+		"fcode-version2", "fcode-version3", "field", "fliteral", "fload",
+		"global-definitions", "h#", "headerless", "headers", "hex", "if", "is",
+		"last-image", "last-img", "leave", "linefeed", "loop", "memory-test-issue",
+		"multi-line", "name", "not-last-image", "not-last-img", "o#", "octal", "of",
+		"overload", "pci-architecture", "pci-code-revision", "pci-data-structure-length",
+		"pci-data-structure-start", "pci-end", "pci-entry", "pci-header", "pci-header-end",
+		"pci-revision", "recurse", "recursive", "repeat", "reset-symbols", "rom-size",
+		"s\"", "s.", "save-image", "save-img", "set-last-image", "set-last-img",
+		"set-rev-level", "set-vpd-offset", "show-flags", "space", "spaces", "struct",
+		"then", "to", "tokenizer[", "true", "until", "value", "variable", "while", "{", NULL
 	};
 	int indx;
 
@@ -461,11 +451,11 @@ static bool toke_word(const char *name)
  *      those given with  fcode-name  after all other words, the last
  *      given first.
  */
-static const char **fnames;	/*  From -f, by number  */
-static bool *defined;		/*  Defined by the FCode  */
-static bool *declared;		/*  fcode-name was written  */
+static const char **fnames; /*  From -f, by number  */
+static bool *defined;	    /*  Defined by the FCode  */
+static bool *declared;	    /*  fcode-name was written  */
 
-#define NAME_HASH       1024
+#define NAME_HASH 1024
 struct given_name {
 	const char *name;
 	u16 number;
@@ -540,8 +530,8 @@ static int find_name(const char *name)
 		}
 	}
 	for (indx = defs_count - 1; indx >= 0; indx--) {
-		if (defs[indx].alive && defs[indx].level == level
-		    && strcasecmp(defs[indx].name, name) == 0)
+		if (defs[indx].alive && defs[indx].level == level &&
+		    strcasecmp(defs[indx].name, name) == 0)
 			return defs[indx].number;
 	}
 	/*  toke knows all names of the standard FCodes  */
@@ -628,27 +618,21 @@ static bool usable_name(const u8 *name, unsigned int len)
 {
 	static const char *reserved[] = {
 		/*  Words that read the text after them  */
-		"\\", "\\\\", "(", ".(", "\"", ".\"", "s\"", "'", "[']", "to",
-		"is",
-		"h#", "d#", "o#", "b#", "a#", "al#", "char", "[char]", "ascii",
-		"control", "fload", "encode-file", "tokenizer[", "f[", "alias",
-		"[message]", "#message", "[#message]", "save-image", "save-img",
-		"[flag]", "#flag", "[#flag]", "f[']", "abort\"", "{", "->",
+		"\\", "\\\\", "(", ".(", "\"", ".\"", "s\"", "'", "[']", "to", "is", "h#", "d#",
+		"o#", "b#", "a#", "al#", "char", "[char]", "ascii", "control", "fload",
+		"encode-file", "tokenizer[", "f[", "alias", "[message]", "#message", "[#message]",
+		"save-image", "save-img", "[flag]", "#flag", "[#flag]", "f[']", "abort\"", "{",
+		"->",
 		/*  Words this output uses  */
-		"]tokenizer", "emit-byte", "emit-fcode", "next-fcode",
-		"fcode-format", "fcode-checksum", "fcode-reset", "fcode-end", "start0", "start1", "start2",
-		"start4", "version1", "headerless", "headers", "external",
-		"instance", "recurse", "new-device", "finish-device",
-		"pci-header", "pci-header-end", "pci-architecture",
-		"pci-data-structure-start", "pci-data-structure-length",
-		"pci-entry", "pci-revision", "set-vpd-offset", "rom-size",
-		"last-image", "not-last-image",
-		":", ";", "value", "variable", "constant", "create", "defer",
-		"buffer:", "field",
-		"if", "else", "then", "begin", "while", "repeat", "until",
-		"again", "do", "?do", "loop", "+loop", "leave", "case", "of",
-		"endof", "endcase",
-		NULL
+		"]tokenizer", "emit-byte", "emit-fcode", "next-fcode", "fcode-format",
+		"fcode-checksum", "fcode-reset", "fcode-end", "start0", "start1", "start2",
+		"start4", "version1", "headerless", "headers", "external", "instance", "recurse",
+		"new-device", "finish-device", "pci-header", "pci-header-end", "pci-architecture",
+		"pci-data-structure-start", "pci-data-structure-length", "pci-entry",
+		"pci-revision", "set-vpd-offset", "rom-size", "last-image", "not-last-image", ":",
+		";", "value", "variable", "constant", "create", "defer", "buffer:", "field", "if",
+		"else", "then", "begin", "while", "repeat", "until", "again", "do", "?do", "loop",
+		"+loop", "leave", "case", "of", "endof", "endcase", NULL
 	};
 	unsigned int indx;
 	char buf[32];
@@ -664,8 +648,7 @@ static bool usable_name(const u8 *name, unsigned int len)
 		if (strcasecmp(buf, reserved[indx]) == 0)
 			return false;
 	/*  With  -m , this output uses those too  */
-	if (mac_fcode && (strcasecmp(buf, "code") == 0
-			  || strcasecmp(buf, "code,s") == 0))
+	if (mac_fcode && (strcasecmp(buf, "code") == 0 || strcasecmp(buf, "code,s") == 0))
 		return false;
 	return true;
 }
@@ -676,26 +659,24 @@ static bool usable_name(const u8 *name, unsigned int len)
  *
  **************************************************************************** */
 
-enum op_kind { OP_TOKEN, OP_LIT, OP_STRING, OP_TICK, OP_TO, OP_BRANCH,
-	OP_DEFINE, OP_CODE
-};
+enum op_kind { OP_TOKEN, OP_LIT, OP_STRING, OP_TICK, OP_TO, OP_BRANCH, OP_DEFINE, OP_CODE };
 
 struct op {
 	enum op_kind kind;
-	unsigned int pos;	/*  In the file  */
-	unsigned int end;	/*  After the operands  */
-	unsigned int args;	/*  After the FCode number  */
+	unsigned int pos;  /*  In the file  */
+	unsigned int end;  /*  After the operands  */
+	unsigned int args; /*  After the FCode number  */
 	u16 fc;
-	u32 lit;		/*  Or the length of machine code  */
-	u16 tok;		/*  Operand of ' and to, or number defined  */
-	unsigned int str;	/*  Position of a string, name or code  */
+	u32 lit;	  /*  Or the length of machine code  */
+	u16 tok;	  /*  Operand of ' and to, or number defined  */
+	unsigned int str; /*  Position of a string, name or code  */
 	unsigned int slen;
-	unsigned int offpos;	/*  Position of the offset  */
+	unsigned int offpos; /*  Position of the offset  */
 	unsigned int offlen;
-	int target;		/*  Of the branch  */
-	bool neutral;		/*  A then that resolves a while  */
-	const char *word;	/*  Control word, "" for none, NULL if raw  */
-	int thens;		/*  Of long ifs, before it  */
+	int target;	  /*  Of the branch  */
+	bool neutral;	  /*  A then that resolves a while  */
+	const char *word; /*  Control word, "" for none, NULL if raw  */
+	int thens;	  /*  Of long ifs, before it  */
 };
 
 static struct op *ops;
@@ -728,8 +709,7 @@ static bool read_fcode(unsigned int *pos, unsigned int end, u16 *fc)
 		if (*pos >= end)
 			return false;
 		*fc = (*fc << 8) | in[(*pos)++];
-	} else if (mac_fcode && *fc == MAC_FCODE16 && *pos + 2 <= end
-		   && be16(*pos) >= 0x1000) {
+	} else if (mac_fcode && *fc == MAC_FCODE16 && *pos + 2 <= end && be16(*pos) >= 0x1000) {
 		*fc = be16(*pos);
 		*pos += 2;
 	}
@@ -741,8 +721,8 @@ static bool read_fcode(unsigned int *pos, unsigned int end, u16 *fc)
  *      is true, stop at the first end0 instead of only at end.  Return
  *      the position after the last whole operation.
  */
-static unsigned int decode_body(unsigned int pos, unsigned int end,
-				bool offs16, bool stop_at_end0, bool *ended)
+static unsigned int decode_body(unsigned int pos, unsigned int end, bool offs16, bool stop_at_end0,
+				bool *ended)
 {
 	*ended = false;
 	ops_count = 0;
@@ -819,8 +799,8 @@ static unsigned int decode_body(unsigned int pos, unsigned int end,
 			if (is_branch(fc)) {
 				op->kind = OP_BRANCH;
 				op->offpos = pos;
-				op->offlen = (offs16 || fc == MAC_LQBRANCH
-					      || fc == MAC_LBRANCH) ? 2 : 1;
+				op->offlen =
+					(offs16 || fc == MAC_LQBRANCH || fc == MAC_LBRANCH) ? 2 : 1;
 				if (pos + op->offlen > end)
 					goto cut;
 				if (op->offlen == 2) {
@@ -834,7 +814,7 @@ static unsigned int decode_body(unsigned int pos, unsigned int end,
 		}
 		op->end = pos;
 		continue;
- cut:
+	cut:
 		ops_count--;
 		return start;
 	}
@@ -851,9 +831,9 @@ enum cs_type { CS_ORIG, CS_LONG, CS_DEST, CS_DO, CS_CASE, CS_OF };
 
 struct cs_entry {
 	enum cs_type type;
-	int dest;		/*  DEST:  where a branch back goes  */
-	int op;			/*  The op that made it  */
-	int endofs;		/*  CASE:  first endof in its list  */
+	int dest;   /*  DEST:  where a branch back goes  */
+	int op;	    /*  The op that made it  */
+	int endofs; /*  CASE:  first endof in its list  */
 };
 
 /*  Whether toke gives the branch of op this target.  With  -m , an
@@ -864,8 +844,7 @@ static bool branch_to(const struct op *op, int target)
 	int off = target - (int) op->offpos;
 
 	if (op->offlen == 2)
-		return off >= -0x8000 && off <= 0x7fff
-		    && be16(op->offpos) == (u16) off;
+		return off >= -0x8000 && off <= 0x7fff && be16(op->offpos) == (u16) off;
 	if (off < -0x80 || off > 0x7f) {
 		if (!mac_fcode)
 			return false;
@@ -915,12 +894,12 @@ static void raw_seq(const struct seq_entry *seq, int from, int to)
  *      part between definitions that cannot be read is written as FCodes,
  *      with what it is in.  Set *end_thens to the thens at the end.
  */
-static void analyze_seq(struct seq_entry *seq, int n, bool outside,
-			unsigned int end_pos, int *end_thens)
+static void analyze_seq(struct seq_entry *seq, int n, bool outside, unsigned int end_pos,
+			int *end_thens)
 {
 	struct cs_entry *stack;
 	int depth = 0;
-	int *endof_next;	/*  Chains the endofs of a case  */
+	int *endof_next; /*  Chains the endofs of a case  */
 	int k, start = 0;
 	bool longs = mac_fcode && outside;
 
@@ -934,8 +913,8 @@ static void analyze_seq(struct seq_entry *seq, int n, bool outside,
 
 	for (k = 0; k <= n; k++) {
 		struct op *op = (k < n) ? &ops[seq[k].op] : NULL;
-		struct op *next = (k + 1 < n && !seq[k + 1].definition)
-		    ? &ops[seq[k + 1].op] : NULL;
+		struct op *next =
+			(k + 1 < n && !seq[k + 1].definition) ? &ops[seq[k + 1].op] : NULL;
 		unsigned int pos = op ? op->pos : end_pos;
 		int after = op ? (int) (op->offpos + op->offlen) : 0;
 		struct cs_entry *top;
@@ -944,8 +923,8 @@ static void analyze_seq(struct seq_entry *seq, int n, bool outside,
 		/*  The  then  of a long  if  writes nothing:  it is where
 		 *      the branch goes.
 		 */
-		while (depth > 0 && stack[depth - 1].type == CS_LONG
-		       && branch_to(&ops[stack[depth - 1].op], pos)) {
+		while (depth > 0 && stack[depth - 1].type == CS_LONG &&
+		       branch_to(&ops[stack[depth - 1].op], pos)) {
 			if (op)
 				op->thens++;
 			else
@@ -959,140 +938,139 @@ static void analyze_seq(struct seq_entry *seq, int n, bool outside,
 				ok = false;
 			else if (depth == 0)
 				start = k;
-		} else switch (op->fc) {
-		case MAC_LQBRANCH:
-			if (op->kind != OP_BRANCH)
-				break;
-			if (!longs || !all_long(stack, depth)
-			    || op->target <= (int) op->offpos) {
-				ok = false;
-				break;
-			}
-			op->word = "if";
-			stack[depth].type = CS_LONG;
-			stack[depth].op = seq[k].op;
-			depth++;
-			break;
-		case MAC_LBRANCH:
-			if (op->kind != OP_BRANCH)
-				break;
-			if (top == NULL || top->type != CS_LONG
-			    || op->target <= (int) op->offpos
-			    || !branch_to(&ops[top->op], op->end)) {
-				ok = false;
-				break;
-			}
-			op->word = "else";
-			top->op = seq[k].op;
-			break;
-		case FC_QBRANCH:
-		case FC_BBRANCH:
-			if (op->target > (int) op->offpos) {
-				if (op->fc == FC_QBRANCH) {
-					if (longs && all_long(stack, depth)) {
-						ok = false;
-						break;
-					}
-					op->word = "if";
-					stack[depth].type = CS_ORIG;
-					stack[depth].op = seq[k].op;
-					depth++;
+		} else
+			switch (op->fc) {
+			case MAC_LQBRANCH:
+				if (op->kind != OP_BRANCH)
+					break;
+				if (!longs || !all_long(stack, depth) ||
+				    op->target <= (int) op->offpos) {
+					ok = false;
 					break;
 				}
-				/*  else:  bbranch b(>resolve)  */
-				if (next == NULL || next->fc != FC_RESOLVE
-				    || top == NULL || top->type != CS_ORIG
-				    || !branch_to(&ops[top->op], next->end)) {
+				op->word = "if";
+				stack[depth].type = CS_LONG;
+				stack[depth].op = seq[k].op;
+				depth++;
+				break;
+			case MAC_LBRANCH:
+				if (op->kind != OP_BRANCH)
+					break;
+				if (top == NULL || top->type != CS_LONG ||
+				    op->target <= (int) op->offpos ||
+				    !branch_to(&ops[top->op], op->end)) {
 					ok = false;
 					break;
 				}
 				op->word = "else";
-				next->word = "";
 				top->op = seq[k].op;
-				k++;
 				break;
-			}
-			/*  A branch back:  until  again  or  repeat .
-			 *      The ORIGs above its DEST are those of  while .
-			 */
-			{
-				int d = depth - 1, j, whiles;
-
-				while (d >= 0 && stack[d].type == CS_ORIG)
-					d--;
-				whiles = depth - 1 - d;
-				if (d < 0 || stack[d].type != CS_DEST
-				    || !branch_to(op, stack[d].dest)) {
-					ok = false;
-					break;
-				}
-				for (j = d + 1; j < depth; j++) {
-					if (ops[stack[j].op].fc != FC_QBRANCH) {
+			case FC_QBRANCH:
+			case FC_BBRANCH:
+				if (op->target > (int) op->offpos) {
+					if (op->fc == FC_QBRANCH) {
+						if (longs && all_long(stack, depth)) {
+							ok = false;
+							break;
+						}
+						op->word = "if";
+						stack[depth].type = CS_ORIG;
+						stack[depth].op = seq[k].op;
+						depth++;
+						break;
+					}
+					/*  else:  bbranch b(>resolve)  */
+					if (next == NULL || next->fc != FC_RESOLVE || top == NULL ||
+					    top->type != CS_ORIG ||
+					    !branch_to(&ops[top->op], next->end)) {
 						ok = false;
 						break;
 					}
-					ops[stack[j].op].word = "while";
-				}
-				if (!ok)
-					break;
-				for (j = d; j < depth - 1; j++)
-					stack[j] = stack[j + 1];
-				depth--;
-				top = depth ? &stack[depth - 1] : NULL;
-				if (op->fc == FC_QBRANCH) {
-					op->word = "until";
-				} else if (whiles > 0 && next != NULL
-					   && next->fc == FC_RESOLVE
-					   && branch_to(&ops[top->op], next->end)) {
-					op->word = "repeat";
+					op->word = "else";
 					next->word = "";
-					depth--;
+					top->op = seq[k].op;
 					k++;
-				} else {
-					op->word = "again";
+					break;
 				}
-			}
-			break;
-		case FC_RESOLVE:
-			if (top == NULL || top->type != CS_ORIG
-			    || !branch_to(&ops[top->op], op->end)) {
-				ok = false;
+				/*  A branch back:  until  again  or  repeat .
+				 *      The ORIGs above its DEST are those of  while .
+				 */
+				{
+					int d = depth - 1, j, whiles;
+
+					while (d >= 0 && stack[d].type == CS_ORIG)
+						d--;
+					whiles = depth - 1 - d;
+					if (d < 0 || stack[d].type != CS_DEST ||
+					    !branch_to(op, stack[d].dest)) {
+						ok = false;
+						break;
+					}
+					for (j = d + 1; j < depth; j++) {
+						if (ops[stack[j].op].fc != FC_QBRANCH) {
+							ok = false;
+							break;
+						}
+						ops[stack[j].op].word = "while";
+					}
+					if (!ok)
+						break;
+					for (j = d; j < depth - 1; j++)
+						stack[j] = stack[j + 1];
+					depth--;
+					top = depth ? &stack[depth - 1] : NULL;
+					if (op->fc == FC_QBRANCH) {
+						op->word = "until";
+					} else if (whiles > 0 && next != NULL &&
+						   next->fc == FC_RESOLVE &&
+						   branch_to(&ops[top->op], next->end)) {
+						op->word = "repeat";
+						next->word = "";
+						depth--;
+						k++;
+					} else {
+						op->word = "again";
+					}
+				}
 				break;
-			}
-			op->word = "then";
-			/*  After  begin ... while ... while ... repeat  */
-			op->neutral = ops[top->op].word != NULL
-			    && strcmp(ops[top->op].word, "while") == 0;
-			depth--;
-			break;
-		case FC_MARK:
-			op->word = "begin";
-			stack[depth].type = CS_DEST;
-			stack[depth].dest = op->end;
-			stack[depth].op = seq[k].op;
-			depth++;
-			break;
-		case FC_DO:
-		case FC_QDO:
-			op->word = (op->fc == FC_DO) ? "do" : "?do";
-			stack[depth].type = CS_DO;
-			stack[depth].op = seq[k].op;
-			depth++;
-			break;
-		case FC_LOOP:
-		case FC_PLOOP:
-			if (top == NULL || top->type != CS_DO
-			    || !branch_to(&ops[top->op], after)
-			    || !branch_to(op, ops[top->op].offpos
-					  + ops[top->op].offlen)) {
-				ok = false;
+			case FC_RESOLVE:
+				if (top == NULL || top->type != CS_ORIG ||
+				    !branch_to(&ops[top->op], op->end)) {
+					ok = false;
+					break;
+				}
+				op->word = "then";
+				/*  After  begin ... while ... while ... repeat  */
+				op->neutral = ops[top->op].word != NULL &&
+					      strcmp(ops[top->op].word, "while") == 0;
+				depth--;
 				break;
-			}
-			op->word = (op->fc == FC_LOOP) ? "loop" : "+loop";
-			depth--;
-			break;
-		case FC_LEAVE:
-			{
+			case FC_MARK:
+				op->word = "begin";
+				stack[depth].type = CS_DEST;
+				stack[depth].dest = op->end;
+				stack[depth].op = seq[k].op;
+				depth++;
+				break;
+			case FC_DO:
+			case FC_QDO:
+				op->word = (op->fc == FC_DO) ? "do" : "?do";
+				stack[depth].type = CS_DO;
+				stack[depth].op = seq[k].op;
+				depth++;
+				break;
+			case FC_LOOP:
+			case FC_PLOOP:
+				if (top == NULL || top->type != CS_DO ||
+				    !branch_to(&ops[top->op], after) ||
+				    !branch_to(op, ops[top->op].offpos + ops[top->op].offlen)) {
+					ok = false;
+					break;
+				}
+				op->word = (op->fc == FC_LOOP) ? "loop" : "+loop";
+				depth--;
+				break;
+			case FC_LEAVE: {
 				int d;
 				for (d = depth - 1; d >= 0; d--)
 					if (stack[d].type == CS_DO)
@@ -1102,53 +1080,52 @@ static void analyze_seq(struct seq_entry *seq, int n, bool outside,
 					break;
 				}
 				op->word = "leave";
-			}
-			break;
-		case FC_CASE:
-			op->word = "case";
-			stack[depth].type = CS_CASE;
-			stack[depth].op = seq[k].op;
-			stack[depth].endofs = -1;
-			depth++;
-			break;
-		case FC_OF:
-			if (top == NULL || top->type != CS_CASE) {
-				ok = false;
+			} break;
+			case FC_CASE:
+				op->word = "case";
+				stack[depth].type = CS_CASE;
+				stack[depth].op = seq[k].op;
+				stack[depth].endofs = -1;
+				depth++;
 				break;
-			}
-			op->word = "of";
-			stack[depth].type = CS_OF;
-			stack[depth].op = seq[k].op;
-			depth++;
-			break;
-		case FC_ENDOF:
-			if (top == NULL || top->type != CS_OF
-			    || !branch_to(&ops[top->op], after)) {
-				ok = false;
-				break;
-			}
-			op->word = "endof";
-			depth--;
-			top = &stack[depth - 1];
-			endof_next[k] = top->endofs;
-			top->endofs = k;
-			break;
-		case FC_ENDCASE:
-			if (top == NULL || top->type != CS_CASE) {
-				ok = false;
-				break;
-			}
-			{
-				int e;
-				for (e = top->endofs; e >= 0; e = endof_next[e]) {
-					if (!branch_to(&ops[seq[e].op], op->end))
-						ok = false;
+			case FC_OF:
+				if (top == NULL || top->type != CS_CASE) {
+					ok = false;
+					break;
 				}
+				op->word = "of";
+				stack[depth].type = CS_OF;
+				stack[depth].op = seq[k].op;
+				depth++;
+				break;
+			case FC_ENDOF:
+				if (top == NULL || top->type != CS_OF ||
+				    !branch_to(&ops[top->op], after)) {
+					ok = false;
+					break;
+				}
+				op->word = "endof";
+				depth--;
+				top = &stack[depth - 1];
+				endof_next[k] = top->endofs;
+				top->endofs = k;
+				break;
+			case FC_ENDCASE:
+				if (top == NULL || top->type != CS_CASE) {
+					ok = false;
+					break;
+				}
+				{
+					int e;
+					for (e = top->endofs; e >= 0; e = endof_next[e]) {
+						if (!branch_to(&ops[seq[e].op], op->end))
+							ok = false;
+					}
+				}
+				op->word = "endcase";
+				depth--;
+				break;
 			}
-			op->word = "endcase";
-			depth--;
-			break;
-		}
 
 		if (!ok) {
 			/*  From the start of the part, up to the next definition
@@ -1183,10 +1160,10 @@ static void analyze_seq(struct seq_entry *seq, int n, bool outside,
 static int locals_at = -1;
 static int locals_init;
 
-static int colon_token;		/*  Token being defined by : or -1  */
-static int do_depth;		/*  Of the do loops printed as such  */
-static bool *paired;		/*  new-device and finish-device that match  */
-static char colon_name[300];	/*  Its name  */
+static int colon_token;	     /*  Token being defined by : or -1  */
+static int do_depth;	     /*  Of the do loops printed as such  */
+static bool *paired;	     /*  new-device and finish-device that match  */
+static char colon_name[300]; /*  Its name  */
 
 /*  Two words that must be on the same line  */
 static void out_pair(const char *first, const char *second)
@@ -1197,8 +1174,7 @@ static void out_pair(const char *first, const char *second)
 		printf("Out of memory.\n");
 		exit(1);
 	}
-	snprintf(both, strlen(first) + strlen(second) + 2, "%s %s", first,
-		 second);
+	snprintf(both, strlen(first) + strlen(second) + 2, "%s %s", first, second);
 	out_word(both);
 	free(both);
 }
@@ -1277,9 +1253,9 @@ static void out_operands(struct op *op)
 /*  An op printed as its FCode and the bytes after it  */
 static void out_raw(struct op *op)
 {
-	if (std_names[op->fc] != NULL && name_of(op->fc) != NULL
-	    && op->fc != FC_END0 && op->fc != FC_END1 && !is_starter(op->fc)
-	    && op->fc != FC_NEW_DEVICE && op->fc != FC_FINISH_DEV)
+	if (std_names[op->fc] != NULL && name_of(op->fc) != NULL && op->fc != FC_END0 &&
+	    op->fc != FC_END1 && !is_starter(op->fc) && op->fc != FC_NEW_DEVICE &&
+	    op->fc != FC_FINISH_DEV)
 		out_word(std_names[op->fc]);
 	else
 		out_emit_fcode(op->fc);
@@ -1288,8 +1264,7 @@ static void out_raw(struct op *op)
 
 static void out_control(struct op *op)
 {
-	static const char *opens[] = { "if", "begin", "do", "?do", "case",
-		"of", NULL };
+	static const char *opens[] = { "if", "begin", "do", "?do", "case", "of", NULL };
 	static const char *middles[] = { "else", "while", NULL };
 	const char *word = op->word;
 	int i;
@@ -1303,8 +1278,7 @@ static void out_control(struct op *op)
 			middle = true;
 
 	out_newline();
-	if ((middle || !open) && !op->neutral && strcmp(word, "leave") != 0
-	    && indent > 0)
+	if ((middle || !open) && !op->neutral && strcmp(word, "leave") != 0 && indent > 0)
 		indent--;
 	out_word(word);
 	out_newline();
@@ -1349,8 +1323,7 @@ static void out_code(struct op *op)
 /*  Whether ops[indx] is machine code that toke writes from words  */
 static bool is_code(int indx)
 {
-	return indx < ops_count && ops[indx].kind == OP_CODE
-	    && ops[indx].lit % 4 == 0;
+	return indx < ops_count && ops[indx].kind == OP_CODE && ops[indx].lit % 4 == 0;
 }
 
 static void out_header_mode(int mode)
@@ -1387,7 +1360,7 @@ static void out_next_number(u16 number)
 }
 
 static int colon_end(int colon);
-static int prepared = -1;	/*  Definition whose number is set  */
+static int prepared = -1; /*  Definition whose number is set  */
 
 /*  Before the definition at ops[indx]:  set the header mode and the
  *      number toke assigns.
@@ -1399,8 +1372,7 @@ static void prepare_definition(int indx)
 	out_newline();
 	if (ops[indx + 1].fc == FC_COLON)
 		out_newline();
-	out_header_mode(op->fc == FC_NEW_TOKEN ? 0
-			: op->fc == FC_NAMED_TOKEN ? 1 : 2);
+	out_header_mode(op->fc == FC_NEW_TOKEN ? 0 : op->fc == FC_NAMED_TOKEN ? 1 : 2);
 	out_next_number(op->tok);
 	prepared = indx;
 }
@@ -1408,9 +1380,8 @@ static void prepare_definition(int indx)
 /*  Whether ops[indx] pushes one number  */
 static bool is_number(int indx)
 {
-	return ops[indx].kind == OP_LIT
-	    || (ops[indx].kind == OP_TOKEN && ops[indx].fc >= 0xa4
-		&& ops[indx].fc <= 0xa8 && name_of(ops[indx].fc) != NULL);
+	return ops[indx].kind == OP_LIT || (ops[indx].kind == OP_TOKEN && ops[indx].fc >= 0xa4 &&
+					    ops[indx].fc <= 0xa8 && name_of(ops[indx].fc) != NULL);
 }
 
 /*  Whether the definition at ops[indx] is printed with its definer  */
@@ -1419,14 +1390,11 @@ static bool by_name(int indx)
 	struct op *op = &ops[indx];
 	struct op *def = (indx + 1 < ops_count) ? &ops[indx + 1] : NULL;
 
-	return op->kind == OP_DEFINE && def != NULL
-	    && (is_definer(def->fc)
-		|| (mac_fcode && def->fc == FC_CODE && is_code(indx + 2)))
-	    && def->kind == OP_TOKEN
-	    && op->tok >= (mac_fcode ? 0x10 : PROGRAM_FIRST)
-	    && !(def->fc == FC_COLON && colon_end(indx + 1) < 0)
-	    && !(op->fc != FC_NEW_TOKEN
-		 && !usable_name(&in[op->str], op->slen));
+	return op->kind == OP_DEFINE && def != NULL &&
+	       (is_definer(def->fc) || (mac_fcode && def->fc == FC_CODE && is_code(indx + 2))) &&
+	       def->kind == OP_TOKEN && op->tok >= (mac_fcode ? 0x10 : PROGRAM_FIRST) &&
+	       !(def->fc == FC_COLON && colon_end(indx + 1) < 0) &&
+	       !(op->fc != FC_NEW_TOKEN && !usable_name(&in[op->str], op->slen));
 }
 
 /*  A definition:  ops[indx] defines a token, ops[indx+1] says how.
@@ -1443,10 +1411,9 @@ static int out_definition(int indx, int last)
 	if (named) {
 		memcpy(name, &in[op->str], op->slen);
 		name[op->slen] = 0;
-	} else if (fnames[op->tok] != NULL
-		   && usable_name((const u8 *) fnames[op->tok],
-				  strlen(fnames[op->tok]))
-		   && find_name(fnames[op->tok]) == -1) {
+	} else if (fnames[op->tok] != NULL &&
+		   usable_name((const u8 *) fnames[op->tok], strlen(fnames[op->tok])) &&
+		   find_name(fnames[op->tok]) == -1) {
 		/*  The name from  -f  */
 		strcpy(name, fnames[op->tok]);
 	} else {
@@ -1524,8 +1491,7 @@ static bool for_instance(int indx)
 	if (indx + 1 >= ops_count || !by_name(indx))
 		return false;
 	fc = ops[indx + 1].fc;
-	return fc == FC_VALUE || fc == FC_VARIABLE || fc == FC_DEFER
-	    || fc == FC_BUFFER;
+	return fc == FC_VALUE || fc == FC_VARIABLE || fc == FC_DEFER || fc == FC_BUFFER;
 }
 
 /*  toke applies  instance  to the next value, variable, defer or
@@ -1579,8 +1545,8 @@ static void find_locals(int first, int end)
 	for (indx = at + 1; indx < end; indx++) {
 		u16 fc = ops[indx].fc;
 
-		if (ops[indx].kind == OP_TOKEN && fc >= MAC_LOCAL_FETCH
-		    && fc < MAC_LOCALS_END && (fc & 7) + 1 > count)
+		if (ops[indx].kind == OP_TOKEN && fc >= MAC_LOCAL_FETCH && fc < MAC_LOCALS_END &&
+		    (fc & 7) + 1 > count)
 			count = (fc & 7) + 1;
 	}
 	for (indx = 0; indx < count; indx++) {
@@ -1600,8 +1566,8 @@ static bool out_local(struct op *op)
 	char name[24];
 	int indx;
 
-	if (locals_at < 0 || op - ops < locals_at || op->kind != OP_TOKEN
-	    || op->fc < MAC_PUSHLOCALS || op->fc >= MAC_LOCALS_END)
+	if (locals_at < 0 || op - ops < locals_at || op->kind != OP_TOKEN ||
+	    op->fc < MAC_PUSHLOCALS || op->fc >= MAC_LOCALS_END)
 		return false;
 	if (op - ops == locals_at) {
 		out_word("{");
@@ -1650,21 +1616,18 @@ static void out_op(struct op *op, bool in_colon)
 			out_raw(op);
 		}
 		return;
-	case OP_TO:
-		{
-			bool ok = name_of(op->tok) != NULL;
-			if (ok && op->tok >= PROGRAM_FIRST)
-				ok = prog_kinds[op->tok] == PK_VALUE
-				    || prog_kinds[op->tok] == PK_DEFER;
-			else if (ok)
-				ok = std_kinds[op->tok] == STD_VALUE
-				    || std_kinds[op->tok] == STD_DEFER;
-			if (ok) {
-				out_pair(fcode_v2 ? "is" : "to", name_of(op->tok));
-			} else {
-				out_raw(op);
-			}
+	case OP_TO: {
+		bool ok = name_of(op->tok) != NULL;
+		if (ok && op->tok >= PROGRAM_FIRST)
+			ok = prog_kinds[op->tok] == PK_VALUE || prog_kinds[op->tok] == PK_DEFER;
+		else if (ok)
+			ok = std_kinds[op->tok] == STD_VALUE || std_kinds[op->tok] == STD_DEFER;
+		if (ok) {
+			out_pair(fcode_v2 ? "is" : "to", name_of(op->tok));
+		} else {
+			out_raw(op);
 		}
+	}
 		return;
 	case OP_BRANCH:
 	case OP_TOKEN:
@@ -1695,10 +1658,9 @@ static void out_op(struct op *op, bool in_colon)
 		return;
 	}
 	/*  toke allows these only where it sees a do loop  */
-	if (((op->fc == FC_I || op->fc == FC_UNLOOP) && do_depth < 1)
-	    || (op->fc == FC_J && do_depth < 2)
-	    || (op->fc == FC_EXIT && !in_colon)
-	    || (op->fc == FC_INSTANCE && !instance_ok(op - ops, in_colon))) {
+	if (((op->fc == FC_I || op->fc == FC_UNLOOP) && do_depth < 1) ||
+	    (op->fc == FC_J && do_depth < 2) || (op->fc == FC_EXIT && !in_colon) ||
+	    (op->fc == FC_INSTANCE && !instance_ok(op - ops, in_colon))) {
 		out_emit_fcode(op->fc);
 		return;
 	}
@@ -1711,24 +1673,22 @@ static void out_op(struct op *op, bool in_colon)
 		out_word("instance");
 		return;
 	}
-	if (!in_colon && op->fc == FC_NEW_DEVICE && paired[op - ops]
-	    && name_of(op->fc)) {
+	if (!in_colon && op->fc == FC_NEW_DEVICE && paired[op - ops] && name_of(op->fc)) {
 		out_line("new-device");
 		new_device();
 		indent++;
 		return;
 	}
-	if (!in_colon && op->fc == FC_FINISH_DEV && paired[op - ops]
-	    && level > 0 && name_of(op->fc)) {
+	if (!in_colon && op->fc == FC_FINISH_DEV && paired[op - ops] && level > 0 &&
+	    name_of(op->fc)) {
 		if (indent > 0)
 			indent--;
 		out_line("finish-device");
 		finish_device();
 		return;
 	}
-	if (op->fc == FC_NEW_DEVICE || op->fc == FC_FINISH_DEV
-	    || op->fc == FC_SEMICOLON || is_starter(op->fc)
-	    || is_definer(op->fc) || op->fc == FC_END0 || op->fc == FC_END1) {
+	if (op->fc == FC_NEW_DEVICE || op->fc == FC_FINISH_DEV || op->fc == FC_SEMICOLON ||
+	    is_starter(op->fc) || is_definer(op->fc) || op->fc == FC_END0 || op->fc == FC_END1) {
 		out_emit_fcode(op->fc);
 		return;
 	}
@@ -1748,7 +1708,7 @@ static void pair_devices(void)
 		bool keep;
 	} *pairs = malloc((ops_count / 2 + 1) * sizeof(*pairs));
 	int *stack = malloc((ops_count + 1) * sizeof(int));
-	static int *def_at, *def_pair;	/*  By number  */
+	static int *def_at, *def_pair; /*  By number  */
 	int depth = 0, npairs = 0, indx, d;
 	bool in_colon = false;
 
@@ -1758,8 +1718,8 @@ static void pair_devices(void)
 		def_at = malloc(FCODE_COUNT * sizeof(*def_at));
 		def_pair = malloc(FCODE_COUNT * sizeof(*def_pair));
 	}
-	if (pairs == NULL || stack == NULL || paired == NULL
-	    || def_at == NULL || def_pair == NULL) {
+	if (pairs == NULL || stack == NULL || paired == NULL || def_at == NULL ||
+	    def_pair == NULL) {
 		printf("Out of memory.\n");
 		exit(1);
 	}
@@ -1785,9 +1745,8 @@ static void pair_devices(void)
 		int outer = -1;
 
 		for (d = 0; d < npairs; d++)
-			if (pairs[d].start < pairs[indx].start
-			    && pairs[d].end > pairs[indx].end
-			    && (outer < 0 || pairs[d].start > pairs[outer].start))
+			if (pairs[d].start < pairs[indx].start && pairs[d].end > pairs[indx].end &&
+			    (outer < 0 || pairs[d].start > pairs[outer].start))
 				outer = d;
 		pairs[indx].outer = outer;
 	}
@@ -1818,8 +1777,7 @@ static void pair_devices(void)
 		if (number < 0 || def_at[number] < 0)
 			continue;
 		/*  Device nodes that ended, and hide the definition  */
-		for (d = def_pair[number]; d >= 0 && pairs[d].end < indx;
-		     d = pairs[d].outer)
+		for (d = def_pair[number]; d >= 0 && pairs[d].end < indx; d = pairs[d].outer)
 			pairs[d].keep = false;
 		/*  Device nodes started after it  */
 		for (d = 0; d < depth; d++)
@@ -1844,19 +1802,16 @@ static int colon_end(int colon)
 {
 	int end = colon + 1;
 
-	while (end < ops_count && ops[end].fc != FC_SEMICOLON
-	       && ops[end].kind != OP_DEFINE)
+	while (end < ops_count && ops[end].fc != FC_SEMICOLON && ops[end].kind != OP_DEFINE)
 		end++;
-	if (end < ops_count && ops[end].fc == FC_SEMICOLON
-	    && ops[end].kind == OP_TOKEN)
+	if (end < ops_count && ops[end].fc == FC_SEMICOLON && ops[end].kind == OP_TOKEN)
 		return end;
 	return -1;
 }
 
 static bool is_colon_by_name(int indx)
 {
-	return ops[indx].kind == OP_DEFINE && by_name(indx)
-	    && ops[indx + 1].fc == FC_COLON;
+	return ops[indx].kind == OP_DEFINE && by_name(indx) && ops[indx + 1].fc == FC_COLON;
 }
 
 /*  The index of the op after the definition at ops[indx], printed with
@@ -1890,8 +1845,7 @@ static void out_body(void)
 		seq[n].definition = ops[indx].kind == OP_DEFINE && by_name(indx);
 		indx = seq[n].definition ? definition_end(indx) : indx + 1;
 	}
-	analyze_seq(seq, n, true, ops_count ? ops[ops_count - 1].end : 0,
-		    &end_thens);
+	analyze_seq(seq, n, true, ops_count ? ops[ops_count - 1].end : 0, &end_thens);
 
 	indx = 0;
 	while (indx < ops_count) {
@@ -1924,12 +1878,10 @@ static void out_body(void)
 		}
 
 		/*  The value of a definition goes on its line  */
-		if (indx + 2 < ops_count && is_number(indx) && by_name(indx + 1)
-		    && ops[indx + 1].thens == 0
-		    && (ops[indx + 2].fc == FC_VALUE
-			|| ops[indx + 2].fc == FC_CONSTANT
-			|| ops[indx + 2].fc == FC_BUFFER
-			|| ops[indx + 2].fc == FC_FIELD))
+		if (indx + 2 < ops_count && is_number(indx) && by_name(indx + 1) &&
+		    ops[indx + 1].thens == 0 &&
+		    (ops[indx + 2].fc == FC_VALUE || ops[indx + 2].fc == FC_CONSTANT ||
+		     ops[indx + 2].fc == FC_BUFFER || ops[indx + 2].fc == FC_FIELD))
 			prepare_definition(indx + 1);
 		out_op(&ops[indx], false);
 		indx++;
@@ -1950,9 +1902,8 @@ static void out_body(void)
  *      write its header, or NULL.  With ignore_length, a block whose
  *      header length does not match is decoded up to its end0 instead.
  */
-static const char *decode_block(unsigned int pos, unsigned int limit,
-				unsigned int *end, bool *sun, int *checksum,
-				bool *len_ignored)
+static const char *decode_block(unsigned int pos, unsigned int limit, unsigned int *end, bool *sun,
+				int *checksum, bool *len_ignored)
 {
 	u16 starter = in[pos];
 	u32 len, sum = 0;
@@ -1969,16 +1920,14 @@ static const char *decode_block(unsigned int pos, unsigned int limit,
 	if (in[pos + 1] > 8)
 		return "The format byte is reserved";
 
-	body_end = decode_body(pos + 8, *end, starter != FC_VERSION1, false,
-			       &ended);
+	body_end = decode_body(pos + 8, *end, starter != FC_VERSION1, false, &ended);
 	if (*end != pos + len || !ended || body_end != *end) {
 		if (!ignore_length) {
 			if (*end != pos + len)
 				return "The FCode length is wrong";
 			return "The FCode does not end with end0";
 		}
-		body_end = decode_body(pos + 8, limit, starter != FC_VERSION1,
-				       true, &ended);
+		body_end = decode_body(pos + 8, limit, starter != FC_VERSION1, true, &ended);
 		if (!ended) {
 			*end = limit;
 			return "The FCode does not end with end0";
@@ -1995,7 +1944,7 @@ static const char *decode_block(unsigned int pos, unsigned int limit,
 	/*  A checksum that is neither the IEEE nor the Sun sum is kept
 	 *      with  fcode-checksum
 	 */
-	*sun = (u16)sum != be16(pos + 2);
+	*sun = (u16) sum != be16(pos + 2);
 	*checksum = -1;
 	if (*sun && sun_checksum(sum) != be16(pos + 2)) {
 		*sun = false;
@@ -2021,12 +1970,10 @@ static void out_given_names(void)
 			const char *name = fnames[number];
 			char word[8];
 
-			if (which && ops[indx].kind != OP_TICK
-			    && ops[indx].kind != OP_TO)
+			if (which && ops[indx].kind != OP_TICK && ops[indx].kind != OP_TO)
 				continue;
-			if (name == NULL || declared[number] || defined[number]
-			    || !usable_name((const u8 *) name, strlen(name))
-			    || find_name(name) != -1)
+			if (name == NULL || declared[number] || defined[number] ||
+			    !usable_name((const u8 *) name, strlen(name)) || find_name(name) != -1)
 				continue;
 			if (!any) {
 				out_newline();
@@ -2051,14 +1998,13 @@ static void out_given_names(void)
 /*  Print the FCode block at pos, which ends no later than limit, after
  *      pci-entry  if entry is true.  Return the position after it.
  */
-static unsigned int out_fcode_block(unsigned int pos, unsigned int limit,
-				    bool entry, bool *any_len_ignored)
+static unsigned int out_fcode_block(unsigned int pos, unsigned int limit, bool entry,
+				    bool *any_len_ignored)
 {
 	unsigned int end;
 	bool sun, len_ignored;
 	int checksum;
-	const char *why = decode_block(pos, limit, &end, &sun, &checksum,
-				       &len_ignored);
+	const char *why = decode_block(pos, limit, &end, &sun, &checksum, &len_ignored);
 
 	if (entry) {
 		out_newline();
@@ -2071,8 +2017,10 @@ static unsigned int out_fcode_block(unsigned int pos, unsigned int limit,
 	if (why != NULL) {
 		char text[100];
 
-		snprintf(text, sizeof(text), "%s;  the FCode block "
-			 "follows byte by byte.", why);
+		snprintf(text, sizeof(text),
+			 "%s;  the FCode block "
+			 "follows byte by byte.",
+			 why);
 		out_remark(text);
 		out_bytes(pos, end - pos);
 		out_newline();
@@ -2098,16 +2046,14 @@ static unsigned int out_fcode_block(unsigned int pos, unsigned int limit,
 	if (in[pos + 1] != 8) {
 		char text[48];
 
-		snprintf(text, sizeof(text), "tokenizer[ %x fcode-format ]tokenizer",
-			 in[pos + 1]);
+		snprintf(text, sizeof(text), "tokenizer[ %x fcode-format ]tokenizer", in[pos + 1]);
 		out_line(text);
 	}
 	if (checksum >= 0) {
 		char text[48];
 
 		out_remark("The checksum is wrong;  fcode-checksum keeps it.");
-		snprintf(text, sizeof(text),
-			 "tokenizer[ %x fcode-checksum ]tokenizer", checksum);
+		snprintf(text, sizeof(text), "tokenizer[ %x fcode-checksum ]tokenizer", checksum);
 		out_line(text);
 	}
 	indent = 0;
@@ -2149,15 +2095,15 @@ static bool all_zero(unsigned int pos, unsigned int len)
 static unsigned int out_pci_image(unsigned int pos)
 {
 	unsigned int ds = le16(pos + 0x18);
-	unsigned int p = pos + ds;	/*  PCI Data Structure  */
+	unsigned int p = pos + ds; /*  PCI Data Structure  */
 	unsigned int dlen = le16(p + 0x0a);
 	unsigned int ilen = le16(p + 0x10) * 512;
 	unsigned int image_end = pos + ilen;
 	unsigned int fcode = pos + le16(pos + 2);
 	unsigned int ds_end = p + dlen;
 	unsigned int at;
-	int arch = -1;		/*  For pci-architecture  */
-	bool entry = false;	/*  For pci-entry  */
+	int arch = -1;	    /*  For pci-architecture  */
+	bool entry = false; /*  For pci-entry  */
 	bool sun, len_ignored, any_len_ignored = false;
 	int checksum;
 	bool bad_pci_len = (ilen == 0 || image_end > in_len);
@@ -2178,8 +2124,8 @@ static unsigned int out_pci_image(unsigned int pos)
 	/*  Offset 2 that does not point to FCode, as pci-architecture
 	 *      writes it, with the FCode right after the PCI Data Structure
 	 */
-	if ((fcode < ds_end || fcode + 8 > image_end || !is_starter(in[fcode]))
-	    && ds_end + 8 <= image_end && is_starter(in[ds_end])) {
+	if ((fcode < ds_end || fcode + 8 > image_end || !is_starter(in[fcode])) &&
+	    ds_end + 8 <= image_end && is_starter(in[ds_end])) {
 		arch = le16(pos + 2);
 		fcode = ds_end;
 	}
@@ -2187,35 +2133,26 @@ static unsigned int out_pci_image(unsigned int pos)
 	/*  With -i, if the FCode block does not fit inside image_end
 	 *      (and no next PCI image starts there), extend to in_len.
 	 */
-	if (ignore_length && !bad_pci_len && image_end < in_len
-	    && !is_rom_header(image_end)
-	    && fcode >= ds_end && fcode + 8 <= in_len
-	    && is_starter(in[fcode])
-	    && decode_block(fcode, image_end, &at, &sun, &checksum,
-			    &len_ignored) != NULL
-	    && decode_block(fcode, in_len, &at, &sun, &checksum,
-			    &len_ignored) == NULL) {
+	if (ignore_length && !bad_pci_len && image_end < in_len && !is_rom_header(image_end) &&
+	    fcode >= ds_end && fcode + 8 <= in_len && is_starter(in[fcode]) &&
+	    decode_block(fcode, image_end, &at, &sun, &checksum, &len_ignored) != NULL &&
+	    decode_block(fcode, in_len, &at, &sun, &checksum, &len_ignored) == NULL) {
 		bad_pci_len = true;
 		image_end = in_len;
 	}
 
-	directives = ds >= offsetof(rom_header_t, padd)
-	    && dlen >= sizeof(pci_data_t)
-	    && (!bad_pci_len || ignore_length)
-	    && ds_end <= fcode && fcode + 8 <= image_end
-	    && is_starter(in[fcode])
-	    && all_zero(pos + 4, 0x14)
-	    && all_zero(pos + offsetof(rom_header_t, padd),
-			ds - offsetof(rom_header_t, padd))
-	    && all_zero(p + sizeof(pci_data_t), dlen - sizeof(pci_data_t))
-	    && in[p + 0x0c] == 0 && (in[p + 0x15] & 0x7f) == 0
-	    && le16(p + 0x16) == 0;
+	directives =
+		ds >= offsetof(rom_header_t, padd) && dlen >= sizeof(pci_data_t) &&
+		(!bad_pci_len || ignore_length) && ds_end <= fcode && fcode + 8 <= image_end &&
+		is_starter(in[fcode]) && all_zero(pos + 4, 0x14) &&
+		all_zero(pos + offsetof(rom_header_t, padd), ds - offsetof(rom_header_t, padd)) &&
+		all_zero(p + sizeof(pci_data_t), dlen - sizeof(pci_data_t)) && in[p + 0x0c] == 0 &&
+		(in[p + 0x15] & 0x7f) == 0 && le16(p + 0x16) == 0;
 
 	if (!directives) {
 		/*  The header byte by byte, then what follows  */
 		fcode = pos + le16(pos + 2);
-		if (fcode < ds_end || fcode + 8 > image_end
-		    || !is_starter(in[fcode]))
+		if (fcode < ds_end || fcode + 8 > image_end || !is_starter(in[fcode]))
 			fcode = ds_end;
 		if (fcode > image_end)
 			fcode = image_end;
@@ -2228,7 +2165,8 @@ static unsigned int out_pci_image(unsigned int pos)
 			snprintf(text, sizeof(text),
 				 "The PCI image length (%u) was ignored "
 				 "(file has %u);  toke will write the actual "
-				 "length.", ilen, image_end - pos);
+				 "length.",
+				 ilen, image_end - pos);
 			out_remark(text);
 		}
 		out_newline();
@@ -2264,8 +2202,7 @@ static unsigned int out_pci_image(unsigned int pos)
 		snprintf(word, sizeof(word), "%x", le16(p + 6));
 		out_word(word);
 		snprintf(word, sizeof(word), "%x",
-			 in[p + 0x0d] | (in[p + 0x0e] << 8)
-			 | (in[p + 0x0f] << 16));
+			 in[p + 0x0d] | (in[p + 0x0e] << 8) | (in[p + 0x0f] << 16));
 		out_word(word);
 		out_word("pci-header");
 		out_word("]tokenizer");
@@ -2280,10 +2217,8 @@ static unsigned int out_pci_image(unsigned int pos)
 		at = ds_end;
 		while (at < fcode) {
 			u32 blen = (at + 8 <= fcode) ? be32(at + 4) : 0;
-			if (is_starter(in[at]) && blen >= 8
-			    && blen <= fcode - at) {
-				at = out_fcode_block(at, at + blen, false,
-						     &any_len_ignored);
+			if (is_starter(in[at]) && blen >= 8 && blen <= fcode - at) {
+				at = out_fcode_block(at, at + blen, false, &any_len_ignored);
 				entry = true;
 			} else {
 				out_bytes(at, fcode - at);
@@ -2295,9 +2230,8 @@ static unsigned int out_pci_image(unsigned int pos)
 		 *      writes, so pci-entry  is needed if that is not the
 		 *      one offset 2 points to.
 		 */
-		if (arch < 0
-		    && decode_block(fcode, image_end, &at, &sun, &checksum,
-				    &len_ignored) != NULL)
+		if (arch < 0 &&
+		    decode_block(fcode, image_end, &at, &sun, &checksum, &len_ignored) != NULL)
 			entry = true;
 	}
 

@@ -1,10 +1,10 @@
 /*
- *                     OpenBIOS - free your system! 
+ *                     OpenBIOS - free your system!
  *                        ( FCode detokenizer )
- *                          
- *  detok.c parameter parsing and main detokenizer loop.  
- *  
- *  This program is part of a free implementation of the IEEE 1275-1994 
+ *
+ *  detok.c parameter parsing and main detokenizer loop.
+ *
+ *  This program is part of a free implementation of the IEEE 1275-1994
  *  Standard for Boot (Initialization Configuration) Firmware.
  *
  *  Copyright (C) 2001-2026 Stefan Reinauer
@@ -49,9 +49,10 @@
 
 #define DETOK_VERSION "1.2.0"
 
-#define CORE_COPYR   "(C) Copyright 2001-2026 Stefan Reinauer\n" \
-		     "(C) Copyright 2006 coresystems GmbH"
-#define IBM_COPYR    "(C) Copyright 2005 IBM Corporation.  All Rights Reserved."
+#define CORE_COPYR                                  \
+	"(C) Copyright 2001-2026 Stefan Reinauer\n" \
+	"(C) Copyright 2006 coresystems GmbH"
+#define IBM_COPYR "(C) Copyright 2005 IBM Corporation.  All Rights Reserved."
 
 bool verbose = false;
 bool decode_all = false;
@@ -66,21 +67,20 @@ bool mac_fcode = false;
  *       TRUE preceding error-exit   */
 static void print_copyright(bool is_error)
 {
-	typedef void (*vfunct) (char *);	/*  Pointer to function returning void  */
+	typedef void (*vfunct)(char *); /*  Pointer to function returning void  */
 	vfunct pfunct;
 	char buffr[512];
 
-	sprintf(buffr,
-		"Welcome to detok - FCode detokenizer v" DETOK_VERSION "\n" 
-		CORE_COPYR "\n" IBM_COPYR "\n"
-		"Written by Stefan Reinauer\n"
-		"This program is free software; you may redistribute it "
-		"under the terms of\nthe GNU General Public License v2. "
-		"This program has absolutely no warranty.\n\n");
+	sprintf(buffr, "Welcome to detok - FCode detokenizer v" DETOK_VERSION "\n" CORE_COPYR
+		       "\n" IBM_COPYR "\n"
+		       "Written by Stefan Reinauer\n"
+		       "This program is free software; you may redistribute it "
+		       "under the terms of\nthe GNU General Public License v2. "
+		       "This program has absolutely no warranty.\n\n");
 
 	pfunct = (is_error ? (vfunct) printf : printremark);
 
-	(*pfunct) (buffr);
+	(*pfunct)(buffr);
 }
 
 static void usage(char *name)
@@ -98,7 +98,8 @@ static void usage(char *name)
 	       "         -2, --fcode2      use FCode 2.x names\n"
 	       "         -3, --fcode3      use FCode 3.x names (default)\n"
 	       "         -m, --mac         read the FCode of Apple's Open Firmware\n"
-	       "         -h, --help        print this help text\n\n", name);
+	       "         -h, --help        print this help text\n\n",
+	       name);
 }
 
 int main(int argc, char **argv)
@@ -108,30 +109,22 @@ int main(int argc, char **argv)
 	int linenumbers = 0;
 	bool add_vfcodes = false;
 	char *vfc_filnam = NULL;
-	int status = 0;		/*  1 if a file could not be read  */
+	int status = 0; /*  1 if a file could not be read  */
 
 	while (1) {
 #ifdef __GLIBC__
 		int option_index = 0;
 		static struct option long_options[] = {
-			{"verbose", 0, 0, 'v'},
-			{"help", 0, 0, 'h'},
-			{"all", 0, 0, 'a'},
-			{"linenumbers", 0, 0, 'n'},
-			{"offsets", 0, 0, 'o'},
-			{"report", 0, 0, 'r'},
-			{"source", 0, 0, 's'},
-			{"tabs", 0, 0, 't'},
-			{"ignore-length", 0, 0, 'i'},
-			{"fcodes", 1, 0, 'f'},
-			{"fcode2", 0, 0, '2'},
-			{"fcode3", 0, 0, '3'},
-			{"mac", 0, 0, 'm'},
-			{0, 0, 0, 0}
+			{ "verbose", 0, 0, 'v' },	{ "help", 0, 0, 'h' },
+			{ "all", 0, 0, 'a' },		{ "linenumbers", 0, 0, 'n' },
+			{ "offsets", 0, 0, 'o' },	{ "report", 0, 0, 'r' },
+			{ "source", 0, 0, 's' },	{ "tabs", 0, 0, 't' },
+			{ "ignore-length", 0, 0, 'i' }, { "fcodes", 1, 0, 'f' },
+			{ "fcode2", 0, 0, '2' },	{ "fcode3", 0, 0, '3' },
+			{ "mac", 0, 0, 'm' },		{ 0, 0, 0, 0 }
 		};
 
-		c = getopt_long(argc, argv, optstring,
-				long_options, &option_index);
+		c = getopt_long(argc, argv, optstring, long_options, &option_index);
 #else
 		c = getopt(argc, argv, optstring);
 #endif
@@ -194,8 +187,7 @@ int main(int argc, char **argv)
 		print_copyright(false);
 
 	if (linenumbers > 2)
-		printremark
-		    ("Line numbers will be disabled in favour of offsets.\n");
+		printremark("Line numbers will be disabled in favour of offsets.\n");
 
 	if (optind >= argc) {
 		print_copyright(true);
@@ -234,4 +226,3 @@ int main(int argc, char **argv)
 
 	return status;
 }
-
