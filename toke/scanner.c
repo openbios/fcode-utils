@@ -103,8 +103,8 @@ char *wh_defined      = ", which is defined as a ";
 /* **************************************************************************
  *  Local variables
  **************************************************************************** */
-static u16  last_colon_fcode;  /*  FCode-number assigned to last colon-def'n  */
-                               /*      Used for RECURSE  */
+static u16  last_colon_fcode;  /*  FCode-number assigned to last colon-def'n,
+                                *      used for RECURSE  */
 
 static bool do_not_overload = true ;  /*  False to suspend dup-name-test     */
 static bool got_until_eof = false ;   /*  TRUE to signal "unterminated"      */
@@ -1993,6 +1993,7 @@ static void set_hdr_flag( headeredness new_flag)
 	    }
 	case FLAG_EXTERNAL:
 	    break;  /*  Satisfy compiler's error-checking...   */
+
 	/*  No default needed here...   */
     }
 

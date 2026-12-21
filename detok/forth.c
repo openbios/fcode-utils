@@ -418,11 +418,13 @@ static bool toke_word(const char *name)
 		"#message", "#message\"", "#then", "'", "(", "(.)", "(u.)",
 		"+loop", "->", ".\"", ".(", ".d", ".h", "1+", "1-", "2+",
 		"2-", "3drop", "3dup", ":", ";", "?", "?do", "?leave",
+		/*  Directives in brackets  */
 		"[#defined]", "[#else]", "[#endif]", "[#flag]", "[#flags]",
 		"[#message]", "[#then]", "[']", "[char]", "[defined]",
 		"[else]", "[endif]", "[fcode-date]", "[fcode-time]",
 		"[flag]", "[flags]", "[function-name]", "[input-file-name]",
 		"[line-number]", "[macro]", "[message]", "[then]", "\\",
+		/*  Other words  */
 		"a#", "abort\"", "accept", "again", "al#", "alias", "allot",
 		"ascii", "b#", "begin", "binary", "blank", "buffer:",
 		"carret", "case", "char", "code", "code,s", "constant",
