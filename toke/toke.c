@@ -419,6 +419,9 @@ int main(int argc, char **argv)
 		
 		close_stream( NULL);
 		if ( close_output() )  retval = 1;
+	    }else{
+		/*  The input file could not be read  */
+		retval = 1;
 	    }
 	}
 	

@@ -85,6 +85,8 @@ HighBitChars
 MemTestSuite
 #  Exit status of detok for readable and unreadable input files
 DtkExitStat , , , ./DtkExitStat.scr
+#  Exit status of toke for readable and unreadable input files
+TokExitStat , , , ./TokExitStat.scr
 #  FCodes assigned by OFWG recommended practices after IEEE 1275-1994
 RecPractice
 #  PCI header layout directives, BINARY and B#

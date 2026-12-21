@@ -1,0 +1,10 @@
+#!/bin/sh
+#
+#  Check the exit status of toke: 0 if all input files could be read,
+#  1 if any of them could not, also with -i.
+
+for args in TokExitStat.fth NoSuchFile.fth "TokExitStat.fth NoSuchFile.fth" \
+    "NoSuchFile.fth TokExitStat.fth" "-i NoSuchFile.fth"; do
+    toke $args > /dev/null 2>&1
+    echo "toke $args: exit status $?"
+done
