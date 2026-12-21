@@ -55,14 +55,14 @@ typedef int64_t s64;
 typedef uint64_t u64;
 
 /* **************************************************************************
-*
+ *
  *          Some hacks stuck in for systems w/ incomplete includes
  *              or libraries or whatever.
  *
  **************************************************************************** */
 
-#ifndef  _PTR
-#define  _PTR        void *
+#ifndef _PTR
+#define _PTR void *
 #endif
 
 #endif /* _OPENBIOS_TYPES_H */

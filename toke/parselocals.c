@@ -40,7 +40,7 @@
  *          assign_local        Process the "Assign to a Local" operator ( -> )
  *          finish_locals       Insert the code for exiting a routine
  *                                  that uses locals
- *          forget_locals       Remove the locals' names from the search   
+ *          forget_locals       Remove the locals' names from the search
  *
  **************************************************************************** */
 
@@ -54,12 +54,12 @@
  **************************************************************************** */
 
 /*  Note that the enclosing curly-braces are part of the name  */
-static const char* push_locals = "{push-locals}"; /* ( #ilocals #ulocals -- ) */
-static const char* pop_locals = "{pop-locals}";   /* ( #locals -- )           */
-static const char* local_addr = "_{local}";       /* ( local# -- addr )       */
+static const char *push_locals = "{push-locals}"; /* ( #ilocals #ulocals -- ) */
+static const char *pop_locals = "{pop-locals}";	  /* ( #locals -- )           */
+static const char *local_addr = "_{local}";	  /* ( local# -- addr )       */
 
 /*  Switchable Fetch or Store operator to apply to  local_addr.   */
-static const char* local_op = "@";   /*  Initially Fetch  */
+static const char *local_op = "@"; /*  Initially Fetch  */
 
 /* **************************************************************************
  *          Apple's Open Firmware has tokens for its eight Locals, and
@@ -69,11 +69,10 @@ static const char* local_op = "@";   /*  Initially Fetch  */
  *              b(local!)       0x418 + the Local-Number
  **************************************************************************** */
 
-#define MAC_PUSHLOCALS   0x407
-#define MAC_LOCAL_FETCH  0x410
-#define MAC_LOCAL_STORE  0x418
-#define MAC_MAX_LOCALS   8
-
+#define MAC_PUSHLOCALS	0x407
+#define MAC_LOCAL_FETCH 0x410
+#define MAC_LOCAL_STORE 0x418
+#define MAC_MAX_LOCALS	8
 
 /* **************************************************************************
  *
@@ -108,7 +107,7 @@ static const char* local_op = "@";   /*  Initially Fetch  */
  *
  *      Global Variables Imported
  *          statbuf
- *          pc    
+ *          pc
  *          opc
  *          incolon
  *          lastcolon
@@ -134,7 +133,7 @@ static int num_ilocals = 0;
 static int num_ulocals = 0;
 static int localno = 0;
 static char eval_buf[64];
-static unsigned int l_d_lineno;  	/*  For Error Messages   */
+static unsigned int l_d_lineno; /*  For Error Messages   */
 
 /* **************************************************************************
  *
@@ -182,15 +181,14 @@ static unsigned int l_d_lineno;  	/*  For Error Messages   */
  *
  **************************************************************************** */
 
-static char *int_to_str( int num, char *bufr)
+static char *int_to_str(int num, char *bufr)
 {
-     char* prefix = "d# ";
-     if ( num < 8 ) prefix = "";
-     sprintf(bufr,"%s%d",prefix, num);
-     return (bufr);
+	char *prefix = "d# ";
+	if (num < 8)
+		prefix = "";
+	sprintf(bufr, "%s%d", prefix, num);
+	return (bufr);
 }
-
-
 
 /* **************************************************************************
  *
@@ -198,14 +196,14 @@ static char *int_to_str( int num, char *bufr)
  *      Synopsis:       Compile-in the code to access the Local whose
  *                      assigned Number is given.  This function is
  *                      entered into the Local-Names Vocabulary entry.
- *      
+ *
  *      Inputs:
  *         Parameters:
  *             pfield              The Vocabulary entry's Param field, taken
  *                                     from the Assigned Number of the Local.
  *         Local Static Variables:
  *             local_addr          Name of  _{local}  routine, invoked
- *                                     when a Local is used 
+ *                                     when a Local is used
  *             local_op            Fetch or Store operator to apply.
  *
  *      Outputs:
@@ -239,27 +237,23 @@ static char *int_to_str( int num, char *bufr)
  *
  **************************************************************************** */
 
-static void invoke_local( tic_param_t pfield )
+static void invoke_local(tic_param_t pfield)
 {
-    char local_num_buf[14];
-    int loc_num = (int)pfield.deflt_elem;
+	char local_num_buf[14];
+	int loc_num = (int) pfield.deflt_elem;
 
-    if ( mac_fcode )
-    {
-	if ( loc_num < MAC_MAX_LOCALS )
-	{
-	    emit_fcode( ( local_op[0] == '!' ? MAC_LOCAL_STORE
-			  : MAC_LOCAL_FETCH ) + loc_num );
+	if (mac_fcode) {
+		if (loc_num < MAC_MAX_LOCALS) {
+			emit_fcode((local_op[0] == '!' ? MAC_LOCAL_STORE : MAC_LOCAL_FETCH) +
+				   loc_num);
+		}
+		return;
 	}
-	return;
-    }
 
-    int_to_str(loc_num, local_num_buf);
-    sprintf( eval_buf, "%s %s %s", local_num_buf, local_addr, local_op );
-    eval_string( eval_buf);
-
+	int_to_str(loc_num, local_num_buf);
+	sprintf(eval_buf, "%s %s %s", local_num_buf, local_addr, local_op);
+	eval_string(eval_buf);
 }
-
 
 /* **************************************************************************
  *
@@ -272,7 +266,7 @@ static void invoke_local( tic_param_t pfield )
  *      Inputs:
  *         Parameters:
  *             subj     One-character "subject" of the test
- *         Global Variables:    
+ *         Global Variables:
  *             ibm_locals_legacy_separator     Allow Semi-Colon as a separator?
  *             ibm_legacy_separator_message    Issue an Advisory message?
  *
@@ -280,7 +274,7 @@ static void invoke_local( tic_param_t pfield )
  *         Returned Value:   TRUE if the character is the separator
  *
  *      Error Detection:
- *          If the separator is Semi-Colon, and  ibm_locals_legacy_separator 
+ *          If the separator is Semi-Colon, and  ibm_locals_legacy_separator
  *              is TRUE, then if  ibm_legacy_separator_message  is TRUE,
  *              issue an Advisory message.
  *          If the flag to allow Semi-Colon is FALSE, then simply do not
@@ -290,7 +284,7 @@ static void invoke_local( tic_param_t pfield )
  *      Revision History:
  *          Updated Wed, 13 Jul 2005 by David L. Paktor
  *          Bring the questions of whether to accept semicolon as a separator
- *              -- and whether to issue a message for it -- under the control 
+ *              -- and whether to issue a message for it -- under the control
  *              of external flags (eventually set by command-line switches),
  *              rather than being hard-compiled.
  *
@@ -300,29 +294,27 @@ static void invoke_local( tic_param_t pfield )
  *
  **************************************************************************** */
 
-static bool locals_separator( char subj )
+static bool locals_separator(char subj)
 {
-    bool retval = false;
-    /*  Is it the preferred (i.e., non-legacy) separator?   */
-    if ( subj == '|' )
-    {  
-	retval = true;
-	return ( retval );
-    }
-	
-    if ( ibm_locals_legacy_separator )
-    {
-	if ( subj == ';' )
-	{
-	    retval = true;
-	    if ( ibm_legacy_separator_message )
-	    {
-		tokenization_error ( WARNING , "Semicolon as separator in "
-		    "Locals declaration is deprecated in favor of '|'\n");
-	    }
+	bool retval = false;
+	/*  Is it the preferred (i.e., non-legacy) separator?   */
+	if (subj == '|') {
+		retval = true;
+		return (retval);
 	}
-    }
-    return ( retval );
+
+	if (ibm_locals_legacy_separator) {
+		if (subj == ';') {
+			retval = true;
+			if (ibm_legacy_separator_message) {
+				tokenization_error(
+					WARNING,
+					"Semicolon as separator in "
+					"Locals declaration is deprecated in favor of '|'\n");
+			}
+		}
+	}
+	return (retval);
 }
 
 /* **************************************************************************
@@ -330,7 +322,7 @@ static bool locals_separator( char subj )
  *      Function name:  add_local
  *      Synopsis:       Given a pointer to a name and a number, enter
  *                      them into the vocabulary for new Local names.
- *      
+ *
  *      Inputs:
  *         Parameters:
  *             lnum              The assigned number
@@ -355,16 +347,13 @@ static bool locals_separator( char subj )
  *
  **************************************************************************** */
 
-static void add_local( TIC_P_DEFLT_TYPE lnum, char *lname)
+static void add_local(TIC_P_DEFLT_TYPE lnum, char *lname)
 {
-    char *lnamecopy ;
+	char *lnamecopy;
 
-    lnamecopy = strdup( lname);
-    add_tic_entry( lnamecopy, invoke_local, lnum,
-		       LOCAL_VAL, 0, false,  NULL,
-			       &local_names );
+	lnamecopy = strdup(lname);
+	add_tic_entry(lnamecopy, invoke_local, lnum, LOCAL_VAL, 0, false, NULL, &local_names);
 }
-
 
 /* **************************************************************************
  *
@@ -372,7 +361,7 @@ static void add_local( TIC_P_DEFLT_TYPE lnum, char *lname)
  *      Synopsis:       Collect Local names, for both initted and uninitted
  *                      Return an indication as to whether to continue
  *                      gathering Locals' names
- *      
+ *
  *      Inputs:
  *         Parameters:
  *             initted        TRUE if we are gathering initted Local names.
@@ -404,7 +393,7 @@ static void add_local( TIC_P_DEFLT_TYPE lnum, char *lname)
  *          Allow comments to be interspersed among the declarations.
  *          Error-check duplicate Local-name.
  *      Updated Wed, 30 Mar 2005 by David L. Paktor
- *          Warning when name length exceeds ANSI-specified max (31 chars). 
+ *          Warning when name length exceeds ANSI-specified max (31 chars).
  *      Updated Thu, 07 Jul 2005 by David L. Paktor
  *          Protect against PC pointer-overrun due to unterminated
  *              comment or declaration.
@@ -413,90 +402,85 @@ static void add_local( TIC_P_DEFLT_TYPE lnum, char *lname)
  *
  **************************************************************************** */
 
-static bool gather_locals( bool initted, int *counter )
+static bool gather_locals(bool initted, int *counter)
 {
-    signed long wlen;
-    bool retval = false;
+	signed long wlen;
+	bool retval = false;
 
-    while ( true )
-    {
-        wlen = get_word();
+	while (true) {
+		wlen = get_word();
 
-	if ( wlen <= 0 )
-	{
-	    warn_unterm( TKERROR, "Local-Values Declaration", l_d_lineno);
-	    break;
-	}
-
-	/*  Allow comments to be interspersed among the declarations.  */
-	if ( filter_comments( statbuf) )
-	{
-	    /*  Unterminated and Multi-line checking already handled   */
-	    continue;
-	}
-	/*  Is this the terminator or the separator? */
-	if ( wlen == 1 )    /*  Maybe   */
-	{
-	    /*  Check for separator   */
-	    if (locals_separator( statbuf[0] ) )
-	    {
-	        /*  If gathering initted Local names, separator is legit  */
-	        if ( initted )
-		{
-		    retval = true;
-		    break;
-		}else{
-		    tokenization_error ( TKERROR,
-		        "Excess separator -- %s -- found "
-			    "in Local-Values declaration", statbuf);
-		    in_last_colon( true);
-		    continue;
+		if (wlen <= 0) {
+			warn_unterm(TKERROR, "Local-Values Declaration", l_d_lineno);
+			break;
 		}
-	    }
-	    /*  Haven't found the separator.  Check for the terminator  */
-	    if ( statbuf[0] == '}' )
-	    {
-		break;
-	    }
+
+		/*  Allow comments to be interspersed among the declarations.  */
+		if (filter_comments(statbuf)) {
+			/*  Unterminated and Multi-line checking already handled   */
+			continue;
+		}
+		/*  Is this the terminator or the separator? */
+		if (wlen == 1) /*  Maybe   */
+		{
+			/*  Check for separator   */
+			if (locals_separator(statbuf[0])) {
+				/*  If gathering initted Local names, separator is legit  */
+				if (initted) {
+					retval = true;
+					break;
+				} else {
+					tokenization_error(TKERROR,
+							   "Excess separator -- %s -- found "
+							   "in Local-Values declaration",
+							   statbuf);
+					in_last_colon(true);
+					continue;
+				}
+			}
+			/*  Haven't found the separator.  Check for the terminator  */
+			if (statbuf[0] == '}') {
+				break;
+			}
+		}
+		/*  It was not the terminator or the separator  */
+		{
+			long tmp;
+			char *where_pt1;
+			char *where_pt2;
+			/*  Error-check for duplicated names  */
+			if (word_exists(statbuf, &where_pt1, &where_pt2)) {
+				tokenization_error(TKERROR,
+						   "Cannot declare %s "
+						   "as a Local-Name; it's already defined %s%s",
+						   statbuf, where_pt1, where_pt2);
+				show_node_start();
+				continue;
+			}
+			/*  Error-check for numbers.  */
+			if (get_number(&tmp)) {
+				tokenization_error(TKERROR,
+						   "Cannot declare %s "
+						   "as a Local-Name; it's a number.\n",
+						   statbuf);
+				continue;
+			}
+
+			/*  We've got a valid new local-name    */
+			/*  Don't need to check name length; it won't go into the FCode  */
+
+			/*  Increment our counting-v'ble  */
+			*counter += 1;
+
+			/*  Define our new local-name in the Locals' vocabulary  */
+			add_local(localno, statbuf);
+
+			/*  Bump the running Local-Number  */
+			localno++;
+		}
 	}
-	/*  It was not the terminator or the separator  */
-	{
-	    long tmp;
-	    char *where_pt1;  char *where_pt2;
-	    /*  Error-check for duplicated names  */
-	    if ( word_exists ( statbuf, &where_pt1, &where_pt2 ) )
-	    {
-		tokenization_error ( TKERROR, "Cannot declare %s "
-		    "as a Local-Name; it's already defined %s%s",
-			statbuf, where_pt1, where_pt2 );
-		show_node_start();
-		continue;
-	    }
-	    /*  Error-check for numbers.  */
-	    if ( get_number(&tmp) )
-	    {
-		tokenization_error ( TKERROR, "Cannot declare %s "
-		    "as a Local-Name; it's a number.\n", statbuf );
-		continue;
-	    }
-
-	    /*  We've got a valid new local-name    */
-	    /*  Don't need to check name length; it won't go into the FCode  */
-
-	    /*  Increment our counting-v'ble  */
-	    *counter += 1;
-
-	    /*  Define our new local-name in the Locals' vocabulary  */
-	    add_local( localno, statbuf );
-
-	    /*  Bump the running Local-Number  */
-	    localno++;
-
-	}
-    }
-    return ( retval );
+	return (retval);
 }
-
 
 /* **************************************************************************
  *
@@ -504,7 +488,7 @@ static bool gather_locals( bool initted, int *counter )
  *      Synopsis:       Compile-in the call to  {push-locals}  that
  *                      the new definition under construction will need,
  *                      now that the Locals have been declared.
- *      
+ *
  *      Inputs:
  *         Parameters:                NONE
  *         Global Variables:
@@ -536,36 +520,34 @@ static bool gather_locals( bool initted, int *counter )
  *
  **************************************************************************** */
 
-static void activate_locals( void )
+static void activate_locals(void)
 {
-    char ilocals_buf[14];
-    char ulocals_buf[14];
+	char ilocals_buf[14];
+	char ulocals_buf[14];
 
-    if ( mac_fcode )
-    {
-	if ( num_ilocals + num_ulocals > MAC_MAX_LOCALS )
-	{
-	    tokenization_error ( TKERROR,
-		"Apple's Open Firmware has no more than %d Locals.\n",
-		    MAC_MAX_LOCALS );
-	    in_last_colon( true);
-	}else{
-	    emit_fcode( MAC_PUSHLOCALS + num_ilocals );
+	if (mac_fcode) {
+		if (num_ilocals + num_ulocals > MAC_MAX_LOCALS) {
+			tokenization_error(TKERROR,
+					   "Apple's Open Firmware has no more than %d Locals.\n",
+					   MAC_MAX_LOCALS);
+			in_last_colon(true);
+		} else {
+			emit_fcode(MAC_PUSHLOCALS + num_ilocals);
+		}
+		return;
 	}
-	return;
-    }
-     
-    int_to_str(num_ilocals, ilocals_buf ); 
-    int_to_str(num_ulocals, ulocals_buf );
-    sprintf( eval_buf,"%s %s %s",ilocals_buf, ulocals_buf, push_locals);
-    eval_string( eval_buf);
+
+	int_to_str(num_ilocals, ilocals_buf);
+	int_to_str(num_ulocals, ulocals_buf);
+	sprintf(eval_buf, "%s %s %s", ilocals_buf, ulocals_buf, push_locals);
+	eval_string(eval_buf);
 }
 
 /* **************************************************************************
  *
  *      Function name:  error_check_locals
  *      Synopsis:       Indicate whether Locals declaration is erronious
- *      
+ *
  *      Inputs:
  *         Parameters:     NONE
  *         Global Variables:
@@ -597,35 +579,32 @@ static void activate_locals( void )
  */
 static int last_local_colon = 0;
 
-static bool error_check_locals ( void )
+static bool error_check_locals(void)
 {
-    bool retval = false;
-    
-    if ( ! incolon )
-    {
-	tokenization_error ( TKERROR,
-	    "Can only declare Locals inside of a Colon-definition.\n");
-        retval = true;
-    } else {
-	if ( last_local_colon == lastcolon )
-	{
-	    tokenization_error ( TKERROR, "Excess Locals Declaration");
-	    in_last_colon( true);
-	    retval = true;
-	}else{
-            last_local_colon = lastcolon;
-	    if ( opc > lastcolon )
-	    {
-		tokenization_error ( WARNING,
-		    "Declaring Locals after the body of a Colon-definition "
-		    "has begun is not recommended.\n");
-	    }
-	    announce_control_structs( TKERROR,
-		"Local-Values Declaration encountered",
-		    last_colon_abs_token_no);
+	bool retval = false;
+
+	if (!incolon) {
+		tokenization_error(TKERROR,
+				   "Can only declare Locals inside of a Colon-definition.\n");
+		retval = true;
+	} else {
+		if (last_local_colon == lastcolon) {
+			tokenization_error(TKERROR, "Excess Locals Declaration");
+			in_last_colon(true);
+			retval = true;
+		} else {
+			last_local_colon = lastcolon;
+			if (opc > lastcolon) {
+				tokenization_error(
+					WARNING,
+					"Declaring Locals after the body of a Colon-definition "
+					"has begun is not recommended.\n");
+			}
+			announce_control_structs(TKERROR, "Local-Values Declaration encountered",
+						 last_colon_abs_token_no);
+		}
 	}
-    }
-    return ( retval );
+	return (retval);
 }
 
 /* **************************************************************************
@@ -633,7 +612,7 @@ static bool error_check_locals ( void )
  *      Function name:  declare_locals
  *      Synopsis:       Process (or Ignore) the Declaration of Locals,
  *                          upon encountering Curly-brace ( {  )
- *      
+ *
  *      Inputs:
  *         Parameters:
  *             ignoring            TRUE if "Ignoring"
@@ -666,54 +645,48 @@ static bool error_check_locals ( void )
  *
  **************************************************************************** */
 
-void declare_locals ( bool ignoring)
+void declare_locals(bool ignoring)
 {
-    bool declared = false;
+	bool declared = false;
 
-    num_ilocals = 0;
-    num_ulocals = 0;
-    localno = 0;
-    
-    l_d_lineno = lineno;
-    bool sav_rep_mul_lin = report_multiline;
-    report_multiline = true;
+	num_ilocals = 0;
+	num_ulocals = 0;
+	localno = 0;
 
-    if ( ignoring || error_check_locals() )
-    {
-       if ( skip_until ( '}' ) )
-       {
-	   warn_unterm(TKERROR,
-	       "misplaced Local-Values Declaration", l_d_lineno);
-       }else{
-	   pc++ ;  /*  Get past the close-curly-brace  */
-       }
-    }else{
-       declared = true;
-       if (gather_locals( true,  &num_ilocals ) )
-       {
-	   gather_locals( false, &num_ulocals );
-       }
-    }
+	l_d_lineno = lineno;
+	bool sav_rep_mul_lin = report_multiline;
+	report_multiline = true;
 
-    /*  If PC has reached the END,  gather_locals()  will
-     *      have already issued an "unterminated" Error;
-     *      a "multiline" warning would be redundant
-     *      repetitive, unnecessary, excessive, unaesthetic
-     *      and -- did I already mention? -- redundant.
-     */
-    if ( pc < end )
-    {
-	report_multiline = sav_rep_mul_lin;
-	warn_if_multiline( "Local-Values declaration", l_d_lineno);
-    }
+	if (ignoring || error_check_locals()) {
+		if (skip_until('}')) {
+			warn_unterm(TKERROR, "misplaced Local-Values Declaration", l_d_lineno);
+		} else {
+			pc++; /*  Get past the close-curly-brace  */
+		}
+	} else {
+		declared = true;
+		if (gather_locals(true, &num_ilocals)) {
+			gather_locals(false, &num_ulocals);
+		}
+	}
 
-    /*  Don't do anything if no Locals were declared    */
-    /*  This could happen if the  {  }  field is empty  */
-    /*  Apple's Open Firmware begins the Locals even then.  */
-    if ( declared && ( ( localno != 0 ) || mac_fcode ) )
-    {
-	activate_locals();
-    }
+	/*  If PC has reached the END,  gather_locals()  will
+	 *      have already issued an "unterminated" Error;
+	 *      a "multiline" warning would be redundant
+	 *      repetitive, unnecessary, excessive, unaesthetic
+	 *      and -- did I already mention? -- redundant.
+	 */
+	if (pc < end) {
+		report_multiline = sav_rep_mul_lin;
+		warn_if_multiline("Local-Values declaration", l_d_lineno);
+	}
+
+	/*  Don't do anything if no Locals were declared    */
+	/*  This could happen if the  {  }  field is empty  */
+	/*  Apple's Open Firmware begins the Locals even then.  */
+	if (declared && ((localno != 0) || mac_fcode)) {
+		activate_locals();
+	}
 }
 
 /* **************************************************************************
@@ -725,7 +698,7 @@ void declare_locals ( bool ignoring)
  *      Inputs:
  *         Parameters:
  *             lname                The "Local" name for which to look
- *         Local Static Variables:  
+ *         Local Static Variables:
  *             local_names          The vocabulary for Local names
  *
  *      Outputs:
@@ -733,10 +706,10 @@ void declare_locals ( bool ignoring)
  *
  **************************************************************************** */
 
-static bool handle_local( char *lname)
+static bool handle_local(char *lname)
 {
-    bool retval = handle_tic_vocab( lname, local_names );
-    return ( retval ) ;
+	bool retval = handle_tic_vocab(lname, local_names);
+	return (retval);
 }
 
 /* **************************************************************************
@@ -748,7 +721,7 @@ static bool handle_local( char *lname)
  *      Inputs:
  *         Parameters:
  *             lname                The "Local" name for which to look
- *         Local Static Variables:  
+ *         Local Static Variables:
  *             local_names          The vocabulary for Local names
  *
  *      Outputs:
@@ -757,12 +730,11 @@ static bool handle_local( char *lname)
  *
  **************************************************************************** */
 
-tic_hdr_t *lookup_local( char *lname)
+tic_hdr_t *lookup_local(char *lname)
 {
-    tic_hdr_t *retval = lookup_tic_entry( lname, local_names );
-    return ( retval ) ;
+	tic_hdr_t *retval = lookup_tic_entry(lname, local_names);
+	return (retval);
 }
-
 
 /* **************************************************************************
  *
@@ -778,7 +750,7 @@ tic_hdr_t *lookup_local( char *lname)
  *
  *      Outputs:
  *         Returned Value:          TRUE if  old_name  found in "Locals" vocab
- *         Global Variables:    
+ *         Global Variables:
  *             local_names          Will point to the new entry
  *         Memory Allocated:
  *             Memory for the new entry, by the support routine
@@ -790,8 +762,8 @@ tic_hdr_t *lookup_local( char *lname)
 
 bool create_local_alias(char *new_name, char *old_name)
 {
-    bool retval = create_tic_alias( new_name, old_name, &local_names );
-    return ( retval );
+	bool retval = create_tic_alias(new_name, old_name, &local_names);
+	return (retval);
 }
 
 /* **************************************************************************
@@ -799,7 +771,7 @@ bool create_local_alias(char *new_name, char *old_name)
  *      Function name:  exists_as_local
  *      Synopsis:       Simply confirm whether a given name exists
  *                      within the Locals vocabulary.
- *      
+ *
  *      Inputs:
  *         Parameters:
  *             stat_name          Name to look up
@@ -809,18 +781,17 @@ bool create_local_alias(char *new_name, char *old_name)
  *
  **************************************************************************** */
 
-bool exists_as_local( char *stat_name )
+bool exists_as_local(char *stat_name)
 {
-    bool retval = exists_in_tic_vocab(stat_name, local_names );
-    return ( retval );
+	bool retval = exists_in_tic_vocab(stat_name, local_names);
+	return (retval);
 }
-
 
 /* **************************************************************************
  *
  *      Function name:  assign_local
  *      Synopsis:       Process the "Assign to a Local" operator ( -> )
- *      
+ *
  *      Inputs:
  *         Parameters:             NONE
  *         Global Variables:
@@ -839,10 +810,10 @@ bool exists_as_local( char *stat_name )
  *             Construct a phrase and pass it to the Tokenizer.
  *
  *      Error Detection:
- *          If next symbol is not a Local name, print ERROR message    
- *              and restore  pc  so that the next symbol will be    
+ *          If next symbol is not a Local name, print ERROR message
+ *              and restore  pc  so that the next symbol will be
  *              processed by ordinary means.
- *          In the extremely unlikely case that -> is last symbol in  
+ *          In the extremely unlikely case that -> is last symbol in
  *              the source-file, report an ERROR.
  *
  *      Process Explanation:
@@ -857,32 +828,30 @@ bool exists_as_local( char *stat_name )
  *
  **************************************************************************** */
 
-void assign_local ( void )
+void assign_local(void)
 {
-    signed long wlen;
-    bool is_okay;
-    u8 *savd_pc = pc;
-    unsigned int savd_lineno = lineno;
+	signed long wlen;
+	bool is_okay;
+	u8 *savd_pc = pc;
+	unsigned int savd_lineno = lineno;
 
-    wlen = get_word();
+	wlen = get_word();
 
-	if ( wlen <= 0 )
-	{
-	    warn_unterm(TKERROR, "Locals Assignment", lineno);
-	    return;
+	if (wlen <= 0) {
+		warn_unterm(TKERROR, "Locals Assignment", lineno);
+		return;
 	}
 
-    local_op = "!";   /*  Set to Store  */
+	local_op = "!"; /*  Set to Store  */
 
-    is_okay = handle_local( statbuf);
-    if( !is_okay  )
-    {
-        tokenization_error ( TKERROR,
-	    "Cannot apply -> to %s, only to a declared Local.\n", statbuf );
-        pc = savd_pc;
-	lineno = savd_lineno;
-    }
-    local_op = "@";   /*  Reset to Fetch  */
+	is_okay = handle_local(statbuf);
+	if (!is_okay) {
+		tokenization_error(TKERROR, "Cannot apply -> to %s, only to a declared Local.\n",
+				   statbuf);
+		pc = savd_pc;
+		lineno = savd_lineno;
+	}
+	local_op = "@"; /*  Reset to Fetch  */
 }
 
 /* **************************************************************************
@@ -893,13 +862,13 @@ void assign_local ( void )
  *                      when it's about to complete execution, i.e.,
  *                      before an EXIT or a SemiColon.  But only if the
  *                      current definition under construction is using Locals.
- *      
+ *
  *      Inputs:
  *         Parameters:       NONE
- *             
+ *
  *         Local Static Variables:
  *             localno            Total # of Locals.
- *                                    Both a param to  {pop-locals} 
+ *                                    Both a param to  {pop-locals}
  *                                    and an indicator that Locals are in use.
  *             pop_locals         Name of  {pop-locals}  routine.
  *
@@ -932,20 +901,19 @@ void assign_local ( void )
  *
  **************************************************************************** */
 
-void finish_locals ( void )
+void finish_locals(void)
 {
-     /*    Don't do anything if Locals are not in use    */
-     /*    Apple's Open Firmware drops them by itself    */
-    if ( ( localno > 0 ) && !mac_fcode )
-    {
-        char nlocals_buf[14];
-     
-        int_to_str(localno, nlocals_buf ); 
-        sprintf( eval_buf,"%s %s",nlocals_buf, pop_locals);
-        eval_string( eval_buf);
-	tokenize_one_word( get_word() );
-	tokenize_one_word( get_word() );
-    }
+	/*    Don't do anything if Locals are not in use    */
+	/*    Apple's Open Firmware drops them by itself    */
+	if ((localno > 0) && !mac_fcode) {
+		char nlocals_buf[14];
+
+		int_to_str(localno, nlocals_buf);
+		sprintf(eval_buf, "%s %s", nlocals_buf, pop_locals);
+		eval_string(eval_buf);
+		tokenize_one_word(get_word());
+		tokenize_one_word(get_word());
+	}
 }
 
 /* **************************************************************************
@@ -957,7 +925,7 @@ void finish_locals ( void )
  *                      are in use).  This is done at the time a SemiColon
  *                      is processed.  But only if the current definition
  *                      under construction is using Locals.
- *      
+ *
  *      Inputs:
  *         Parameters:              NONE
  *         Local Static Variables:
@@ -975,15 +943,14 @@ void finish_locals ( void )
  *
  **************************************************************************** */
 
-void forget_locals ( void )
+void forget_locals(void)
 {
-     /*    Don't do anything if Locals are not in use    */
-    if ( localno != 0 )
-    {
-        reset_tic_vocab( &local_names, NULL ) ;
+	/*    Don't do anything if Locals are not in use    */
+	if (localno != 0) {
+		reset_tic_vocab(&local_names, NULL);
 
-        num_ilocals = 0;
-        num_ulocals = 0;
-        localno = 0;
-    }
+		num_ilocals = 0;
+		num_ulocals = 0;
+		localno = 0;
+	}
 }

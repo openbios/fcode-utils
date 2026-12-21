@@ -2,12 +2,12 @@
 #define _TOKE_TOKE_H
 
 /*
- *                     OpenBIOS - free your system! 
+ *                     OpenBIOS - free your system!
  *                         ( FCode tokenizer )
- *                          
- *  toke.h - tokenizer base macros.  
- *  
- *  This program is part of a free implementation of the IEEE 1275-1994 
+ *
+ *  toke.h - tokenizer base macros.
+ *
+ *  This program is part of a free implementation of the IEEE 1275-1994
  *  Standard for Boot (Initialization Configuration) Firmware.
  *
  *  Copyright (C) 2001-2010 Stefan Reinauer
@@ -33,9 +33,7 @@
  *      Modifications Author:  David L. Paktor    dlpaktor@us.ibm.com
  **************************************************************************** */
 
-
 #include "types.h"
-
 
 /* ************************************************************************** *
  *
@@ -48,4 +46,4 @@ extern bool noerrors;
 extern bool fload_list;
 extern bool dependency_list;
 
-#endif   /* _TOKE_TOKE_H */
+#endif /* _TOKE_TOKE_H */

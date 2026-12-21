@@ -32,7 +32,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#if defined(__linux__) && ! defined(__USE_BSD)
+#if defined(__linux__) && !defined(__USE_BSD)
 #define __USE_BSD
 #endif
 #include <string.h>
@@ -98,7 +98,6 @@
  *
  **************************************************************************** */
 
-
 /* **************************************************************************
  *
  *          Global Variables Exported
@@ -118,17 +117,17 @@
  **************************************************************************** */
 
 bool scope_is_global = false;
-bool define_token = true;      /*    TRUE = Normal definition process;
-                                *        FALSE when definition is an Error.
-                                *        We enter definition state anyway,
-                                *            but must still suppress:
-                                *        (1) adding an entry for the token
-                                *            to the vocab,
-                                *        (2) "hiding" it at first, and
-                                *        (3) "revealing" it later.
-                                *  
-                                *    Makes for more "normal" error- detection...
-                                */
+bool define_token = true; /*    TRUE = Normal definition process;
+			   *        FALSE when definition is an Error.
+			   *        We enter definition state anyway,
+			   *            but must still suppress:
+			   *        (1) adding an entry for the token
+			   *            to the vocab,
+			   *        (2) "hiding" it at first, and
+			   *        (3) "revealing" it later.
+			   *
+			   *    Makes for more "normal" error- detection...
+			   */
 
 /* **************************************************************************
  *
@@ -218,12 +217,11 @@ bool define_token = true;      /*    TRUE = Normal definition process;
  *
  **************************************************************************** */
 
-static tic_hdr_t *global_voc_dict_ptr  = NULL;  /*  The Global Vocabulary    */
-static tic_hdr_t *fc_tokens_list_ender = NULL;  /*  Tokens search ends here  */
-static tic_hdr_t *fc_tokens_list_start = NULL;  /*  Start the search here    */
-static tic_hdr_t *shared_fwords_ender  = NULL;  /*  Shared FWords search end */
-static tic_hdr_t *global_voc_reset_ptr = NULL;  /*  Reset-point for G.V.     */
-
+static tic_hdr_t *global_voc_dict_ptr = NULL;  /*  The Global Vocabulary    */
+static tic_hdr_t *fc_tokens_list_ender = NULL; /*  Tokens search ends here  */
+static tic_hdr_t *fc_tokens_list_start = NULL; /*  Start the search here    */
+static tic_hdr_t *shared_fwords_ender = NULL;  /*  Shared FWords search end */
+static tic_hdr_t *global_voc_reset_ptr = NULL; /*  Reset-point for G.V.     */
 
 /* **************************************************************************
  *
@@ -243,12 +241,12 @@ static tic_hdr_t *global_voc_reset_ptr = NULL;  /*  Reset-point for G.V.     */
  *
  **************************************************************************** */
 
-tic_hdr_t *lookup_core_word( char *tname)
+tic_hdr_t *lookup_core_word(char *tname)
 {
-    tic_hdr_t *found ;
+	tic_hdr_t *found;
 
-    found = lookup_tic_entry( tname, global_voc_dict_ptr);
-    return ( found ) ;
+	found = lookup_tic_entry(tname, global_voc_dict_ptr);
+	return (found);
 }
 
 /* **************************************************************************
@@ -280,10 +278,10 @@ tic_hdr_t *lookup_core_word( char *tname)
  *
  **************************************************************************** */
 
-bool create_core_alias( char *new_name, char *old_name)
+bool create_core_alias(char *new_name, char *old_name)
 {
-    bool retval = create_tic_alias( new_name, old_name, &global_voc_dict_ptr);
-    return ( retval );
+	bool retval = create_tic_alias(new_name, old_name, &global_voc_dict_ptr);
+	return (retval);
 }
 
 /* **************************************************************************
@@ -310,13 +308,13 @@ bool create_core_alias( char *new_name, char *old_name)
  *
  **************************************************************************** */
 
-static void emit_fc_token( tic_param_t pfield)
+static void emit_fc_token(tic_param_t pfield)
 {
-    u16 fc_tok = (u16)pfield.deflt_elem;
-    emit_fcode( fc_tok);
+	u16 fc_tok = (u16) pfield.deflt_elem;
+	emit_fcode(fc_tok);
 }
 
-#define FC_TOKEN_FUNC  emit_fc_token
+#define FC_TOKEN_FUNC emit_fc_token
 
 /* **************************************************************************
  *
@@ -329,32 +327,27 @@ static void emit_fc_token( tic_param_t pfield)
 
 static tic_hdr_t *fcode_names = NULL;
 
-void add_fcode_name( char *name, u16 fc_token)
+void add_fcode_name(char *name, u16 fc_token)
 {
-    add_tic_entry( strdup( name), FC_TOKEN_FUNC, (TIC_P_DEFLT_TYPE)fc_token,
-		       UNSPECIFIED, 0, true, NULL, &fcode_names );
+	add_tic_entry(strdup(name), FC_TOKEN_FUNC, (TIC_P_DEFLT_TYPE) fc_token, UNSPECIFIED, 0,
+		      true, NULL, &fcode_names);
 }
 
-tic_hdr_t *lookup_fcode_name( char *tname)
+tic_hdr_t *lookup_fcode_name(char *tname)
 {
-    return ( lookup_tic_entry( tname, fcode_names) );
+	return (lookup_tic_entry(tname, fcode_names));
 }
 
-#define BUILTIN_FCODE( tok, nam)   \
-     VALPARAM_TIC(nam, FC_TOKEN_FUNC, tok , UNSPECIFIED, true )
+#define BUILTIN_FCODE(tok, nam) VALPARAM_TIC(nam, FC_TOKEN_FUNC, tok, UNSPECIFIED, true)
 
 /*  Built-in FCodes with known definers:  */
-#define BI_FCODE_VALUE( tok, nam)   \
-     VALPARAM_TIC(nam, FC_TOKEN_FUNC, tok , VALUE, true )
+#define BI_FCODE_VALUE(tok, nam) VALPARAM_TIC(nam, FC_TOKEN_FUNC, tok, VALUE, true)
 
-#define BI_FCODE_VRBLE( tok, nam)   \
-     VALPARAM_TIC(nam, FC_TOKEN_FUNC, tok , VARIABLE, true )
+#define BI_FCODE_VRBLE(tok, nam) VALPARAM_TIC(nam, FC_TOKEN_FUNC, tok, VARIABLE, true)
 
-#define BI_FCODE_DEFER( tok, nam)   \
-     VALPARAM_TIC(nam, FC_TOKEN_FUNC, tok , DEFER, true )
+#define BI_FCODE_DEFER(tok, nam) VALPARAM_TIC(nam, FC_TOKEN_FUNC, tok, DEFER, true)
 
-#define BI_FCODE_CONST( tok, nam)   \
-     VALPARAM_TIC(nam, FC_TOKEN_FUNC, tok , CONST, true )
+#define BI_FCODE_CONST(tok, nam) VALPARAM_TIC(nam, FC_TOKEN_FUNC, tok, CONST, true)
 
 /* **************************************************************************
  *
@@ -367,29 +360,24 @@ tic_hdr_t *lookup_fcode_name( char *tname)
  *
  **************************************************************************** */
 
-static void obsolete_warning( void)
+static void obsolete_warning(void)
 {
-    if ( obso_fcode_warning )
-    {
-	tokenization_error( WARNING, "%s is an Obsolete FCode.\n",
-	    strupr(statbuf) );
-    }
+	if (obso_fcode_warning) {
+		tokenization_error(WARNING, "%s is an Obsolete FCode.\n", strupr(statbuf));
+	}
 }
 
-static void obsolete_fc_token( tic_param_t pfield)
+static void obsolete_fc_token(tic_param_t pfield)
 {
-    obsolete_warning();
-    emit_fc_token( pfield);
+	obsolete_warning();
+	emit_fc_token(pfield);
 }
 
-#define OBSO_FC_FUNC  obsolete_fc_token
+#define OBSO_FC_FUNC obsolete_fc_token
 
-#define OBSOLETE_FCODE( tok, nam)   \
-     VALPARAM_TIC(nam, OBSO_FC_FUNC, tok , UNSPECIFIED, true )
+#define OBSOLETE_FCODE(tok, nam) VALPARAM_TIC(nam, OBSO_FC_FUNC, tok, UNSPECIFIED, true)
 
-#define OBSOLETE_VALUE( tok, nam)   \
-     VALPARAM_TIC(nam, OBSO_FC_FUNC, tok , VALUE, true )
-
+#define OBSOLETE_VALUE(tok, nam) VALPARAM_TIC(nam, OBSO_FC_FUNC, tok, VALUE, true)
 
 /* **************************************************************************
  *
@@ -407,37 +395,33 @@ static void obsolete_fc_token( tic_param_t pfield)
  *
  **************************************************************************** */
 
-void handle_internal( tic_param_t pfield);
+void handle_internal(tic_param_t pfield);
 /*  "Skip-a-string when Ignoring" function.  Same args and limited-proto ...  */
-void skip_string( tic_param_t pfield);
+void skip_string(tic_param_t pfield);
 
-#define FWORD_EXEC_FUNC  handle_internal
+#define FWORD_EXEC_FUNC handle_internal
 
-#define BUILTIN_FWORD( fwt, nam)   \
-     FWORD_TKN_TIC(nam, FWORD_EXEC_FUNC, fwt, BI_FWRD_DEFN )
+#define BUILTIN_FWORD(fwt, nam) FWORD_TKN_TIC(nam, FWORD_EXEC_FUNC, fwt, BI_FWRD_DEFN)
 
-#define SHARED_FWORD( fwt, nam)   \
-     FWORD_TKN_TIC(nam, FWORD_EXEC_FUNC, fwt, COMMON_FWORD )
+#define SHARED_FWORD(fwt, nam) FWORD_TKN_TIC(nam, FWORD_EXEC_FUNC, fwt, COMMON_FWORD)
 
 /*  Variants:  When Ignoring, SKip One Word  */
-#define SHR_FWD_SKOW( fwt, nam)   \
-     DUALFUNC_FWT_TIC(nam, FWORD_EXEC_FUNC, fwt, skip_a_word, COMMON_FWORD )
+#define SHR_FWD_SKOW(fwt, nam) \
+	DUALFUNC_FWT_TIC(nam, FWORD_EXEC_FUNC, fwt, skip_a_word, COMMON_FWORD)
 
 /*  Variants:  When Ignoring, SKip one Word in line  */
-#define SH_FW_SK_WIL( fwt, nam)   \
-     DUALFUNC_FWT_TIC(nam, FWORD_EXEC_FUNC, fwt,     \
-         skip_a_word_in_line, COMMON_FWORD )
+#define SH_FW_SK_WIL(fwt, nam) \
+	DUALFUNC_FWT_TIC(nam, FWORD_EXEC_FUNC, fwt, skip_a_word_in_line, COMMON_FWORD)
 
 /*  When Ignoring, SKip Two Words in line  */
-#define SH_FW_SK2WIL( fwt, nam)   \
-     DUALFUNC_FWT_TIC(nam, FWORD_EXEC_FUNC, fwt,     \
-         skip_two_words_in_line, COMMON_FWORD )
+#define SH_FW_SK2WIL(fwt, nam) \
+	DUALFUNC_FWT_TIC(nam, FWORD_EXEC_FUNC, fwt, skip_two_words_in_line, COMMON_FWORD)
 
 /* **************************************************************************
  *
  *      Some of the entries in the "FWords" list -- both "Normal" (Built-in)
  *          and "Shared" also act as an "Ignore-handler".
- *          
+ *
  *   Arguments:
  *       nam      (string)         Name of the entry as seen in the source
  *       afunc    (routine-name)   Name of internal "active" function
@@ -446,12 +430,12 @@ void skip_string( tic_param_t pfield);
  *
  **************************************************************************** */
 
-#define SHARED_IG_HDLR(nam, afunc, pval, ifunc)     \
-    DUFNC_FWT_PARM(nam, afunc, pval, ifunc, COMMON_FWORD )
+#define SHARED_IG_HDLR(nam, afunc, pval, ifunc) \
+	DUFNC_FWT_PARM(nam, afunc, pval, ifunc, COMMON_FWORD)
 
 /*  A "Shared" entry that uses the same routine for both of its functions  */
-#define SHR_SAMIG_FWRD( fwt, nam)   \
-    DUFNC_FWT_PARM(nam, FWORD_EXEC_FUNC, fwt, FWORD_EXEC_FUNC, COMMON_FWORD )
+#define SHR_SAMIG_FWRD(fwt, nam) \
+	DUFNC_FWT_PARM(nam, FWORD_EXEC_FUNC, fwt, FWORD_EXEC_FUNC, COMMON_FWORD)
 
 /* **************************************************************************
  *
@@ -463,20 +447,20 @@ void skip_string( tic_param_t pfield);
  *       nam      (string)         Name of the entry as seen in the source
  *
  **************************************************************************** */
-#define BI_IG_FW_HDLR( fwt, nam)   \
-    DUALFUNC_FWT_TIC(nam, FWORD_EXEC_FUNC, fwt, FWORD_EXEC_FUNC, BI_FWRD_DEFN )
+#define BI_IG_FW_HDLR(fwt, nam) \
+	DUALFUNC_FWT_TIC(nam, FWORD_EXEC_FUNC, fwt, FWORD_EXEC_FUNC, BI_FWRD_DEFN)
 
 /*  A variant:  A "Built-In FWorD that SKiPs One Word", when Ignoring  */
-#define BI_FWD_SKP_OW( fwt, nam)   \
-     DUALFUNC_FWT_TIC(nam, FWORD_EXEC_FUNC, fwt, skip_a_word, BI_FWRD_DEFN )
+#define BI_FWD_SKP_OW(fwt, nam) \
+	DUALFUNC_FWT_TIC(nam, FWORD_EXEC_FUNC, fwt, skip_a_word, BI_FWRD_DEFN)
 
 /*  Another variant:  A "Built-In FWorD String".  skip_string when Ignoring  */
-#define BI_FWD_STRING( fwt, nam)   \
-     DUALFUNC_FWT_TIC(nam, FWORD_EXEC_FUNC, fwt, skip_string, BI_FWRD_DEFN )
+#define BI_FWD_STRING(fwt, nam) \
+	DUALFUNC_FWT_TIC(nam, FWORD_EXEC_FUNC, fwt, skip_string, BI_FWRD_DEFN)
 
 /* **************************************************************************
  *
- *      In order to protect device-nodes' methods from being accessed 
+ *      In order to protect device-nodes' methods from being accessed
  *          by other device-nodes (with the attendant potential for
  *          disastrous consequences), we must establish a few rules:
  *
@@ -521,37 +505,31 @@ void skip_string( tic_param_t pfield);
 
 static tic_hdr_t **save_device_definitions;
 
-void enter_global_scope( void )
+void enter_global_scope(void)
 {
-    if ( scope_is_global )
-{
-	tokenization_error( WARNING,
-	    "%s -- Global Scope already in effect; ignoring.\n",
-		strupr(statbuf) );
-    }else{
-	tokenization_error( INFO,
-	    "Initiating Global Scope definitions.\n" );
-	scope_is_global = true;
-	save_device_definitions = current_definitions;
-	current_definitions = &global_voc_dict_ptr;
-    }
+	if (scope_is_global) {
+		tokenization_error(WARNING, "%s -- Global Scope already in effect; ignoring.\n",
+				   strupr(statbuf));
+	} else {
+		tokenization_error(INFO, "Initiating Global Scope definitions.\n");
+		scope_is_global = true;
+		save_device_definitions = current_definitions;
+		current_definitions = &global_voc_dict_ptr;
+	}
 }
 
-void resume_device_scope( void )
+void resume_device_scope(void)
 {
-    if ( scope_is_global )
-    {
-	tokenization_error( INFO,
-	    "Terminating Global Scope definitions; "
-		"resuming Device-node definitions.\n" );
-	current_definitions = save_device_definitions;
-	scope_is_global = false;
-    }else{
-	tokenization_error( WARNING,
-	    "%s -- Device-node Scope already in effect; ignoring.\n",
-		strupr(statbuf) );
-    }
-
+	if (scope_is_global) {
+		tokenization_error(INFO, "Terminating Global Scope definitions; "
+					 "resuming Device-node definitions.\n");
+		current_definitions = save_device_definitions;
+		scope_is_global = false;
+	} else {
+		tokenization_error(WARNING,
+				   "%s -- Device-node Scope already in effect; ignoring.\n",
+				   strupr(statbuf));
+	}
 }
 
 /* **************************************************************************
@@ -587,21 +565,19 @@ void resume_device_scope( void )
  *
  **************************************************************************** */
 
-tic_hdr_t *lookup_current( char *tname)
+tic_hdr_t *lookup_current(char *tname)
 {
-    /*  Search Current Device Vocabulary ahead of global (core) vocabulary  */
-    tic_hdr_t *retval;
-    retval = lookup_tic_entry( tname, *current_definitions);
-    if ( (retval == NULL) && !scope_is_global )
-{
-	retval = lookup_core_word( tname);
-    }
-    /*  Names given with  fcode-name  */
-    if ( retval == NULL )
-    {
-	retval = lookup_fcode_name( tname);
-    }
-    return ( retval );
+	/*  Search Current Device Vocabulary ahead of global (core) vocabulary  */
+	tic_hdr_t *retval;
+	retval = lookup_tic_entry(tname, *current_definitions);
+	if ((retval == NULL) && !scope_is_global) {
+		retval = lookup_core_word(tname);
+	}
+	/*  Names given with  fcode-name  */
+	if (retval == NULL) {
+		retval = lookup_fcode_name(tname);
+	}
+	return (retval);
 }
 
 /* **************************************************************************
@@ -621,12 +597,12 @@ tic_hdr_t *lookup_current( char *tname)
  *
  **************************************************************************** */
 
-bool exists_in_current( char *tname)
+bool exists_in_current(char *tname)
 {
-    tic_hdr_t *found = lookup_word( tname, NULL, NULL);
-    bool retval = ( found != NULL);
-    return( retval);
-	}
+	tic_hdr_t *found = lookup_word(tname, NULL, NULL);
+	bool retval = (found != NULL);
+	return (retval);
+}
 
 /* **************************************************************************
  *
@@ -649,17 +625,15 @@ bool exists_in_current( char *tname)
  *
  **************************************************************************** */
 
-tic_hdr_t *lookup_in_dev_node( char *tname)
+tic_hdr_t *lookup_in_dev_node(char *tname)
 {
-    tic_hdr_t *retval = NULL;
+	tic_hdr_t *retval = NULL;
 
-    if ( !scope_is_global )
-{
-	retval = lookup_tic_entry( tname, *current_definitions);
+	if (!scope_is_global) {
+		retval = lookup_tic_entry(tname, *current_definitions);
+	}
+	return (retval);
 }
-    return ( retval );
-}
-
 
 /* **************************************************************************
  *
@@ -728,58 +702,50 @@ static tic_hdr_t *save_current = NULL;
  *          The  define_token  input is a late addition, necessitated by
  *              the decision to continue processing after an erroneous
  *              attempt to create a definition inside a control-structure,
- *              in order to catch other errors. 
- *            
+ *              in order to catch other errors.
+ *
  **************************************************************************** */
 
-void add_to_current( char *name,
-                           TIC_P_DEFLT_TYPE fc_token,
-			       fwtoken definer)
+void add_to_current(char *name, TIC_P_DEFLT_TYPE fc_token, fwtoken definer)
 {
-    if ( define_token )
-{
-	char *nu_name = strdup( name);
+	if (define_token) {
+		char *nu_name = strdup(name);
 
-	save_current = *current_definitions;
-	add_tic_entry( nu_name, FC_TOKEN_FUNC, fc_token,
-			   definer, 0 , true , NULL, current_definitions );
-    }else{
-	trace_create_failure( name, NULL, fc_token);
-	warn_if_duplicate( name);
-    }
+		save_current = *current_definitions;
+		add_tic_entry(nu_name, FC_TOKEN_FUNC, fc_token, definer, 0, true, NULL,
+			      current_definitions);
+	} else {
+		trace_create_failure(name, NULL, fc_token);
+		warn_if_duplicate(name);
+	}
 }
 
-
-void hide_last_colon ( void )
+void hide_last_colon(void)
 {
-    if ( define_token )
-    {
-    tic_hdr_t *temp_vocab;
+	if (define_token) {
+		tic_hdr_t *temp_vocab;
 
-    /*  The  add_to_current()  function will have been called before this
-     *      one when a new colon-definition is created, so  save_current
-     *      will have been set to point to the entry that had been made
-     *      just before the newest one, which we are hiding here.
-     */
+		/*  The  add_to_current()  function will have been called before this
+		 *      one when a new colon-definition is created, so  save_current
+		 *      will have been set to point to the entry that had been made
+		 *      just before the newest one, which we are hiding here.
+		 */
 
-    temp_vocab = save_current ;
-    save_current = *current_definitions;
-    *current_definitions = temp_vocab;
-    }
-
+		temp_vocab = save_current;
+		save_current = *current_definitions;
+		*current_definitions = temp_vocab;
+	}
 }
 
-void reveal_last_colon ( void )
+void reveal_last_colon(void)
 {
-    if ( define_token )
-    {
-    /*  We call this function either when the colon-definition is
-     *      completed, or when "recursive"-ness is intentional.
-     */
-    *current_definitions = save_current ;
+	if (define_token) {
+		/*  We call this function either when the colon-definition is
+		 *      completed, or when "recursive"-ness is intentional.
+		 */
+		*current_definitions = save_current;
+	}
 }
-}
-
 
 /* **************************************************************************
  *
@@ -816,7 +782,7 @@ void reveal_last_colon ( void )
  *      Outputs:
  *         Returned Value:                TRUE if OLD_NAME was found.
  *         Global Variables:
- *             *current_definitions      Updated with the new entry 
+ *             *current_definitions      Updated with the new entry
  *         Memory Allocated
  *             By support routine.
  *         When Freed?
@@ -860,53 +826,47 @@ void reveal_last_colon ( void )
  *
  **************************************************************************** */
 
-bool create_current_alias( char *new_name, char *old_name )
+bool create_current_alias(char *new_name, char *old_name)
 {
-    bool retval = false;
-    bool split_alias = false;
+	bool retval = false;
+	bool split_alias = false;
 
-    /*  Rules 1 & 2 are implemented in the same code.  */
-    if ( create_tic_alias( new_name, old_name, current_definitions) )
-    {
-	 retval = true;
-    }else{
-    if ( !scope_is_global )
-    {
-	    /*  Rule 3.
-	     *  Because the vocab into which the new definition will go is
-	     *      not the same as the one in which the old name was found,
-	     *      we cannot call  create_tic_alias  but must replicate it.
-	     */
-	    /*  Hmmmmmm.....
-	     *  We could get around that by refactoring:  add a parameter,
-	     *      make the vocab to search separate from the one in which to
-	     *      create.  Also, by making it a separate routine, we won't
-	     *      have to disturb the other callers of  create_tic_alias()
-	     *  Yes!  Excellent!  Make it so!
-	     */
-	    split_alias = true;
-	    split_alias_message = INFO;
-	    retval = create_split_alias(
-			 new_name, old_name,
-			     &global_voc_dict_ptr,
-					   current_definitions );
-	}
-    }
-    
-    if ( retval )
-	    {
-	if ( split_alias )
-	{
-	    tokenization_error( split_alias_message,
-		   "%s is a Global definition, but its alias, %s, "
-		       "will only be defined %s",
-			   strupr( old_name), new_name,
-			       in_what_node( current_device_node) );
-		show_node_start();
-	    }
+	/*  Rules 1 & 2 are implemented in the same code.  */
+	if (create_tic_alias(new_name, old_name, current_definitions)) {
+		retval = true;
+	} else {
+		if (!scope_is_global) {
+			/*  Rule 3.
+			 *  Because the vocab into which the new definition will go is
+			 *      not the same as the one in which the old name was found,
+			 *      we cannot call  create_tic_alias  but must replicate it.
+			 */
+			/*  Hmmmmmm.....
+			 *  We could get around that by refactoring:  add a parameter,
+			 *      make the vocab to search separate from the one in which to
+			 *      create.  Also, by making it a separate routine, we won't
+			 *      have to disturb the other callers of  create_tic_alias()
+			 *  Yes!  Excellent!  Make it so!
+			 */
+			split_alias = true;
+			split_alias_message = INFO;
+			retval = create_split_alias(new_name, old_name, &global_voc_dict_ptr,
+						    current_definitions);
+		}
 	}
 
-    return ( retval );
+	if (retval) {
+		if (split_alias) {
+			tokenization_error(split_alias_message,
+					   "%s is a Global definition, but its alias, %s, "
+					   "will only be defined %s",
+					   strupr(old_name), new_name,
+					   in_what_node(current_device_node));
+			show_node_start();
+		}
+	}
+
+	return (retval);
 }
 
 /* **************************************************************************
@@ -926,24 +886,21 @@ bool create_current_alias( char *new_name, char *old_name )
  *
  **************************************************************************** */
 
-static tic_hdr_t tokens_table[] =
-{
-#define FCODE( tok, nam, kind)        kind( tok, nam) ,
-#define FCODE_ALIAS( tok, nam, kind)  kind( tok, nam) ,
+static tic_hdr_t tokens_table[] = {
+#define FCODE(tok, nam, kind)	    kind(tok, nam),
+#define FCODE_ALIAS(tok, nam, kind) kind(tok, nam),
 #include "fcodes.h"
 #undef FCODE
 #undef FCODE_ALIAS
 };
 
-static const int number_of_builtin_tokens =
-	 sizeof(tokens_table)/sizeof(tic_hdr_t);
+static const int number_of_builtin_tokens = sizeof(tokens_table) / sizeof(tic_hdr_t);
 
 /* **************************************************************************
  *
  *      Support functions specific to the FCode-Tokens list.
  *
  **************************************************************************** */
-
 
 /* **************************************************************************
  *
@@ -976,17 +933,15 @@ static const int number_of_builtin_tokens =
  *
  **************************************************************************** */
 
-void emit_token( const char *fc_name)
+void emit_token(const char *fc_name)
 {
 
-    if ( handle_tic_vocab( (char *)fc_name, fc_tokens_list_start) )
-    {
-        return;
-    }
+	if (handle_tic_vocab((char *) fc_name, fc_tokens_list_start)) {
+		return;
+	}
 
-    tokenization_error( FATAL, "Did not recognize FCode name %s", fc_name);
+	tokenization_error(FATAL, "Did not recognize FCode name %s", fc_name);
 }
-
 
 /* **************************************************************************
  *
@@ -1006,12 +961,12 @@ void emit_token( const char *fc_name)
  *
  **************************************************************************** */
 
-tic_hdr_t *lookup_token( char *tname)
+tic_hdr_t *lookup_token(char *tname)
 {
-    tic_hdr_t *found ;
+	tic_hdr_t *found;
 
-    found = lookup_tic_entry( tname, fc_tokens_list_start);
-    return ( found ) ;
+	found = lookup_tic_entry(tname, fc_tokens_list_start);
+	return (found);
 }
 
 /* **************************************************************************
@@ -1050,7 +1005,7 @@ tic_hdr_t *lookup_token( char *tname)
  *                  message before emitting might be about to proliferate,
  *                  rendering this implementation strategy impractical (i.e.,
  *                  ugly to code and too attention-demanding to maintain)
- *                  Instead, I will introduce a flag into the TIC-entry 
+ *                  Instead, I will introduce a flag into the TIC-entry
  *                  data-structure and rely on it.
  *          Updated Wed, 11 Oct 2006 by David L. Paktor
  *              Discarded plan to have functions that present a "Trace-Note"
@@ -1062,14 +1017,13 @@ tic_hdr_t *lookup_token( char *tname)
  *
  **************************************************************************** */
 
-bool entry_is_token( tic_hdr_t *test_entry )
+bool entry_is_token(tic_hdr_t *test_entry)
 {
-    bool retval = false;
-    if ( test_entry != NULL )
-    {
-	retval = test_entry->is_token;
-    }
-    return ( retval );
+	bool retval = false;
+	if (test_entry != NULL) {
+		retval = test_entry->is_token;
+	}
+	return (retval);
 }
 
 /* **************************************************************************
@@ -1091,19 +1045,17 @@ bool entry_is_token( tic_hdr_t *test_entry )
  *
  *      Extraneous Remarks:
  *          At present, it's only the "Obsolete" warning.
- *          But this is the place to add others, 
+ *          But this is the place to add others,
  *              should they become necessary.
  *
  **************************************************************************** */
 
-void token_entry_warning( tic_hdr_t *t_entry)
+void token_entry_warning(tic_hdr_t *t_entry)
 {
-    if ( t_entry->funct == OBSO_FC_FUNC )
-    {
-	obsolete_warning();
-    }
+	if (t_entry->funct == OBSO_FC_FUNC) {
+		obsolete_warning();
+	}
 }
-
 
 /* **************************************************************************
  *
@@ -1113,99 +1065,97 @@ void token_entry_warning( tic_hdr_t *t_entry)
 
 static tic_fwt_hdr_t fwords_list[] = {
 
-	BI_FWD_SKP_OW(COLON,	 	":") ,
-	BUILTIN_FWORD(SEMICOLON, 	";") ,
-	BI_FWD_SKP_OW(TICK, 		"'") ,
-	BUILTIN_FWORD(AGAIN, 		"again") ,
-	BI_FWD_SKP_OW(BRACK_TICK,  	 "[']") ,
-	BI_FWD_SKP_OW(ASCII,		"ascii") ,
-	BUILTIN_FWORD(BEGIN,		"begin") ,
-	BI_FWD_SKP_OW(BUFFER,		"buffer:") ,
-	BUILTIN_FWORD(CASE,		"case") ,
-	BI_FWD_SKP_OW(CONST,		"constant") ,
-	BI_FWD_SKP_OW(CONTROL,		"control") ,
-	BI_FWD_SKP_OW(CREATE,		"create") ,
-	BI_FWD_SKP_OW(CODE_DEF,		"code") ,
-	BUILTIN_FWORD(CODE_S,		"code,s") ,
+	BI_FWD_SKP_OW(COLON, ":"),
+	BUILTIN_FWORD(SEMICOLON, ";"),
+	BI_FWD_SKP_OW(TICK, "'"),
+	BUILTIN_FWORD(AGAIN, "again"),
+	BI_FWD_SKP_OW(BRACK_TICK, "[']"),
+	BI_FWD_SKP_OW(ASCII, "ascii"),
+	BUILTIN_FWORD(BEGIN, "begin"),
+	BI_FWD_SKP_OW(BUFFER, "buffer:"),
+	BUILTIN_FWORD(CASE, "case"),
+	BI_FWD_SKP_OW(CONST, "constant"),
+	BI_FWD_SKP_OW(CONTROL, "control"),
+	BI_FWD_SKP_OW(CREATE, "create"),
+	BI_FWD_SKP_OW(CODE_DEF, "code"),
+	BUILTIN_FWORD(CODE_S, "code,s"),
 
-	BI_FWD_SKP_OW(DEFER,		"defer") ,
-	BUILTIN_FWORD(CDO,		"?do") ,
-	BUILTIN_FWORD(DO,		"do") ,
-	BUILTIN_FWORD(ELSE,		"else") ,
-	BUILTIN_FWORD(ENDCASE,		"endcase") ,
-	BUILTIN_FWORD(ENDOF,		"endof") ,
-	BUILTIN_FWORD(EXTERNAL, 	"external") ,
-	BI_FWD_SKP_OW(FIELD,		"field") ,
-	BUILTIN_FWORD(FINISH_DEVICE,	"finish-device" ) ,
-	BUILTIN_FWORD(HEADERLESS,	"headerless") ,
-	BUILTIN_FWORD(HEADERS,		"headers") ,
+	BI_FWD_SKP_OW(DEFER, "defer"),
+	BUILTIN_FWORD(CDO, "?do"),
+	BUILTIN_FWORD(DO, "do"),
+	BUILTIN_FWORD(ELSE, "else"),
+	BUILTIN_FWORD(ENDCASE, "endcase"),
+	BUILTIN_FWORD(ENDOF, "endof"),
+	BUILTIN_FWORD(EXTERNAL, "external"),
+	BI_FWD_SKP_OW(FIELD, "field"),
+	BUILTIN_FWORD(FINISH_DEVICE, "finish-device"),
+	BUILTIN_FWORD(HEADERLESS, "headerless"),
+	BUILTIN_FWORD(HEADERS, "headers"),
 
-	BUILTIN_FWORD(INSTANCE ,	"instance") ,
+	BUILTIN_FWORD(INSTANCE, "instance"),
 
-	BUILTIN_FWORD(IF,		"if") ,
-	BUILTIN_FWORD(UNLOOP,		"unloop") ,
-	BUILTIN_FWORD(LEAVE,		"leave") ,
-	BUILTIN_FWORD(PLUS_LOOP, 	"+loop") ,
-	BUILTIN_FWORD(LOOP,		"loop") ,
+	BUILTIN_FWORD(IF, "if"),
+	BUILTIN_FWORD(UNLOOP, "unloop"),
+	BUILTIN_FWORD(LEAVE, "leave"),
+	BUILTIN_FWORD(PLUS_LOOP, "+loop"),
+	BUILTIN_FWORD(LOOP, "loop"),
 
-	BUILTIN_FWORD(OF,		"of") ,
-	BUILTIN_FWORD(REPEAT,		"repeat") ,
-	BUILTIN_FWORD(THEN,		"then") ,
-	BI_FWD_SKP_OW(TO,		"to") ,
-	BI_FWD_SKP_OW(IS,		"is") , /*  Deprecated synonym to TO  */
-	BUILTIN_FWORD(UNTIL,		"until") ,
-	BI_FWD_SKP_OW(VALUE,		"value") ,
-	BI_FWD_SKP_OW(VARIABLE,		"variable") ,
-	BUILTIN_FWORD(WHILE,		"while") ,
-	BUILTIN_FWORD(OFFSET16,		"offset16") ,
+	BUILTIN_FWORD(OF, "of"),
+	BUILTIN_FWORD(REPEAT, "repeat"),
+	BUILTIN_FWORD(THEN, "then"),
+	BI_FWD_SKP_OW(TO, "to"),
+	BI_FWD_SKP_OW(IS, "is"), /*  Deprecated synonym to TO  */
+	BUILTIN_FWORD(UNTIL, "until"),
+	BI_FWD_SKP_OW(VALUE, "value"),
+	BI_FWD_SKP_OW(VARIABLE, "variable"),
+	BUILTIN_FWORD(WHILE, "while"),
+	BUILTIN_FWORD(OFFSET16, "offset16"),
 
-	BI_FWD_STRING(STRING,		"\"") ,     /*  XXXXX  */
-	BI_FWD_STRING(PSTRING,		".\"") ,    /*  XXXXX  */
-	BI_FWD_STRING(PBSTRING,		".(") ,     /*  XXXXX  */
-	BI_FWD_STRING(SSTRING,		"s\"") ,    /*  XXXXX  */
-	BUILTIN_FWORD(IFILE_NAME,	"[input-file-name]"),
-	BUILTIN_FWORD(ILINE_NUM,	"[line-number]"),
-	BUILTIN_FWORD(RECURSE,		"recurse") ,
-	BUILTIN_FWORD(RECURSIVE,	"recursive") ,
-	BUILTIN_FWORD(RET_STK_FETCH,	"r@") ,
-	BUILTIN_FWORD(RET_STK_FROM,	"r>") ,
-	BUILTIN_FWORD(RET_STK_TO,	">r") ,
-	BUILTIN_FWORD(THEN,		"endif" ) ,  /*  Synonym for "then"  */
-	BUILTIN_FWORD(NEW_DEVICE,	"new-device" ) ,
-	BUILTIN_FWORD(LOOP_I,		"i") ,
-	BUILTIN_FWORD(LOOP_J,		"j") ,
-	/* version1 is also an fcode word, but it 
+	BI_FWD_STRING(STRING, "\""),   /*  XXXXX  */
+	BI_FWD_STRING(PSTRING, ".\""), /*  XXXXX  */
+	BI_FWD_STRING(PBSTRING, ".("), /*  XXXXX  */
+	BI_FWD_STRING(SSTRING, "s\""), /*  XXXXX  */
+	BUILTIN_FWORD(IFILE_NAME, "[input-file-name]"),
+	BUILTIN_FWORD(ILINE_NUM, "[line-number]"),
+	BUILTIN_FWORD(RECURSE, "recurse"),
+	BUILTIN_FWORD(RECURSIVE, "recursive"),
+	BUILTIN_FWORD(RET_STK_FETCH, "r@"),
+	BUILTIN_FWORD(RET_STK_FROM, "r>"),
+	BUILTIN_FWORD(RET_STK_TO, ">r"),
+	BUILTIN_FWORD(THEN, "endif"), /*  Synonym for "then"  */
+	BUILTIN_FWORD(NEW_DEVICE, "new-device"),
+	BUILTIN_FWORD(LOOP_I, "i"),
+	BUILTIN_FWORD(LOOP_J, "j"),
+	/* version1 is also an fcode word, but it
 	 * needs to trigger some tokenizer internals */
-	BUILTIN_FWORD(VERSION1,		"version1") ,
-	BUILTIN_FWORD(START0,		"start0") ,
-	BUILTIN_FWORD(START1,		"start1") ,
-	BUILTIN_FWORD(START2,		"start2") ,
-	BUILTIN_FWORD(START4,		"start4") ,
-	BUILTIN_FWORD(END0,		"end0") ,
-	BUILTIN_FWORD(END1,		"end1") ,
-	BUILTIN_FWORD(FCODE_V1,		"fcode-version1") ,
-	BUILTIN_FWORD(FCODE_V2,		"fcode-version2") ,
-	BUILTIN_FWORD(FCODE_V3,		"fcode-version3") ,
-	BUILTIN_FWORD(FCODE_END,	"fcode-end") ,
+	BUILTIN_FWORD(VERSION1, "version1"),
+	BUILTIN_FWORD(START0, "start0"),
+	BUILTIN_FWORD(START1, "start1"),
+	BUILTIN_FWORD(START2, "start2"),
+	BUILTIN_FWORD(START4, "start4"),
+	BUILTIN_FWORD(END0, "end0"),
+	BUILTIN_FWORD(END1, "end1"),
+	BUILTIN_FWORD(FCODE_V1, "fcode-version1"),
+	BUILTIN_FWORD(FCODE_V2, "fcode-version2"),
+	BUILTIN_FWORD(FCODE_V3, "fcode-version3"),
+	BUILTIN_FWORD(FCODE_END, "fcode-end"),
 
-        /*  Support for IBM-style Locals  */
-	BI_FWD_STRING(CURLY_BRACE,	"{") ,
-	BI_FWD_STRING(DASH_ARROW,	"->") ,
-	BUILTIN_FWORD(EXIT,		"exit") ,
+	/*  Support for IBM-style Locals  */
+	BI_FWD_STRING(CURLY_BRACE, "{"),
+	BI_FWD_STRING(DASH_ARROW, "->"),
+	BUILTIN_FWORD(EXIT, "exit"),
 
+	BUILTIN_FWORD(CHAR, "char"),
+	BUILTIN_FWORD(CCHAR, "[char]"),
+	BI_FWD_STRING(ABORTTXT, "abort\""),
 
-	BUILTIN_FWORD(CHAR,		"char") ,
-	BUILTIN_FWORD(CCHAR,		"[char]") ,
-	BI_FWD_STRING(ABORTTXT,		"abort\"") ,
+	BUILTIN_FWORD(ENCODEFILE, "encode-file"),
 
-	BUILTIN_FWORD(ENCODEFILE,	"encode-file") ,
-
-	BI_IG_FW_HDLR(ESCAPETOK,	"tokenizer[") ,
-	BI_IG_FW_HDLR(ESCAPETOK,	"f[") ,       /*  An IBM-ish synonym  */
+	BI_IG_FW_HDLR(ESCAPETOK, "tokenizer["),
+	BI_IG_FW_HDLR(ESCAPETOK, "f["), /*  An IBM-ish synonym  */
 };
 
-static const int number_of_builtin_fwords =
-	 sizeof(fwords_list)/sizeof(tic_hdr_t);
+static const int number_of_builtin_fwords = sizeof(fwords_list) / sizeof(tic_hdr_t);
 
 /* **************************************************************************
  *
@@ -1216,40 +1166,40 @@ static const int number_of_builtin_fwords =
  **************************************************************************** */
 
 static tic_fwt_hdr_t shared_words_list[] = {
-	SHARED_FWORD(FLOAD,		"fload") ,
+	SHARED_FWORD(FLOAD, "fload"),
 	/*  As does the "Allow Multi-Line" directive   */
-	SHR_SAMIG_FWRD(ALLOW_MULTI_LINE, "multi-line") ,
+	SHR_SAMIG_FWRD(ALLOW_MULTI_LINE, "multi-line"),
 
-	SHR_FWD_SKOW( F_BRACK_TICK,	 "f[']") ,
+	SHR_FWD_SKOW(F_BRACK_TICK, "f[']"),
 
-	SH_FW_SK2WIL(ALIAS, 		"alias") ,
-	SHARED_FWORD(DECIMAL,		"decimal") ,
-	SHARED_FWORD(HEX,		"hex") ,
-	SHARED_FWORD(OCTAL,		"octal") ,
-	SHARED_FWORD(BINARY,		"binary") ,
-	SH_FW_SK_WIL(HEXVAL,		"h#") ,
-	SH_FW_SK_WIL(DECVAL,		"d#") ,
-	SH_FW_SK_WIL(OCTVAL,		"o#") ,
-	SH_FW_SK_WIL(BINVAL,		"b#") ,
+	SH_FW_SK2WIL(ALIAS, "alias"),
+	SHARED_FWORD(DECIMAL, "decimal"),
+	SHARED_FWORD(HEX, "hex"),
+	SHARED_FWORD(OCTAL, "octal"),
+	SHARED_FWORD(BINARY, "binary"),
+	SH_FW_SK_WIL(HEXVAL, "h#"),
+	SH_FW_SK_WIL(DECVAL, "d#"),
+	SH_FW_SK_WIL(OCTVAL, "o#"),
+	SH_FW_SK_WIL(BINVAL, "b#"),
 
-	SH_FW_SK_WIL(ASC_NUM,		"a#") ,
-	SH_FW_SK_WIL(ASC_LEFT_NUM,	"al#") ,
+	SH_FW_SK_WIL(ASC_NUM, "a#"),
+	SH_FW_SK_WIL(ASC_LEFT_NUM, "al#"),
 
 	/* IBM-style extension.  Might be generalizable...  */
-	SHARED_FWORD(FLITERAL, 	"fliteral") ,
+	SHARED_FWORD(FLITERAL, "fliteral"),
 
 	/*  Directives to extract the value of a Command-Line symbol */
-	SH_FW_SK_WIL(DEFINED,		"[defined]") ,
-	SH_FW_SK_WIL(DEFINED,		"#defined") ,
-	SH_FW_SK_WIL(DEFINED,		"[#defined]") ,
+	SH_FW_SK_WIL(DEFINED, "[defined]"),
+	SH_FW_SK_WIL(DEFINED, "#defined"),
+	SH_FW_SK_WIL(DEFINED, "[#defined]"),
 
 	/*  Present the current date or time, either as an  */
 	/*  in-line string or as a user-generated message.  */
-	SHARED_FWORD(FCODE_DATE,	"[fcode-date]") ,
-	SHARED_FWORD(FCODE_TIME,	"[fcode-time]") ,
+	SHARED_FWORD(FCODE_DATE, "[fcode-date]"),
+	SHARED_FWORD(FCODE_TIME, "[fcode-time]"),
 
 	/*  Current definition under construction, similarly  */
-	SHARED_FWORD(FUNC_NAME,	"[function-name]"),
+	SHARED_FWORD(FUNC_NAME, "[function-name]"),
 
 	/*  Synonymous forms of the #ELSE and #THEN operators,
 	 *      associated with Conditional-Compilation,
@@ -1258,91 +1208,89 @@ static tic_fwt_hdr_t shared_words_list[] = {
 	 */
 
 	/*  #ELSE  operators */
-	SHARED_FWORD(CONDL_ELSE,	"#else") ,
-	SHARED_FWORD(CONDL_ELSE,	"[else]") ,
-	SHARED_FWORD(CONDL_ELSE,	"[#else]") ,
+	SHARED_FWORD(CONDL_ELSE, "#else"),
+	SHARED_FWORD(CONDL_ELSE, "[else]"),
+	SHARED_FWORD(CONDL_ELSE, "[#else]"),
 
 	/*  #THEN  operators */
-	SHARED_FWORD(CONDL_ENDER,	"#then") ,
-	SHARED_FWORD(CONDL_ENDER,	"[then]") ,
-	SHARED_FWORD(CONDL_ENDER,	"[#then]") ,
+	SHARED_FWORD(CONDL_ENDER, "#then"),
+	SHARED_FWORD(CONDL_ENDER, "[then]"),
+	SHARED_FWORD(CONDL_ENDER, "[#then]"),
 	/*   #ENDIF variants for users who favor C-style notation   */
-	SHARED_FWORD(CONDL_ENDER,	"#endif") ,
-	SHARED_FWORD(CONDL_ENDER,	"[endif]") ,
-	SHARED_FWORD(CONDL_ENDER,	"[#endif]") ,
+	SHARED_FWORD(CONDL_ENDER, "#endif"),
+	SHARED_FWORD(CONDL_ENDER, "[endif]"),
+	SHARED_FWORD(CONDL_ENDER, "[#endif]"),
 
+	SHARED_FWORD(OVERLOAD, "overload"),
 
-	SHARED_FWORD(OVERLOAD,  "overload" ) ,
-
-	SHARED_FWORD(GLOB_SCOPE , "global-definitions" ) ,
-	SHARED_FWORD(DEV_SCOPE , "device-definitions" ) ,
+	SHARED_FWORD(GLOB_SCOPE, "global-definitions"),
+	SHARED_FWORD(DEV_SCOPE, "device-definitions"),
 
 	/*  Directives to change a command-line flag value from source   */
-	SH_FW_SK_WIL(CL_FLAG,	"[FLAG]") ,
-	SH_FW_SK_WIL(CL_FLAG,	"#FLAG") ,
-	SH_FW_SK_WIL(CL_FLAG,	"[#FLAG]") ,
+	SH_FW_SK_WIL(CL_FLAG, "[FLAG]"),
+	SH_FW_SK_WIL(CL_FLAG, "#FLAG"),
+	SH_FW_SK_WIL(CL_FLAG, "[#FLAG]"),
 
 	/*  Directives to force display of a command-line flags' values   */
-	SHARED_FWORD(SHOW_CL_FLAGS,	"[FLAGS]") ,
-	SHARED_FWORD(SHOW_CL_FLAGS,	"#FLAGS") ,
-	SHARED_FWORD(SHOW_CL_FLAGS,	"[#FLAGS]") ,
-	SHARED_FWORD(SHOW_CL_FLAGS,	"SHOW-FLAGS") ,
+	SHARED_FWORD(SHOW_CL_FLAGS, "[FLAGS]"),
+	SHARED_FWORD(SHOW_CL_FLAGS, "#FLAGS"),
+	SHARED_FWORD(SHOW_CL_FLAGS, "[#FLAGS]"),
+	SHARED_FWORD(SHOW_CL_FLAGS, "SHOW-FLAGS"),
 
 	/*  Directives to save and retrieve the FCode Assignment number  */
-	SHARED_FWORD(PUSH_FCODE,	"FCODE-PUSH") ,
-	SHARED_FWORD(POP_FCODE, 	"FCODE-POP") ,
+	SHARED_FWORD(PUSH_FCODE, "FCODE-PUSH"),
+	SHARED_FWORD(POP_FCODE, "FCODE-POP"),
 
 	/*  Directive to reset the FCode Assignment number and
 	 *      re-initialize FCode Range overlap checking.
 	 */
-	SHARED_FWORD(RESET_FCODE,	"FCODE-RESET") ,
+	SHARED_FWORD(RESET_FCODE, "FCODE-RESET"),
 
-	/* pci header generation is done differently 
+	/* pci header generation is done differently
 	 * across the available tokenizers. We try to
 	 * be compatible to all of them
 	 */
-	SHARED_FWORD(PCIHDR,	  "pci-header") ,
-	SHARED_FWORD(PCIEND,	  "pci-end") ,           /* SUN syntax */
-	SHARED_FWORD(PCIEND,	  "pci-header-end") ,    /* Firmworks syntax */
-	SHARED_FWORD(PCIREV,	  "pci-revision") ,      /* SUN syntax */
-	SHARED_FWORD(PCIREV,	  "pci-code-revision") , /* SUN syntax */
-	SHARED_FWORD(PCIREV,	  "set-rev-level") ,     /* Firmworks syntax */
-	SHARED_FWORD(NOTLAST,	  "not-last-image") ,
-	SHARED_FWORD(NOTLAST,	  "not-last-img") ,      /* Shorthand form  */
-	SHARED_FWORD(ISLAST,	  "last-image") ,
-	SHARED_FWORD(ISLAST,	  "last-img") ,          /* Shorthand form  */
-	SHARED_FWORD(SETLAST,	  "set-last-image") ,
-	SHARED_FWORD(SETLAST,	  "set-last-img") ,      /* Shorthand form  */
-	SHARED_FWORD(FCODE_FORMAT, "fcode-format") ,
-	SHARED_FWORD(FCODE_CHECKSUM, "fcode-checksum") ,
-	SHARED_FWORD(PCI_ARCH,	  "pci-architecture") ,
-	SHARED_FWORD(PCI_ENTRY,	  "pci-entry") ,
-	SHARED_FWORD(PCI_DS_START,  "pci-data-structure-start") ,
-	SHARED_FWORD(PCI_DS_LEN,  "pci-data-structure-length") ,
-	SHARED_FWORD(PCI_VPD,	  "set-vpd-offset") ,
-	SHARED_FWORD(ROM_SIZE,	  "rom-size") ,
+	SHARED_FWORD(PCIHDR, "pci-header"),
+	SHARED_FWORD(PCIEND, "pci-end"),	   /* SUN syntax */
+	SHARED_FWORD(PCIEND, "pci-header-end"),	   /* Firmworks syntax */
+	SHARED_FWORD(PCIREV, "pci-revision"),	   /* SUN syntax */
+	SHARED_FWORD(PCIREV, "pci-code-revision"), /* SUN syntax */
+	SHARED_FWORD(PCIREV, "set-rev-level"),	   /* Firmworks syntax */
+	SHARED_FWORD(NOTLAST, "not-last-image"),
+	SHARED_FWORD(NOTLAST, "not-last-img"), /* Shorthand form  */
+	SHARED_FWORD(ISLAST, "last-image"),
+	SHARED_FWORD(ISLAST, "last-img"), /* Shorthand form  */
+	SHARED_FWORD(SETLAST, "set-last-image"),
+	SHARED_FWORD(SETLAST, "set-last-img"), /* Shorthand form  */
+	SHARED_FWORD(FCODE_FORMAT, "fcode-format"),
+	SHARED_FWORD(FCODE_CHECKSUM, "fcode-checksum"),
+	SHARED_FWORD(PCI_ARCH, "pci-architecture"),
+	SHARED_FWORD(PCI_ENTRY, "pci-entry"),
+	SHARED_FWORD(PCI_DS_START, "pci-data-structure-start"),
+	SHARED_FWORD(PCI_DS_LEN, "pci-data-structure-length"),
+	SHARED_FWORD(PCI_VPD, "set-vpd-offset"),
+	SHARED_FWORD(ROM_SIZE, "rom-size"),
 
-	SH_FW_SK_WIL(SAVEIMG,	  "save-image") ,
-	SH_FW_SK_WIL(SAVEIMG,	  "save-img") ,          /* Shorthand form  */
+	SH_FW_SK_WIL(SAVEIMG, "save-image"),
+	SH_FW_SK_WIL(SAVEIMG, "save-img"), /* Shorthand form  */
 
-	SHARED_FWORD(RESETSYMBS,  "reset-symbols") ,
+	SHARED_FWORD(RESETSYMBS, "reset-symbols"),
 
 	/*  User-Macro definers    */
-	SHARED_IG_HDLR("[MACRO]", add_user_macro,  0 ,  skip_user_macro) ,
+	SHARED_IG_HDLR("[MACRO]", add_user_macro, 0, skip_user_macro),
 
 	/*  Comments and Remarks   */
-	SHARED_IG_HDLR("\\",      process_remark, '\n', process_remark) ,
-	SHARED_IG_HDLR("(",       process_remark, ')',  process_remark) ,
+	SHARED_IG_HDLR("\\", process_remark, '\n', process_remark),
+	SHARED_IG_HDLR("(", process_remark, ')', process_remark),
 
 	/*  Directives to print or discard a user-generated message */
-	SHARED_IG_HDLR("[MESSAGE]",  user_message, '\n', skip_user_message) ,
-	SHARED_IG_HDLR("#MESSAGE",   user_message, '\n', skip_user_message) ,
-	SHARED_IG_HDLR("[#MESSAGE]", user_message, '\n', skip_user_message) ,
-	SHARED_IG_HDLR("#MESSAGE\"", user_message, '"' , skip_user_message) ,
+	SHARED_IG_HDLR("[MESSAGE]", user_message, '\n', skip_user_message),
+	SHARED_IG_HDLR("#MESSAGE", user_message, '\n', skip_user_message),
+	SHARED_IG_HDLR("[#MESSAGE]", user_message, '\n', skip_user_message),
+	SHARED_IG_HDLR("#MESSAGE\"", user_message, '"', skip_user_message),
 };
 
-static const int number_of_shared_words =
-	sizeof(shared_words_list)/sizeof(tic_hdr_t);
+static const int number_of_shared_words = sizeof(shared_words_list) / sizeof(tic_hdr_t);
 
 /* **************************************************************************
  *
@@ -1370,28 +1318,25 @@ static const int number_of_shared_words =
  *      Extraneous Remarks:
  *          This is the only place where an additional check of the
  *              "definer" field is required to identify a desired entry.
- *              Should another "definer"-type be required, I recommend 
+ *              Should another "definer"-type be required, I recommend
  *              defining a general-purpose function in  ticvocab.c  and
  *              applying it here and in the other place(s).
  *
  **************************************************************************** */
- 
-tic_hdr_t *lookup_shared_word( char *tname)
+
+tic_hdr_t *lookup_shared_word(char *tname)
 {
-    tic_hdr_t *found ;
-    tic_hdr_t *retval = NULL ;
+	tic_hdr_t *found;
+	tic_hdr_t *retval = NULL;
 
-    found = lookup_current( tname );
-    if ( found != NULL )
-    {
-	if ( found->fword_defr == COMMON_FWORD )
-	{
-	    retval = found ;
+	found = lookup_current(tname);
+	if (found != NULL) {
+		if (found->fword_defr == COMMON_FWORD) {
+			retval = found;
+		}
 	}
-    }
 
-    return ( retval );
-
+	return (retval);
 }
 
 /* **************************************************************************
@@ -1425,23 +1370,20 @@ tic_hdr_t *lookup_shared_word( char *tname)
  *              the core of this routine...
  *
  **************************************************************************** */
- 
-tic_hdr_t *lookup_shared_f_exec_word( char *tname)
+
+tic_hdr_t *lookup_shared_f_exec_word(char *tname)
 {
-    tic_hdr_t *found ;
-    tic_hdr_t *retval = NULL ;
+	tic_hdr_t *found;
+	tic_hdr_t *retval = NULL;
 
-    found = lookup_shared_word( tname );
-    if ( found != NULL )
-    {
-	if ( found->funct == FWORD_EXEC_FUNC )
-	{
-	    retval = found ;
+	found = lookup_shared_word(tname);
+	if (found != NULL) {
+		if (found->funct == FWORD_EXEC_FUNC) {
+			retval = found;
+		}
 	}
-    }
 
-    return ( retval );
-
+	return (retval);
 }
 
 /* **************************************************************************
@@ -1491,43 +1433,37 @@ tic_hdr_t *lookup_shared_f_exec_word( char *tname)
  *
  **************************************************************************** */
 
-void init_dictionary( void )
+void init_dictionary(void)
 {
 
-    global_voc_dict_ptr  = NULL;   /*  Belt-and-suspenders...  */
+	global_voc_dict_ptr = NULL; /*  Belt-and-suspenders...  */
 
-    /*  The "FC-Tokens" list must be linked first.  */
-    fc_tokens_list_ender = global_voc_dict_ptr;
-    init_tic_vocab( tokens_table,
-                	number_of_builtin_tokens,
-                            &global_voc_dict_ptr ) ;
-    fc_tokens_list_start = global_voc_dict_ptr;
+	/*  The "FC-Tokens" list must be linked first.  */
+	fc_tokens_list_ender = global_voc_dict_ptr;
+	init_tic_vocab(tokens_table, number_of_builtin_tokens, &global_voc_dict_ptr);
+	fc_tokens_list_start = global_voc_dict_ptr;
 
-    /*  Link the "FWords" next */
-   init_tic_vocab( (tic_hdr_t *)fwords_list,
-                        number_of_builtin_fwords,
-                            &global_voc_dict_ptr ) ;
+	/*  Link the "FWords" next */
+	init_tic_vocab((tic_hdr_t *) fwords_list, number_of_builtin_fwords, &global_voc_dict_ptr);
 
-    /*  Mark the end-limit of the "Shared Words", and link them. */
-    shared_fwords_ender = global_voc_dict_ptr;
-    init_tic_vocab( (tic_hdr_t *)shared_words_list,
-                	number_of_shared_words,
-                            &global_voc_dict_ptr ) ;
+	/*  Mark the end-limit of the "Shared Words", and link them. */
+	shared_fwords_ender = global_voc_dict_ptr;
+	init_tic_vocab((tic_hdr_t *) shared_words_list, number_of_shared_words,
+		       &global_voc_dict_ptr);
 
-    /*  Link the "Conditionals" to the Global Vocabulary.  */
-    init_conditionals_vocab( &global_voc_dict_ptr ) ;
+	/*  Link the "Conditionals" to the Global Vocabulary.  */
+	init_conditionals_vocab(&global_voc_dict_ptr);
 
-    /*  Link the Built-In Macros */
-    init_macros( &global_voc_dict_ptr ) ;
+	/*  Link the Built-In Macros */
+	init_macros(&global_voc_dict_ptr);
 
-    /*  Mark the reset-point for the Global Vocabulary.  */
-    global_voc_reset_ptr = global_voc_dict_ptr;
+	/*  Mark the reset-point for the Global Vocabulary.  */
+	global_voc_reset_ptr = global_voc_dict_ptr;
 
-    /*   Initialize the "Tokenizer Escape" mode vocabulary  */
-    init_tokz_esc_vocab();
+	/*   Initialize the "Tokenizer Escape" mode vocabulary  */
+	init_tokz_esc_vocab();
 
-    /*   Locals and Device-Node vocabularies are initially empty  */
-
+	/*   Locals and Device-Node vocabularies are initially empty  */
 }
 
 /* **************************************************************************
@@ -1551,8 +1487,8 @@ void init_dictionary( void )
  *
  *      Outputs:
  *         Returned Value:            NONE
- *         Global Variables:    
- *             global_voc_dict_ptr       Reset to "Built-In" position 
+ *         Global Variables:
+ *             global_voc_dict_ptr       Reset to "Built-In" position
  *             current_device_node       Reset to point at "root" dev-node
  *         Memory Freed
  *             All memory allocated by user-definitions in "normal" mode
@@ -1562,7 +1498,7 @@ void init_dictionary( void )
  *      Error Detection:
  *          Presence of extra device-node data structure(s) indicates that
  *              there were more "new-device" calls than "finish-device";
- *              report each as an ERROR 
+ *              report each as an ERROR
  *
  *      Process Explanation:
  *          Vocabularies created in other files, that have different
@@ -1575,28 +1511,22 @@ void init_dictionary( void )
  *
  **************************************************************************** */
 
-void reset_normal_vocabs( void )
+void reset_normal_vocabs(void)
 {
-    reset_tic_vocab( &global_voc_dict_ptr, global_voc_reset_ptr );
+	reset_tic_vocab(&global_voc_dict_ptr, global_voc_reset_ptr);
 
-    /*  Delete the top-level device-node vocab.
-     *      If there are extra device-nodes,
-     *      delete their data structures and show errors
-     */
-    do
-    {
-        if ( current_device_node->parent_node != NULL )
-	{
-	    tokenization_error( TKERROR,
-		 "Missing FINISH-DEVICE for new device");
-	    started_at( current_device_node->ifile_name,
-		 current_device_node->line_no );
-	}
-	    delete_device_vocab();
-    }  while ( current_device_node->parent_node != NULL );
-
+	/*  Delete the top-level device-node vocab.
+	 *      If there are extra device-nodes,
+	 *      delete their data structures and show errors
+	 */
+	do {
+		if (current_device_node->parent_node != NULL) {
+			tokenization_error(TKERROR, "Missing FINISH-DEVICE for new device");
+			started_at(current_device_node->ifile_name, current_device_node->line_no);
+		}
+		delete_device_vocab();
+	} while (current_device_node->parent_node != NULL);
 }
-
 
 /* **************************************************************************
  *
@@ -1604,7 +1534,7 @@ void reset_normal_vocabs( void )
  *      Synopsis:       Reset all the vocabularies to the proper state
  *                      for beginning a fresh tokenization, particularly
  *                      when multiple files are named on the command-line
- *      
+ *
  *      Inputs:
  *         Parameters:                NONE
  *
@@ -1622,9 +1552,9 @@ void reset_normal_vocabs( void )
  *
  **************************************************************************** */
 
-void reset_vocabs( void )
+void reset_vocabs(void)
 {
-    reset_normal_vocabs();
-    reset_tokz_esc();
-    reset_tic_vocab( &fcode_names, NULL );
+	reset_normal_vocabs();
+	reset_tokz_esc();
+	reset_tic_vocab(&fcode_names, NULL);
 }

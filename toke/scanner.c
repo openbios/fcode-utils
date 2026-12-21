@@ -1,10 +1,10 @@
 /*
- *                     OpenBIOS - free your system! 
+ *                     OpenBIOS - free your system!
  *                         ( FCode tokenizer )
- *                          
+ *
  *  scanner.c - simple scanner for forth files.
- *  
- *  This program is part of a free implementation of the IEEE 1275-1994 
+ *
+ *  This program is part of a free implementation of the IEEE 1275-1994
  *  Standard for Boot (Initialization Configuration) Firmware.
  *
  *  Copyright (C) 2001-2026 by Stefan Reinauer
@@ -67,73 +67,71 @@
  *
  **************************************************************************** */
 
-char *statbuf=NULL;     /*  The word just read from the input stream  */
-u8   base=0x0a;         /*  The numeric-interpretation base           */
+char *statbuf = NULL; /*  The word just read from the input stream  */
+u8 base = 0x0a;	      /*  The numeric-interpretation base           */
 
 /* pci data */
-bool pci_is_last_image=true;
-u16  pci_image_rev=0x0001;  /*  Vendor's Image, NOT PCI Data Structure Rev */
-u16  pci_vpd=0x0000;
-
+bool pci_is_last_image = true;
+u16 pci_image_rev = 0x0001; /*  Vendor's Image, NOT PCI Data Structure Rev */
+u16 pci_vpd = 0x0000;
 
 /*  Having to do with the state of the tokenization  */
-bool offs16       = true;    /*  We are using 16-bit branch- (etc) -offsets */
-bool in_tokz_esc  = false;   /*  TRUE if in "Tokenizer Escape" mode   */
-bool incolon      = false;   /*  TRUE if inside a colon definition    */
-bool haveend      = false;   /*  TRUE if the "end" code was read.     */
-int do_loop_depth = 0;       /*  How deep we are inside DO ... LOOP variants  */
+bool offs16 = true;	  /*  We are using 16-bit branch- (etc) -offsets */
+bool in_tokz_esc = false; /*  TRUE if in "Tokenizer Escape" mode   */
+bool incolon = false;	  /*  TRUE if inside a colon definition    */
+bool haveend = false;	  /*  TRUE if the "end" code was read.     */
+int do_loop_depth = 0;	  /*  How deep we are inside DO ... LOOP variants  */
 
 /*  State of headered-ness for name-creation  */
-headeredness hdr_flag = FLAG_HEADERLESS ;  /*  Init'l default state  */
+headeredness hdr_flag = FLAG_HEADERLESS; /*  Init'l default state  */
 
 /*  Used for error-checking of IBM-style Locals  */
-int lastcolon;   /*  Location in output stream of latest colon-definition. */
+int lastcolon; /*  Location in output stream of latest colon-definition. */
 
 /*  Used for error reporting   */
-char *last_colon_defname = NULL;   /*  Name of last colon-definition        */
-char *last_colon_filename = NULL;  /*  File where last colon-def'n made     */
-unsigned int last_colon_lineno;    /*  Line number of last colon-def'n      */
-bool report_multiline = true;      /*  False to suspend multiline warning   */
+char *last_colon_defname = NULL;  /*  Name of last colon-definition        */
+char *last_colon_filename = NULL; /*  File where last colon-def'n made     */
+unsigned int last_colon_lineno;	  /*  Line number of last colon-def'n      */
+bool report_multiline = true;	  /*  False to suspend multiline warning   */
 unsigned int last_colon_abs_token_no;
 
-           /*  Shared phrases                                               */
+/*  Shared phrases                                               */
 char *in_tkz_esc_mode = "in Tokenizer-Escape mode.\n";
-char *wh_defined      = ", which is defined as a ";
+char *wh_defined = ", which is defined as a ";
 
 /* **************************************************************************
  *  Local variables
  **************************************************************************** */
-static u16  last_colon_fcode;  /*  FCode-number assigned to last colon-def'n,
-                                *      used for RECURSE  */
+static u16 last_colon_fcode; /*  FCode-number assigned to last colon-def'n,
+			      *      used for RECURSE  */
 
-static bool do_not_overload = true ;  /*  False to suspend dup-name-test     */
-static bool got_until_eof = false ;   /*  TRUE to signal "unterminated"      */
+static bool do_not_overload = true; /*  False to suspend dup-name-test     */
+static bool got_until_eof = false;  /*  TRUE to signal "unterminated"      */
 
 static unsigned int last_colon_do_depth = 0;
 
 /*  Local variables having to do with:                                      */
 /*       ...  the state of the tokenization                                 */
-static bool is_instance = false;        /*  Is "instance" is in effect?     */
-static char *instance_filename = NULL;  /*  File where "instance" invoked   */
-static unsigned int instance_lineno;    /*  Line number of "instance"       */
-static bool fcode_started = false ;     /*  Only 1 fcode_starter per block. */
-static bool first_fc_starter = true;    /*  Only once per tokenization...   */
+static bool is_instance = false;       /*  Is "instance" is in effect?     */
+static char *instance_filename = NULL; /*  File where "instance" invoked   */
+static unsigned int instance_lineno;   /*  Line number of "instance"       */
+static bool fcode_started = false;     /*  Only 1 fcode_starter per block. */
+static bool first_fc_starter = true;   /*  Only once per tokenization...   */
 
 /*       ... with the state of the input stream,                            */
 static bool need_to_pop_source;
 
 /*       ... with the use of the return stack,                              */
-static int ret_stk_depth = 0;          /*  Return-Stack-Usage-Depth counter */
+static int ret_stk_depth = 0; /*  Return-Stack-Usage-Depth counter */
 
 /*       ... and with control of error-messaging.                           */
-           /*  Should a warning about a dangling "instance" 
-	    *      be issued at the next device-node change?
-	    */
+/*  Should a warning about a dangling "instance"
+ *      be issued at the next device-node change?
+ */
 static bool dev_change_instance_warning = true;
 
-           /*  Has a gap developed between "instance" and its application?  */
+/*  Has a gap developed between "instance" and its application?  */
 static bool instance_definer_gap = false;
-
 
 /* **************************************************************************
  *
@@ -150,42 +148,39 @@ static bool instance_definer_gap = false;
  *
  **************************************************************************** */
 
-static bool get_source_date_epoch( time_t *tt)
+static bool get_source_date_epoch(time_t *tt)
 {
-    const char *sde = getenv( "SOURCE_DATE_EPOCH");
-    char *endp;
-    unsigned long long val;
+	const char *sde = getenv("SOURCE_DATE_EPOCH");
+	char *endp;
+	unsigned long long val;
 
-    if ( sde == NULL || *sde == 0 )
-    {
-	return( false);
-    }
-    val = strtoull( sde, &endp, 10);
-    if ( *endp != 0 || *sde == '-' )
-    {
-	return( false);
-    }
-    *tt = (time_t)val;
-    return( true);
+	if (sde == NULL || *sde == 0) {
+		return (false);
+	}
+	val = strtoull(sde, &endp, 10);
+	if (*endp != 0 || *sde == '-') {
+		return (false);
+	}
+	*tt = (time_t) val;
+	return (true);
 }
-
 
 /* **************************************************************************
  *
  *      Function name:  skip_ws
  *      Synopsis:       Advance the PC past all whitespace.
- *                      Protect against pointer over-runs 
+ *                      Protect against pointer over-runs
  *
  *      Inputs:
  *         Parameters:                  NONE
- *         Global Variables:        
+ *         Global Variables:
  *             pc                       Input-source Scanning pointer
  *             end                      End of input-source buffer
  *
  *      Outputs:
  *         Returned Value:      TRUE if PC reached END before non-blank char
- *         Global Variables:    
- *             pc            Advanced to first non-blank char, or to END  
+ *         Global Variables:
+ *             pc            Advanced to first non-blank char, or to END
  *             lineno        Incremented if encountered new-line along the way
  *
  *      Error Detection:
@@ -197,20 +192,19 @@ static bool get_source_date_epoch( time_t *tt)
 
 static bool skip_ws(void)
 {
-    bool retval = true;
-    char ch_tmp;
+	bool retval = true;
+	char ch_tmp;
 
-    for (  ; pc < end; pc++ )
-{
-        ch_tmp = *pc;
-	if ( (ch_tmp != '\t') && (ch_tmp != ' ') && (ch_tmp != '\n' ) )
-	{
-	    retval = false;
-	    break;
+	for (; pc < end; pc++) {
+		ch_tmp = *pc;
+		if ((ch_tmp != '\t') && (ch_tmp != ' ') && (ch_tmp != '\n')) {
+			retval = false;
+			break;
+		}
+		if (ch_tmp == '\n')
+			lineno++;
 	}
-        if ( ch_tmp == '\n')  lineno++;
-    }
-    return ( retval );
+	return (retval);
 }
 
 /* **************************************************************************
@@ -218,19 +212,19 @@ static bool skip_ws(void)
  *      Function name:  skip_until
  *      Synopsis:       Advance the PC to the given character.
  *                      Do not copy anything into statbuf.
- *                      Protect against pointer over-runs 
+ *                      Protect against pointer over-runs
  *
  *      Inputs:
  *         Parameters:
  *             lim_ch                   Limiting Character
- *         Global Variables:        
+ *         Global Variables:
  *             pc                       Input-source Scanning pointer
  *             end                      End of input-source buffer
  *
  *      Outputs:
  *         Returned Value:      TRUE if PC reached END before finding LIM_CH
- *         Global Variables:    
- *             pc            Advanced to first occurrence of LIM_CH, or to END  
+ *         Global Variables:
+ *             pc            Advanced to first occurrence of LIM_CH, or to END
  *             lineno        Incremented if encountered new-line along the way
  *
  *      Error Detection:
@@ -240,24 +234,22 @@ static bool skip_ws(void)
  *
  **************************************************************************** */
 
-bool skip_until( char lim_ch)
+bool skip_until(char lim_ch)
 {
-    bool retval = true;
-    char ch_tmp;
+	bool retval = true;
+	char ch_tmp;
 
-    for (  ; pc < end; pc++ )
-    {
-        ch_tmp = *pc;
-        if ( ch_tmp == lim_ch )
-	{
-	    retval = false;
-	    break;
+	for (; pc < end; pc++) {
+		ch_tmp = *pc;
+		if (ch_tmp == lim_ch) {
+			retval = false;
+			break;
+		}
+		if (ch_tmp == '\n')
+			lineno++;
 	}
-        if ( ch_tmp == '\n')  lineno++;
-	}
-    return ( retval );
+	return (retval);
 }
-
 
 /* **************************************************************************
  *
@@ -286,7 +278,7 @@ bool skip_until( char lim_ch)
  *                                 not a sufficient indication.
  *
  *      Error Detection:
- *          If string overflows  statbuf  allocation, ERROR, and 
+ *          If string overflows  statbuf  allocation, ERROR, and
  *              return "no string" (i.e., length = 0).
  *          Otherwise, if delimiter not found before eof, keep string.
  *              Protection against PC pointer-over-run past END is
@@ -296,50 +288,48 @@ bool skip_until( char lim_ch)
  *
  *      Process Explanation:
  *          Skip the delimiter-character from further input, unless it's a
- *              new-line which will be skipped anyway.  Let  skip_until() 
+ *              new-line which will be skipped anyway.  Let  skip_until()
  *              and  get_word()  handle incrementing line-number counters.
  *          If skip_until()  indicated reaching end-of-file, don't bump PC
  *
  *      Revision History:
  *          Updated Thu, 14 Jul 2005 by David L. Paktor
- *              More robust testing for when PC exceeds END 
+ *              More robust testing for when PC exceeds END
  *                  Involved replacing  firstchar()
  *
  **************************************************************************** */
-	
+
 static signed long get_until(char needle)
-{                                                                               
-	u8 *safe;                                                         
+{
+	u8 *safe;
 	unsigned long len = 0;
 
-	safe=pc;
+	safe = pc;
 
 	got_until_eof = skip_until(needle);
 
 	len = pc - safe;
-	if (len >= GET_BUF_MAX )
-	{
-	    tokenization_error( TKERROR,
-		"get_until buffer overflow.  Max is %d.\n", GET_BUF_MAX-1 );
-	    len = GET_BUF_MAX-1;
-}
+	if (len >= GET_BUF_MAX) {
+		tokenization_error(TKERROR, "get_until buffer overflow.  Max is %d.\n",
+				   GET_BUF_MAX - 1);
+		len = GET_BUF_MAX - 1;
+	}
 
 	memcpy(statbuf, safe, len);
-	statbuf[len]=0;
+	statbuf[len] = 0;
 
-	if ( !got_until_eof )
-{
-	    if ( needle != '\n' )  pc++;
+	if (!got_until_eof) {
+		if (needle != '\n')
+			pc++;
 	}
 	return len;
 }
-
 
 /* **************************************************************************
  *
  *          We are going to use a fairly sophisticated mechanism to
  *              make a smooth transition between processing the body
- *              of a Macro, a User-defined Symbol or an FLOADed file 
+ *              of a Macro, a User-defined Symbol or an FLOADed file
  *              and the resumption of processing the source file, so
  *              that the end-of-file will only be seen at the end of
  *              the primary input file (the one from the command-line).
@@ -369,22 +359,20 @@ static signed long get_until(char needle)
  *
  **************************************************************************** */
 
-typedef struct source_state
-    {
-	struct source_state   *next;
-	u8                    *old_start;
-	u8                    *old_pc;
-	u8                    *old_end;
-	char                  *old_iname;
-	unsigned int           old_lineno;
-	bool                   pause_before_pop;
-	bool                   sav_rep_multlin;
-	void                 (*resump_func)(_PTR);
-	_PTR                   resump_param;
-    } source_state_t ;
+typedef struct source_state {
+	struct source_state *next;
+	u8 *old_start;
+	u8 *old_pc;
+	u8 *old_end;
+	char *old_iname;
+	unsigned int old_lineno;
+	bool pause_before_pop;
+	bool sav_rep_multlin;
+	void (*resump_func)(_PTR);
+	_PTR resump_param;
+} source_state_t;
 
-static source_state_t  *saved_source = NULL;
-
+static source_state_t *saved_source = NULL;
 
 /* **************************************************************************
  *
@@ -424,24 +412,24 @@ static source_state_t  *saved_source = NULL;
  *
  **************************************************************************** */
 
-void push_source( void (*res_func)(_PTR), _PTR res_parm, bool file_chg )
+void push_source(void (*res_func)(_PTR), _PTR res_parm, bool file_chg)
 {
-    source_state_t  *new_sav_src;
+	source_state_t *new_sav_src;
 
-    new_sav_src = safe_malloc( sizeof(source_state_t), "pushing Source state");
+	new_sav_src = safe_malloc(sizeof(source_state_t), "pushing Source state");
 
-    new_sav_src->next = saved_source;
-    new_sav_src->old_start = start;
-    new_sav_src->old_pc = pc;
-    new_sav_src->old_end = end;
-    new_sav_src->old_iname = iname;
-    new_sav_src->old_lineno = lineno;
-    new_sav_src->pause_before_pop = file_chg;
-    new_sav_src->sav_rep_multlin = report_multiline;
-    new_sav_src->resump_func = res_func;
-    new_sav_src->resump_param = res_parm;
+	new_sav_src->next = saved_source;
+	new_sav_src->old_start = start;
+	new_sav_src->old_pc = pc;
+	new_sav_src->old_end = end;
+	new_sav_src->old_iname = iname;
+	new_sav_src->old_lineno = lineno;
+	new_sav_src->pause_before_pop = file_chg;
+	new_sav_src->sav_rep_multlin = report_multiline;
+	new_sav_src->resump_func = res_func;
+	new_sav_src->resump_param = res_parm;
 
-    saved_source = new_sav_src;
+	saved_source = new_sav_src;
 }
 
 /* **************************************************************************
@@ -464,16 +452,16 @@ void push_source( void (*res_func)(_PTR), _PTR res_parm, bool file_chg )
  *             Saved source_state entry that was just "dropped"
  *
  *      Error Detection:
- *          None.  Called only when linked-list is known not to be at end.  
+ *          None.  Called only when linked-list is known not to be at end.
  *
  **************************************************************************** */
 
-static void drop_source( void)
+static void drop_source(void)
 {
-    source_state_t  *former_sav_src = saved_source;
+	source_state_t *former_sav_src = saved_source;
 
-    saved_source = saved_source->next ;
-    free( former_sav_src);
+	saved_source = saved_source->next;
+	free(former_sav_src);
 }
 
 /* **************************************************************************
@@ -517,40 +505,35 @@ static void drop_source( void)
  *
  **************************************************************************** */
 
-static bool pop_source( void )
+static bool pop_source(void)
 {
-    bool retval = true;
+	bool retval = true;
 
-    if ( saved_source != NULL )
-    {
-	retval = false;
-	if ( need_to_pop_source )
-	{
-	    need_to_pop_source = false;
-	}else{
-	    if ( saved_source->pause_before_pop )
-	    {
-	        need_to_pop_source = true;
-		return( retval);
-	    }
+	if (saved_source != NULL) {
+		retval = false;
+		if (need_to_pop_source) {
+			need_to_pop_source = false;
+		} else {
+			if (saved_source->pause_before_pop) {
+				need_to_pop_source = true;
+				return (retval);
+			}
+		}
+
+		if (saved_source->resump_func != NULL) {
+			saved_source->resump_func(saved_source->resump_param);
+		}
+		report_multiline = saved_source->sav_rep_multlin;
+		lineno = saved_source->old_lineno;
+		iname = saved_source->old_iname;
+		end = saved_source->old_end;
+		pc = saved_source->old_pc;
+		start = saved_source->old_start;
+
+		drop_source();
 	}
-
-	if ( saved_source->resump_func != NULL )
-	{
-	    saved_source->resump_func( saved_source->resump_param);
-	}
-	report_multiline = saved_source->sav_rep_multlin;
-	lineno = saved_source->old_lineno ;
-	iname = saved_source->old_iname ;
-	end = saved_source->old_end ;
-	pc = saved_source->old_pc ;
-	start = saved_source->old_start ;
-
-	drop_source();
-    }
-    return( retval);
+	return (retval);
 }
-
 
 /* **************************************************************************
  *
@@ -583,7 +566,7 @@ static bool pop_source( void )
  *                                         was gotten.
  *
  *      Process Explanation:
- *          Skip whitespace to the start of the token, 
+ *          Skip whitespace to the start of the token,
  *             then skip printable characters to the end of the token.
  *          That part's easy, but what about when skipping whitespace
  *              brings you to the end of the input stream?
@@ -604,7 +587,7 @@ static bool pop_source( void )
  *          Updated Thu, 23 Feb 2006 by David L. Paktor
  *              Tied this routine in with a more sophisticated mechanism that
  *                  makes a smooth transition between processing the body of
- *                  a Macro, a User-defined Symbol or an FLOADed file, and 
+ *                  a Macro, a User-defined Symbol or an FLOADed file, and
  *                  the resumption of processing the source file, so that the
  *                  end-of-file will only be seen at the end of the primary
  *                  input file (the one that came from the command-line)
@@ -625,58 +608,50 @@ static bool pop_source( void )
  *
  **************************************************************************** */
 
-signed long get_word( void)
+signed long get_word(void)
 {
 	size_t len;
 	u8 *str;
 	bool keep_skipping;
 	bool pop_result;
 
-	if ( need_to_pop_source )
-	{
-	    pop_result = pop_source();
+	if (need_to_pop_source) {
+		pop_result = pop_source();
 	}
 
 	do {
-	    keep_skipping = skip_ws();
-	    if ( keep_skipping )
-	    {
-		pop_result = pop_source();
-		if ( pop_result || need_to_pop_source )
-		{
-		    statbuf[0] = 0;
-		    if ( pop_result )
-		    {
-			return -1;
-		    }
-		return 0;
+		keep_skipping = skip_ws();
+		if (keep_skipping) {
+			pop_result = pop_source();
+			if (pop_result || need_to_pop_source) {
+				statbuf[0] = 0;
+				if (pop_result) {
+					return -1;
+				}
+				return 0;
+			}
 		}
-	    }
-	} while ( keep_skipping );
+	} while (keep_skipping);
 
-	str=pc;
-	while ( (str < end) && *str && *str!='\n' && *str!='\t' && *str!=' ')
+	str = pc;
+	while ((str < end) && *str && *str != '\n' && *str != '\t' && *str != ' ')
 		str++;
 
-	len=(size_t)(str-pc);
-	if (len >= GET_BUF_MAX )
-	{
-	    tokenization_error ( FATAL,
-		"get_word buffer overflow.  Max is %d.", GET_BUF_MAX-1 );
+	len = (size_t) (str - pc);
+	if (len >= GET_BUF_MAX) {
+		tokenization_error(FATAL, "get_word buffer overflow.  Max is %d.", GET_BUF_MAX - 1);
 	}
 
-	memcpy(statbuf, pc, len); 
-	statbuf[len]=0;
+	memcpy(statbuf, pc, len);
+	statbuf[len] = 0;
 
 #ifdef DEBUG_SCANNER
-	printf("%s:%d: debug: read token '%s', length=%ld\n",
-			iname, lineno, statbuf, len);
+	printf("%s:%d: debug: read token '%s', length=%ld\n", iname, lineno, statbuf, len);
 #endif
-	pc+=len;
+	pc += len;
 	abs_token_no++;
 	return len;
 }
-
 
 /* **************************************************************************
  *
@@ -711,41 +686,37 @@ signed long get_word( void)
  *
  **************************************************************************** */
 
-bool get_word_in_line( char *func_nam)
-{                                                                               
-    signed long wlen;
-    bool retval = true;
-    u8 *save_pc = pc;
-    unsigned int save_lineno = lineno;
-    unsigned int save_abs_token_no = abs_token_no;
+bool get_word_in_line(char *func_nam)
+{
+	signed long wlen;
+	bool retval = true;
+	u8 *save_pc = pc;
+	unsigned int save_lineno = lineno;
+	unsigned int save_abs_token_no = abs_token_no;
 
-    /*  Copy of function name, for error message  */
-    char func_cpy[FUNC_CPY_BUF_SIZE+1];
+	/*  Copy of function name, for error message  */
+	char func_cpy[FUNC_CPY_BUF_SIZE + 1];
 
-    /*  Do this first, in the likely event that  func_nam  was  statbuf   */
-    if ( func_nam != NULL )
-    {
-	strncpy( func_cpy, func_nam, FUNC_CPY_BUF_SIZE);
-	func_cpy[FUNC_CPY_BUF_SIZE] = 0;  /*  Guarantee a null terminator  */
-    }
-
-    wlen = get_word();
-    if ( ( lineno != save_lineno ) || ( wlen <= 0 ) )
-    {
-	abs_token_no = save_abs_token_no;
-	lineno = save_lineno;
-	pc = save_pc;
-	retval = false;
-	if ( func_nam != NULL )
-	{
-	    tokenization_error ( TKERROR,
-	       "Operator %s expects its target on the same line\n",
-		   strupr(func_cpy));
+	/*  Do this first, in the likely event that  func_nam  was  statbuf   */
+	if (func_nam != NULL) {
+		strncpy(func_cpy, func_nam, FUNC_CPY_BUF_SIZE);
+		func_cpy[FUNC_CPY_BUF_SIZE] = 0; /*  Guarantee a null terminator  */
 	}
-    }
-    return ( retval );
-}
 
+	wlen = get_word();
+	if ((lineno != save_lineno) || (wlen <= 0)) {
+		abs_token_no = save_abs_token_no;
+		lineno = save_lineno;
+		pc = save_pc;
+		retval = false;
+		if (func_nam != NULL) {
+			tokenization_error(TKERROR,
+					   "Operator %s expects its target on the same line\n",
+					   strupr(func_cpy));
+		}
+	}
+	return (retval);
+}
 
 /* **************************************************************************
  *
@@ -775,28 +746,26 @@ bool get_word_in_line( char *func_nam)
  *
  **************************************************************************** */
 
-bool get_rest_of_line( void)
+bool get_rest_of_line(void)
 {
-    bool retval = false;
-    u8 *save_pc = pc;
-    unsigned int save_lineno = lineno;
-    unsigned int save_abs_token_no = abs_token_no;
+	bool retval = false;
+	u8 *save_pc = pc;
+	unsigned int save_lineno = lineno;
+	unsigned int save_abs_token_no = abs_token_no;
 
-    if ( !skip_ws() )
-    {
-        if ( lineno == save_lineno )
-	{
-	    signed long wlen = get_until('\n');
-	    if ( wlen > 0 ) retval = true;
-	}else{
-	    abs_token_no = save_abs_token_no;
-	    lineno = save_lineno;
-	    pc = save_pc;
+	if (!skip_ws()) {
+		if (lineno == save_lineno) {
+			signed long wlen = get_until('\n');
+			if (wlen > 0)
+				retval = true;
+		} else {
+			abs_token_no = save_abs_token_no;
+			lineno = save_lineno;
+			pc = save_pc;
+		}
 	}
-    }
-    return( retval);
+	return (retval);
 }
-
 
 /* **************************************************************************
  *
@@ -833,30 +802,29 @@ bool get_rest_of_line( void)
  *              Call to in_last_colon() works okay in most cases except for
  *                  when the "something" is a Colon Definition; there, it
  *                  results in the phrase: ... Definition in definition of ...
- *                  which is awkward.  To eliminate that, I am introducing 
+ *                  which is awkward.  To eliminate that, I am introducing
  *                  a Local Static Variable flag called  unterm_is_colon
  *                  which will be set only in the appropriate place and
  *                  re-cleared here.  It's a retro-fit, of course; it could
  *                  have been a parameter had the need for it occurred when
- *                  this routine was first constructed... 
+ *                  this routine was first constructed...
  *
  **************************************************************************** */
 
 static bool unterm_is_colon = false;
-void warn_unterm( int severity, char *something, unsigned int saved_lineno)
+void warn_unterm(int severity, char *something, unsigned int saved_lineno)
 {
-    unsigned int tmp = lineno;
-    lineno = saved_lineno;
-    if ( unterm_is_colon )
-    {
-	tokenization_error( severity, "Unterminated %s of %s\n",
-	    something, strupr( last_colon_defname) );
-	unterm_is_colon = false;
-    }else{
-	tokenization_error( severity, "Unterminated %s", something);
-	in_last_colon( true);
-    }
-    lineno = tmp;
+	unsigned int tmp = lineno;
+	lineno = saved_lineno;
+	if (unterm_is_colon) {
+		tokenization_error(severity, "Unterminated %s of %s\n", something,
+				   strupr(last_colon_defname));
+		unterm_is_colon = false;
+	} else {
+		tokenization_error(severity, "Unterminated %s", something);
+		in_last_colon(true);
+	}
+	lineno = tmp;
 }
 
 /* **************************************************************************
@@ -882,7 +850,7 @@ void warn_unterm( int severity, char *something, unsigned int saved_lineno)
  *
  *      Error Detection:
  *          Only issue message if the current  lineno  doesn't equal
- *              the start_lineno  
+ *              the start_lineno
  *
  *      Process Explanation:
  *          The directive "multi-line" allows the user to specify that
@@ -892,16 +860,14 @@ void warn_unterm( int severity, char *something, unsigned int saved_lineno)
  *
  **************************************************************************** */
 
-void warn_if_multiline( char *something, unsigned int start_lineno )
+void warn_if_multiline(char *something, unsigned int start_lineno)
 {
-    if ( report_multiline && ( start_lineno != lineno ) )
-    {
-	tokenization_error( WARNING, "Multi-line %s, started", something);
-	where_started( iname, start_lineno);
-    }
-    report_multiline = true;
+	if (report_multiline && (start_lineno != lineno)) {
+		tokenization_error(WARNING, "Multi-line %s, started", something);
+		where_started(iname, start_lineno);
+	}
+	report_multiline = true;
 }
-
 
 /* **************************************************************************
  *
@@ -929,19 +895,15 @@ void warn_if_multiline( char *something, unsigned int start_lineno )
 
 static void string_remark(char *errmsg_txt)
 {
-    unsigned int sav_lineno = lineno;
-    bool eof = skip_until('\n');
-    if ( ! eof )
-    {
-	eof = skip_ws();
-    }
-    if ( eof )
-    {
-	warn_unterm(WARNING, errmsg_txt, sav_lineno);
+	unsigned int sav_lineno = lineno;
+	bool eof = skip_until('\n');
+	if (!eof) {
+		eof = skip_ws();
 	}
-	
+	if (eof) {
+		warn_unterm(WARNING, errmsg_txt, sav_lineno);
+	}
 }
-
 
 /*  Convert the given string to a number in the supplied base   */
 /*  Allow -- and ignore -- embedded periods.    */
@@ -956,21 +918,20 @@ static void string_remark(char *errmsg_txt)
 static long parse_number(char *start, char **endptr, int lbase)
 {
 	long val = 0;
-	bool negative = false ;
-	int  curr;
-	char *nptr=start;
+	bool negative = false;
+	int curr;
+	char *nptr = start;
 
-	curr = (unsigned char)*nptr;
-	if (curr == '-')
-	{
-		negative = true ;
+	curr = (unsigned char) *nptr;
+	if (curr == '-') {
+		negative = true;
 		nptr++;
 	}
-	
-	for (curr = (unsigned char)*nptr; (curr = (unsigned char)*nptr); nptr++) {
-		if ( curr == '.' )
+
+	for (curr = (unsigned char) *nptr; (curr = (unsigned char) *nptr); nptr++) {
+		if (curr == '.')
 			continue;
-		if ( curr >= '0' && curr <= '9')
+		if (curr >= '0' && curr <= '9')
 			curr -= '0';
 		else if (curr >= 'a' && curr <= 'f')
 			curr += 10 - 'a';
@@ -978,25 +939,24 @@ static long parse_number(char *start, char **endptr, int lbase)
 			curr += 10 - 'A';
 		else
 			break;
-		
+
 		if (curr >= lbase)
 			break;
-		
+
 		val *= lbase;
 		val += curr;
 	}
 
 #ifdef DEBUG_SCANNER
 	if (curr)
-		printf( "%s:%d: warning: couldn't parse number '%s' (%d/%d)\n",
-				iname, lineno, start,curr,lbase);
+		printf("%s:%d: warning: couldn't parse number '%s' (%d/%d)\n", iname, lineno, start,
+		       curr, lbase);
 #endif
 
 	if (endptr)
-		*endptr=nptr;
+		*endptr = nptr;
 
-	if (negative)
-	{
+	if (negative) {
 		val = -val;
 	}
 	return val;
@@ -1032,14 +992,13 @@ static long parse_number(char *start, char **endptr, int lbase)
  *              Calling routine will detect overflow.
  *
  **************************************************************************** */
-				
-static void add_byte_to_string( u8 nu_byte, char **walk )
+
+static void add_byte_to_string(u8 nu_byte, char **walk)
 {
-    if ( *walk - statbuf < GET_BUF_MAX )
-    {
-	**walk = nu_byte;
+	if (*walk - statbuf < GET_BUF_MAX) {
+		**walk = nu_byte;
 	}
-    (*walk)++;
+	(*walk)++;
 }
 
 /* **************************************************************************
@@ -1090,105 +1049,104 @@ static void add_byte_to_string( u8 nu_byte, char **walk )
  *
  **************************************************************************** */
 
-static void c_string_escape( char **walk)
+static void c_string_escape(char **walk)
 {
-    char c = *pc;
-    u8 val;
-    /*  We will come out of this "switch" statement
-     *      with a value for  val  and a decision
-     *      as to whether to write it.
-     */
-    bool write_val = true;
-	
-    switch (c)
-    {
-			case 'n':
-				/* newline */
-	    val = '\n';
-				break;
-			case 't':
-				/* tab */
-	    val = '\t';
-				break;
-			default:
+	char c = *pc;
+	u8 val;
+	/*  We will come out of this "switch" statement
+	 *      with a value for  val  and a decision
+	 *      as to whether to write it.
+	 */
+	bool write_val = true;
 
-	    /*  Digit-string?  Convert it to a number, using the current base.
-	     *  The first non-numeric character ends the numeric sequence
-	     *      and gets swallowed up.
-	     *  If the number exceeds the size of a byte, use the truncated
-	     *      value and issue a WARNING.
-	     *  If the first character in the "digit"-string was non-numeric,
-	     *      use the character literally and issue a WARNING.
-	     */
+	switch (c) {
+	case 'n':
+		/* newline */
+		val = '\n';
+		break;
+	case 't':
+		/* tab */
+		val = '\t';
+		break;
+	default:
 
-	     /*
-	     *  If the sequence ender is a quote, it might be the end of
-	     *      the string, or the start of a special-character or even
-	     *      of an "( ... ) hex-sequence, so don't swallow it up.
-	     */
-	    {
-		long lval;
-		u8 *sav_pc = pc;
-		char *num_end;
-		lval=parse_number((char *)pc, &num_end, base);
-		pc = (u8 *)num_end;
-		val = (u8)lval;
+		/*  Digit-string?  Convert it to a number, using the current base.
+		 *  The first non-numeric character ends the numeric sequence
+		 *      and gets swallowed up.
+		 *  If the number exceeds the size of a byte, use the truncated
+		 *      value and issue a WARNING.
+		 *  If the first character in the "digit"-string was non-numeric,
+		 *      use the character literally and issue a WARNING.
+		 */
+
+		/*
+		 *  If the sequence ender is a quote, it might be the end of
+		 *      the string, or the start of a special-character or even
+		 *      of an "( ... ) hex-sequence, so don't swallow it up.
+		 */
+		{
+			long lval;
+			u8 *sav_pc = pc;
+			char *num_end;
+			lval = parse_number((char *) pc, &num_end, base);
+			pc = (u8 *) num_end;
+			val = (u8) lval;
 #ifdef DEBUG_SCANNER
-				if (verbose)
-					printf( "%s:%d: debug: escape code "
-						"0x%x\n",iname, lineno, val);
+			if (verbose)
+				printf("%s:%d: debug: escape code "
+				       "0x%x\n",
+				       iname, lineno, val);
 #endif
-		if ( lval > 0x0ff )
-		{
-		    tokenization_error ( WARNING,
-			"Numeric String after \\ overflows byte.  "
-			    "Using 0x%02x.\n", val);
+			if (lval > 0x0ff) {
+				tokenization_error(WARNING,
+						   "Numeric String after \\ overflows byte.  "
+						   "Using 0x%02x.\n",
+						   val);
 			}
 
-		if ( pc == sav_pc )
-		{
-		    /*  NOTE:  Here, PC hasn't been advanced past its
-		     *      saved value, so we can count on  C  remaining
-		     *      unchanged since the start of the routine.
-		     */ 
-		    /*  Don't use the null-byte at the end of the buffer  */
-		    if ( ( pc >= end ) 
-		    /*        or a sequence-ending quote.                 */
-			 || ( c == '"' ) )
-		    {
-			write_val = false;
-		    }else{
-			/*  In the WARNING message, print the character
-			 *      if it's printable or show it in hex
-			 *      if it's not.
-			 */
-			if ( (c > 0x20 ) && ( c <= 0x7e) )
-			{
-			    tokenization_error ( WARNING,
-				"Unrecognized character, %c, "
-				    "after \\ in string.  "
-					"Using it literally.\n", c);
-			}else{
-			    tokenization_error ( WARNING,
-				"Unrecognized character, 0x%02x, "
-				    "after \\ in string.  "
-					"Using it literally.\n", c);
+			if (pc == sav_pc) {
+				/*  NOTE:  Here, PC hasn't been advanced past its
+				 *      saved value, so we can count on  C  remaining
+				 *      unchanged since the start of the routine.
+				 */
+				/*  Don't use the null-byte at the end of the buffer  */
+				if ((pc >= end)
+				    /*        or a sequence-ending quote.                 */
+				    || (c == '"')) {
+					write_val = false;
+				} else {
+					/*  In the WARNING message, print the character
+					 *      if it's printable or show it in hex
+					 *      if it's not.
+					 */
+					if ((c > 0x20) && (c <= 0x7e)) {
+						tokenization_error(WARNING,
+								   "Unrecognized character, %c, "
+								   "after \\ in string.  "
+								   "Using it literally.\n",
+								   c);
+					} else {
+						tokenization_error(
+							WARNING,
+							"Unrecognized character, 0x%02x, "
+							"after \\ in string.  "
+							"Using it literally.\n",
+							c);
+					}
+					val = c;
+				}
 			}
-			val = c;
-		    }
-		}
-		/*  NOTE:  Here, however, PC may have been advanced...  */
-		/*  Don't swallow the sequence-ender if it's a quote.   */
-		if ( *pc == '"' )
-		{
-		    pc--;
-		}
+			/*  NOTE:  Here, however, PC may have been advanced...  */
+			/*  Don't swallow the sequence-ender if it's a quote.   */
+			if (*pc == '"') {
+				pc--;
+			}
 
-	    }   /*  End of the  "default"  clause  */
-    }    /*  End of the  "switch"  statement  */
+		} /*  End of the  "default"  clause  */
+	} /*  End of the  "switch"  statement  */
 
-    if ( write_val ) add_byte_to_string( val, walk );
-
+	if (write_val)
+		add_byte_to_string(val, walk);
 }
 
 /* **************************************************************************
@@ -1220,7 +1178,7 @@ static void c_string_escape( char **walk)
  *      Process Explanation:
  *          SETUP and RULES:
  *              Start with  PC  pointing to the first character
- *                  after the '('  (Open-Paren)     
+ *                  after the '('  (Open-Paren)
  *              Bytes are gathered from digits in pairs, except
  *                  when separated they are treated singly.
  *              Allow a backslash in the middle of the sequence
@@ -1278,66 +1236,59 @@ static void c_string_escape( char **walk)
 
 static bool get_sequence(char **walk)
 {
-    int pv_indx = 0;
-    bool retval = false;   /*  "Abnormal Completion" indicator  */
-    bool ready_to_parse = false;
-    char next_ch;
-    char pval[3];
+	int pv_indx = 0;
+	bool retval = false; /*  "Abnormal Completion" indicator  */
+	bool ready_to_parse = false;
+	char next_ch;
+	char pval[3];
 
 #ifdef DEBUG_SCANNER
 	printf("%s:%d: debug: hex field:", iname, lineno);
 #endif
-    pval[2]=0;
+	pval[2] = 0;
 
-    while ( pc < end )
-    {
-	next_ch = *pc;
-	if ( next_ch == ')' )
-	{
-	    retval = true;
-				break;
-	}
-	if ( hex_remark_escape )
-	{
-	    if ( next_ch == '\\' )
-	    {
-		string_remark("string hex-sequence remark");
-		continue;
-	    }
-	}
-	if ( isxdigit(next_ch) )
-	{
-	    pval[pv_indx] = next_ch;
-	    if ( pv_indx == 0 )
-	    {
-		pv_indx++;
-	    }else{
-		ready_to_parse = true;
-	    }
-	}else{
-	    if ( next_ch == '\n' )  lineno++ ;
-	    if ( pv_indx != 0 )
-	    {
-		pval[1] = 0;
-		ready_to_parse = true;
-	    }
-	}
-	if ( ready_to_parse )
-	{
-	    u8 val = parse_number(pval, NULL, 16);
-	    add_byte_to_string( val, walk);
+	while (pc < end) {
+		next_ch = *pc;
+		if (next_ch == ')') {
+			retval = true;
+			break;
+		}
+		if (hex_remark_escape) {
+			if (next_ch == '\\') {
+				string_remark("string hex-sequence remark");
+				continue;
+			}
+		}
+		if (isxdigit(next_ch)) {
+			pval[pv_indx] = next_ch;
+			if (pv_indx == 0) {
+				pv_indx++;
+			} else {
+				ready_to_parse = true;
+			}
+		} else {
+			if (next_ch == '\n')
+				lineno++;
+			if (pv_indx != 0) {
+				pval[1] = 0;
+				ready_to_parse = true;
+			}
+		}
+		if (ready_to_parse) {
+			u8 val = parse_number(pval, NULL, 16);
+			add_byte_to_string(val, walk);
 #ifdef DEBUG_SCANNER
-		printf(" %02x",val);
+			printf(" %02x", val);
 #endif
-	    pv_indx = 0;
-	    ready_to_parse = false;
+			pv_indx = 0;
+			ready_to_parse = false;
+		}
+		pc++;
 	}
-	pc++;
-    }
 #ifdef DEBUG_SCANNER
 	printf("\n");
 #endif
-    return ( retval );
+	return (retval);
 }
 
 /* **************************************************************************
@@ -1369,14 +1320,14 @@ static bool get_sequence(char **walk)
  *
  ************************************************************************** */
 
-static signed long get_string( bool pack_str)
+static signed long get_string(bool pack_str)
 {
 	char *walk;
 	unsigned long len;
 	char c;
 	bool run = true;
-	unsigned long start_lineno = lineno;    /*  For warning message  */
-	
+	unsigned long start_lineno = lineno; /*  For warning message  */
+
 	/*
 	 *  Bump past the single whitespace character that delimits
 	 *      the command -- e.g.,  ."  or  "  or suchlike -- that
@@ -1384,73 +1335,69 @@ static signed long get_string( bool pack_str)
 	 *      -delimiting whitespace character.  Regard any sub-
 	 *      sequent whitespace characters as part of the string
 	 */
-	if ( pc < end )
-	{
-	    if ( *pc == '\n' ) lineno++;
-	    pc++;
+	if (pc < end) {
+		if (*pc == '\n')
+			lineno++;
+		pc++;
 	}
 
-	got_until_eof = true ;
+	got_until_eof = true;
 
-	walk=statbuf;
+	walk = statbuf;
 	/*  The input may end right after the command that starts the string  */
-	if ( pc >= end )
-	{
-	    run = false;
-	    warn_unterm( WARNING, "string", start_lineno);
-	    got_until_eof = false;
+	if (pc >= end) {
+		run = false;
+		warn_unterm(WARNING, "string", start_lineno);
+		got_until_eof = false;
 	}
 	while (run) {
-		switch ((c=*pc))
-		{
-		    /*  Standard use of '"' (Quote)  for special-char escape  */
-		    case '\"':
+		switch ((c = *pc)) {
+		/*  Standard use of '"' (Quote)  for special-char escape  */
+		case '\"':
 			/*  Skip the '"' (Quote) */
-				pc++;
+			pc++;
 			/*  End of the buffer also ends the string cleanly  */
-			if ( pc >= end )
-			{
-			    run = false;
-			    got_until_eof = false ;
+			if (pc >= end) {
+				run = false;
+				got_until_eof = false;
 				break;
 			}
 			/*  Pick up the next char after the '"' (Quote) */
-			c=*pc;
-			switch (c)
-			{
-			    case '(':
+			c = *pc;
+			switch (c) {
+			case '(':
 				pc++; /* skip the '(' */
 				run = get_sequence(&walk);
 				break;
 
 			case 'n':
-				add_byte_to_string( '\n', &walk);
+				add_byte_to_string('\n', &walk);
 				break;
 			case 'r':
-				add_byte_to_string( '\r', &walk);
+				add_byte_to_string('\r', &walk);
 				break;
 			case 't':
-				add_byte_to_string( '\t', &walk);
+				add_byte_to_string('\t', &walk);
 				break;
 			case 'f':
-				add_byte_to_string( '\f', &walk);
+				add_byte_to_string('\f', &walk);
 				break;
 			case 'l':
-				add_byte_to_string( '\n', &walk);
+				add_byte_to_string('\n', &walk);
 				break;
 			case 'b':
-				add_byte_to_string( 0x08, &walk);
+				add_byte_to_string(0x08, &walk);
 				break;
 			case '!':
-				add_byte_to_string( 0x07, &walk);
+				add_byte_to_string(0x07, &walk);
 				break;
 			case '^':
-				pc++;    /*   Skip the up-arrow (Caret) */
-				add_byte_to_string( *pc & 0x1f , &walk);
+				pc++; /*   Skip the up-arrow (Caret) */
+				add_byte_to_string(*pc & 0x1f, &walk);
 				break;
-			    /*  We're done after any of the whitespace
-			     *     characters follows a quote.
-			     */
+				/*  We're done after any of the whitespace
+				 *     characters follows a quote.
+				 */
 			case ' ':
 			case '\t':
 				/*  Advance past the terminating whitespace
@@ -1458,32 +1405,30 @@ static signed long get_string( bool pack_str)
 				 *  Let  get_word()  handle that.
 				 */
 				pc++;
-			    case '\n':
-				run=false;
-				got_until_eof = false ;
+			case '\n':
+				run = false;
+				got_until_eof = false;
 				break;
 			default:
 				/*  Control allowability of Quote-Backslash
 				 *      as a String-Remark by means of a
 				 *      command-line switch.
 				 */
-				if ( string_remark_escape )
-				{
-				    if ( c == '\\' )
-				    {
-					string_remark("string-escape remark");
-					/* The first non-blank in the new line
-					 *     has not been processed yet.
-					 *     Back up to allow it to be.
-					 */
-					pc--;
-				break;
-			}
+				if (string_remark_escape) {
+					if (c == '\\') {
+						string_remark("string-escape remark");
+						/* The first non-blank in the new line
+						 *     has not been processed yet.
+						 *     Back up to allow it to be.
+						 */
+						pc--;
+						break;
+					}
 				}
-				add_byte_to_string( c, &walk);
+				add_byte_to_string(c, &walk);
 			}
 			break;
-		    case '\n':
+		case '\n':
 			/*  Allow strings to cross lines.  Include the
 			 *      newline in the string.  Account for it.
 			 */
@@ -1492,57 +1437,50 @@ static signed long get_string( bool pack_str)
 			/*  Control allowability of C-style escape-character
 			 *      syntax by means of a command-line switch.
 			 */
-			if ( c_style_string_escape )
-			{
-			    if ( c == '\\' )
-			    {
-				pc++;
-				c_string_escape(&walk );
-				break;
-			    }
+			if (c_style_string_escape) {
+				if (c == '\\') {
+					pc++;
+					c_string_escape(&walk);
+					break;
+				}
 			}
-			add_byte_to_string( c, &walk);
+			add_byte_to_string(c, &walk);
 		}
 		/*  Advance past the char processed, unless we're done.     */
-		if ( run ) pc++;
+		if (run)
+			pc++;
 		/*  Done if we hit end of file before string was concluded  */
-		if ( pc >= end )
-		{
-		    run = false;
-		    if ( got_until_eof )
-		    {
-			warn_unterm( WARNING, "string", start_lineno);
-			/*  Prevent multiple messages for one error  */
-			got_until_eof = false;
-		    }
+		if (pc >= end) {
+			run = false;
+			if (got_until_eof) {
+				warn_unterm(WARNING, "string", start_lineno);
+				/*  Prevent multiple messages for one error  */
+				got_until_eof = false;
+			}
 		}
 	}
-	
-	warn_if_multiline( "string", start_lineno);
+
+	warn_if_multiline("string", start_lineno);
 
 	len = walk - statbuf;
-	if (len >= GET_BUF_MAX )
-	{
-	    tokenization_error ( TKERROR,
-		"get_string buffer overflow.  Max is %d.\n", GET_BUF_MAX-1 );
-	    len = GET_BUF_MAX-1;
+	if (len >= GET_BUF_MAX) {
+		tokenization_error(TKERROR, "get_string buffer overflow.  Max is %d.\n",
+				   GET_BUF_MAX - 1);
+		len = GET_BUF_MAX - 1;
 	}
 #ifdef DEBUG_SCANNER
 	if (verbose)
-		printf("%s:%d: debug: scanned string: '%s'\n", 
-					iname, lineno, statbuf);
+		printf("%s:%d: debug: scanned string: '%s'\n", iname, lineno, statbuf);
 #endif
-	if ( pack_str && (len > STRING_LEN_MAX) )
-	{
-	    tokenization_error ( WARNING,
-		"String length being truncated to %d.\n", STRING_LEN_MAX );
-	    len = STRING_LEN_MAX;
+	if (pack_str && (len > STRING_LEN_MAX)) {
+		tokenization_error(WARNING, "String length being truncated to %d.\n",
+				   STRING_LEN_MAX);
+		len = STRING_LEN_MAX;
 	}
 	statbuf[len] = 0;
 
-	return len ;
+	return len;
 }
-
 
 /* **************************************************************************
  *
@@ -1559,7 +1497,7 @@ static signed long get_string( bool pack_str)
  *                                      its options, to collect the message.
  *                                  Otherwise, we'll capture plain text from
  *                                      the input stream.
- *             print_it             TRUE if we should print the message 
+ *             print_it             TRUE if we should print the message
  *         Local Static Variables:
  *             got_until_eof        TRUE if reached end of buffer before delim.
  *         Global Variables:
@@ -1569,7 +1507,7 @@ static signed long get_string( bool pack_str)
  *         Returned Value:          NONE
  *         Global Variables:
  *             statbuf              The string will be collected in here
- *             
+ *
  *         Printout (if  print_it  is TRUE):
  *            The string, with new-line tacked on, will be printed from
  *                the  tokenization_error()  routine as a MESSAGE.
@@ -1585,59 +1523,57 @@ static signed long get_string( bool pack_str)
  *
  **************************************************************************** */
 
-static void handle_user_message( char delim, bool print_it )
+static void handle_user_message(char delim, bool print_it)
 {
-    unsigned int start_lineno = lineno;
-    unsigned int multiline_start = lineno;    /*  For warning message  */
-    bool check_multiline = false;
-    const char *ug_msg = "user-generated message";
+	unsigned int start_lineno = lineno;
+	unsigned int multiline_start = lineno; /*  For warning message  */
+	bool check_multiline = false;
+	const char *ug_msg = "user-generated message";
 
-    if ( delim == '"' )
-    {
-	get_string( false);
-    }else{
-	/*
-	 *  When the message-delimiter is a new-line, and the
-	 *      command-delimiter was a new-line, it means the
-	 *      string length is zero; we won't bump the PC.
-	 *  Otherwise, we will honor the convention we extend
-	 *      to  .(  whereby, if the command is delimited
-	 *      by a new-line, we allow the string to begin
-	 *      on the next line.
-	 */
-	if ( delim == '\n' )
-	{
-	    if ( *pc != '\n') pc++;
-	}else{
-	    if ( *pc == '\n' ) lineno++;
-	    pc++;
-	    multiline_start = lineno;
-	    check_multiline = true;
+	if (delim == '"') {
+		get_string(false);
+	} else {
+		/*
+		 *  When the message-delimiter is a new-line, and the
+		 *      command-delimiter was a new-line, it means the
+		 *      string length is zero; we won't bump the PC.
+		 *  Otherwise, we will honor the convention we extend
+		 *      to  .(  whereby, if the command is delimited
+		 *      by a new-line, we allow the string to begin
+		 *      on the next line.
+		 */
+		if (delim == '\n') {
+			if (*pc != '\n')
+				pc++;
+		} else {
+			if (*pc == '\n')
+				lineno++;
+			pc++;
+			multiline_start = lineno;
+			check_multiline = true;
+		}
+		get_until(delim);
 	}
-	get_until( delim );
-    }
 
-    if ( print_it )
-    {
-	unsigned int tmp_lineno = lineno;
-	lineno = start_lineno;
-	/*  Don't add a new-line to body of the message.
-	 *  Routine already takes care of that.
-	 *  Besides, buffer might be full...
-	 */
-	tokenization_error( MESSAGE, "%s", statbuf);
-	lineno = tmp_lineno;
-    }
-
-    if ( got_until_eof )   /*  Crude but effective retrofit... */
-    {
-	warn_unterm(WARNING, (char *)ug_msg, start_lineno);
-    }else{
-	if ( check_multiline )
-	{
-	    warn_if_multiline( (char *)ug_msg, multiline_start);
+	if (print_it) {
+		unsigned int tmp_lineno = lineno;
+		lineno = start_lineno;
+		/*  Don't add a new-line to body of the message.
+		 *  Routine already takes care of that.
+		 *  Besides, buffer might be full...
+		 */
+		tokenization_error(MESSAGE, "%s", statbuf);
+		lineno = tmp_lineno;
 	}
-    }
+
+	if (got_until_eof) /*  Crude but effective retrofit... */
+	{
+		warn_unterm(WARNING, (char *) ug_msg, start_lineno);
+	} else {
+		if (check_multiline) {
+			warn_if_multiline((char *) ug_msg, multiline_start);
+		}
+	}
 }
 
 /* **************************************************************************
@@ -1649,7 +1585,7 @@ static void handle_user_message( char delim, bool print_it )
  *      Tokenizer directive (either mode):
  *          Synonyms                              String Delimiter
  *             [MESSAGE]  #MESSAGE  [#MESSAGE]        end-of-line
- *             #MESSAGE"                                  "  
+ *             #MESSAGE"                                  "
  *      "Tokenizer-Escape" mode directive         String Delimiter
  *          .(                                            )
  *          ."                                            "
@@ -1670,10 +1606,10 @@ static void handle_user_message( char delim, bool print_it )
  *
  **************************************************************************** */
 
-void user_message( tic_param_t pfield )
+void user_message(tic_param_t pfield)
 {
-    char delim = (char)pfield.deflt_elem ;
-    handle_user_message( delim, true);
+	char delim = (char) pfield.deflt_elem;
+	handle_user_message(delim, true);
 }
 
 /* **************************************************************************
@@ -1685,7 +1621,7 @@ void user_message( tic_param_t pfield )
  *      Tokenizer directive (either mode):
  *          Synonyms                              String Delimiter
  *             [MESSAGE]  #MESSAGE  [#MESSAGE]        end-of-line
- *             #MESSAGE"                                  "  
+ *             #MESSAGE"                                  "
  *      "Tokenizer-Escape" mode directive         String Delimiter
  *          .(                                            )
  *          ."                                            "
@@ -1701,13 +1637,11 @@ void user_message( tic_param_t pfield )
  *
  **************************************************************************** */
 
-void skip_user_message( tic_param_t pfield )
+void skip_user_message(tic_param_t pfield)
 {
-    char delim = (char)pfield.deflt_elem ;
-    handle_user_message( delim, false);
+	char delim = (char) pfield.deflt_elem;
+	handle_user_message(delim, false);
 }
-
-
 
 /* **************************************************************************
  *
@@ -1736,30 +1670,29 @@ void skip_user_message( tic_param_t pfield )
  *
  **************************************************************************** */
 
-bool get_number( long *result)
+bool get_number(long *result)
 {
-    char *until;
-    long val;
-    bool retval = false ;
+	char *until;
+	long val;
+	bool retval = false;
 
-    val = parse_number(statbuf, &until, base);
-	
+	val = parse_number(statbuf, &until, base);
+
 #ifdef DEBUG_SCANNER
-    printf("%s:%d: debug: parsing number: base 0x%x, val 0x%lx, "
-		"processed %ld of %ld bytes\n", iname, lineno, 
-		 base, val,(size_t)(until-statbuf), strlen(statbuf));
+	printf("%s:%d: debug: parsing number: base 0x%x, val 0x%lx, "
+	       "processed %ld of %ld bytes\n",
+	       iname, lineno, base, val, (size_t) (until - statbuf), strlen(statbuf));
 #endif
 
-    /*  If number-parsing ended before the end of the input word,
-     *      then the input word was not a valid number.
-     */
-    if (until==(statbuf+strlen(statbuf)))
-    {
-	*result=val;
-	retval = true;
-    }
+	/*  If number-parsing ended before the end of the input word,
+	 *      then the input word was not a valid number.
+	 */
+	if (until == (statbuf + strlen(statbuf))) {
+		*result = val;
+		retval = true;
+	}
 
-    return ( retval );
+	return (retval);
 }
 
 /* **************************************************************************
@@ -1779,7 +1712,7 @@ bool get_number( long *result)
  *             in_tokz_esc   TRUE if tokenizer is in "Tokenizer Escape" mode.
  *
  *      Outputs:
- *         Returned Value:             NONE 
+ *         Returned Value:             NONE
  *         Items Pushed onto Data-Stack:
  *             Top:                    The number, if  in_tokz_esc  was TRUE
  *         FCode Output buffer:
@@ -1788,14 +1721,13 @@ bool get_number( long *result)
  *
  **************************************************************************** */
 
-static void deliver_number( long numval)
+static void deliver_number(long numval)
 {
-    if ( in_tokz_esc )
-    {
-        dpush( numval );
-    } else {
-        emit_literal(numval);
-    }
+	if (in_tokz_esc) {
+		dpush(numval);
+	} else {
+		emit_literal(numval);
+	}
 }
 /* **************************************************************************
  *
@@ -1813,22 +1745,21 @@ static void deliver_number( long numval)
  *      Outputs:
  *         Returned Value:    TRUE = Input string was a valid number
  *         If input string was a valid number, the converted number will
- *             be delivered, as appropriate, by  deliver_number(). 
+ *             be delivered, as appropriate, by  deliver_number().
  *
  **************************************************************************** */
 
-static bool handle_number( void )
+static bool handle_number(void)
 {
-    bool retval ;
-    long numval;
+	bool retval;
+	long numval;
 
-    retval = get_number( &numval );
-    if ( retval )
-    {
-        deliver_number( numval );
-    }
+	retval = get_number(&numval);
+	if (retval) {
+		deliver_number(numval);
+	}
 
-    return ( retval );
+	return (retval);
 }
 
 /* **************************************************************************
@@ -1844,7 +1775,7 @@ static bool handle_number( void )
  *
  *      Outputs:
  *         Returned Value:             NONE
- *         The converted number will be delivered by  deliver_number(). 
+ *         The converted number will be delivered by  deliver_number().
  *
  *      Process Explanation:
  *          The last four characters in the sequence will become the number.
@@ -1853,33 +1784,29 @@ static bool handle_number( void )
  *          Example:  PCIR            is converted to  h# 50434952
  *                    CPU             is converted to  h# 00435055
  *             and
- *          	      LotsOfStuff     is equivalent to  a# tuff 
+ *          	      LotsOfStuff     is equivalent to  a# tuff
  *                                    and is converted to  h# 74756666
  *
  **************************************************************************** */
 
-static void ascii_right_number( char *in_str)
+static void ascii_right_number(char *in_str)
 {
-    u8 nxt_ch;
-    char *str_ptr = in_str;
-    unsigned long numval = 0;   /*  Unsigned, so that shifting out is defined  */
+	u8 nxt_ch;
+	char *str_ptr = in_str;
+	unsigned long numval = 0; /*  Unsigned, so that shifting out is defined  */
 
-    for ( nxt_ch = (u8)*str_ptr ;
-	    ( nxt_ch = (u8)*str_ptr ) != 0 ;
-        	str_ptr++ )
-    {
-        numval = ( numval << 8 ) + nxt_ch ;
-    }
-    deliver_number( (long)numval );
+	for (nxt_ch = (u8) *str_ptr; (nxt_ch = (u8) *str_ptr) != 0; str_ptr++) {
+		numval = (numval << 8) + nxt_ch;
+	}
+	deliver_number((long) numval);
 }
-
 
 /* **************************************************************************
  *
  *      Function name:  ascii_left_number
  *      Synopsis:       Similar to  ascii_right_number()  except justified
  *                          toward the left (i.e., the high-order bytes).
- *                      
+ *
  *
  *      Inputs:
  *         Parameters:
@@ -1897,25 +1824,24 @@ static void ascii_right_number( char *in_str)
  *
  **************************************************************************** */
 
-static void ascii_left_number( char *in_str)
+static void ascii_left_number(char *in_str)
 {
-    u8 nxt_ch;
-    char *str_ptr = in_str;
-    unsigned long numval = 0;   /*  Unsigned, so that shifting out is defined  */
-    int shift_amt = 24;
-    bool shift_over = false ;
+	u8 nxt_ch;
+	char *str_ptr = in_str;
+	unsigned long numval = 0; /*  Unsigned, so that shifting out is defined  */
+	int shift_amt = 24;
+	bool shift_over = false;
 
-    for ( nxt_ch = (u8)*str_ptr ;
-	    ( nxt_ch = (u8)*str_ptr ) != 0 ;
-        	str_ptr++ )
-    {
-        if ( shift_over )  numval <<= 8;
-	if ( shift_amt == 0 )  shift_over = true ;
-	numval += ( (unsigned long)nxt_ch << shift_amt );
-	if ( shift_amt > 0 ) shift_amt -= 8;
-    }
-    deliver_number( (long)numval );
-
+	for (nxt_ch = (u8) *str_ptr; (nxt_ch = (u8) *str_ptr) != 0; str_ptr++) {
+		if (shift_over)
+			numval <<= 8;
+		if (shift_amt == 0)
+			shift_over = true;
+		numval += ((unsigned long) nxt_ch << shift_amt);
+		if (shift_amt > 0)
+			shift_amt -= 8;
+	}
+	deliver_number((long) numval);
 }
 
 /* **************************************************************************
@@ -1928,7 +1854,7 @@ static void ascii_left_number( char *in_str)
 
 void init_scanner(void)
 {
-	statbuf=safe_malloc(GET_BUF_MAX, "initting scanner");
+	statbuf = safe_malloc(GET_BUF_MAX, "initting scanner");
 }
 
 /* **************************************************************************
@@ -1972,35 +1898,30 @@ void exit_scanner(void)
  *
  **************************************************************************** */
 
-static void set_hdr_flag( headeredness new_flag)
+static void set_hdr_flag(headeredness new_flag)
 {
-    headeredness new_state = new_flag;
-    switch ( new_flag)
-    {
-	case FLAG_HEADERLESS:
-	    {
-		if ( always_headers )
-		{   new_state = FLAG_HEADERS;
+	headeredness new_state = new_flag;
+	switch (new_flag) {
+	case FLAG_HEADERLESS: {
+		if (always_headers) {
+			new_state = FLAG_HEADERS;
 		}
-	    /*  No  break.  Intentional...   */
-	    }
-	case FLAG_HEADERS:
-	    {
-		if ( always_external )
-		{   new_state = FLAG_EXTERNAL;
+		/*  No  break.  Intentional...   */
+	}
+	case FLAG_HEADERS: {
+		if (always_external) {
+			new_state = FLAG_EXTERNAL;
 		}
-	    /*  No  break.  Intentional...   */
-	    }
+		/*  No  break.  Intentional...   */
+	}
 	case FLAG_EXTERNAL:
-	    break;  /*  Satisfy compiler's error-checking...   */
+		break; /*  Satisfy compiler's error-checking...   */
 
-	/*  No default needed here...   */
-    }
+		/*  No default needed here...   */
+	}
 
-    hdr_flag = new_state;
-
+	hdr_flag = new_state;
 }
-
 
 /* **************************************************************************
  *
@@ -2034,25 +1955,26 @@ static void set_hdr_flag( headeredness new_flag)
  *
  **************************************************************************** */
 
-void init_scan_state( void)
+void init_scan_state(void)
 {
-    base = 0x0a;
-    pci_is_last_image = true;
-    incolon = false;
-    is_instance = false;
-    set_hdr_flag( FLAG_HEADERLESS);
-    reset_fcode_ranges();
-    first_fc_starter = true;
-    if ( last_colon_filename != NULL ) free( last_colon_filename);
-    if ( instance_filename != NULL ) free( instance_filename);
-    last_colon_filename = NULL;
-    instance_filename = NULL;
-    dev_change_instance_warning = true;
-    instance_definer_gap = false;
-    need_to_pop_source = false;
-    ret_stk_depth = 0;
+	base = 0x0a;
+	pci_is_last_image = true;
+	incolon = false;
+	is_instance = false;
+	set_hdr_flag(FLAG_HEADERLESS);
+	reset_fcode_ranges();
+	first_fc_starter = true;
+	if (last_colon_filename != NULL)
+		free(last_colon_filename);
+	if (instance_filename != NULL)
+		free(instance_filename);
+	last_colon_filename = NULL;
+	instance_filename = NULL;
+	dev_change_instance_warning = true;
+	instance_definer_gap = false;
+	need_to_pop_source = false;
+	ret_stk_depth = 0;
 }
-
 
 /* **************************************************************************
  *
@@ -2076,7 +1998,7 @@ void init_scan_state( void)
  *         When Freed?
  *             Subsequent call to this routine with same pointer
  *             (Last copy made will be freed if starting a new tokenization,
- *                 otherwise, will persist until end of program.) 
+ *                 otherwise, will persist until end of program.)
  *         Memory Freed
  *             Previous copy in same pointer.
  *
@@ -2086,24 +2008,21 @@ void init_scan_state( void)
  *
  **************************************************************************** */
 
-static void collect_input_filename( char **saved_nam)
+static void collect_input_filename(char **saved_nam)
 {
-    bool update_lcfn = true;    /*  Need to re-allocate?  */
-    if ( *saved_nam != NULL )
-    {
-	if ( strcmp( *saved_nam, iname) == 0 )
-	{
-	    /*  Last collected filename unchanged from iname  */
-	    update_lcfn = false;
-	}else{
-	    free( *saved_nam);
+	bool update_lcfn = true; /*  Need to re-allocate?  */
+	if (*saved_nam != NULL) {
+		if (strcmp(*saved_nam, iname) == 0) {
+			/*  Last collected filename unchanged from iname  */
+			update_lcfn = false;
+		} else {
+			free(*saved_nam);
+		}
 	}
-    }
-    if ( update_lcfn )
-    {
-	*saved_nam = strdup(iname);
-    }
-} 
+	if (update_lcfn) {
+		*saved_nam = strdup(iname);
+	}
+}
 
 /* **************************************************************************
  *
@@ -2111,7 +2030,7 @@ static void collect_input_filename( char **saved_nam)
  *      Synopsis:       Error-check whether a word is being used in the
  *                      correct state, relative to being inside a colon
  *                      definition; issue a message if it's not.
- *      
+ *
  *      Inputs:
  *         Parameters:
  *             wname            The name of the word in question
@@ -2140,38 +2059,36 @@ static void collect_input_filename( char **saved_nam)
  *
  **************************************************************************** */
 
-static bool test_in_colon ( char *wname,
-                           bool sb_in_colon,    /*  "Should Be IN colon"  */
-			        int severity,
-				     char *use_instead)
+static bool test_in_colon(char *wname, bool sb_in_colon, /*  "Should Be IN colon"  */
+			  int severity, char *use_instead)
 {
-    bool is_wrong;
-    bool retval = true ;
+	bool is_wrong;
+	bool retval = true;
 
-    is_wrong = (( sb_in_colon != false ) != ( incolon != false )) ;
-    if ( is_wrong )
-    {  
-        char *ui_pt1 = "";
-        char *ui_pt2 = "";
-        char *ui_pt3 = "";
-	retval = false;
-	if ( use_instead != NULL )
-	{
-	    ui_pt1 = "  Use  ";
-	    ui_pt2 = use_instead;
-	    ui_pt3 = "  instead.";
+	is_wrong = ((sb_in_colon != false) != (incolon != false));
+	if (is_wrong) {
+		char *ui_pt1 = "";
+		char *ui_pt2 = "";
+		char *ui_pt3 = "";
+		retval = false;
+		if (use_instead != NULL) {
+			ui_pt1 = "  Use  ";
+			ui_pt2 = use_instead;
+			ui_pt3 = "  instead.";
+		}
+		tokenization_error(severity,
+				   "The word  %s  should not be used "
+				   "%sside of a colon definition.%s%s%s\n",
+				   strupr(wname), sb_in_colon ? "out" : "in", ui_pt1, ui_pt2,
+				   ui_pt3);
 	}
-	tokenization_error ( severity, "The word  %s  should not be used "
-	    "%sside of a colon definition.%s%s%s\n", strupr(wname),
-	        sb_in_colon ? "out" : "in", ui_pt1, ui_pt2, ui_pt3 );
-    }
-    return ( retval );
+	return (retval);
 }
 
 /* **************************************************************************
  *
  *      Function name:  must_be_deep_in_do
- *      Synopsis:       Check that the statement in question is called 
+ *      Synopsis:       Check that the statement in question is called
  *                          from inside the given depth of structures
  *                          of the  DO ... LOOP -type (i.e., any combination
  *                          of DO  or ?DO  and  LOOP  or  +LOOP ).
@@ -2179,38 +2096,32 @@ static bool test_in_colon ( char *wname,
  *
  **************************************************************************** */
 
-static void must_be_deep_in_do( int how_deep )
+static void must_be_deep_in_do(int how_deep)
 {
-    int functional_depth = do_loop_depth;
-    if ( incolon )
-    {
-        functional_depth -= last_colon_do_depth;
-    }
-    if ( functional_depth < how_deep )
-    {
-	char deep_do[64] = "";
-	int indx;
-	bool prefix = false;
-
-	for ( indx = 0; indx < how_deep ; indx ++ )
-	{
-	    strcat( deep_do, "DO ... ");
+	int functional_depth = do_loop_depth;
+	if (incolon) {
+		functional_depth -= last_colon_do_depth;
 	}
-	for ( indx = 0; indx < how_deep ; indx ++ )
-	{
-	    if ( prefix )
-	    {
-		strcat( deep_do, " ... ");
-	    }
-	    strcat( deep_do, "LOOP");
-	    prefix = true;
+	if (functional_depth < how_deep) {
+		char deep_do[64] = "";
+		int indx;
+		bool prefix = false;
+
+		for (indx = 0; indx < how_deep; indx++) {
+			strcat(deep_do, "DO ... ");
+		}
+		for (indx = 0; indx < how_deep; indx++) {
+			if (prefix) {
+				strcat(deep_do, " ... ");
+			}
+			strcat(deep_do, "LOOP");
+			prefix = true;
+		}
+
+		tokenization_error(TKERROR, "%s outside of  %s  structure", strupr(statbuf),
+				   deep_do);
+		in_last_colon(true);
 	}
-
-	tokenization_error( TKERROR,
-	    "%s outside of  %s  structure", strupr(statbuf), deep_do);
-	in_last_colon( true);
-    }
-
 }
 
 /* **************************************************************************
@@ -2250,7 +2161,7 @@ static void must_be_deep_in_do( int how_deep )
  *              environments, and so must adhere to the restrictions listed
  *              in the ANSI Spec:
  *
- *       3.2.3.3   Return stack  
+ *       3.2.3.3   Return stack
  *        . . . . . .
  *       A program may use the return stack for temporary storage during the
  *          execution of a definition subject to the following restrictions:
@@ -2267,11 +2178,10 @@ static void must_be_deep_in_do( int how_deep )
  *
  **************************************************************************** */
 
-static void bump_ret_stk_depth( int bump)
+static void bump_ret_stk_depth(int bump)
 {
-    ret_stk_depth += bump;
+	ret_stk_depth += bump;
 }
-
 
 /* **************************************************************************
  *
@@ -2308,16 +2218,16 @@ static void bump_ret_stk_depth( int bump)
  *      Still to be done:
  *          Correct analysis of Return-Stack usage around Flow-Control
  *              constructs.  Consider, for instance, the following:
- * 
+ *
  *          blablabla >R  yadayada IF  R> gubble ELSE flubble R>  THEN
- * 
+ *
  *              It is, in fact, correct, but the present scheme would
  *              tag it as a possible error.  Conversely, something like:
- * 
+ *
  *          blablabla >R  yadayada IF  R> gubble THEN
- * 
+ *
  *              would not get tagged, even though it is actually an error.
- * 
+ *
  *          The current simple scheme also does not cover Return-Stack
  *              usage within Do-Loops or before Loop elements like I and
  *              J or UNLOOP or LEAVE.  Implementing something like that
@@ -2326,24 +2236,21 @@ static void bump_ret_stk_depth( int bump)
  *
  **************************************************************************** */
 
-static void ret_stk_balance_rpt( char *before_what, bool clear_it)
+static void ret_stk_balance_rpt(char *before_what, bool clear_it)
 {
-    if ( ret_stk_depth != 0 )
-    {
-	char *what_flow = ret_stk_depth < 0 ? "deficit" : "excess" ;
-	char *what_phr =  before_what != NULL ? before_what : strupr(statbuf);
+	if (ret_stk_depth != 0) {
+		char *what_flow = ret_stk_depth < 0 ? "deficit" : "excess";
+		char *what_phr = before_what != NULL ? before_what : strupr(statbuf);
 
-	tokenization_error( WARNING,
-	    "Possible Return-Stack %s before %s", what_flow, what_phr);
-	in_last_colon( true);
+		tokenization_error(WARNING, "Possible Return-Stack %s before %s", what_flow,
+				   what_phr);
+		in_last_colon(true);
 
-	if ( clear_it )
-	{
-	    ret_stk_depth = 0;
+		if (clear_it) {
+			ret_stk_depth = 0;
+		}
 	}
-    }
 }
-
 
 /* **************************************************************************
  *
@@ -2374,19 +2281,16 @@ static void ret_stk_balance_rpt( char *before_what, bool clear_it)
  *
  **************************************************************************** */
 
-static void ret_stk_access_rpt( void)
+static void ret_stk_access_rpt(void)
 {
-    if ( ret_stk_depth <= 0 )
-    {
-	tokenization_error( WARNING,
-	    "Possible Return-Stack access attempt by %s "
-		"without value having been placed there",
-		strupr(statbuf) );
-	in_last_colon( true);
-    }
+	if (ret_stk_depth <= 0) {
+		tokenization_error(WARNING,
+				   "Possible Return-Stack access attempt by %s "
+				   "without value having been placed there",
+				   strupr(statbuf));
+		in_last_colon(true);
+	}
 }
-
-
 
 /* **************************************************************************
  *
@@ -2395,35 +2299,33 @@ static void ret_stk_access_rpt( void)
  *                      as a series of strings which will be accumulated
  *                      and encoded in a manner appropriate for a property.
  *
- *      Associated Tokenizer directive:        encode-file        
+ *      Associated Tokenizer directive:        encode-file
  *
  *      Error Detection:
  *          Handled by support routines.
  *
  **************************************************************************** */
 
-static void encode_file( const char *filename )
+static void encode_file(const char *filename)
 {
 	FILE *f;
 	size_t s;
-	int num_encoded=0;
-	
-	tokenization_error( INFO, "ENCODing File %s\n", filename );
+	int num_encoded = 0;
 
-	f = open_expanded_file( filename, "rb", "encoding");
-	if( f != NULL )
-	{
-	    while( (s=fread(statbuf, 1, STRING_LEN_MAX, f)) )
-	    {
-		    emit_token("b(\")");
-		    emit_string(statbuf, s);
-		    emit_token("encode-bytes");
-		    if( num_encoded )
-			    emit_token("encode+");
-		    num_encoded += s;
-	    }
-	    fclose( f );
-	    tokenization_error ( INFO, "ENCODed %d bytes.\n", num_encoded);
+	tokenization_error(INFO, "ENCODing File %s\n", filename);
+
+	f = open_expanded_file(filename, "rb", "encoding");
+	if (f != NULL) {
+		while ((s = fread(statbuf, 1, STRING_LEN_MAX, f))) {
+			emit_token("b(\")");
+			emit_string(statbuf, s);
+			emit_token("encode-bytes");
+			if (num_encoded)
+				emit_token("encode+");
+			num_encoded += s;
+		}
+		fclose(f);
+		tokenization_error(INFO, "ENCODed %d bytes.\n", num_encoded);
 	}
 }
 
@@ -2446,46 +2348,42 @@ static void encode_file( const char *filename )
  *      Inputs:
  *         Parameters:
  *             wlen                 Length of the newly-created word
- *         Global Variables: 
+ *         Global Variables:
  *             in_tokz_esc          TRUE if in "Tokenizer Escape" mode.
  *         Local Static Variables:
  *             hdr_flag             State of headered-ness for name-creation
  *
  *      Outputs:
  *         Returned Value:          NONE
- *         Global Variables:        
+ *         Global Variables:
  *         Printout:                ERROR message if applicable.
  *
  *      Error Detection:
- *             The whole point of this routine.  
+ *             The whole point of this routine.
  *
  *      Revision History:
  *          Updated Wed, 20 Jul 2005 by David L. Paktor
- *               Escalated from merely an informative warning to a TKERROR 
+ *               Escalated from merely an informative warning to a TKERROR
  *          Updated Fri, 21 Oct 2005 by David L. Paktor
  *               Adjust severity if name doesn't go into the FCode anyway...
  *
  **************************************************************************** */
 
-void check_name_length( signed long wlen )
+void check_name_length(signed long wlen)
 {
-    if ( wlen > 31 )
-    {
-	int severity = TKERROR;
-	if ( in_tokz_esc )
-	{   severity = INFO;
-	}else{
-	    if (hdr_flag == FLAG_HEADERLESS)
-	    {   severity = WARNING;
-	    }
+	if (wlen > 31) {
+		int severity = TKERROR;
+		if (in_tokz_esc) {
+			severity = INFO;
+		} else {
+			if (hdr_flag == FLAG_HEADERLESS) {
+				severity = WARNING;
+			}
+		}
+		tokenization_error(severity, "ANSI Forth does not permit definition of names "
+					     "longer than 31 characters.\n");
 	}
-	tokenization_error( severity,
-	    "ANSI Forth does not permit definition of names "
-		"longer than 31 characters.\n" );
-    }
-
 }
-
 
 /* **************************************************************************
  *
@@ -2511,52 +2409,50 @@ void check_name_length( signed long wlen )
 
 bool definer_name(fwtoken definer, char **reslt_ptr)
 {
-    bool retval = true;
-    switch (definer)
-    {
+	bool retval = true;
+	switch (definer) {
 	case VARIABLE:
-	    *reslt_ptr = "VARIABLE";
-	    break;
+		*reslt_ptr = "VARIABLE";
+		break;
 	case DEFER:
-	    *reslt_ptr = "DEFER";
-	    break;
+		*reslt_ptr = "DEFER";
+		break;
 	case VALUE:
-	    *reslt_ptr = "VALUE";
-	    break;
+		*reslt_ptr = "VALUE";
+		break;
 	case BUFFER:
-	    *reslt_ptr = "BUFFER";
-	    break;
+		*reslt_ptr = "BUFFER";
+		break;
 	case CONST:
-	    *reslt_ptr = "CONSTANT";
-	    break;
+		*reslt_ptr = "CONSTANT";
+		break;
 	case COLON:
-	    *reslt_ptr = "COLON";
-	    break;
+		*reslt_ptr = "COLON";
+		break;
 	case CREATE:
-	    *reslt_ptr = "CREATE";
-	    break;
+		*reslt_ptr = "CREATE";
+		break;
 	case CODE_DEF:
-	    *reslt_ptr = "CODE";
-	    break;
+		*reslt_ptr = "CODE";
+		break;
 	case FIELD:
-	    *reslt_ptr = "FIELD";
-	    break;
+		*reslt_ptr = "FIELD";
+		break;
 	case MACRO_DEF:
-	    *reslt_ptr = "MACRO";
-	    break;
+		*reslt_ptr = "MACRO";
+		break;
 	case ALIAS:
-	    *reslt_ptr = "ALIAS";
-	    break;
+		*reslt_ptr = "ALIAS";
+		break;
 	case LOCAL_VAL:
-	    *reslt_ptr = "Local Value name";
-	    break;
+		*reslt_ptr = "Local Value name";
+		break;
 	default:
-	    retval = false;
-    }
+		retval = false;
+	}
 
-    return ( retval);
+	return (retval);
 }
-
 
 /* **************************************************************************
  *
@@ -2586,34 +2482,33 @@ bool definer_name(fwtoken definer, char **reslt_ptr)
  *      Extraneous Remarks:
  *          We define a Macro -- kept in scanner.h --that will give the
  *             recommended length for the buffer passed to this routine.
- *             It will be called  AS_WHAT_BUF_SIZE 
+ *             It will be called  AS_WHAT_BUF_SIZE
  *
  **************************************************************************** */
 
-bool as_a_what( fwtoken definer, char *as_what)
+bool as_a_what(fwtoken definer, char *as_what)
 {
-    char *defn_type_name;
-    bool retval = definer_name(definer, &defn_type_name);
-    if ( retval )
-    {
-	strcat( as_what, "as a");
-	/*  Handle article preceding definer name
-	 *      that starts with a vowel.
-	 */
-	/*  HACK:  Only one definer name -- ALIAS --
-	 *      begins with a vowel.  Take advantage
-	 *      of that...
-	 *  Otherwise, we'd need to do something involving
-	 *      strchr( "AEIOU", defn_type_name[0] )
-	 */
-	if ( definer == ALIAS ) strcat( as_what, "n" );
+	char *defn_type_name;
+	bool retval = definer_name(definer, &defn_type_name);
+	if (retval) {
+		strcat(as_what, "as a");
+		/*  Handle article preceding definer name
+		 *      that starts with a vowel.
+		 */
+		/*  HACK:  Only one definer name -- ALIAS --
+		 *      begins with a vowel.  Take advantage
+		 *      of that...
+		 *  Otherwise, we'd need to do something involving
+		 *      strchr( "AEIOU", defn_type_name[0] )
+		 */
+		if (definer == ALIAS)
+			strcat(as_what, "n");
 
-	strcat( as_what, " ");
-	strcat( as_what, defn_type_name);
-    }
-    return( retval);
+		strcat(as_what, " ");
+		strcat(as_what, defn_type_name);
+	}
+	return (retval);
 }
-
 
 /* **************************************************************************
  *
@@ -2696,75 +2591,63 @@ bool as_a_what( fwtoken definer, char *as_what)
 
 static char lookup_where_pt1_buf[AS_WHAT_BUF_SIZE];
 
-tic_hdr_t *lookup_word( char *stat_name, char **where_pt1, char **where_pt2 )
+tic_hdr_t *lookup_word(char *stat_name, char **where_pt1, char **where_pt2)
 {
-    tic_hdr_t *found = NULL;
-    bool trail_space = true;
-    bool doing_lookup = ( ( where_pt1 != NULL )
-			      && ( where_pt2 != NULL ) );
-    char *temp_where_pt2 = "in the core vocabulary.\n";
+	tic_hdr_t *found = NULL;
+	bool trail_space = true;
+	bool doing_lookup = ((where_pt1 != NULL) && (where_pt2 != NULL));
+	char *temp_where_pt2 = "in the core vocabulary.\n";
 
-    lookup_where_pt1_buf[0] = 0;             /*  Init'lz part-1 buffer  */
+	lookup_where_pt1_buf[0] = 0; /*  Init'lz part-1 buffer  */
 
-    /*  "Core vocab" refers both to shared fwords and built-in tokens.  */
+	/*  "Core vocab" refers both to shared fwords and built-in tokens.  */
 
-    /*  Distinguish between "Normal" and "Tokenizer Escape" mode  */
-    if ( in_tokz_esc )
-    {   /*  "Tokenizer Escape" mode.  */
-	found = lookup_tokz_esc( stat_name);
-	if ( found != NULL )
-	{
-	    temp_where_pt2 = in_tkz_esc_mode;
-	}else{
-	    /*  "Core vocabulary".  */
-	    found = lookup_shared_word( stat_name);
-	}
-    }else{
-	/*  "Normal" tokenization mode  */
-	if ( ibm_locals || mac_fcode )
-	{
-	    found = lookup_local( stat_name);
-	    if ( doing_lookup && ( found != NULL ) )
-	    {
-		trail_space = false;
-		temp_where_pt2 = ".\n";
-	    }
-	}
-
-	if ( found == NULL )
-	{
-	    found = lookup_in_dev_node( stat_name);
-	    if ( found != NULL )
-	    {
-		if ( doing_lookup )
-		{
-		    temp_where_pt2 = in_what_node( current_device_node);
+	/*  Distinguish between "Normal" and "Tokenizer Escape" mode  */
+	if (in_tokz_esc) { /*  "Tokenizer Escape" mode.  */
+		found = lookup_tokz_esc(stat_name);
+		if (found != NULL) {
+			temp_where_pt2 = in_tkz_esc_mode;
+		} else {
+			/*  "Core vocabulary".  */
+			found = lookup_shared_word(stat_name);
 		}
-	    }else{
-		/*  "Core vocabulary".  */
-		found = lookup_core_word( stat_name);
-		/*  Names given with  fcode-name  */
-		if ( found == NULL )
-		{
-		    found = lookup_fcode_name( stat_name);
+	} else {
+		/*  "Normal" tokenization mode  */
+		if (ibm_locals || mac_fcode) {
+			found = lookup_local(stat_name);
+			if (doing_lookup && (found != NULL)) {
+				trail_space = false;
+				temp_where_pt2 = ".\n";
+			}
 		}
-	    }
-	}
-    }
 
-    if ( ( doing_lookup ) && ( found != NULL ) )
-    {
-	if ( as_a_what( found->fword_defr, lookup_where_pt1_buf) )
-	{
-	    if ( trail_space )
-	    {
-		strcat(lookup_where_pt1_buf, " ");
-	    }
+		if (found == NULL) {
+			found = lookup_in_dev_node(stat_name);
+			if (found != NULL) {
+				if (doing_lookup) {
+					temp_where_pt2 = in_what_node(current_device_node);
+				}
+			} else {
+				/*  "Core vocabulary".  */
+				found = lookup_core_word(stat_name);
+				/*  Names given with  fcode-name  */
+				if (found == NULL) {
+					found = lookup_fcode_name(stat_name);
+				}
+			}
+		}
 	}
-	*where_pt1 = lookup_where_pt1_buf;
-	*where_pt2 = temp_where_pt2;
-    }
-    return( found);
+
+	if ((doing_lookup) && (found != NULL)) {
+		if (as_a_what(found->fword_defr, lookup_where_pt1_buf)) {
+			if (trail_space) {
+				strcat(lookup_where_pt1_buf, " ");
+			}
+		}
+		*where_pt1 = lookup_where_pt1_buf;
+		*where_pt2 = temp_where_pt2;
+	}
+	return (found);
 }
 
 /* **************************************************************************
@@ -2772,7 +2655,7 @@ tic_hdr_t *lookup_word( char *stat_name, char **where_pt1, char **where_pt2 )
  *      Function name:  word_exists
  *      Synopsis:       Check whether a given word is already defined in the
  *                          Current mode -- relative to "Tokenizer-Escape" --
- *                          and Scope into which definitions are being entered. 
+ *                          and Scope into which definitions are being entered.
  *                      Used for error-reporting.
  *
  *      Inputs:
@@ -2799,17 +2682,16 @@ tic_hdr_t *lookup_word( char *stat_name, char **where_pt1, char **where_pt2 )
  *
  **************************************************************************** */
 
-bool word_exists( char *stat_name, char **where_pt1, char **where_pt2 )
+bool word_exists(char *stat_name, char **where_pt1, char **where_pt2)
 {
-    bool retval = false;
-    tic_hdr_t *found = lookup_word( stat_name, where_pt1, where_pt2 );
+	bool retval = false;
+	tic_hdr_t *found = lookup_word(stat_name, where_pt1, where_pt2);
 
-    if ( found != NULL )
-    {
-	retval = true;
-    }
+	if (found != NULL) {
+		retval = true;
+	}
 
-    return( retval);
+	return (retval);
 }
 
 /* **************************************************************************
@@ -2857,23 +2739,20 @@ bool word_exists( char *stat_name, char **where_pt1, char **where_pt2 )
  *
  **************************************************************************** */
 
-void warn_if_duplicate( char *stat_name)
+void warn_if_duplicate(char *stat_name)
 {
-    if ( verbose_dup_warning && do_not_overload )
-    {
-	char *where_pt1;
-	char *where_pt2; 
-	if ( word_exists( stat_name, &where_pt1, &where_pt2) )
-	{
-	    tokenization_error( WARNING, 
-		"Duplicate definition:   %s  already exists %s%s",
-		    stat_name, where_pt1, where_pt2 );
-	    show_node_start();
+	if (verbose_dup_warning && do_not_overload) {
+		char *where_pt1;
+		char *where_pt2;
+		if (word_exists(stat_name, &where_pt1, &where_pt2)) {
+			tokenization_error(WARNING,
+					   "Duplicate definition:   %s  already exists %s%s",
+					   stat_name, where_pt1, where_pt2);
+			show_node_start();
+		}
 	}
-    }
-    do_not_overload = true;
+	do_not_overload = true;
 }
-
 
 /* **************************************************************************
  *
@@ -2881,7 +2760,7 @@ void warn_if_duplicate( char *stat_name)
  *      Synopsis:       Print a Message that "XXX is not allowed."
  *                          because Global Scope is in effect.
  *                      Used from several places...
- *      
+ *
  *      Inputs:
  *         Parameters:
  *             severity              Severity of the Message
@@ -2896,23 +2775,21 @@ void warn_if_duplicate( char *stat_name)
  *
  **************************************************************************** */
 
-static void glob_not_allowed( int severity, bool not_ignoring)
+static void glob_not_allowed(int severity, bool not_ignoring)
 {
-    tokenization_error( severity, "Global Scope is in effect; "
-			"%s not allowed.  %s.\n",
-			    strupr(statbuf), 
-				 not_ignoring ?
-				     "Attempting to compensate.." :
-					  "Ignoring" );
+	tokenization_error(severity,
+			   "Global Scope is in effect; "
+			   "%s not allowed.  %s.\n",
+			   strupr(statbuf),
+			   not_ignoring ? "Attempting to compensate.." : "Ignoring");
 }
-
 
 /* **************************************************************************
  *
  *      Function name:  not_in_dict
  *      Synopsis:       Print the message "XXX is not in dictionary."
  *                      Used from several places...
- *      
+ *
  *      Inputs:
  *         Parameters:
  *             stat_name                Word that could not be processed
@@ -2923,10 +2800,9 @@ static void glob_not_allowed( int severity, bool not_ignoring)
  *
  **************************************************************************** */
 
-static void not_in_dict( char *stat_name)
+static void not_in_dict(char *stat_name)
 {
-    tokenization_error ( TKERROR,
-        "Word  %s  is not in dictionary.\n", stat_name);
+	tokenization_error(TKERROR, "Word  %s  is not in dictionary.\n", stat_name);
 }
 
 /* **************************************************************************
@@ -2934,7 +2810,7 @@ static void not_in_dict( char *stat_name)
  *      Function name:  tokenized_word_error
  *      Synopsis:       Report an error when a word could not be processed
  *                          by the tokenizer.  Messages will vary...
- *      
+ *
  *      Inputs:
  *         Parameters:
  *             stat_name                Word that could not be processed
@@ -2965,7 +2841,7 @@ static void not_in_dict( char *stat_name)
  *
  **************************************************************************** */
 
-static void tokenized_word_error( char *stat_name);
+static void tokenized_word_error(char *stat_name);
 
 /* **************************************************************************
  *
@@ -2985,93 +2861,84 @@ static void tokenized_word_error( char *stat_name);
  *
  **************************************************************************** */
 
-static void code_s_body( bool emit_it)
+static void code_s_body(bool emit_it)
 {
-    u8 *code = NULL;
-    u32 len = 0, max = 0;
-    unsigned int start_line = lineno;
+	u8 *code = NULL;
+	u32 len = 0, max = 0;
+	unsigned int start_line = lineno;
 
-    while ( true )
-    {
-	signed long wlen = get_word();
-	char *end;
-	unsigned long word;
+	while (true) {
+		signed long wlen = get_word();
+		char *end;
+		unsigned long word;
 
-	if ( wlen <= 0 )
-	{
-	    warn_unterm( TKERROR, "Machine code", start_line);
-	    break;
+		if (wlen <= 0) {
+			warn_unterm(TKERROR, "Machine code", start_line);
+			break;
+		}
+		if (filter_comments(statbuf)) {
+			continue;
+		}
+		if (strcasecmp(statbuf, "end-code") == 0) {
+			break;
+		}
+		word = strtoul(statbuf, &end, 16);
+		if ((*end != 0) || (wlen > 8) || !isxdigit(statbuf[0])) {
+			tokenization_error(TKERROR,
+					   "%s is not a 32-bit hexadecimal "
+					   "word of machine code.\n",
+					   statbuf);
+			continue;
+		}
+		if (len == max) {
+			max = max ? 2 * max : 256;
+			code = realloc(code, max);
+			if (code == NULL) {
+				tokenization_error(FATAL, "Out of memory.\n");
+			}
+		}
+		code[len++] = word >> 24;
+		code[len++] = word >> 16;
+		code[len++] = word >> 8;
+		code[len++] = word;
 	}
-	if ( filter_comments( statbuf) )
-	{
-	    continue;
+	if (emit_it) {
+		emit_code_s(code, len);
 	}
-	if ( strcasecmp( statbuf, "end-code") == 0 )
-	{
-	    break;
-	}
-	word = strtoul( statbuf, &end, 16);
-	if ( ( *end != 0 ) || ( wlen > 8 ) || !isxdigit( statbuf[0] ) )
-	{
-	    tokenization_error( TKERROR, "%s is not a 32-bit hexadecimal "
-		"word of machine code.\n", statbuf );
-	    continue;
-	}
-	if ( len == max )
-	{
-	    max = max ? 2 * max : 256;
-	    code = realloc( code, max);
-	    if ( code == NULL )
-	    {
-		tokenization_error( FATAL, "Out of memory.\n" );
-	    }
-	}
-	code[len++] = word >> 24;
-	code[len++] = word >> 16;
-	code[len++] = word >> 8;
-	code[len++] = word;
-    }
-    if ( emit_it )
-    {
-	emit_code_s( code, len);
-    }
-    free( code);
+	free(code);
 }
 
-static void tokenized_word_error( char *stat_name)
+static void tokenized_word_error(char *stat_name)
 {
-    char *where_pt1;
-    char *where_pt2;
-    bool found_somewhere;
-    
-    bool sav_in_tokz_esc = in_tokz_esc;
-    in_tokz_esc = !sav_in_tokz_esc;
+	char *where_pt1;
+	char *where_pt2;
+	bool found_somewhere;
 
-    traced_name_error( stat_name);
+	bool sav_in_tokz_esc = in_tokz_esc;
+	in_tokz_esc = !sav_in_tokz_esc;
 
-    found_somewhere = word_exists( stat_name, &where_pt1, &where_pt2);
-    if ( found_somewhere )
-    {
-	tokenization_error ( TKERROR, "The word %s is %s recognized "
-	    "in tokenizer-escape mode.\n",
-		 stat_name, sav_in_tokz_esc ? "not" :  "only" );
-    } else {
-	not_in_dict( stat_name);
-    }
+	traced_name_error(stat_name);
 
-    if ( !exists_in_ancestor( stat_name) )
-    {
-        if ( found_somewhere && sav_in_tokz_esc )
-	{
-	    tokenization_error(INFO,
-		"%s is defined %s%s", stat_name, where_pt1, where_pt2 );
-	    show_node_start();
+	found_somewhere = word_exists(stat_name, &where_pt1, &where_pt2);
+	if (found_somewhere) {
+		tokenization_error(TKERROR,
+				   "The word %s is %s recognized "
+				   "in tokenizer-escape mode.\n",
+				   stat_name, sav_in_tokz_esc ? "not" : "only");
+	} else {
+		not_in_dict(stat_name);
 	}
-    }
 
-    in_tokz_esc = sav_in_tokz_esc;
+	if (!exists_in_ancestor(stat_name)) {
+		if (found_somewhere && sav_in_tokz_esc) {
+			tokenization_error(INFO, "%s is defined %s%s", stat_name, where_pt1,
+					   where_pt2);
+			show_node_start();
+		}
+	}
+
+	in_tokz_esc = sav_in_tokz_esc;
 }
-
 
 /* **************************************************************************
  *
@@ -3094,12 +2961,11 @@ static void tokenized_word_error( char *stat_name)
  *
  **************************************************************************** */
 
-static void unresolved_instance( int severity)
+static void unresolved_instance(int severity)
 {
-    tokenization_error( severity, "Unresolved \"INSTANCE\"" );
-    just_where_started( instance_filename, instance_lineno );
+	tokenization_error(severity, "Unresolved \"INSTANCE\"");
+	just_where_started(instance_filename, instance_lineno);
 }
-
 
 /* **************************************************************************
  *
@@ -3123,19 +2989,18 @@ static void unresolved_instance( int severity)
  *
  **************************************************************************** */
 
-static void modified_by_instance( fwtoken definer, bool was_modded)
+static void modified_by_instance(fwtoken definer, bool was_modded)
 {
-    char *was_not = was_modded ? "was" : "not" ;
-    char *defn_type_name;
+	char *was_not = was_modded ? "was" : "not";
+	char *defn_type_name;
 
-    /*  No need to check the return value  */
-    definer_name(definer, &defn_type_name);
+	/*  No need to check the return value  */
+	definer_name(definer, &defn_type_name);
 
-    tokenization_error ( WARNING,
-	"%s definition %s modified by \"INSTANCE\"",
-	    defn_type_name, was_not );
-    just_where_started( instance_filename, instance_lineno );
- }
+	tokenization_error(WARNING, "%s definition %s modified by \"INSTANCE\"", defn_type_name,
+			   was_not);
+	just_where_started(instance_filename, instance_lineno);
+}
 
 /* **************************************************************************
  *
@@ -3176,43 +3041,38 @@ static void modified_by_instance( fwtoken definer, bool was_modded)
 
 static void validate_instance(fwtoken definer)
 {
-    if ( is_instance )
-    {
-	bool is_error = true ;
+	if (is_instance) {
+		bool is_error = true;
 
-	switch ( definer)
-	{
-	    case VALUE:
-	    case VARIABLE:
-	    case DEFER:
-	    case BUFFER:
-		is_error = false;
-	    /*  No default needed, likewise, no breaks;      */
-	    /*  but some compilers get upset without 'em...  */
-	    default:
-		break;
-	}
+		switch (definer) {
+		case VALUE:
+		case VARIABLE:
+		case DEFER:
+		case BUFFER:
+			is_error = false;
+		/*  No default needed, likewise, no breaks;      */
+		/*  but some compilers get upset without 'em...  */
+		default:
+			break;
+		}
 
-	if( is_error )
-	{
-	    modified_by_instance(definer, false );
-	    instance_definer_gap = true;
-	}else{
-	    if ( instance_definer_gap )
-	    {
-		modified_by_instance(definer, true );
-	    }
-	    is_instance = false;
-	    instance_definer_gap = false;
+		if (is_error) {
+			modified_by_instance(definer, false);
+			instance_definer_gap = true;
+		} else {
+			if (instance_definer_gap) {
+				modified_by_instance(definer, true);
+			}
+			is_instance = false;
+			instance_definer_gap = false;
+		}
 	}
-    }
 }
-    
 
 /* **************************************************************************
  *
  *      Function name:  create_word
- *      Synopsis:       
+ *      Synopsis:
  *
  *      Inputs:
  *         Parameters:
@@ -3232,7 +3092,7 @@ static void validate_instance(fwtoken definer)
  *
  *      Outputs:
  *         Returned Value:         TRUE if successful
- *         Global Variables:  
+ *         Global Variables:
  *             nextfcode           Incremented  (by bump_fcode() )
  *             statbuf             Advanced to next symbol; must be re-read
  *             pc                  Advanced, then restored to previous value
@@ -3258,7 +3118,7 @@ static void validate_instance(fwtoken definer)
  *              processing and return FALSE.
  *          ERROR if inside a control-structure.  Continue processing,
  *              though, to catch other errors, and even return TRUE;
- *              except:  leave the new token undefined. 
+ *              except:  leave the new token undefined.
  *          Warning on duplicate name (subject to command-line control)
  *          Message if name is excessively long; Warning if headerless.
  *          FATAL if the value of  nextfcode  is larger than the legal
@@ -3272,7 +3132,7 @@ static void validate_instance(fwtoken definer)
  *          Warning when name length exceeds ANSI-specified max (31 chars).
  *      Updated Tue, 05 Apr 2005 by David L. Paktor
  *          Add "definer" parameter and call to  add_definer() .  Part
- *              of the mechanism to forbid attempts to use the  TO 
+ *              of the mechanism to forbid attempts to use the  TO
  *              directive to change values of CONSTANTs in particular
  *              and of inappropriate targets in general.
  *      Updated Fri, 06 May 2005 by David L. Paktor
@@ -3304,105 +3164,97 @@ static void validate_instance(fwtoken definer)
 
 static bool create_word(fwtoken definer)
 {
-    signed long wlen;
-    bool retval = false;
-    char *defn_type_name;
+	signed long wlen;
+	bool retval = false;
+	char *defn_type_name;
 
-    /*  If already inside a colon, ERROR and discontinue processing    */
-    /*  If an alias to a definer is used, show the name of the alias  */
-    if ( test_in_colon(statbuf, false, TKERROR, NULL) )
-    {
-	char defn_type_buffr[32] = "";
-	unsigned int old_lineno = lineno;    /*  For error message  */
+	/*  If already inside a colon, ERROR and discontinue processing    */
+	/*  If an alias to a definer is used, show the name of the alias  */
+	if (test_in_colon(statbuf, false, TKERROR, NULL)) {
+		char defn_type_buffr[32] = "";
+		unsigned int old_lineno = lineno; /*  For error message  */
 
-	define_token = true;
+		define_token = true;
 
-	{   /*  Set up definition-type text for error-message */
+		{ /*  Set up definition-type text for error-message */
 
-	    /*  No need to check the return value  */
-	    definer_name(definer, &defn_type_name);
+			/*  No need to check the return value  */
+			definer_name(definer, &defn_type_name);
 
-	    strcat( defn_type_buffr, defn_type_name);
-	    strcat( defn_type_buffr, " definition");
-	}
-	/*  If in a control-structure, ERROR but continue processing.
-	 *      Apple's FCode makes definitions inside long IFs.
-	 */
-	if ( ( control_stack_depth != 0 ) && !only_long_ifs() )
-	{
-	    announce_control_structs( TKERROR, defn_type_buffr, 0);
-	    /*  Leave the new token undefined.  */
-	    define_token = false;
-	}
+			strcat(defn_type_buffr, defn_type_name);
+			strcat(defn_type_buffr, " definition");
+		}
+		/*  If in a control-structure, ERROR but continue processing.
+		 *      Apple's FCode makes definitions inside long IFs.
+		 */
+		if ((control_stack_depth != 0) && !only_long_ifs()) {
+			announce_control_structs(TKERROR, defn_type_buffr, 0);
+			/*  Leave the new token undefined.  */
+			define_token = false;
+		}
 
-	/*  Get the name of the new token  */
-	wlen = get_word();
+		/*  Get the name of the new token  */
+		wlen = get_word();
 
 #ifdef DEBUG_SCANNER
-	printf("%s:%d: debug: defined new word %s, fcode no 0x%x\n",
-			iname, lineno, name, nextfcode);
+		printf("%s:%d: debug: defined new word %s, fcode no 0x%x\n", iname, lineno, name,
+		       nextfcode);
 #endif
-	if ( wlen <= 0 )
-	{
-	    warn_unterm( TKERROR, defn_type_buffr, old_lineno);
-	}else{
-	    bool emit_token_name = true;
+		if (wlen <= 0) {
+			warn_unterm(TKERROR, defn_type_buffr, old_lineno);
+		} else {
+			bool emit_token_name = true;
 
-	    /*  Other Error or Warnings as applicable  */
-	    validate_instance( definer);
+			/*  Other Error or Warnings as applicable  */
+			validate_instance(definer);
 
-	    /*  Bump FCode; error-check as applicable  */
-	    assigning_fcode();
+			/*  Bump FCode; error-check as applicable  */
+			assigning_fcode();
 
-	    /*  Define the new token, unless disallowed  */
-	    add_to_current( statbuf, nextfcode, definer);
+			/*  Define the new token, unless disallowed  */
+			add_to_current(statbuf, nextfcode, definer);
 
-	    check_name_length( wlen);
+			check_name_length(wlen);
 
-	    /*  Emit appropriate FCodes:  Type of def'n,   */
-	    switch ( hdr_flag )
-	    {
-		case FLAG_HEADERS:
-		    emit_token("named-token");
-		    break;
+			/*  Emit appropriate FCodes:  Type of def'n,   */
+			switch (hdr_flag) {
+			case FLAG_HEADERS:
+				emit_token("named-token");
+				break;
 
-		case FLAG_EXTERNAL:
-		    emit_token("external-token");
-		    break;
+			case FLAG_EXTERNAL:
+				emit_token("external-token");
+				break;
 
-		default:  /*   FLAG_HEADERLESS   */
-		    emit_token("new-token");
-		    emit_token_name = false;
-	    }
+			default: /*   FLAG_HEADERLESS   */
+				emit_token("new-token");
+				emit_token_name = false;
+			}
 
-	    /*  Emit name of token, if applicable  */
-	    if ( emit_token_name )
-	    {
-		if ( force_tokens_case )
-		{
-		    if ( force_lower_case_tokens )
-		    {
-			strlwr( statbuf);
-		    }else{
-			strupr( statbuf);
-		    }
+			/*  Emit name of token, if applicable  */
+			if (emit_token_name) {
+				if (force_tokens_case) {
+					if (force_lower_case_tokens) {
+						strlwr(statbuf);
+					} else {
+						strupr(statbuf);
+					}
+				}
+				emit_string(statbuf, wlen);
+			}
+
+			/*  Emit the new token's FCode   */
+			emit_fcode(nextfcode);
+
+			/*  Prepare FCode Assignment Counter for next definition   */
+			bump_fcode();
+
+			/*  Declare victory   */
+			retval = true;
 		}
-		emit_string(statbuf, wlen);	
-	    }
-
-	    /*  Emit the new token's FCode   */
-	    emit_fcode(nextfcode);
-
-	    /*  Prepare FCode Assignment Counter for next definition   */
-	    bump_fcode();
-
-	    /*  Declare victory   */
-	    retval = true;
 	}
-    }
-    return( retval);
+	return (retval);
 }
-
 
 /* **************************************************************************
  *
@@ -3437,22 +3289,18 @@ static bool create_word(fwtoken definer)
  *
  **************************************************************************** */
 
-static void cannot_apply( char *func_nam, char *targ_nam, fwtoken defr)
+static void cannot_apply(char *func_nam, char *targ_nam, fwtoken defr)
 {
-    char *defr_name = "" ;
-    char *defr_phrase = wh_defined ;
+	char *defr_name = "";
+	char *defr_phrase = wh_defined;
 
-    if ( ! definer_name(defr, &defr_name) )
-    {
-	defr_phrase = "";
-    }
+	if (!definer_name(defr, &defr_name)) {
+		defr_phrase = "";
+	}
 
-    tokenization_error ( TKERROR , 
-	"Cannot apply  %s  to  %s %s%s.\n",
-	     func_nam, targ_nam, defr_phrase, defr_name );
-
+	tokenization_error(TKERROR, "Cannot apply  %s  to  %s %s%s.\n", func_nam, targ_nam,
+			   defr_phrase, defr_name);
 }
-
 
 /* **************************************************************************
  *
@@ -3478,7 +3326,7 @@ static void cannot_apply( char *func_nam, char *targ_nam, fwtoken defr)
  *              exist as a Local, *definr will remain unchanged.
  *
  *      Extraneous Remarks:
- *          This is an odd duck^H^H^H^H^H^H^H^H^H^H^H^H a highly-specialized 
+ *          This is an odd duck^H^H^H^H^H^H^H^H^H^H^H^H a highly-specialized
  *              routine created to meet some corner-case needs engendered by
  *              the conversion to tic_hdr_t vocabularies all around, combined
  *              with an obsessive urge to preserve a high level of detail in
@@ -3486,16 +3334,16 @@ static void cannot_apply( char *func_nam, char *targ_nam, fwtoken defr)
  *
  **************************************************************************** */
 
-static tic_hdr_t *lookup_with_definer( char *stat_name, fwtoken *definr )
+static tic_hdr_t *lookup_with_definer(char *stat_name, fwtoken *definr)
 {
-    tic_hdr_t *retval = lookup_current( stat_name);
-    if ( retval != NULL )
-    {
-         *definr = retval->fword_defr;
-    }else{
-        if ( exists_as_local( stat_name) ) *definr = LOCAL_VAL;
-    }
-    return ( retval );
+	tic_hdr_t *retval = lookup_current(stat_name);
+	if (retval != NULL) {
+		*definr = retval->fword_defr;
+	} else {
+		if (exists_as_local(stat_name))
+			*definr = LOCAL_VAL;
+	}
+	return (retval);
 }
 
 /* **************************************************************************
@@ -3503,7 +3351,7 @@ static tic_hdr_t *lookup_with_definer( char *stat_name, fwtoken *definr )
  *      Function name:  validate_to_target
  *      Synopsis:       Print a message if the intended target
  *                          of the  TO  directive is not valid
- *      
+ *
  *      Inputs:
  *         Parameters:                NONE
  *         Global Variables:
@@ -3517,7 +3365,7 @@ static tic_hdr_t *lookup_with_definer( char *stat_name, fwtoken *definr )
  *             pc                  Advanced, then restored to previous value
  *
  *      Error Detection:
- *          If next symbol is not a valid target of  TO , issue ERROR    
+ *          If next symbol is not a valid target of  TO , issue ERROR
  *              message.  Restored  pc  will cause the next symbol to
  *              be processed by ordinary means.
  *          Allow  b(to)  token to be output in selected cases.  Even if
@@ -3533,68 +3381,63 @@ static tic_hdr_t *lookup_with_definer( char *stat_name, fwtoken *definr )
  *              DEFER, VALUE and arguably VARIABLE.  We will also allow
  *              CONSTANT, but will still issue an Error message.
  *          After the check, restore  pc ; this was only a look-ahead.
- *              Also restore  lineno  and  abs_token_no 
+ *              Also restore  lineno  and  abs_token_no
  *
  *      Extraneous Remarks:
- *          Main part of the mechanism to detect attempts to use the  TO 
+ *          Main part of the mechanism to detect attempts to use the  TO
  *              directive to change the values of CONSTANTs in particular
  *              and of inappropriate targets in general.
  *
  **************************************************************************** */
 
-static bool validate_to_target( void )
+static bool validate_to_target(void)
 {
-    signed long wlen;
-    tic_hdr_t *test_entry;
-    u8 *saved_pc = pc;
-    char *cmd_cpy = strupr( strdup( statbuf));    /*  For error message  */
-    unsigned int saved_lineno = lineno;
-    unsigned int saved_abs_token_no = abs_token_no;
-    fwtoken defr = UNSPECIFIED ;
-    bool targ_err = true ;
-    bool retval = false ;
+	signed long wlen;
+	tic_hdr_t *test_entry;
+	u8 *saved_pc = pc;
+	char *cmd_cpy = strupr(strdup(statbuf)); /*  For error message  */
+	unsigned int saved_lineno = lineno;
+	unsigned int saved_abs_token_no = abs_token_no;
+	fwtoken defr = UNSPECIFIED;
+	bool targ_err = true;
+	bool retval = false;
 
-    wlen = get_word();
-    if ( wlen <= 0 )
-    {
-	warn_unterm( TKERROR, cmd_cpy, saved_lineno);
-    }else{
+	wlen = get_word();
+	if (wlen <= 0) {
+		warn_unterm(TKERROR, cmd_cpy, saved_lineno);
+	} else {
 
-	test_entry = lookup_with_definer( statbuf, &defr);
-	if ( test_entry != NULL )
-	{
-	    switch (defr)
-	    {
-		case VARIABLE:
-		    tokenization_error( WARNING,
-			"Applying %s to a VARIABLE (%s) is "
-			"not recommended; use  !  instead.\n",
-			cmd_cpy, statbuf);
-		case DEFER:
-		case VALUE:
-		    targ_err = false ;
-		case CONST:
-		    retval = true ;
-		/*  No default needed, likewise, no breaks;      */
-		/*  but some compilers get upset without 'em...  */
-		default:
-		    break;
-	    }
+		test_entry = lookup_with_definer(statbuf, &defr);
+		if (test_entry != NULL) {
+			switch (defr) {
+			case VARIABLE:
+				tokenization_error(WARNING,
+						   "Applying %s to a VARIABLE (%s) is "
+						   "not recommended; use  !  instead.\n",
+						   cmd_cpy, statbuf);
+			case DEFER:
+			case VALUE:
+				targ_err = false;
+			case CONST:
+				retval = true;
+			/*  No default needed, likewise, no breaks;      */
+			/*  but some compilers get upset without 'em...  */
+			default:
+				break;
+			}
+		}
+
+		if (targ_err) {
+			cannot_apply(cmd_cpy, strupr(statbuf), defr);
+		}
+
+		pc = saved_pc;
+		lineno = saved_lineno;
+		abs_token_no = saved_abs_token_no;
 	}
-
-	if ( targ_err )
-	{
-	    cannot_apply(cmd_cpy, strupr(statbuf), defr );
-	}
-
-	pc = saved_pc;
-	lineno = saved_lineno;
-	abs_token_no = saved_abs_token_no;
-    }
-    free( cmd_cpy);
-    return( retval);
+	free(cmd_cpy);
+	return (retval);
 }
-
 
 /* **************************************************************************
  *
@@ -3605,7 +3448,7 @@ static bool validate_to_target( void )
  *      Inputs:
  *         Parameters:                NONE
  *         Global Variables:
- *             statbuf                The command being processed 
+ *             statbuf                The command being processed
  *
  *      Outputs:
  *         Returned Value:            NONE
@@ -3614,19 +3457,16 @@ static bool validate_to_target( void )
  *
  **************************************************************************** */
 
-static void you_are_here( void)
+static void you_are_here(void)
 {
-    tokenization_error( INFO,
-	"%s encountered; processing...\n",
-	    strupr(statbuf) );
+	tokenization_error(INFO, "%s encountered; processing...\n", strupr(statbuf));
 }
-
 
 /* **************************************************************************
  *
  *      Function name:  fcode_starter
  *      Synopsis:       Respond to one of the "FCode Starter" words
- *      
+ *
  *      Inputs:
  *         Parameters:
  *             token_name         The FCode-token for this "Starter" word
@@ -3635,7 +3475,7 @@ static void you_are_here( void)
  *                                    for branch- (and suchlike) -offsets,
  *                                    or the older-style 8-bit offset numbers.
  *         Global Variables:
- *            iname               Input-File name, used to set ifile_name 
+ *            iname               Input-File name, used to set ifile_name
  *                                    field of  current_device_node
  *            lineno              Current Input line number, used to set
  *                                    line_no field of  current_device_node
@@ -3681,35 +3521,32 @@ static void you_are_here( void)
  *
  **************************************************************************** */
 
-static void fcode_starter( const char *token_name, int spread, bool is_offs16)
+static void fcode_starter(const char *token_name, int spread, bool is_offs16)
 {
-    you_are_here();
-    if ( spread != 1 )
-    {
-        tokenization_error( WARNING, "spread of %d not supported.\n", spread);
-    }
-    if ( fcode_started )
-    {
-        tokenization_error( WARNING,
-	    "Only one \"FCode Starter\" permitted per tokenization.  "
-		"Ignoring...\n");
-    } else {
-
-	emit_fcodehdr(token_name);
-	offs16 = is_offs16;
-	fcode_started = true;
-
-	current_device_node->ifile_name = strdup(iname);
-	current_device_node->line_no = lineno;
-
-	if ( first_fc_starter )
-	{
-	    reset_fcode_ranges();
-	    first_fc_starter = false;
-	}else{
-	    set_next_fcode( nextfcode);
+	you_are_here();
+	if (spread != 1) {
+		tokenization_error(WARNING, "spread of %d not supported.\n", spread);
 	}
-    }
+	if (fcode_started) {
+		tokenization_error(WARNING,
+				   "Only one \"FCode Starter\" permitted per tokenization.  "
+				   "Ignoring...\n");
+	} else {
+
+		emit_fcodehdr(token_name);
+		offs16 = is_offs16;
+		fcode_started = true;
+
+		current_device_node->ifile_name = strdup(iname);
+		current_device_node->line_no = lineno;
+
+		if (first_fc_starter) {
+			reset_fcode_ranges();
+			first_fc_starter = false;
+		} else {
+			set_next_fcode(nextfcode);
+		}
+	}
 }
 
 /* **************************************************************************
@@ -3736,17 +3573,15 @@ static void fcode_starter( const char *token_name, int spread, bool is_offs16)
  *
  **************************************************************************** */
 
-static void fcode_end_err_check( void)
+static void fcode_end_err_check(void)
 {
-    bool stack_imbal = ( stackdepth() != 0 );
+	bool stack_imbal = (stackdepth() != 0);
 
-	if ( stack_imbal )
-	{
-	    tokenization_error( WARNING,
-		"Stack imbalance before end of tokenization.\n");
+	if (stack_imbal) {
+		tokenization_error(WARNING, "Stack imbalance before end of tokenization.\n");
 	}
-    clear_stack();
-    clear_control_structs("End of tokenization");
+	clear_stack();
+	clear_control_structs("End of tokenization");
 }
 
 /* **************************************************************************
@@ -3805,40 +3640,36 @@ static void fcode_end_err_check( void)
 
 void fcode_ender(void)
 {
-    if ( incolon )
-    {
-	char *tmp_iname = iname;
-	iname = last_colon_filename;
-	unterm_is_colon = true;
-	warn_unterm( TKERROR, "Colon Definition", last_colon_lineno);
-	iname = tmp_iname;    
-    }
-    
-    haveend = true;
+	if (incolon) {
+		char *tmp_iname = iname;
+		iname = last_colon_filename;
+		unterm_is_colon = true;
+		warn_unterm(TKERROR, "Colon Definition", last_colon_lineno);
+		iname = tmp_iname;
+	}
 
-    if ( is_instance )
-    {
-	unresolved_instance( TKERROR);
-    }
+	haveend = true;
 
-    if ( scope_is_global )
-    {
-        tokenization_error( WARNING ,
-	    "No DEVICE-DEFINITIONS directive encountered before end.  "
-		"Compensating...\n");
-	resume_device_scope();
-    }
-    fcode_end_err_check();
-    reset_normal_vocabs();
-    finish_fcodehdr();
-    fcode_started = false;
+	if (is_instance) {
+		unresolved_instance(TKERROR);
+	}
 
-    if ( current_device_node->ifile_name != default_top_dev_ifile_name )
-    {
-	free( current_device_node->ifile_name );
-	current_device_node->ifile_name = default_top_dev_ifile_name;
-	current_device_node->line_no = 0;
-    }
+	if (scope_is_global) {
+		tokenization_error(WARNING,
+				   "No DEVICE-DEFINITIONS directive encountered before end.  "
+				   "Compensating...\n");
+		resume_device_scope();
+	}
+	fcode_end_err_check();
+	reset_normal_vocabs();
+	finish_fcodehdr();
+	fcode_started = false;
+
+	if (current_device_node->ifile_name != default_top_dev_ifile_name) {
+		free(current_device_node->ifile_name);
+		current_device_node->ifile_name = default_top_dev_ifile_name;
+		current_device_node->line_no = 0;
+	}
 }
 
 /* **************************************************************************
@@ -3856,7 +3687,7 @@ void fcode_ender(void)
  *         Parameters:
  *             *tok_entry             Place to put the pointer to token entry
  *         Global Variables:
- *             statbuf                The command being processed 
+ *             statbuf                The command being processed
  *             pc                     Input stream character pointer
  *
  *      Outputs:
@@ -3883,101 +3714,92 @@ void fcode_ender(void)
 
 static bool get_token(tic_hdr_t **tok_entry)
 {
-    bool retval = false;
-    tic_hdr_t *found;
-    u8 *save_pc;
+	bool retval = false;
+	tic_hdr_t *found;
+	u8 *save_pc;
 
-    /*  Copy of command being processed, for error message  */
-    char cmnd_cpy[FUNC_CPY_BUF_SIZE+1];
-    strncpy( cmnd_cpy, statbuf, FUNC_CPY_BUF_SIZE);
-    cmnd_cpy[FUNC_CPY_BUF_SIZE] = 0;   /*  Guarantee null terminator. */
+	/*  Copy of command being processed, for error message  */
+	char cmnd_cpy[FUNC_CPY_BUF_SIZE + 1];
+	strncpy(cmnd_cpy, statbuf, FUNC_CPY_BUF_SIZE);
+	cmnd_cpy[FUNC_CPY_BUF_SIZE] = 0; /*  Guarantee null terminator. */
 
-    save_pc = pc;
+	save_pc = pc;
 
-    if ( get_word_in_line( statbuf) )
-    {
-	fwtoken defr = UNSPECIFIED;
+	if (get_word_in_line(statbuf)) {
+		fwtoken defr = UNSPECIFIED;
 
-	/*  We need to scan the newest definitions first; they
-	 *      might supercede standard ones.  We need, though,
-	 *      to bypass built-in FWords that need to trigger
-	 *      some tokenizer internals before emitting their
-	 *      synonymous FCode Tokens, (e.g., version1 , end0 ,
-	 *      and start{0-4}); if we find one of those, we will
-	 *      need to search again, specifically within the list
-	 *      of FCode Tokens.
-	 */
-	found = lookup_with_definer( statbuf, &defr);
-	if ( found != NULL )
-	{
-	    /*  Built-in FWords can be uniquely identified by their
-	     *      definer,  BI_FWRD_DEFN .  The definer for "shared"
-	     *      FWords is  COMMON_FWORD  but there are none of
-	     *      those that might be synonymous with legitimate
-	     *      FCode Tokens, nor are any likely ever to be...
-	     */
-	    if ( defr == BI_FWRD_DEFN )
-	    {
-	        found = lookup_token( statbuf);
-		retval = ( found != NULL );
-	    }else{
-		retval = entry_is_token( found);
-	    }
+		/*  We need to scan the newest definitions first; they
+		 *      might supercede standard ones.  We need, though,
+		 *      to bypass built-in FWords that need to trigger
+		 *      some tokenizer internals before emitting their
+		 *      synonymous FCode Tokens, (e.g., version1 , end0 ,
+		 *      and start{0-4}); if we find one of those, we will
+		 *      need to search again, specifically within the list
+		 *      of FCode Tokens.
+		 */
+		found = lookup_with_definer(statbuf, &defr);
+		if (found != NULL) {
+			/*  Built-in FWords can be uniquely identified by their
+			 *      definer,  BI_FWRD_DEFN .  The definer for "shared"
+			 *      FWords is  COMMON_FWORD  but there are none of
+			 *      those that might be synonymous with legitimate
+			 *      FCode Tokens, nor are any likely ever to be...
+			 */
+			if (defr == BI_FWRD_DEFN) {
+				found = lookup_token(statbuf);
+				retval = (found != NULL);
+			} else {
+				retval = entry_is_token(found);
+			}
+		}
+
+		handle_invocation(found);
+
+		if (retval) {
+			*tok_entry = found;
+		} else {
+			cannot_apply(cmnd_cpy, strupr(statbuf), defr);
+			pc = save_pc;
+		}
 	}
 
-	handle_invocation( found);
-
-	if ( retval)
-	{
-	    *tok_entry = found;
-	}else{
-	    cannot_apply( cmnd_cpy, strupr(statbuf), defr );
-	    pc = save_pc;
-	}
-    }
-
-    return ( retval );
+	return (retval);
 }
 
-
-static void base_change ( int new_base )
+static void base_change(int new_base)
 {
-    if ( incolon && ( !in_tokz_esc ) )
-    {
-        emit_literal(new_base );
-	emit_token("base");
-	emit_token("!");
-    } else {
-        base = new_base;
-    }
-}
-
-static void base_val (int new_base)
-{
-    u8  *old_pc;
-
-    char base_cmnd[FUNC_CPY_BUF_SIZE+1];
-    strncpy( base_cmnd, statbuf, FUNC_CPY_BUF_SIZE);
-    base_cmnd[FUNC_CPY_BUF_SIZE] = 0;  /* Guarantee NULL terminator */
-
-    old_pc=pc;
-    if ( get_word_in_line( statbuf) )
-    {
-	u8 basecpy=base;
-
-	base = new_base;
-	if ( ! handle_number() )
-	{
-	    /*  We did get a word on the line, but it's not a valid number */
-	    tokenization_error( WARNING ,
-		 "Applying %s to non-numeric value.  Ignoring.\n",
-		      strupr(base_cmnd) );
-	    pc = old_pc;
+	if (incolon && (!in_tokz_esc)) {
+		emit_literal(new_base);
+		emit_token("base");
+		emit_token("!");
+	} else {
+		base = new_base;
 	}
-	base=basecpy;
-    }
 }
 
+static void base_val(int new_base)
+{
+	u8 *old_pc;
+
+	char base_cmnd[FUNC_CPY_BUF_SIZE + 1];
+	strncpy(base_cmnd, statbuf, FUNC_CPY_BUF_SIZE);
+	base_cmnd[FUNC_CPY_BUF_SIZE] = 0; /* Guarantee NULL terminator */
+
+	old_pc = pc;
+	if (get_word_in_line(statbuf)) {
+		u8 basecpy = base;
+
+		base = new_base;
+		if (!handle_number()) {
+			/*  We did get a word on the line, but it's not a valid number */
+			tokenization_error(WARNING,
+					   "Applying %s to non-numeric value.  Ignoring.\n",
+					   strupr(base_cmnd));
+			pc = old_pc;
+		}
+		base = basecpy;
+	}
+}
 
 /* **************************************************************************
  *
@@ -3986,7 +3808,7 @@ static void base_val (int new_base)
  *                          by this program or created as a user-defined
  *                          Macro.   When done, resume at existing source.
  *                      Keep the file-name and line-number unchanged.
- *      
+ *
  *      Inputs:
  *         Parameters:
  *             inp_bufr          String (or buffer) to evaluate
@@ -4004,7 +3826,7 @@ static void base_val (int new_base)
  *              It has become the gateway to the mechanism that makes a
  *                  smooth transition between the body of the Macro, User-
  *                  defined Symbol or internally-generated string and the
- *                  resumption of processing the source file. 
+ *                  resumption of processing the source file.
  *              A similar (but more complicated) transition when processing
  *                  an FLOADed file will be handled elsewhere.
  *          Updated Fri, 24 Feb 2006 by David L. Paktor
@@ -4014,12 +3836,11 @@ static void base_val (int new_base)
  *
  **************************************************************************** */
 
-void eval_string( char *inp_bufr)
+void eval_string(char *inp_bufr)
 {
-    push_source( NULL, NULL, false);
-    init_inbuf( inp_bufr, strlen(inp_bufr));
+	push_source(NULL, NULL, false);
+	init_inbuf(inp_bufr, strlen(inp_bufr));
 }
-
 
 /* **************************************************************************
  *
@@ -4060,7 +3881,7 @@ void eval_string( char *inp_bufr)
  *          If we are in interpretation mode, though, we need to check for
  *              errors before changing the device-node vocabulary:
  *          If global-scope is in effect, we need to check whether we are
- *              ignoring errors; if so, we will compensate by switching to  
+ *              ignoring errors; if so, we will compensate by switching to
  *              device-scope.
  *          If "instance" is in effect, it's "dangling".  It will remain
  *              in effect through a device-node change, but this is very
@@ -4076,48 +3897,41 @@ void eval_string( char *inp_bufr)
  *
  **************************************************************************** */
 
-static void finish_or_new_device( bool finishing_device )
+static void finish_or_new_device(bool finishing_device)
 {
-    if ( !incolon )
-    {
-	if ( !is_instance )
-	{
-	    /*  Arm warning for next time:         */
-	    dev_change_instance_warning = true;
-	}else{
-	    /*  Dangling "instance"                */
-	    instance_definer_gap = true;
-	    /*   Warn only once.                   */
-	    if ( dev_change_instance_warning )
-	    {
-		unresolved_instance( WARNING);
-		dev_change_instance_warning = false;
-	    }
-	}
+	if (!incolon) {
+		if (!is_instance) {
+			/*  Arm warning for next time:         */
+			dev_change_instance_warning = true;
+		} else {
+			/*  Dangling "instance"                */
+			instance_definer_gap = true;
+			/*   Warn only once.                   */
+			if (dev_change_instance_warning) {
+				unresolved_instance(WARNING);
+				dev_change_instance_warning = false;
+			}
+		}
 
-	/*  Note:  "Instance" cannot be in effect during "global" scope  */ 
-	if ( scope_is_global )
-	{
-	    glob_not_allowed( TKERROR, noerrors );
-	    if ( noerrors )
-	    {
-		 resume_device_scope();
-	    }else{
-		 return;
-	    }
-	}
+		/*  Note:  "Instance" cannot be in effect during "global" scope  */
+		if (scope_is_global) {
+			glob_not_allowed(TKERROR, noerrors);
+			if (noerrors) {
+				resume_device_scope();
+			} else {
+				return;
+			}
+		}
 
-	if ( finishing_device )
-	{
-	     finish_device_vocab();
-	}else{
-	     new_device_vocab();
+		if (finishing_device) {
+			finish_device_vocab();
+		} else {
+			new_device_vocab();
+		}
 	}
-    }
-    emit_token( finishing_device ? "finish-device" : "new-device" );
-	}
-	
-	
+	emit_token(finishing_device ? "finish-device" : "new-device");
+}
+
 /* **************************************************************************
  *
  *      Function name:  abort_quote
@@ -4181,59 +3995,58 @@ static void finish_or_new_device( bool finishing_device )
  *              buffer-interpretation scheme somewhat too messy for my tastes.
  *
  **************************************************************************** */
-	
-static bool abort_quote( fwtoken tok)
+
+static bool abort_quote(fwtoken tok)
 {
-    bool retval = false;
-    if ( tok == ABORTTXT )
-    {
-	if ( ! enable_abort_quote )
-	{
-	    /* ABORT" is not enabled; we'd better consume the string  */
-	    char *save_statbuf;
-	    save_statbuf = strdup( statbuf);
-	    get_string( false);
-	    strcpy( statbuf, save_statbuf);
-	    free( save_statbuf);
-	}else{
-	    /* ABORT" is not to be used in FCODE drivers
-	     * but Apple drivers do use it. Therefore we
-	     * allow it. We push the specified string to
-	     * the stack, do -2 THROW and hope that THROW
-	     * will correctly unwind the stack.
-	     * Presumably, Apple Source supplies its own
-	     *  IF ... THEN
-	     */
-	    signed long wlen;
+	bool retval = false;
+	if (tok == ABORTTXT) {
+		if (!enable_abort_quote) {
+			/* ABORT" is not enabled; we'd better consume the string  */
+			char *save_statbuf;
+			save_statbuf = strdup(statbuf);
+			get_string(false);
+			strcpy(statbuf, save_statbuf);
+			free(save_statbuf);
+		} else {
+			/* ABORT" is not to be used in FCODE drivers
+			 * but Apple drivers do use it. Therefore we
+			 * allow it. We push the specified string to
+			 * the stack, do -2 THROW and hope that THROW
+			 * will correctly unwind the stack.
+			 * Presumably, Apple Source supplies its own
+			 *  IF ... THEN
+			 */
+			signed long wlen;
 
-	    retval = true;
-	    tokenization_error (INFO, "ABORT\" in fcode not "
-			    "defined by IEEE 1275-1994\n");
-	    test_in_colon("ABORT\"", true, TKERROR, NULL);
-	    wlen=get_string( true);
+			retval = true;
+			tokenization_error(INFO, "ABORT\" in fcode not "
+						 "defined by IEEE 1275-1994\n");
+			test_in_colon("ABORT\"", true, TKERROR, NULL);
+			wlen = get_string(true);
 
-	    if ( sun_style_abort_quote )  emit_if();
+			if (sun_style_abort_quote)
+				emit_if();
 
-	    emit_token("b(\")");
-	    emit_string(statbuf, wlen);
-	
-	    if ( sun_style_abort_quote )  emit_token("type");
+			emit_token("b(\")");
+			emit_string(statbuf, wlen);
 
-	    if ( abort_quote_throw )
-	    {
-		emit_literal( -2);
-		emit_token("throw");
-	    }else{
-		emit_token("abort");
+			if (sun_style_abort_quote)
+				emit_token("type");
+
+			if (abort_quote_throw) {
+				emit_literal(-2);
+				emit_token("throw");
+			} else {
+				emit_token("abort");
+			}
+
+			if (sun_style_abort_quote)
+				emit_then();
+			/*  Sun Style: type -2 THROW THEN:" */
+		}
 	}
-		
-	    if ( sun_style_abort_quote )  emit_then();
-	        /*  Sun Style: type -2 THROW THEN:" */
+	return (retval);
 }
-	}
-    return( retval );
-}
-
 
 /* **************************************************************************
  *
@@ -4253,7 +4066,7 @@ static bool abort_quote( fwtoken tok)
  *      Outputs:
  *         Returned Value:            NONE
  *         Memory Allocated
- *             The two words will be copied into freshly-allocated memory 
+ *             The two words will be copied into freshly-allocated memory
  *                 that will be passed to the create_..._alias()  routine.
  *         When Freed?
  *             When Current Device Vocabulary is "finished", or at end
@@ -4276,13 +4089,13 @@ static bool abort_quote( fwtoken tok)
  *          Determine whether or not we are in "Tokenizer-Escape" mode.
  *              Subsequent searches will take place in that same mode.
  *          If the "new" name already exists, issue a warning.
- *          In each vocabulary applicable to the current mode -- i.e., 
+ *          In each vocabulary applicable to the current mode -- i.e.,
  *                  "Tokenizer-Escape" or "Normal" -- (except:  cannot
  *                  make aliases to "Locals"):
  *              Try using the  create_..._alias()  routine.
  *              If it succeeds, we are done.
  *          IMPORTANT:  The order in which we try the vocabularies MUST
- *              match the order in which  tokenize_one_word()  searches them. 
+ *              match the order in which  tokenize_one_word()  searches them.
  *          If all the attempts failed, the "old" word does not exist;
  *              declare an ERROR and free up the memory that was allocated.
  *
@@ -4310,86 +4123,79 @@ static bool abort_quote( fwtoken tok)
  *
  **************************************************************************** */
 
-static void create_alias( void )
+static void create_alias(void)
 {
-    char *new_alias ;
+	char *new_alias;
 
-    validate_instance(ALIAS);
-    if ( incolon )
-    {
-	 tokenization_error ( WARNING,
-	    "ALIAS during colon-definition "
-		"is not supported by IEEE 1275-1994\n");
-}
-    if ( get_word_in_line( "ALIAS") )
-    {
-
-	new_alias = strdup(statbuf);
-
-	if (get_word_in_line( "ALIAS") )
-{
-	    char *old_name = strdup(statbuf) ;
-
-	    /*
-	     *  Here is where we begin trying the  create_..._alias() 
-	     *      routines for the vocabularies.
-	     */
-
-	    /*
-	     *  Distinguish between "Normal" tokenization mode
-	     *  and "Tokenizer Escape" mode
-	     */
-	    if ( in_tokz_esc )
-	    {
-		if ( create_tokz_esc_alias( new_alias, old_name) )
-		    return;
-	
-		/*
-		 *  Handle the classes of operatives that are common between
-		 *      "Tokenizer Escape" mode and "Normal" tokenization mode.
-		 *  Those classes include selected non-fcode forth constructs
-		 *     and Conditional-Compilation Operators.
-		 */
-		{
-		    tic_hdr_t *found = lookup_shared_word( old_name);
-		    if ( found != NULL )
-		    {
-			if ( create_core_alias( new_alias, old_name) )
-			    return;
-		    }
+	validate_instance(ALIAS);
+	if (incolon) {
+		tokenization_error(WARNING, "ALIAS during colon-definition "
+					    "is not supported by IEEE 1275-1994\n");
 	}
-	    }else{
-        	/*  "Normal" tokenization mode  */
-	
-		/*  Can create aliases for "Locals", why not?  */
-		if ( create_local_alias( new_alias, old_name) )
-		    return;
+	if (get_word_in_line("ALIAS")) {
 
-		/*
-		 *  All other classes of operatives -- non-fcode forth
-		 *      constructs, Standard and user-defined fcode
-		 *      tokens, Macros, and Conditional-Compilation
-		 *      Operators, -- are included in the "currently
-		 *      active" vocabulary.
-		 */
+		new_alias = strdup(statbuf);
 
-		if ( create_current_alias( new_alias, old_name) )
-		    return;
-	
-	    }    /*  End of separate handling for normal-tokenization mode
-        	  *      versus  "Tokenizer-Escape" mode
-		  */
+		if (get_word_in_line("ALIAS")) {
+			char *old_name = strdup(statbuf);
 
-	    /*  It's not a word, a macro or any of that other stuff.  */
-	    trace_create_failure( new_alias, old_name, 0);
-	    tokenized_word_error(old_name);
-	    free(old_name);
+			/*
+			 *  Here is where we begin trying the  create_..._alias()
+			 *      routines for the vocabularies.
+			 */
+
+			/*
+			 *  Distinguish between "Normal" tokenization mode
+			 *  and "Tokenizer Escape" mode
+			 */
+			if (in_tokz_esc) {
+				if (create_tokz_esc_alias(new_alias, old_name))
+					return;
+
+				/*
+				 *  Handle the classes of operatives that are common between
+				 *      "Tokenizer Escape" mode and "Normal" tokenization mode.
+				 *  Those classes include selected non-fcode forth constructs
+				 *     and Conditional-Compilation Operators.
+				 */
+				{
+					tic_hdr_t *found = lookup_shared_word(old_name);
+					if (found != NULL) {
+						if (create_core_alias(new_alias, old_name))
+							return;
+					}
+				}
+			} else {
+				/*  "Normal" tokenization mode  */
+
+				/*  Can create aliases for "Locals", why not?  */
+				if (create_local_alias(new_alias, old_name))
+					return;
+
+				/*
+				 *  All other classes of operatives -- non-fcode forth
+				 *      constructs, Standard and user-defined fcode
+				 *      tokens, Macros, and Conditional-Compilation
+				 *      Operators, -- are included in the "currently
+				 *      active" vocabulary.
+				 */
+
+				if (create_current_alias(new_alias, old_name))
+					return;
+
+			} /*  End of separate handling for normal-tokenization mode
+			   *      versus  "Tokenizer-Escape" mode
+			   */
+
+			/*  It's not a word, a macro or any of that other stuff.  */
+			trace_create_failure(new_alias, old_name, 0);
+			tokenized_word_error(old_name);
+			free(old_name);
+		}
+		free(new_alias);
 	}
-	free (new_alias);
-    }
 }
 
-	
 /* **************************************************************************
  *
  *      Function name:  string_err_check
@@ -4398,7 +4204,7 @@ static void create_alias( void )
  *
  *      Inputs:
  *         Parameters:
- *             is_paren           TRUE if string is Dot-Paren  .( 
+ *             is_paren           TRUE if string is Dot-Paren  .(
  *                                    FALSE if Ess-Quote  ( s"  )
  *             sav_lineno         Saved Line Number, for Unterminated Error
  *             strt_lineno        Start Line Number, for Multiline Warning
@@ -4416,23 +4222,19 @@ static void create_alias( void )
  *
  **************************************************************************** */
 
-static  bool string_err_check( bool is_paren,
-                                  unsigned int sav_lineno,
-				      unsigned int strt_lineno )
+static bool string_err_check(bool is_paren, unsigned int sav_lineno, unsigned int strt_lineno)
 {
-    bool retval = noerrors ;
-    char *item_typ = is_paren ?
-	"Dot-Paren" : "Ess-Quote" ;
-    if ( got_until_eof )   /*  Crude retrofit... */
-    {
-	warn_unterm( TKERROR, item_typ, sav_lineno );
-    }else{
-	retval = true;
-	warn_if_multiline( item_typ, strt_lineno );
+	bool retval = noerrors;
+	char *item_typ = is_paren ? "Dot-Paren" : "Ess-Quote";
+	if (got_until_eof) /*  Crude retrofit... */
+	{
+		warn_unterm(TKERROR, item_typ, sav_lineno);
+	} else {
+		retval = true;
+		warn_if_multiline(item_typ, strt_lineno);
 	}
-    return( retval);
+	return (retval);
 }
-
 
 /* **************************************************************************
  *
@@ -4441,7 +4243,7 @@ static  bool string_err_check( bool is_paren,
  *                      that do not map directly to a single token.  This
  *                      is the functions that will go into the FUNCT field
  *                      of entries in the "FWords" and "Shared Words" lists.
- *      
+ *
  *      Inputs:
  *         Parameters:
  *             pfield               Param-field of the  tic_hdr_t  -type entry
@@ -4465,7 +4267,7 @@ static  bool string_err_check( bool is_paren,
  *              SWITCH statement with a large number of CASE labels.
  *              Both "FWords" and "shared_words" list entries will
  *              be processed by this routine.
- *      
+ *
  *      Revision History:
  *      Updated Wed, 20 Jul 2005 by David L. Paktor
  *          Put handling of  ABORT"  under control of a run-time
@@ -4483,22 +4285,21 @@ static  bool string_err_check( bool is_paren,
  *
  **************************************************************************** */
 
-void handle_internal( tic_param_t pfield);
-void handle_internal( tic_param_t pfield)
+void handle_internal(tic_param_t pfield);
+void handle_internal(tic_param_t pfield)
 {
-	fwtoken tok = (fwtoken)pfield.deflt_elem;
+	fwtoken tok = (fwtoken) pfield.deflt_elem;
 
 	signed long wlen;
-	unsigned int sav_lineno = lineno;    /*  For error message  */
+	unsigned int sav_lineno = lineno; /*  For error message  */
 
-	bool handy_toggle = true ;   /*  Various uses...   */
-	bool handy_toggle_too = true ;   /*  Various other uses...   */
+	bool handy_toggle = true;     /*  Various uses...   */
+	bool handy_toggle_too = true; /*  Various other uses...   */
 	char *handy_string = "";
 	int handy_int = 0;
-	
+
 #ifdef DEBUG_SCANNER
-	printf("%s:%d: debug: tokenizing control word '%s'\n",
-						iname, lineno, statbuf);
+	printf("%s:%d: debug: tokenizing control word '%s'\n", iname, lineno, statbuf);
 #endif
 	switch (tok) {
 	case BEGIN:
@@ -4506,112 +4307,99 @@ void handle_internal( tic_param_t pfield)
 		break;
 
 	case BUFFER:
-		if ( create_word(tok) )
-		{
-		emit_token("b(buffer:)");
+		if (create_word(tok)) {
+			emit_token("b(buffer:)");
 		}
 		break;
 
 	case CONST:
-		if ( create_word(tok) )
-		{
-		emit_token("b(constant)");
+		if (create_word(tok)) {
+			emit_token("b(constant)");
 		}
 		break;
 
-	case COLON:
-		{
-		    /*  Collect error- -detection or -reporting items,
-		     *      but don't commit until we're sure the
-		     *      creation was a success.
-		     */
-		    u16 maybe_last_colon_fcode = nextfcode ;
-		    unsigned int maybe_last_colon_lineno = lineno;
-		    unsigned int maybe_last_colon_abs_token_no = abs_token_no;
-		    unsigned int maybe_last_colon_do_depth = do_loop_depth;
-		    /*  last_colon_defname
-		     *     has to wait until after call to  create_word()
-		     */
+	case COLON: {
+		/*  Collect error- -detection or -reporting items,
+		 *      but don't commit until we're sure the
+		 *      creation was a success.
+		 */
+		u16 maybe_last_colon_fcode = nextfcode;
+		unsigned int maybe_last_colon_lineno = lineno;
+		unsigned int maybe_last_colon_abs_token_no = abs_token_no;
+		unsigned int maybe_last_colon_do_depth = do_loop_depth;
+		/*  last_colon_defname
+		 *     has to wait until after call to  create_word()
+		 */
 
-		    if ( create_word(tok) )
-		    {
+		if (create_word(tok)) {
 			last_colon_fcode = maybe_last_colon_fcode;
 			last_colon_lineno = maybe_last_colon_lineno;
 			last_colon_abs_token_no = maybe_last_colon_abs_token_no;
 			last_colon_do_depth = maybe_last_colon_do_depth;
-			collect_input_filename( &last_colon_filename);
+			collect_input_filename(&last_colon_filename);
 			/*  Now we can get  last_colon_defname  */
-			if ( last_colon_defname != NULL )
-			{
-			    free( last_colon_defname);
+			if (last_colon_defname != NULL) {
+				free(last_colon_defname);
 			}
 			last_colon_defname = strdup(statbuf);
 
-		emit_token("b(:)");
-		incolon=true;
+			emit_token("b(:)");
+			incolon = true;
 			hide_last_colon();
 			lastcolon = opc;
-		    }
 		}
-		break;
-	
+	} break;
+
 	case SEMICOLON:
-		if ( test_in_colon("SEMICOLON", true, TKERROR, NULL) )
-		{
-		    ret_stk_balance_rpt( "termination,", true);
-		    /*  Clear Control Structures just back to where
-		     *      the current Colon-definition began.
-		     */
-		    clear_control_structs_to_limit(
-			"End of colon-definition", last_colon_abs_token_no);
+		if (test_in_colon("SEMICOLON", true, TKERROR, NULL)) {
+			ret_stk_balance_rpt("termination,", true);
+			/*  Clear Control Structures just back to where
+			 *      the current Colon-definition began.
+			 */
+			clear_control_structs_to_limit("End of colon-definition",
+						       last_colon_abs_token_no);
 
-		    if ( ibm_locals || mac_fcode )
-		    {
-			finish_locals();
-			forget_locals();
-		    }
+			if (ibm_locals || mac_fcode) {
+				finish_locals();
+				forget_locals();
+			}
 
-		emit_token("b(;)");
-		incolon=false;
-		    reveal_last_colon();
+			emit_token("b(;)");
+			incolon = false;
+			reveal_last_colon();
 		}
 		break;
 
 	case CREATE:
-		if ( create_word(tok) )
-		{
-		emit_token("b(create)");
+		if (create_word(tok)) {
+			emit_token("b(create)");
 		}
 		break;
 
 	case CODE_DEF:
-		if ( !mac_fcode )
-		{
-		    tokenized_word_error( statbuf );
-		    break;
+		if (!mac_fcode) {
+			tokenized_word_error(statbuf);
+			break;
 		}
-		if ( create_word(tok) )
-		{
-		    emit_fcode(0x0bf);    /*  b(code)  */
-		    code_s_body( true);
-		}else{
-		    code_s_body( false);
+		if (create_word(tok)) {
+			emit_fcode(0x0bf); /*  b(code)  */
+			code_s_body(true);
+		} else {
+			code_s_body(false);
 		}
 		break;
 
 	case CODE_S:
-		if ( !mac_fcode )
-		{
-		    tokenized_word_error( statbuf );
-		    break;
+		if (!mac_fcode) {
+			tokenized_word_error(statbuf);
+			break;
 		}
-		code_s_body( true);
+		code_s_body(true);
 		break;
 
 	case DEFER:
-		if ( create_word(tok) )
-		{
-		emit_token("b(defer)");
+		if (create_word(tok)) {
+			emit_token("b(defer)");
 		}
 		break;
 
@@ -4620,48 +4408,42 @@ void handle_internal( tic_param_t pfield)
 		break;
 
 	case OVERLOAD:
-		if ( test_in_colon(statbuf, false, WARNING, NULL) )
-		{
-		    do_not_overload = false;
+		if (test_in_colon(statbuf, false, WARNING, NULL)) {
+			do_not_overload = false;
 		}
 		break;
 
 	case DEFINED:
-		if (get_word_in_line( statbuf) )
-		{
-		    eval_user_symbol(statbuf);
+		if (get_word_in_line(statbuf)) {
+			eval_user_symbol(statbuf);
 		}
 		break;
 
 	case CL_FLAG:
-		if (get_word_in_line( statbuf) )
-		{
-		     set_cl_flag( statbuf, true);
+		if (get_word_in_line(statbuf)) {
+			set_cl_flag(statbuf, true);
 		}
 		break;
 
 	case SHOW_CL_FLAGS:
-		show_all_cl_flag_settings( true);
+		show_all_cl_flag_settings(true);
 		break;
 
 	case FIELD:
-		if ( create_word(tok) )
-		{
-		emit_token("b(field)");
+		if (create_word(tok)) {
+			emit_token("b(field)");
 		}
 		break;
 
 	case VALUE:
-		if ( create_word(tok) )
-		{
-		emit_token("b(value)");
+		if (create_word(tok)) {
+			emit_token("b(value)");
 		}
 		break;
-		
+
 	case VARIABLE:
-		if ( create_word(tok) )
-		{
-		emit_token("b(variable)");
+		if (create_word(tok)) {
+			emit_token("b(variable)");
 		}
 		break;
 
@@ -4674,9 +4456,8 @@ void handle_internal( tic_param_t pfield)
 		break;
 
 	case CONTROL:
-		if ( get_word_in_line( statbuf) )
-		{
-		    emit_literal((u8)statbuf[0] & 0x1f);
+		if (get_word_in_line(statbuf)) {
+			emit_literal((u8) statbuf[0] & 0x1f);
 		}
 		break;
 
@@ -4705,16 +4486,14 @@ void handle_internal( tic_param_t pfield)
 	case NEW_DEVICE:
 		handy_toggle = false;
 	case FINISH_DEVICE:
-		finish_or_new_device( handy_toggle );
+		finish_or_new_device(handy_toggle);
 		break;
 
-	case FLITERAL:
-		{
-		    u32 val;
-		    val = dpop();
-		    emit_literal(val);
-		}
-		break;
+	case FLITERAL: {
+		u32 val;
+		val = dpop();
+		emit_literal(val);
+	} break;
 
 	case OF:
 		emit_of();
@@ -4723,59 +4502,57 @@ void handle_internal( tic_param_t pfield)
 	case ENDOF:
 		emit_endof();
 		break;
-		
+
 	case EXTERNAL:
-		set_hdr_flag( FLAG_EXTERNAL );
+		set_hdr_flag(FLAG_EXTERNAL);
 		break;
-		
+
 	case HEADERLESS:
-		set_hdr_flag( FLAG_HEADERLESS );
+		set_hdr_flag(FLAG_HEADERLESS);
 		break;
-	
+
 	case HEADERS:
-		set_hdr_flag( FLAG_HEADERS );
+		set_hdr_flag(FLAG_HEADERS);
 		break;
 
 	case DECIMAL:
 		/* in a definition this is expanded as macro "10 base !" */
-		base_change ( 0x0a );
+		base_change(0x0a);
 		break;
-		
+
 	case HEX:
-		base_change ( 0x10 );
+		base_change(0x10);
 		break;
 
 	case OCTAL:
-		base_change ( 0x08 );
+		base_change(0x08);
 		break;
 
 	case BINARY:
-		base_change ( 0x02 );
+		base_change(0x02);
 		break;
 
 	case OFFSET16:
-		if (!offs16)
-		{
-		    tokenization_error(INFO, "Switching to 16-bit offsets.\n");
-		}else{
-		    tokenization_error(WARNING,
-			"Call of OFFSET16 is redundant.\n");
+		if (!offs16) {
+			tokenization_error(INFO, "Switching to 16-bit offsets.\n");
+		} else {
+			tokenization_error(WARNING, "Call of OFFSET16 is redundant.\n");
 		}
 		emit_token("offset16");
-		offs16=true;
+		offs16 = true;
 		break;
 
 	case IF:
 		emit_if();
 		break;
 
-/* **************************************************************************
- *
- *      Still to be done:
- *          Correct analysis of Return-Stack usage within Do-Loops
- *              or before Loop Elements like I and J or UNLOOP or LEAVE.
- *
- **************************************************************************** */
+		/* **************************************************************************
+		 *
+		 *      Still to be done:
+		 *          Correct analysis of Return-Stack usage within Do-Loops
+		 *              or before Loop Elements like I and J or UNLOOP or LEAVE.
+		 *
+		 **************************************************************************** */
 	case UNLOOP:
 		emit_token("unloop");
 		must_be_deep_in_do(1);
@@ -4795,128 +4572,109 @@ void handle_internal( tic_param_t pfield)
 		emit_token("j");
 		must_be_deep_in_do(2);
 		break;
-		
+
 	case LOOP:
 		emit_token("b(loop)");
 		resolve_loop();
 		break;
-		
+
 	case PLUS_LOOP:
 		emit_token("b(+loop)");
 		resolve_loop();
 		break;
 
-
-	case INSTANCE:
-		{
-		    bool set_instance_state = false;
-		    bool emit_instance = true;
-		    /*  We will treat "instance" in a colon-definition as
-		     *      an error, but allow it to be emitted if we're
-		     *      ignoring errors; if we're not ignoring errors,
-		     *      there's no output anyway...
-		     */
-		    if ( test_in_colon(statbuf, false, TKERROR, NULL) )
-		    {   /*   We are in interpretation (not colon) state.  */
-			/*  "Instance" not allowed during "global" scope  */ 
-			if ( scope_is_global )
-			{
-			    glob_not_allowed( WARNING, false );
-			    emit_instance = false;
-			}else{
-			    set_instance_state = true;
+	case INSTANCE: {
+		bool set_instance_state = false;
+		bool emit_instance = true;
+		/*  We will treat "instance" in a colon-definition as
+		 *      an error, but allow it to be emitted if we're
+		 *      ignoring errors; if we're not ignoring errors,
+		 *      there's no output anyway...
+		 */
+		if (test_in_colon(statbuf, false, TKERROR,
+				  NULL)) { /*   We are in interpretation (not colon) state.  */
+			/*  "Instance" not allowed during "global" scope  */
+			if (scope_is_global) {
+				glob_not_allowed(WARNING, false);
+				emit_instance = false;
+			} else {
+				set_instance_state = true;
 			}
-		    }
-		    if ( emit_instance )
-		    {
-			if ( set_instance_state )
-			{
-			    /*  "Instance" isn't cumulative....  */
-			    if ( is_instance )
-			    {
-				unresolved_instance( WARNING);
-			    }
-			    collect_input_filename( &instance_filename);
-			    instance_lineno = lineno;
-			    is_instance = true;
-			    dev_change_instance_warning = true;
+		}
+		if (emit_instance) {
+			if (set_instance_state) {
+				/*  "Instance" isn't cumulative....  */
+				if (is_instance) {
+					unresolved_instance(WARNING);
+				}
+				collect_input_filename(&instance_filename);
+				instance_lineno = lineno;
+				is_instance = true;
+				dev_change_instance_warning = true;
 			}
 			emit_token("instance");
-		    }
 		}
-		break;
-		
+	} break;
+
 	case GLOB_SCOPE:
-		if ( test_in_colon(statbuf, false, TKERROR, NULL) )
-		{
-		    if ( !is_instance )
-		    {
-			enter_global_scope();
-		    }else{
-			tokenization_error( TKERROR,
-			    "Global Scope not allowed.  "
-			    "\"Instance\" is in effect; issued" );
-			just_where_started( instance_filename,
-					        instance_lineno );
-		    }
+		if (test_in_colon(statbuf, false, TKERROR, NULL)) {
+			if (!is_instance) {
+				enter_global_scope();
+			} else {
+				tokenization_error(TKERROR, "Global Scope not allowed.  "
+							    "\"Instance\" is in effect; issued");
+				just_where_started(instance_filename, instance_lineno);
+			}
 		}
 		break;
 
 	case DEV_SCOPE:
-		if ( test_in_colon(statbuf, false, TKERROR, NULL) )
-		{
-		    resume_device_scope();
+		if (test_in_colon(statbuf, false, TKERROR, NULL)) {
+			resume_device_scope();
 		}
 		break;
 
-	case TICK:             /*    '    */
+	case TICK: /*    '    */
 		test_in_colon(statbuf, false, WARNING, "[']");
-	case BRACK_TICK:       /*   [']   */
-		{
-		    tic_hdr_t *token_entry;
-		    if ( get_token( &token_entry) )
-		    {
+	case BRACK_TICK: /*   [']   */
+	{
+		tic_hdr_t *token_entry;
+		if (get_token(&token_entry)) {
 			emit_token("b(')");
 			/* Emit the token; warning or whatever comes gratis */
-			token_entry->funct( token_entry->pfield);
-		    }
+			token_entry->funct(token_entry->pfield);
 		}
-		break;
+	} break;
 
-	case F_BRACK_TICK:     /*  F['] <name>
-	        		*     emits the token-number for <name>
-				*  Mainly useful to compute the argument
-				*     to   get-token   or  set-token
-				*/
-		{
-		    tic_hdr_t *token_entry;
-		    if ( get_token( &token_entry) )
-		    {
+	case F_BRACK_TICK: /*  F['] <name>
+			    *     emits the token-number for <name>
+			    *  Mainly useful to compute the argument
+			    *     to   get-token   or  set-token
+			    */
+	{
+		tic_hdr_t *token_entry;
+		if (get_token(&token_entry)) {
 			/*  "Obsolete" warning doesn't come gratis here...  */
-			token_entry_warning( token_entry);
+			token_entry_warning(token_entry);
 			/*  In Tokenizer-Escape mode, push the token  */
-			if ( in_tokz_esc )
-			{
-			    dpush( token_entry->pfield.deflt_elem);
-			}else{
-			    emit_literal( token_entry->pfield.deflt_elem);
+			if (in_tokz_esc) {
+				dpush(token_entry->pfield.deflt_elem);
+			} else {
+				emit_literal(token_entry->pfield.deflt_elem);
 			}
-		    }
 		}
-		break;
+	} break;
 
 	case CHAR:
 		handy_toggle = false;
 	case CCHAR:
-		test_in_colon(statbuf, handy_toggle, WARNING,
-		    handy_toggle ? "CHAR" : "[CHAR]" );
+		test_in_colon(statbuf, handy_toggle, WARNING, handy_toggle ? "CHAR" : "[CHAR]");
 	case ASCII:
-		if ( get_word_in_line( statbuf) )
-		{
-		    emit_literal((u8)statbuf[0]);
+		if (get_word_in_line(statbuf)) {
+			emit_literal((u8) statbuf[0]);
 		}
 		break;
-		
+
 	case UNTIL:
 		emit_until();
 		break;
@@ -4924,150 +4682,137 @@ void handle_internal( tic_param_t pfield)
 	case WHILE:
 		emit_while();
 		break;
-		
+
 	case REPEAT:
 		emit_repeat();
 		break;
-		
+
 	case THEN:
 		emit_then();
 		break;
 
 	case IS:
-		tokenization_error ( INFO,
-		     "Substituting  TO  for deprecated  IS\n");
+		tokenization_error(INFO, "Substituting  TO  for deprecated  IS\n");
 	case TO:
-		if ( validate_to_target() )
-		{
-		emit_token("b(to)");
+		if (validate_to_target()) {
+			emit_token("b(to)");
 		}
 		break;
 
 	case FLOAD:
-		if ( get_word_in_line( statbuf) )
-		{
-		    bool stream_ok ;
-			
-		    push_source( close_stream, NULL, true) ;
-			
-		    tokenization_error( INFO, "FLOADing %s\n", statbuf );
-			
-		    stream_ok = init_stream( statbuf );
-		    if ( !stream_ok )
-		    {
-			drop_source();
-		    }
+		if (get_word_in_line(statbuf)) {
+			bool stream_ok;
+
+			push_source(close_stream, NULL, true);
+
+			tokenization_error(INFO, "FLOADing %s\n", statbuf);
+
+			stream_ok = init_stream(statbuf);
+			if (!stream_ok) {
+				drop_source();
+			}
 		}
 		break;
 
-	case STRING:         /*  Double-Quote ( " ) string  */
+	case STRING: /*  Double-Quote ( " ) string  */
 		handy_toggle = false;
-	case PSTRING:        /*  Dot-Quote  ( ." ) string   */
-		wlen=get_string( true);
+	case PSTRING: /*  Dot-Quote  ( ." ) string   */
+		wlen = get_string(true);
 		emit_token("b(\")");
 		emit_string(statbuf, wlen);
-		if ( handy_toggle )
-		{
-		    emit_token("type");
+		if (handy_toggle) {
+			emit_token("type");
 		}
 		break;
 
-	case SSTRING:        /*  Ess-Quote  ( s"  ) string  */
+	case SSTRING: /*  Ess-Quote  ( s"  ) string  */
 		handy_toggle = false;
-	case PBSTRING:       /*  Dot-Paren  .(   string  */
-		if (*pc++=='\n') lineno++;
+	case PBSTRING: /*  Dot-Paren  .(   string  */
+		if (*pc++ == '\n')
+			lineno++;
 		{
-		    unsigned int strt_lineno = lineno;
-		    wlen = get_until( handy_toggle ? ')' : '"' );
-		    if ( string_err_check( handy_toggle,
-		             sav_lineno, strt_lineno) )
-		    {
-		emit_token("b(\")");
-			emit_string(statbuf, wlen);
-			if ( handy_toggle )
-			{
-		emit_token("type");
+			unsigned int strt_lineno = lineno;
+			wlen = get_until(handy_toggle ? ')' : '"');
+			if (string_err_check(handy_toggle, sav_lineno, strt_lineno)) {
+				emit_token("b(\")");
+				emit_string(statbuf, wlen);
+				if (handy_toggle) {
+					emit_token("type");
+				}
 			}
-		    }
 		}
 		break;
 
 	case FUNC_NAME:
-		    if ( in_tokz_esc )
-		    {
-		    if ( incolon )
-		    {
-			tokenization_error( P_MESSAGE, "Currently" );
-		    }else{
-			tokenization_error( P_MESSAGE, "After" );
-		    }
-		    in_last_colon( incolon);
-		    }else{
-		if ( last_colon_defname == NULL )
-		{
-		    tokenization_error( TKERROR,
-			"%s used before any colon definition.\n",
-			    strupr( statbuf) );
-		    break;
-		}
-		emit_token("b(\")");
-			emit_string( last_colon_defname,
-		            strlen( last_colon_defname) );
+		if (in_tokz_esc) {
+			if (incolon) {
+				tokenization_error(P_MESSAGE, "Currently");
+			} else {
+				tokenization_error(P_MESSAGE, "After");
+			}
+			in_last_colon(incolon);
+		} else {
+			if (last_colon_defname == NULL) {
+				tokenization_error(TKERROR,
+						   "%s used before any colon definition.\n",
+						   strupr(statbuf));
+				break;
+			}
+			emit_token("b(\")");
+			emit_string(last_colon_defname, strlen(last_colon_defname));
 			/*  if ( hdr_flag == FLAG_HEADERLESS ) { WARNING } */
-		    }
+		}
 		break;
 
 	case IFILE_NAME:
 		emit_token("b(\")");
-		emit_string( iname, strlen( iname) );
+		emit_string(iname, strlen(iname));
 		break;
 
 	case ILINE_NUM:
-		emit_literal( lineno);
+		emit_literal(lineno);
 		break;
-			
+
 	case HEXVAL:
-		base_val (0x10);
+		base_val(0x10);
 		break;
-		
+
 	case DECVAL:
-		base_val (0x0a);
+		base_val(0x0a);
 		break;
-		
+
 	case OCTVAL:
-		base_val (8);
+		base_val(8);
 		break;
 
 	case BINVAL:
-		base_val (2);
+		base_val(2);
 		break;
 
 	case ASC_LEFT_NUM:
 		handy_toggle = false;
 	case ASC_NUM:
-		if (get_word_in_line( statbuf) )
-		{
-		    if ( handy_toggle )
-		    {
-			ascii_right_number( statbuf);
+		if (get_word_in_line(statbuf)) {
+			if (handy_toggle) {
+				ascii_right_number(statbuf);
 			} else {
-			ascii_left_number( statbuf);
+				ascii_left_number(statbuf);
 			}
 		}
 		break;
 
-	case CONDL_ENDER:   /*  Conditional directives out of context  */
+	case CONDL_ENDER: /*  Conditional directives out of context  */
 	case CONDL_ELSE:
-		tokenization_error ( TKERROR,
-		    "No conditional preceding %s directive\n",
-			strupr(statbuf) );
+		tokenization_error(TKERROR, "No conditional preceding %s directive\n",
+				   strupr(statbuf));
 		break;
 
 	case PUSH_FCODE:
-		tokenization_error( INFO,
-		    "FCode-token Assignment Counter of 0x%x "
-		    "has been saved on stack.\n", nextfcode );
-		dpush( (long)nextfcode );
+		tokenization_error(INFO,
+				   "FCode-token Assignment Counter of 0x%x "
+				   "has been saved on stack.\n",
+				   nextfcode);
+		dpush((long) nextfcode);
 		break;
 
 	case POP_FCODE:
@@ -5075,83 +4820,76 @@ void handle_internal( tic_param_t pfield)
 		break;
 
 	case RESET_FCODE:
-		tokenization_error( INFO,
-		    "Encountered %s.  Resetting FCode-token "
-			"Assignment Counter.  ", strupr(statbuf) );
-		list_fcode_ranges( false);
+		tokenization_error(INFO,
+				   "Encountered %s.  Resetting FCode-token "
+				   "Assignment Counter.  ",
+				   strupr(statbuf));
+		list_fcode_ranges(false);
 		reset_fcode_ranges();
 		break;
-		
+
 	case EXIT:
-		if ( test_in_colon( statbuf, true, TKERROR, NULL)
-		     || noerrors )
-		{
-		    ret_stk_balance_rpt( NULL, false);
-		    if ( ibm_locals || mac_fcode )
-		    {
-			finish_locals ();
-		    }
-		    emit_token("exit");
+		if (test_in_colon(statbuf, true, TKERROR, NULL) || noerrors) {
+			ret_stk_balance_rpt(NULL, false);
+			if (ibm_locals || mac_fcode) {
+				finish_locals();
+			}
+			emit_token("exit");
 		}
 		break;
 
 	case ESCAPETOK:
 		enter_tokz_esc();
 		break;
-	
+
 	case VERSION1:
 	case FCODE_V1:
-		fcode_starter( "version1", 1, false) ;
-		tokenization_error( INFO, "Using version1 header "
-		    "(8-bit offsets).\n");
+		fcode_starter("version1", 1, false);
+		tokenization_error(INFO, "Using version1 header "
+					 "(8-bit offsets).\n");
 		break;
-	
+
 	case START1:
 	case FCODE_V2:
 	case FCODE_V3: /* Full IEEE 1275 */
-		fcode_starter( "start1", 1, true);
+		fcode_starter("start1", 1, true);
 		break;
-		
+
 	case START0:
-		fcode_starter( "start0", 0, true);
+		fcode_starter("start0", 0, true);
 		break;
-		
+
 	case START2:
-		fcode_starter( "start2", 2, true);
+		fcode_starter("start2", 2, true);
 		break;
-		
+
 	case START4:
-		fcode_starter( "start4", 4, true);
+		fcode_starter("start4", 4, true);
 		break;
-		
+
 	case END1:
-		tokenization_error( WARNING, 
-		    "Appearance of END1 in FCode source code "
-			"is not intended by IEEE 1275-1994\n");
+		tokenization_error(WARNING, "Appearance of END1 in FCode source code "
+					    "is not intended by IEEE 1275-1994\n");
 		handy_toggle = false;
 	case END0:
 	case FCODE_END:
-		if ( handy_toggle )
-		{
-		    you_are_here();
+		if (handy_toggle) {
+			you_are_here();
 		}
-		emit_token( handy_toggle ? "end0" : "end1" );
+		emit_token(handy_toggle ? "end0" : "end1");
 		fcode_ender();
 		FFLUSH_STDOUT
 		break;
 
 	case RECURSE:
-		if ( test_in_colon(statbuf, true, TKERROR, NULL ) )
-		{
-		    emit_fcode(last_colon_fcode);
+		if (test_in_colon(statbuf, true, TKERROR, NULL)) {
+			emit_fcode(last_colon_fcode);
 		}
 		break;
-		
 
 	case RECURSIVE:
-		if ( test_in_colon(statbuf, true, TKERROR, NULL ) )
-		{
-		    reveal_last_colon();
+		if (test_in_colon(statbuf, true, TKERROR, NULL)) {
+			reveal_last_colon();
 		}
 		break;
 
@@ -5162,56 +4900,50 @@ void handle_internal( tic_param_t pfield)
 		 */
 		/*  First in series doesn't need to check handy_toggle  */
 		handy_string = "r@";
-		    /*  Will call ret_stk_access_rpt()       */
-		    /*  handy_toggle_too  is already TRUE    */
-		    /*  Will not call bump_ret_stk_depth()   */
-		    /*  handy_int  is already zero    */
+		/*  Will call ret_stk_access_rpt()       */
+		/*  handy_toggle_too  is already TRUE    */
+		/*  Will not call bump_ret_stk_depth()   */
+		/*  handy_int  is already zero    */
 		handy_toggle = false;
 	case RET_STK_FROM:
-		if ( handy_toggle )
-		{
-		    handy_string = "r>";
-		    /*  Will call ret_stk_access_rpt()  */
-		    /*  handy_toggle_too  is already TRUE    */
-		    /*  Will call bump_ret_stk_depth( -1)    */
-		    handy_int = -1;
-		    handy_toggle = false;
+		if (handy_toggle) {
+			handy_string = "r>";
+			/*  Will call ret_stk_access_rpt()  */
+			/*  handy_toggle_too  is already TRUE    */
+			/*  Will call bump_ret_stk_depth( -1)    */
+			handy_int = -1;
+			handy_toggle = false;
 		}
 	case RET_STK_TO:
-		if ( handy_toggle )
-		{
-		    handy_string = ">r";
-		    /*  Will not call ret_stk_access_rpt()   */
-		    handy_toggle_too  = false;
-		    /*  Will call bump_ret_stk_depth( 1)     */
-		    handy_int =  1;
-		    /*  Last in series doesn't need to reset handy_toggle  */
+		if (handy_toggle) {
+			handy_string = ">r";
+			/*  Will not call ret_stk_access_rpt()   */
+			handy_toggle_too = false;
+			/*  Will call bump_ret_stk_depth( 1)     */
+			handy_int = 1;
+			/*  Last in series doesn't need to reset handy_toggle  */
 		}
 
 		/*  handy_toggle  is now free for other use  */
 		handy_toggle = allow_ret_stk_interp;
-		if ( ! handy_toggle )
-		{
-		    handy_toggle = test_in_colon(statbuf, true, TKERROR, NULL );
+		if (!handy_toggle) {
+			handy_toggle = test_in_colon(statbuf, true, TKERROR, NULL);
 		}
-		if ( handy_toggle || noerrors )
-		{
-		    if ( handy_toggle_too )
-		    {
-			ret_stk_access_rpt();
-		    }
-		    if ( handy_int != 0 )
-		    {
-			bump_ret_stk_depth( handy_int);
-		    }
-		    emit_token( handy_string);
+		if (handy_toggle || noerrors) {
+			if (handy_toggle_too) {
+				ret_stk_access_rpt();
+			}
+			if (handy_int != 0) {
+				bump_ret_stk_depth(handy_int);
+			}
+			emit_token(handy_string);
 		}
 		break;
 
 	case PCIHDR:
 		emit_pcihdr();
 		break;
-	
+
 	case PCIEND:
 		finish_pcihdr();
 		reset_fcode_ranges();
@@ -5220,11 +4952,9 @@ void handle_internal( tic_param_t pfield)
 
 	case PCIREV:
 		pci_image_rev = dpop();
-		tokenization_error( INFO,
-		    "PCI header revision=0x%04x%s\n", pci_image_rev,
-			big_end_pci_image_rev ?
-			    ".  Will be saved in Big-Endian format."
-			    : ""  );
+		tokenization_error(INFO, "PCI header revision=0x%04x%s\n", pci_image_rev,
+				   big_end_pci_image_rev ? ".  Will be saved in Big-Endian format."
+							 : "");
 		break;
 
 	case FCODE_FORMAT:
@@ -5236,7 +4966,7 @@ void handle_internal( tic_param_t pfield)
 		break;
 
 	case PCI_ARCH:
-		set_pci_arch( dpop() );
+		set_pci_arch(dpop());
 		break;
 
 	case PCI_ENTRY:
@@ -5244,162 +4974,145 @@ void handle_internal( tic_param_t pfield)
 		break;
 
 	case PCI_DS_START:
-		set_pci_ds_start( dpop() );
+		set_pci_ds_start(dpop());
 		break;
 
 	case PCI_DS_LEN:
-		set_pci_ds_len( dpop() );
+		set_pci_ds_len(dpop());
 		break;
 
-	case PCI_VPD:
-		{
-		    u32 val = dpop();
-		    if ( val > 0xffff )
-		    {
-			tokenization_error( TKERROR,
-			    "VPD offset 0x%x is larger than 0xffff.\n", val);
-		    } else {
+	case PCI_VPD: {
+		u32 val = dpop();
+		if (val > 0xffff) {
+			tokenization_error(TKERROR, "VPD offset 0x%x is larger than 0xffff.\n",
+					   val);
+		} else {
 			pci_vpd = val;
-			tokenization_error( INFO,
-			    "PCI header VPD offset=0x%04x\n", pci_vpd);
-		    }
+			tokenization_error(INFO, "PCI header VPD offset=0x%04x\n", pci_vpd);
 		}
-		break;
+	} break;
 
 	case ROM_SIZE:
-		set_rom_size( dpop() );
+		set_rom_size(dpop());
 		break;
 
 	case NOTLAST:
 		handy_toggle = false;
 	case ISLAST:
 		dpush(handy_toggle);
-	case SETLAST:
-		{
-		    u32 val = dpop();
-		    bool new_pili = ( (val != 0) );
-		    if ( pci_is_last_image != new_pili )
-		    {
-			tokenization_error( INFO,
-			    new_pili ?
-				"Last image for PCI header.\n" :
-				"PCI header not last image.\n" );
+	case SETLAST: {
+		u32 val = dpop();
+		bool new_pili = ((val != 0));
+		if (pci_is_last_image != new_pili) {
+			tokenization_error(INFO, new_pili ? "Last image for PCI header.\n"
+							  : "PCI header not last image.\n");
 			pci_is_last_image = new_pili;
-		    }
 		}
-		break;
-		
+	} break;
+
 	case SAVEIMG:
-		if (get_word_in_line( statbuf) )
-		{
-		    free(oname);
-		    oname = strdup( statbuf );
-		    tokenization_error( INFO,
-			"Output is redirected to file:  %s\n", oname);
+		if (get_word_in_line(statbuf)) {
+			free(oname);
+			oname = strdup(statbuf);
+			tokenization_error(INFO, "Output is redirected to file:  %s\n", oname);
 		}
 		break;
 
 	case RESETSYMBS:
-		tokenization_error( INFO,
-		    "Resetting symbols defined in %s mode.\n",
-			in_tokz_esc ? "tokenizer-escape" : "\"normal\"");
-		if ( in_tokz_esc )
-		{
-		    reset_tokz_esc();
-		}else{
-		    reset_normal_vocabs();
-		}	
+		tokenization_error(INFO, "Resetting symbols defined in %s mode.\n",
+				   in_tokz_esc ? "tokenizer-escape" : "\"normal\"");
+		if (in_tokz_esc) {
+			reset_tokz_esc();
+		} else {
+			reset_normal_vocabs();
+		}
 		break;
 
 	case FCODE_DATE:
 		handy_toggle = false;
-	case FCODE_TIME:
-		{
-		    time_t tt;
-		    struct tm *tm;
-		    bool reproducible;
-		    char temp_buffr[32];
+	case FCODE_TIME: {
+		time_t tt;
+		struct tm *tm;
+		bool reproducible;
+		char temp_buffr[32];
 
-		    /*  Honor SOURCE_DATE_EPOCH for reproducible builds
-		     *      (https://reproducible-builds.org/specs/source-date-epoch/)
-		     *  When it is set, the time is given in UTC.
-		     */
-		    reproducible = get_source_date_epoch( &tt);
-		    if ( ! reproducible )
-		    {
+		/*  Honor SOURCE_DATE_EPOCH for reproducible builds
+		 *      (https://reproducible-builds.org/specs/source-date-epoch/)
+		 *  When it is set, the time is given in UTC.
+		 */
+		reproducible = get_source_date_epoch(&tt);
+		if (!reproducible) {
 			tt = time(NULL);
-		    }
-		    tm = reproducible ? gmtime(&tt) : localtime(&tt);
-		    if ( handy_toggle )
-		    {
-			strftime(temp_buffr, 32,
-			    reproducible ? "%H:%M:%S UTC" : "%H:%M:%S %Z", tm);
-		    }else{
-			strftime(temp_buffr, 32, "%m/%d/%Y", tm);
-		    }
-		    if ( in_tokz_esc )
-		    {
-			tokenization_error( MESSAGE, "%s", temp_buffr);
-		    }else{
-			emit_token("b(\")");
-			emit_string(temp_buffr, strlen(temp_buffr) );
-		    }
 		}
-		break;
+		tm = reproducible ? gmtime(&tt) : localtime(&tt);
+		if (handy_toggle) {
+			strftime(temp_buffr, 32, reproducible ? "%H:%M:%S UTC" : "%H:%M:%S %Z", tm);
+		} else {
+			strftime(temp_buffr, 32, "%m/%d/%Y", tm);
+		}
+		if (in_tokz_esc) {
+			tokenization_error(MESSAGE, "%s", temp_buffr);
+		} else {
+			emit_token("b(\")");
+			emit_string(temp_buffr, strlen(temp_buffr));
+		}
+	} break;
 
 	case ENCODEFILE:
-		if (get_word_in_line( statbuf) )
-		{
-		encode_file( (char*)statbuf );
+		if (get_word_in_line(statbuf)) {
+			encode_file((char *) statbuf);
 		}
 		break;
 
 	default:
-	    /*  IBM-style Locals, under control of a switch  */
-	    if ( ibm_locals || mac_fcode )
-	    {
-		bool found_it = true;
-		switch (tok) {
-		    case CURLY_BRACE:
-			declare_locals( false);
-			break;
-		    case DASH_ARROW:
-			assign_local();
-			break;
-		    default:
-			found_it = false;
-	}
-		if ( found_it ) break;
-}
-
-	    /*  Down here, we have our last chance to recognize a token.
-	     *      If  abort_quote  is disallowed, we will still consume
-	     *      the string.  In case the string spans more than one
-	     *      line, we want to make sure the line number displayed
-	     *      in the error-message is the one on which the disallowed
-	     *       abort_quote  token appeared, not the one where the
-	     *      string ended; therefore, we might need to be able to
-	     *      "fake-out" the line number...
-	     */
-{
-		bool fake_out_lineno = false;
-		unsigned int save_lineno = lineno;
-		unsigned int true_lineno;
-		if ( abort_quote( tok) )
-		{   break;
-		}else{
-		    if ( tok == ABORTTXT )  fake_out_lineno = true;
+		/*  IBM-style Locals, under control of a switch  */
+		if (ibm_locals || mac_fcode) {
+			bool found_it = true;
+			switch (tok) {
+			case CURLY_BRACE:
+				declare_locals(false);
+				break;
+			case DASH_ARROW:
+				assign_local();
+				break;
+			default:
+				found_it = false;
+			}
+			if (found_it)
+				break;
 		}
-		true_lineno = lineno;
 
-		if ( fake_out_lineno )  lineno = save_lineno;
-		tokenization_error ( TKERROR,
-		    "Unimplemented control word '%s'\n", strupr(statbuf) );
-		if ( fake_out_lineno )  lineno = true_lineno;
-	    }
+		/*  Down here, we have our last chance to recognize a token.
+		 *      If  abort_quote  is disallowed, we will still consume
+		 *      the string.  In case the string spans more than one
+		 *      line, we want to make sure the line number displayed
+		 *      in the error-message is the one on which the disallowed
+		 *       abort_quote  token appeared, not the one where the
+		 *      string ended; therefore, we might need to be able to
+		 *      "fake-out" the line number...
+		 */
+		{
+			bool fake_out_lineno = false;
+			unsigned int save_lineno = lineno;
+			unsigned int true_lineno;
+			if (abort_quote(tok)) {
+				break;
+			} else {
+				if (tok == ABORTTXT)
+					fake_out_lineno = true;
+			}
+			true_lineno = lineno;
+
+			if (fake_out_lineno)
+				lineno = save_lineno;
+			tokenization_error(TKERROR, "Unimplemented control word '%s'\n",
+					   strupr(statbuf));
+			if (fake_out_lineno)
+				lineno = true_lineno;
+		}
 	}
 }
-	
+
 /* **************************************************************************
  *
  *      Function name:  skip_string
@@ -5439,53 +5152,56 @@ void handle_internal( tic_param_t pfield)
  *
  **************************************************************************** */
 
-void skip_string( tic_param_t pfield);
-void skip_string( tic_param_t pfield)
+void skip_string(tic_param_t pfield);
+void skip_string(tic_param_t pfield)
 {
-    fwtoken tok = (fwtoken)pfield.deflt_elem;
-    unsigned int sav_lineno = lineno;
-    bool handy_toggle = true ;   /*  Various uses...   */
-			
-    switch (tok) {
-    case STRING:         /*  Double-Quote ( " ) string    */
-    case PSTRING:        /*  Dot-Quote  ( ." ) string     */
-    case ABORTTXT:       /*  ABORT", even if not enabled  */
-	get_string( false);   /*  Don't truncate; ignoring anyway  */
-	/*  Will handle multi-line warnings, etc.   */
+	fwtoken tok = (fwtoken) pfield.deflt_elem;
+	unsigned int sav_lineno = lineno;
+	bool handy_toggle = true; /*  Various uses...   */
+
+	switch (tok) {
+	case STRING:		   /*  Double-Quote ( " ) string    */
+	case PSTRING:		   /*  Dot-Quote  ( ." ) string     */
+	case ABORTTXT:		   /*  ABORT", even if not enabled  */
+		get_string(false); /*  Don't truncate; ignoring anyway  */
+				   /*  Will handle multi-line warnings, etc.   */
+		break;
+
+	case SSTRING: /*  Ess-Quote  ( s"  ) string  */
+		handy_toggle = false;
+	case PBSTRING: /*  Dot-Paren  .(   string  */
+		if (*pc++ == '\n')
+			lineno++;
+		{
+			unsigned int strt_lineno = lineno;
+			get_until(handy_toggle ? ')' : '"');
+			string_err_check(handy_toggle, sav_lineno, strt_lineno);
+		}
+		break;
+
+	default:
+		/*  IBM-style Locals, under control of a switch  */
+		if (ibm_locals || mac_fcode) {
+			bool found_it = true;
+			switch (tok) {
+			case CURLY_BRACE:
+				declare_locals(true);
 				break;
-			
-    case SSTRING:        /*  Ess-Quote  ( s"  ) string  */
-	handy_toggle = false;
-    case PBSTRING:       /*  Dot-Paren  .(   string  */
-			if (*pc++=='\n') lineno++;
-	{
-	    unsigned int strt_lineno = lineno;
-	    get_until( handy_toggle ? ')' : '"' );
-	    string_err_check( handy_toggle, sav_lineno, strt_lineno );
-	}
-	break;
+			case DASH_ARROW:
+				get_word();
+				break;
+			default:
+				found_it = false;
+			}
+			if (found_it)
+				break;
+		}
 
-    default:
-	/*  IBM-style Locals, under control of a switch  */
-	if ( ibm_locals || mac_fcode )
-	{
-	    bool found_it = true;
-	    switch (tok) {
-		case CURLY_BRACE:
-		    declare_locals( true);
-		    break;
-		case DASH_ARROW:
-		    get_word();
-		    break;
-		default:
-		    found_it = false;
-	    }
-	    if ( found_it ) break;
+		tokenization_error(FATAL,
+				   "Program Error.  "
+				   "Unimplemented skip-string word '%s'\n",
+				   strupr(statbuf));
 	}
-
-	tokenization_error ( FATAL,  "Program Error.  "
-	    "Unimplemented skip-string word '%s'\n", strupr(statbuf) );
-    }
 }
 
 /* **************************************************************************
@@ -5494,7 +5210,7 @@ void skip_string( tic_param_t pfield)
  *      Synopsis:       The active function for remarks (backslash-space)
  *                          and comments (enclosed within parens)
  *
- *      Associated FORTH word(s):        \   (         
+ *      Associated FORTH word(s):        \   (
  *
  *      Inputs:
  *         Parameters:
@@ -5515,44 +5231,38 @@ void skip_string( tic_param_t pfield)
  *
  **************************************************************************** */
 
-void process_remark( tic_param_t pfield )
+void process_remark(tic_param_t pfield)
 {
-    char until_char = (char)pfield.deflt_elem ;
-    unsigned int start_lineno = lineno;
+	char until_char = (char) pfield.deflt_elem;
+	unsigned int start_lineno = lineno;
 
 #ifdef DEBUG_SCANNER
 
-    get_until(until_char);
-			printf ("%s:%d: debug: stack diagram: %s)\n",
-						iname, lineno, statbuf);
+	get_until(until_char);
+	printf("%s:%d: debug: stack diagram: %s)\n", iname, lineno, statbuf);
 #else
 
-    if ( skip_until( until_char) )
-    {
-	if ( until_char == '\n' )
-	{
-	    /*  Don't need any saved line number here ...  */
-	    tokenization_error ( WARNING,
-		"Unterminated remark.\n");
-	}else{
-	    warn_unterm( WARNING, "comment", start_lineno);
+	if (skip_until(until_char)) {
+		if (until_char == '\n') {
+			/*  Don't need any saved line number here ...  */
+			tokenization_error(WARNING, "Unterminated remark.\n");
+		} else {
+			warn_unterm(WARNING, "comment", start_lineno);
+		}
+	} else {
+		if (until_char != '\n') {
+			pc++;
+			warn_if_multiline("comment", start_lineno);
+		}
 	}
-    }else{
-	if ( until_char != '\n' )
-	{
-	    pc++;
-	    warn_if_multiline( "comment", start_lineno);
-	}
-    }
-#endif  /*  DEBUG_SCANNER  */
+#endif /*  DEBUG_SCANNER  */
 }
-		
-			
+
 /* **************************************************************************
  *
  *      Function name:  filter_comments
  *      Synopsis:       Process remarks and comments in special conditions
- *      
+ *
  *      Inputs:
  *         Parameters:
  *             inword             Current word just parsed
@@ -5567,43 +5277,38 @@ void process_remark( tic_param_t pfield )
  *              vocabulary it might be.
  *          The active-function of any such alias will, of necessity, be
  *              the  process_remark()  routine, defined just above.
- *          We will search for the TIC-entry of the given word; if we don't    
- *              find it, it's not a comment-delimiter.  If we do find it, 
+ *          We will search for the TIC-entry of the given word; if we don't
+ *              find it, it's not a comment-delimiter.  If we do find it,
  *              and it is one, we invoke its active-function and return TRUE.
- *          We also want to permit the "allow-multiline-comments" directive   
+ *          We also want to permit the "allow-multiline-comments" directive
  *              to be processed in the context that calls this routine, so
  *              we will check for that condition, too.
  *
  **************************************************************************** */
 
-bool filter_comments( char *inword)
+bool filter_comments(char *inword)
 {
-    bool retval = false;
-    tic_hdr_t *found = lookup_word( inword, NULL, NULL );
-			
-    if ( found != NULL )
-    {
-	if ( found->funct == process_remark )
-	{
-	    found->funct( found->pfield);
-	    retval = true;
-	}else{
-	    /*  Permit the "allow-multiline-comments" directive  */
-	    if ( found->funct == handle_internal )
-	    {
-	        if ( (fwtoken)found->pfield.deflt_elem == ALLOW_MULTI_LINE )
-		{
-		    /*   Make sure any intended side-effects occur...  */
-		    found->funct( found->pfield);
-		    retval = true;
-		}
-	    }
-	}
-    }
-    return ( retval );
-		}
+	bool retval = false;
+	tic_hdr_t *found = lookup_word(inword, NULL, NULL);
 
-		
+	if (found != NULL) {
+		if (found->funct == process_remark) {
+			found->funct(found->pfield);
+			retval = true;
+		} else {
+			/*  Permit the "allow-multiline-comments" directive  */
+			if (found->funct == handle_internal) {
+				if ((fwtoken) found->pfield.deflt_elem == ALLOW_MULTI_LINE) {
+					/*   Make sure any intended side-effects occur...  */
+					found->funct(found->pfield);
+					retval = true;
+				}
+			}
+		}
+	}
+	return (retval);
+}
+
 /* **************************************************************************
  *
  *      Function name:  tokenize_one_word
@@ -5615,22 +5320,22 @@ bool filter_comments( char *inword)
  *             wlen       Length of symbol just retrieved from the input stream
  *                              This is not really used here any more; it's
  *                              left over from an earlier implementation.
- *         Global Variables:        
+ *         Global Variables:
  *             statbuf      The symbol (word) just retrieved from input stream.
  *             in_tokz_esc  TRUE if "Tokenizer-Escape" mode is in effect; a
  *                              different set of vocabularies from "Normal"
  *                              mode will be checked (along with those that
- *                              are common to both modes).  
+ *                              are common to both modes).
  *             ibm_locals   Controls whether to check for IBM-style Locals;
  *                              set by means of a command-line switch.
  *
  *      Outputs:
  *         Returned Value:      NONE
- *         Global Variables:         
- *             statbuf          May be incremented    
+ *         Global Variables:
+ *             statbuf          May be incremented
  *             in_tokz_esc      May be set if the word just retrieved is
- *                                  the  tokenizer[   directive. 
- *             tic_found        
+ *                                  the  tokenizer[   directive.
+ *             tic_found
  *
  *      Error Detection:
  *           If the word could neither be identified nor processed as a number,
@@ -5655,42 +5360,39 @@ bool filter_comments( char *inword)
  *                 feeds directly into the protection against self-
  *                 -recursion in a user-defined Macro:  Set the global
  *                 variable  tic_found  to the entry, just before we
- *                 execute it, and we're good to go... 
+ *                 execute it, and we're good to go...
  *
  *      Extraneous Remarks:
  *          We trade off the strict rules of structure for simplicity
  *              of coding.
  *
  **************************************************************************** */
-		
-void tokenize_one_word( signed long wlen )
-{
-		
-    /*  The shared lookup routine now handles everything.   */
-    tic_hdr_t *found = lookup_word( statbuf, NULL, NULL );
-		
-    if ( found != NULL )
-    {
-	tic_found = found;
-	if ( found->tracing)
-	{
-	    invoking_traced_name( found);
-	}
-	found->funct( found->pfield);
-	return ;
-    }
-		
-    /*  It's not a word in any of our current contexts.
-     *      Is it a number?
-     */
-    if ( handle_number() )
-    {
-	return ;
-			}
 
-    /*  Could not identify - give a shout. */
-    tokenized_word_error( statbuf );
+void tokenize_one_word(signed long wlen)
+{
+
+	/*  The shared lookup routine now handles everything.   */
+	tic_hdr_t *found = lookup_word(statbuf, NULL, NULL);
+
+	if (found != NULL) {
+		tic_found = found;
+		if (found->tracing) {
+			invoking_traced_name(found);
 		}
+		found->funct(found->pfield);
+		return;
+	}
+
+	/*  It's not a word in any of our current contexts.
+	 *      Is it a number?
+	 */
+	if (handle_number()) {
+		return;
+	}
+
+	/*  Could not identify - give a shout. */
+	tokenized_word_error(statbuf);
+}
 
 /* **************************************************************************
  *
@@ -5708,15 +5410,12 @@ void tokenize_one_word( signed long wlen )
 
 void tokenize(void)
 {
-    signed long wlen = 0;
-		
-    while ( wlen >= 0 )
-    {
-	wlen = get_word();
-	if ( wlen > 0 )
-	{
-	    tokenize_one_word( wlen );
-	}
+	signed long wlen = 0;
+
+	while (wlen >= 0) {
+		wlen = get_word();
+		if (wlen > 0) {
+			tokenize_one_word(wlen);
+		}
 	}
 }
-

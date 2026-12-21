@@ -1,10 +1,10 @@
 /*
- *                     OpenBIOS - free your system! 
+ *                     OpenBIOS - free your system!
  *                         ( FCode tokenizer )
- *                          
+ *
  *  stream.c - source program streaming from file.
- *  
- *  This program is part of a free implementation of the IEEE 1275-1994 
+ *
+ *  This program is part of a free implementation of the IEEE 1275-1994
  *  Standard for Boot (Initialization Configuration) Firmware.
  *
  *  Copyright (C) 2001-2026 by Stefan Reinauer
@@ -56,12 +56,11 @@
  *
  **************************************************************************** */
 
-
 /* **************************************************************************
  *
  *      Still to be done:
  *          Re-arrange routine and variable locations to clarify the
- *              functions of this file and its companion, emit.c 
+ *              functions of this file and its companion, emit.c
  *          This file should be concerned primarily with management
  *              of the Inputs; emit.c should be primarily concerned
  *              with management of the Outputs.
@@ -69,7 +68,6 @@
  *              maintainability down the proverbial road...
  *
  **************************************************************************** */
-
 
 /* **************************************************************************
  *
@@ -84,29 +82,27 @@
  *
  **************************************************************************** */
 
-
 /* Input pointers, Position Counters and Length counters */
 u8 *start = NULL;
 u8 *pc;
 u8 *end;
 char *iname = NULL;
 unsigned int lineno = 0;
-unsigned int abs_token_no = 0;  /*  Absolute Token Number in all Source Input
-                                 *      Will be used to identify position
-                                 *      where colon-definition begins and
-                                 *      to limit clearing of control-structs.
-                                 */
-static unsigned int ilen;   /*  Length of Input Buffer   */
+unsigned int abs_token_no = 0; /*  Absolute Token Number in all Source Input
+				*      Will be used to identify position
+				*      where colon-definition begins and
+				*      to limit clearing of control-structs.
+				*/
+static unsigned int ilen;      /*  Length of Input Buffer   */
 
 /* output pointers */
 u8 *ostart;
 char *oname = NULL;
 
-
 /* We want to limit exposure of this v'ble, so don't put it in  .h  file  */
-unsigned int olen;          /*  Length of Output Buffer  */
+unsigned int olen; /*  Length of Output Buffer  */
 /* We want to limit exposure of this Imported Function, likewise.  */
-void init_emit( void);
+void init_emit(void);
 
 /* **************************************************************************
  *
@@ -137,11 +133,10 @@ static bool no_files_missing = true;
  *
  **************************************************************************** */
 
-typedef struct incl_list
-{
-        char             *dir_path;
+typedef struct incl_list {
+	char *dir_path;
 	struct incl_list *next;
-    } incl_list_t;
+} incl_list_t;
 
 /* **************************************************************************
  *
@@ -158,7 +153,6 @@ static incl_list_t *include_list_next = NULL;
 static unsigned int max_dir_path_len = 0;
 static char *include_list_full_path = NULL;
 
-
 /* **************************************************************************
  *
  *      Function name:  add_to_include_list
@@ -170,7 +164,7 @@ static char *include_list_full_path = NULL;
  *         Local Static Variables:
  *             include_list_start      First entry in the Include-List
  *             include_list_next       Next entry in Include-List to add
- *             max_dir_path_len        Previous max Dir-Component Length 
+ *             max_dir_path_len        Previous max Dir-Component Length
  *
  *      Outputs:
  *         Returned Value:             NONE
@@ -178,7 +172,7 @@ static char *include_list_full_path = NULL;
  *             include_list_start      Assigned a value, first time through
  *             include_list_next       "Next" field updated with new entry,
  *                                         then pointer updated to new entry.
- *             max_dir_path_len        Maximum Length 
+ *             max_dir_path_len        Maximum Length
  *         Memory Allocated
  *             For the list-entry, and for the directory/path name to be added
  *         When Freed?
@@ -197,27 +191,26 @@ static char *include_list_full_path = NULL;
  *
  **************************************************************************** */
 
-void add_to_include_list( char *dir_compt)
+void add_to_include_list(char *dir_compt)
 {
-    unsigned int new_path_len = strlen( dir_compt);
-    incl_list_t *new_i_l_e = safe_malloc( sizeof( incl_list_t),
-        "adding to include-list" );
+	unsigned int new_path_len = strlen(dir_compt);
+	incl_list_t *new_i_l_e = safe_malloc(sizeof(incl_list_t), "adding to include-list");
 
-    new_i_l_e->dir_path = strdup( dir_compt);
-    new_i_l_e->next = NULL;
+	new_i_l_e->dir_path = strdup(dir_compt);
+	new_i_l_e->next = NULL;
 
-    if ( include_list_start == NULL )
-    {
-	include_list_start = new_i_l_e;
-    }else{
-       include_list_next->next = new_i_l_e;
-    }
-    
-    include_list_next = new_i_l_e;
-    if ( new_path_len > max_dir_path_len  ) max_dir_path_len = new_path_len;
+	if (include_list_start == NULL) {
+		include_list_start = new_i_l_e;
+	} else {
+		include_list_next->next = new_i_l_e;
+	}
+
+	include_list_next = new_i_l_e;
+	if (new_path_len > max_dir_path_len)
+		max_dir_path_len = new_path_len;
 }
 
-#define   DISPLAY_WIDTH  80
+#define DISPLAY_WIDTH 80
 /* **************************************************************************
  *
  *      Function name:  display_include_list
@@ -248,31 +241,26 @@ void add_to_include_list( char *dir_compt)
  *
  **************************************************************************** */
 
-void display_include_list( void)
+void display_include_list(void)
 {
-    if ( include_list_start != NULL )
-    {
-        int curr_wid = DISPLAY_WIDTH;     /*  Current width; force new line  */
-	printf("\nInclude-List:");
-	include_list_next = include_list_start ;
-	while ( include_list_next != NULL )
-	{
-	    int this_wid = strlen( include_list_next->dir_path) + 1;
-	    char *separator = " ";
-	    if ( curr_wid + this_wid > DISPLAY_WIDTH )
-	    {
-	        separator = "\n\t";
-		curr_wid = 7;  /*  Allow 1 for the theoretical space  */
-	    }
-	    printf("%s%s", separator, include_list_next->dir_path);
-	    curr_wid += this_wid;
-	    include_list_next = include_list_next->next ;
+	if (include_list_start != NULL) {
+		int curr_wid = DISPLAY_WIDTH; /*  Current width; force new line  */
+		printf("\nInclude-List:");
+		include_list_next = include_list_start;
+		while (include_list_next != NULL) {
+			int this_wid = strlen(include_list_next->dir_path) + 1;
+			char *separator = " ";
+			if (curr_wid + this_wid > DISPLAY_WIDTH) {
+				separator = "\n\t";
+				curr_wid = 7; /*  Allow 1 for the theoretical space  */
+			}
+			printf("%s%s", separator, include_list_next->dir_path);
+			curr_wid += this_wid;
+			include_list_next = include_list_next->next;
+		}
+		printf("\n");
 	}
-	printf("\n");
-    }
 }
-
-
 
 /* **************************************************************************
  *
@@ -301,7 +289,7 @@ void display_include_list( void)
  *             base_name               Expanded user-supplied file-name
  *         Local Static Variables:
  *             include_list_start      First entry in the Include-List
- *             max_dir_path_len        Maximum Directory Component Length 
+ *             max_dir_path_len        Maximum Directory Component Length
  *
  *      Outputs:
  *         Returned Value:             NONE
@@ -325,19 +313,17 @@ void display_include_list( void)
  *
  **************************************************************************** */
 
-static void init_incl_list_scan( char *base_name)
+static void init_incl_list_scan(char *base_name)
 {
-    if ( include_list_start != NULL )
-    {
-	/*  Allocate memory for the file-name buffer.
-	 *      maximum path-element length plus base-name length
-	 *      plus one for the slash plus one for the ending NULL
-	 */
-	unsigned int new_path_len = max_dir_path_len + strlen( base_name) + 2;
-	include_list_full_path = safe_malloc( new_path_len,
-	    "scanning include-list" );
-	include_list_next = include_list_start;
-    }
+	if (include_list_start != NULL) {
+		/*  Allocate memory for the file-name buffer.
+		 *      maximum path-element length plus base-name length
+		 *      plus one for the slash plus one for the ending NULL
+		 */
+		unsigned int new_path_len = max_dir_path_len + strlen(base_name) + 2;
+		include_list_full_path = safe_malloc(new_path_len, "scanning include-list");
+		include_list_next = include_list_start;
+	}
 }
 
 /* **************************************************************************
@@ -365,7 +351,7 @@ static void init_incl_list_scan( char *base_name)
  *              supplied in command-line arguments before they are passed
  *              to the (this) application-program.
  *          We will, therefore, not attempt to expand any Components of
- *              the Include-List.  
+ *              the Include-List.
  *          If the Full-Path Buffer pointer is NULL, it indicates that no
  *              entries have been made to the Include-List and this is our
  *              first time through this routine in this search; we will
@@ -380,7 +366,7 @@ static void init_incl_list_scan( char *base_name)
  *                  currently indicated by the Next-Entry pointer, advance
  *                  it to the next entry in the List and return "Not Done".
  *          We will supply a slash as the directory-element separator in
- *              between the Include-List entry and the  base_name 
+ *              between the Include-List entry and the  base_name
  *
  *      Extraneous Remarks:
  *          The slash as directory-element separator works in UNIX-related
@@ -398,39 +384,36 @@ static void init_incl_list_scan( char *base_name)
  *
  **************************************************************************** */
 
-static bool scan_incl_list( char *base_name)
+static bool scan_incl_list(char *base_name)
 {
-    bool retval = false;   /*  default to "Done"  */
-	
-    if ( include_list_full_path == NULL )
-    {
-	include_list_full_path = base_name;
-	retval = true;
-    }else{
-	if ( include_list_next != NULL )
-	{
+	bool retval = false; /*  default to "Done"  */
 
-	    /*  Special case:  If the next Directory Component is
-	     *      an empty string, do not prepend a slash; that
-	     *      would either become a root-based absolute path,
-	     *      or, if the base-name is itself an absolute path,
-	     *      it would be a path that begins with two slashes,
-	     *      and *some* Host Operating Systems ***REALLY***
-	     *      DO NOT LIKE that!
-	     */
-	    if ( strlen( include_list_next->dir_path) == 0 )
-	    {
-		sprintf( include_list_full_path, "%s", base_name);
-	    }else{
-		sprintf( include_list_full_path, "%s/%s",
-	            include_list_next->dir_path, base_name);
-	    }
-	    include_list_next = include_list_next->next;
-	    retval = true;
+	if (include_list_full_path == NULL) {
+		include_list_full_path = base_name;
+		retval = true;
+	} else {
+		if (include_list_next != NULL) {
+
+			/*  Special case:  If the next Directory Component is
+			 *      an empty string, do not prepend a slash; that
+			 *      would either become a root-based absolute path,
+			 *      or, if the base-name is itself an absolute path,
+			 *      it would be a path that begins with two slashes,
+			 *      and *some* Host Operating Systems ***REALLY***
+			 *      DO NOT LIKE that!
+			 */
+			if (strlen(include_list_next->dir_path) == 0) {
+				sprintf(include_list_full_path, "%s", base_name);
+			} else {
+				sprintf(include_list_full_path, "%s/%s",
+					include_list_next->dir_path, base_name);
+			}
+			include_list_next = include_list_next->next;
+			retval = true;
+		}
 	}
-    }
 
-    return( retval);
+	return (retval);
 }
 
 /* **************************************************************************
@@ -442,7 +425,7 @@ static bool scan_incl_list( char *base_name)
  *      Inputs:
  *         Parameters:
  *             op_succeeded            TRUE if intended operation was ok.
- *             
+ *
  *         Local Static Variables:
  *             include_list_start      Non-NULL if Include-List was defined
  *
@@ -458,19 +441,16 @@ static bool scan_incl_list( char *base_name)
  *
  **************************************************************************** */
 
-static void finish_incl_list_scan( bool op_succeeded)
+static void finish_incl_list_scan(bool op_succeeded)
 {
-    if ( include_list_start != NULL )
-    {
-	if ( op_succeeded )
-	{
-	    tokenization_error( INFO,
-		"File was found in %s\n" ,include_list_full_path );
+	if (include_list_start != NULL) {
+		if (op_succeeded) {
+			tokenization_error(INFO, "File was found in %s\n", include_list_full_path);
+		}
+		free(include_list_full_path);
 	}
-	free( include_list_full_path);
-    }
-    include_list_full_path = NULL;
-    include_list_next = NULL;
+	include_list_full_path = NULL;
+	include_list_next = NULL;
 }
 
 /* **************************************************************************
@@ -501,21 +481,19 @@ static void finish_incl_list_scan( bool op_succeeded)
  *
  **************************************************************************** */
 
-static FILE *open_incl_list_file( char *base_name, char *mode)
+static FILE *open_incl_list_file(char *base_name, char *mode)
 {
-    FILE *retval = NULL;
+	FILE *retval = NULL;
 
-    init_incl_list_scan( base_name);
-    while ( scan_incl_list( base_name) )
-    {
-        retval = fopen( include_list_full_path, mode);
-	if ( retval != NULL )
-	{
-	    break; 
+	init_incl_list_scan(base_name);
+	while (scan_incl_list(base_name)) {
+		retval = fopen(include_list_full_path, mode);
+		if (retval != NULL) {
+			break;
+		}
 	}
-    }
 
-    return (retval);
+	return (retval);
 }
 
 /* **************************************************************************
@@ -523,7 +501,7 @@ static FILE *open_incl_list_file( char *base_name, char *mode)
  *      Function name:  stat_incl_list_file
  *      Synopsis:       Look in the Include-List, if defined, for given file,
  *                          and collect its statistics.
- *                      
+ *
  *
  *      Inputs:
  *         Parameters:
@@ -541,7 +519,7 @@ static FILE *open_incl_list_file( char *base_name, char *mode)
  *
  *      Error Detection:
  *          Calling routine will detect and report Errors.
- *          
+ *
  *      Process Explanation:
  *          This routine will initialize and step through Include-List.
  *              Calling routine will be responsible for "finishing" the
@@ -549,30 +527,28 @@ static FILE *open_incl_list_file( char *base_name, char *mode)
  *
  **************************************************************************** */
 
-static bool stat_incl_list_file( char *base_name, struct stat *file_info)
+static bool stat_incl_list_file(char *base_name, struct stat *file_info)
 {
-    bool retval = false;
-    int stat_reslt = -1;    /*  Success = 0   */
+	bool retval = false;
+	int stat_reslt = -1; /*  Success = 0   */
 
-    init_incl_list_scan( base_name);
-    while ( scan_incl_list( base_name) )
-    {
-        stat_reslt = stat( include_list_full_path, file_info);
-	if ( stat_reslt == 0 )
-	{
-	    retval = true;
-	    break; 
+	init_incl_list_scan(base_name);
+	while (scan_incl_list(base_name)) {
+		stat_reslt = stat(include_list_full_path, file_info);
+		if (stat_reslt == 0) {
+			retval = true;
+			break;
+		}
 	}
-    }
 
-    return (retval);
+	return (retval);
 }
 
 /* **************************************************************************
  *
  *      Function name:  init_inbuf
  *      Synopsis:       Set the given buffer as the current input source
- *      
+ *
  *      Inputs:
  *         Parameters:
  *             inbuf         Pointer to start of new input buffer
@@ -583,15 +559,15 @@ static bool stat_incl_list_file( char *base_name, struct stat *file_info)
  *         Global Variables:
  *             start             Points to given buffer
  *             end               Points to end of new input buffer
- *             pc                Re-initialized      
+ *             pc                Re-initialized
  *
  **************************************************************************** */
 
 void init_inbuf(char *inbuf, unsigned int buflen)
 {
-    start = (u8 *)inbuf;
-    pc = start;
-    end = pc + buflen;
+	start = (u8 *) inbuf;
+	pc = start;
+	end = pc + buflen;
 }
 
 /* **************************************************************************
@@ -617,9 +593,7 @@ void init_inbuf(char *inbuf, unsigned int buflen)
 
 static void could_not_open(int severity, char *fle_nam, char *for_what)
 {
-    tokenization_error( severity, "Could not open file %s for %s.\n",
-	fle_nam, for_what);
-
+	tokenization_error(severity, "Could not open file %s for %s.\n", fle_nam, for_what);
 }
 
 /* **************************************************************************
@@ -646,13 +620,12 @@ static void could_not_open(int severity, char *fle_nam, char *for_what)
  *
  **************************************************************************** */
 
-static void file_is_missing( char *fle_nam)
+static void file_is_missing(char *fle_nam)
 {
-    if ( missing_list_file != NULL )
-    {
-	fprintf( missing_list_file, "%s\n", fle_nam);
-	no_files_missing = false;
-    }
+	if (missing_list_file != NULL) {
+		fprintf(missing_list_file, "%s\n", fle_nam);
+		no_files_missing = false;
+	}
 }
 
 /* **************************************************************************
@@ -684,18 +657,15 @@ static void file_is_missing( char *fle_nam)
  *
  **************************************************************************** */
 
-static void add_to_load_lists( const char *in_name)
+static void add_to_load_lists(const char *in_name)
 {
-    if ( load_list_file != NULL )
-    {
-	fprintf( load_list_file, "%s\n", in_name);
-    }
-    if ( depncy_file != NULL )
-    {
-	fprintf( depncy_file, "%s\n", include_list_full_path);
-    }
+	if (load_list_file != NULL) {
+		fprintf(load_list_file, "%s\n", in_name);
+	}
+	if (depncy_file != NULL) {
+		fprintf(depncy_file, "%s\n", include_list_full_path);
+	}
 }
-
 
 /* **************************************************************************
  *
@@ -709,7 +679,7 @@ static void add_to_load_lists( const char *in_name)
  *
  **************************************************************************** */
 
-static char expansion_buffer[ 2*GET_BUF_MAX];
+static char expansion_buffer[2 * GET_BUF_MAX];
 static bool was_expanded;
 static int expansion_msg_severity = INFO;
 
@@ -728,22 +698,20 @@ static int expansion_msg_severity = INFO;
  *
  *      Outputs:
  *         Returned Value:               NONE
- *             
+ *
  *         Printout:
  *             Advisory message showing expansion, if expansion happened
  *             Otherwise, nothing.
  *
  **************************************************************************** */
 
-static void expanded_name( void )
+static void expanded_name(void)
 {
-    if ( was_expanded )
-    {
-	tokenization_error( expansion_msg_severity,
-	    "File name expanded to:  %s\n", expansion_buffer);
-    }
+	if (was_expanded) {
+		tokenization_error(expansion_msg_severity, "File name expanded to:  %s\n",
+				   expansion_buffer);
+	}
 }
-
 
 /* **************************************************************************
  *
@@ -784,16 +752,14 @@ static void expanded_name( void )
  *
  **************************************************************************** */
 
-static void expansion_error( void )
+static void expansion_error(void)
 {
-    if ( !verbose )
-    {
-	expansion_msg_severity |= FORCE_MSG;
-	expanded_name();
-	expansion_msg_severity ^= FORCE_MSG;
-    }
+	if (!verbose) {
+		expansion_msg_severity |= FORCE_MSG;
+		expanded_name();
+		expansion_msg_severity ^= FORCE_MSG;
+	}
 }
-
 
 /* **************************************************************************
  *
@@ -840,82 +806,76 @@ static void expansion_error( void )
  *
  **************************************************************************** */
 
-static bool is_name_char( char c, bool first)
+static bool is_name_char(char c, bool first)
 {
-    return ( c == '_' || isalpha( (unsigned char)c )
-		|| ( !first && isdigit( (unsigned char)c ) ) );
+	return (c == '_' || isalpha((unsigned char) c) || (!first && isdigit((unsigned char) c)));
 }
 
-static char *expand_pathname( const char *input_pathname)
+static char *expand_pathname(const char *input_pathname)
 {
-    static const size_t buffer_max = GET_BUF_MAX * 2;
-    const char *in = input_pathname;
-    size_t out = 0;
+	static const size_t buffer_max = GET_BUF_MAX * 2;
+	const char *in = input_pathname;
+	size_t out = 0;
 
-    was_expanded = false;
+	was_expanded = false;
 
-    /*  If no '$' is found, expansion is unnecessary.  */
-    if ( strchr( input_pathname, '$') == NULL )
-    {
-	return( (char *)input_pathname);
-    }
+	/*  If no '$' is found, expansion is unnecessary.  */
+	if (strchr(input_pathname, '$') == NULL) {
+		return ((char *) input_pathname);
+	}
 
-    while ( *in != 0 )
-    {
-	const char *value = NULL;
-	size_t len;
+	while (*in != 0) {
+		const char *value = NULL;
+		size_t len;
 
-	if ( *in == '$' && ( in[1] == '{' || is_name_char( in[1], true) ) )
-	{
-	    char name[GET_BUF_MAX];
-	    const char *start;
-	    bool braced = ( in[1] == '{' );
+		if (*in == '$' && (in[1] == '{' || is_name_char(in[1], true))) {
+			char name[GET_BUF_MAX];
+			const char *start;
+			bool braced = (in[1] == '{');
 
-	    in += braced ? 2 : 1;
-	    start = in;
-	    while ( is_name_char( *in, in == start) )  in++;
-	    len = in - start;
-	    if ( len >= sizeof(name) )
-	    {
-		tokenization_error( TKERROR,
-		    "Expansion buffer overflow.  Max length is %d.\n",
-			(int)sizeof(name) - 1);
-		return( NULL);
-	    }
-	    if ( braced )
-	    {
-		if ( *in != '}' || len == 0 )
-		{
-		    tokenization_error( TKERROR, "Expansion Syntax.\n");
-		    return( NULL);
+			in += braced ? 2 : 1;
+			start = in;
+			while (is_name_char(*in, in == start))
+				in++;
+			len = in - start;
+			if (len >= sizeof(name)) {
+				tokenization_error(
+					TKERROR, "Expansion buffer overflow.  Max length is %d.\n",
+					(int) sizeof(name) - 1);
+				return (NULL);
+			}
+			if (braced) {
+				if (*in != '}' || len == 0) {
+					tokenization_error(TKERROR, "Expansion Syntax.\n");
+					return (NULL);
+				}
+				in++;
+			}
+			memcpy(name, start, len);
+			name[len] = 0;
+			value = getenv(name);
+			if (value == NULL)
+				value = "";
+			len = strlen(value);
+		} else {
+			value = in++;
+			len = 1;
 		}
-		in++;
-	    }
-	    memcpy( name, start, len);
-	    name[len] = 0;
-	    value = getenv( name);
-	    if ( value == NULL )  value = "";
-	    len = strlen( value);
-	}else{
-	    value = in++;
-	    len = 1;
+
+		if (out + len >= buffer_max) {
+			tokenization_error(TKERROR,
+					   "Expansion buffer overflow.  Max length is %d.\n",
+					   (int) buffer_max - 1);
+			return (NULL);
+		}
+		memcpy(&expansion_buffer[out], value, len);
+		out += len;
 	}
 
-	if ( out + len >= buffer_max )
-	{
-	    tokenization_error( TKERROR,
-		"Expansion buffer overflow.  Max length is %d.\n",
-		    (int)buffer_max - 1);
-	    return( NULL);
-	}
-	memcpy( &expansion_buffer[out], value, len);
-	out += len;
-    }
-
-    expansion_buffer[out] = 0;
-    was_expanded = true;
-    expanded_name();
-    return( expansion_buffer);
+	expansion_buffer[out] = 0;
+	was_expanded = true;
+	expanded_name();
+	return (expansion_buffer);
 }
 
 /* **************************************************************************
@@ -944,27 +904,24 @@ static char *expand_pathname( const char *input_pathname)
  *
  **************************************************************************** */
 
-FILE *open_expanded_file( const char *path_name, char *mode, char *for_what)
+FILE *open_expanded_file(const char *path_name, char *mode, char *for_what)
 {
 
-    FILE *retval = NULL;
+	FILE *retval = NULL;
 
-    char *infile_name = expand_pathname( path_name);
-    if ( infile_name != NULL )
-    {
-        retval = open_incl_list_file( infile_name, mode);
-    }
+	char *infile_name = expand_pathname(path_name);
+	if (infile_name != NULL) {
+		retval = open_incl_list_file(infile_name, mode);
+	}
 
-    if ( retval == NULL )
-    {
-        expansion_error();
-	tokenization_error ( TKERROR,
-	    "Failed to open file %s for %s\n", path_name, for_what );
-    }
+	if (retval == NULL) {
+		expansion_error();
+		tokenization_error(TKERROR, "Failed to open file %s for %s\n", path_name, for_what);
+	}
 
-    finish_incl_list_scan( ( retval != NULL) );
+	finish_incl_list_scan((retval != NULL));
 
-    return( retval);
+	return (retval);
 }
 
 /* **************************************************************************
@@ -973,7 +930,7 @@ FILE *open_expanded_file( const char *path_name, char *mode, char *for_what)
  *      Synopsis:       Open a file and make it the current source.
  *                      This is called, not only at the start of tokenization,
  *                      but also when a subsidiary file is FLOADed.
- *      
+ *
  *      Inputs:
  *         Parameters:
  *             name                     Name of the new Input File to open
@@ -1008,7 +965,7 @@ FILE *open_expanded_file( const char *path_name, char *mode, char *for_what)
  *                 is handled by called routine.
  *         Other Exotic Effects:
  *             Force a flush of  stdout  before printing ERROR messages
- *             
+ *
  *      Error Detection:
  *          Failure to open or read Input file:  ERROR; suppress output;
  *              write Input File name to Missing-Files-List File.
@@ -1020,16 +977,16 @@ FILE *open_expanded_file( const char *path_name, char *mode, char *for_what)
  *              those zeros to line-feeds.
  *          Similarly for files that have carr-ret/line-feed; the carr-ret
  *              will cause havoc; replace it w/ a space.
- *      
+ *
  *      Revision History:
  *      Updated Thu, 07 Apr 2005 by David L. Paktor
  *          Restructured.  If opened file, close it, even if can't read it.
  *          Return TRUE on success.
- *          Caller examines return value.    
+ *          Caller examines return value.
  *      Updated Wed, 13 Jul 2005 by David L. Paktor
- *          Replace carr-rets with spaces.   
+ *          Replace carr-rets with spaces.
  *      Updated Sun, 27 Nov 2005 by David L. Paktor
- *          Write new Input File name to Load-List file. 
+ *          Write new Input File name to Load-List file.
  *      Updated Tue, 31 Jan 2006 by David L. Paktor
  *          Add support for embedded Environment-Variables in path name
  *      Updated Thu, 16 Feb 2006 David L. Paktor
@@ -1044,149 +1001,138 @@ FILE *open_expanded_file( const char *path_name, char *mode, char *for_what)
  *
  **************************************************************************** */
 
-bool init_stream( const char *name)
+bool init_stream(const char *name)
 {
-    FILE *infile;
-    char *newbuf;
+	FILE *infile;
+	char *newbuf;
 	struct stat finfo;
-    bool stat_succ = false;
-    bool tried_stat = false;
-    bool retval = false;
-    bool inp_fil_acc_err = false;
-    bool inp_fil_open_err = false;
-    bool inp_fil_read_err = false;
+	bool stat_succ = false;
+	bool tried_stat = false;
+	bool retval = false;
+	bool inp_fil_acc_err = false;
+	bool inp_fil_open_err = false;
+	bool inp_fil_read_err = false;
 
-    char *infile_name = expand_pathname( name);
+	char *infile_name = expand_pathname(name);
 
-    if ( (infile_name != NULL) )
-    {
-	tried_stat = true;
-	stat_succ = stat_incl_list_file( infile_name, &finfo);
-    }
-
-    if ( !stat_succ )
-    {
-	inp_fil_acc_err = true;
-    }else{
-	
-	infile = fopen( include_list_full_path, "r");
-	if ( infile == NULL )
-	{
-	    inp_fil_open_err = true;
-	}else{
-	
-	ilen=finfo.st_size;
-	    newbuf = safe_malloc(ilen+1, "initting stream");
-
-	    if ( fread( newbuf, ilen, 1, infile) != 1 )
-	    {
-		inp_fil_read_err = true;
-		free( newbuf );
-	    } else {
-		unsigned int i;
-
-		retval = true ;
-		/*  Replace zeroes in the file with LineFeeds. */
-		/*  Replace carr-rets with spaces.  */
-		for (i=0; i<ilen; i++)
-		{
-		    char test_c = newbuf[i];
-		    if ( test_c == 0    ) newbuf[i] = 0x0a;
-		    if ( test_c == 0x0d ) newbuf[i] = ' ';
+	if ((infile_name != NULL)) {
+		tried_stat = true;
+		stat_succ = stat_incl_list_file(infile_name, &finfo);
 	}
-		newbuf[ilen]=0;
 
-		init_inbuf(newbuf, ilen);
+	if (!stat_succ) {
+		inp_fil_acc_err = true;
+	} else {
 
-		/*   If the -l option was specified, write the name of the
-		 *       new input-file to the Load-List file...  UNLESS
-		 *       this is the first time through and we haven't yet
-		 *       opened the Load-List file, in which case we'll
-		 *       just open it here and wait until we create the
-		 *       output-file name (since the Load-List file name
-		 *       depends on the output-file name anyway) before
-		 *       we write the initial input-file name to it.
-		 */
-		/*   Looking for the option-flag _and_ for a non-NULL value
-		 *       of the file-structure pointer is redundandundant:
-		 *       The non-NULL pointer is sufficient, once the List
-		 *       File has been created...
-		 */
-		/*   Same thing applies if the -P option was specified,
-		 *       for the Dependency-List file, except there we'll
-		 *       write the full path to where the file was found.
-		 */
-		/*   We have a routine to do both of those.   */
-		add_to_load_lists( name);
-		/*
-		 *   And... there's one slight complication:  If this is
-		 *       the first time through, (i.e., we're opening the
-		 *       Primary Input File) then we haven't yet opened the
-		 *       Dependency-List file, and we need to preserve the
-		 *       Full file-name Buffer until the call to  init_output()
-		 *       where the include-list scan will be "finish"ed.
-		 *   Actually, we want to postpone "finish"ing the inc-l scan
-		 *       for several reasons beyond the Dependency-List file, 
-		 *       such as completing the File Name Announcement first.
-		 *   A NULL output-name buffer is our indicator.
-		 */
-		if ( oname == NULL )
-		{
-		    /*  Quick way to suppress "finish"ing the i-l scan */
-		    tried_stat = false;
+		infile = fopen(include_list_full_path, "r");
+		if (infile == NULL) {
+			inp_fil_open_err = true;
+		} else {
+
+			ilen = finfo.st_size;
+			newbuf = safe_malloc(ilen + 1, "initting stream");
+
+			if (fread(newbuf, ilen, 1, infile) != 1) {
+				inp_fil_read_err = true;
+				free(newbuf);
+			} else {
+				unsigned int i;
+
+				retval = true;
+				/*  Replace zeroes in the file with LineFeeds. */
+				/*  Replace carr-rets with spaces.  */
+				for (i = 0; i < ilen; i++) {
+					char test_c = newbuf[i];
+					if (test_c == 0)
+						newbuf[i] = 0x0a;
+					if (test_c == 0x0d)
+						newbuf[i] = ' ';
+				}
+				newbuf[ilen] = 0;
+
+				init_inbuf(newbuf, ilen);
+
+				/*   If the -l option was specified, write the name of the
+				 *       new input-file to the Load-List file...  UNLESS
+				 *       this is the first time through and we haven't yet
+				 *       opened the Load-List file, in which case we'll
+				 *       just open it here and wait until we create the
+				 *       output-file name (since the Load-List file name
+				 *       depends on the output-file name anyway) before
+				 *       we write the initial input-file name to it.
+				 */
+				/*   Looking for the option-flag _and_ for a non-NULL value
+				 *       of the file-structure pointer is redundandundant:
+				 *       The non-NULL pointer is sufficient, once the List
+				 *       File has been created...
+				 */
+				/*   Same thing applies if the -P option was specified,
+				 *       for the Dependency-List file, except there we'll
+				 *       write the full path to where the file was found.
+				 */
+				/*   We have a routine to do both of those.   */
+				add_to_load_lists(name);
+				/*
+				 *   And... there's one slight complication:  If this is
+				 *       the first time through, (i.e., we're opening the
+				 *       Primary Input File) then we haven't yet opened the
+				 *       Dependency-List file, and we need to preserve the
+				 *       Full file-name Buffer until the call to  init_output()
+				 *       where the include-list scan will be "finish"ed.
+				 *   Actually, we want to postpone "finish"ing the inc-l scan
+				 *       for several reasons beyond the Dependency-List file,
+				 *       such as completing the File Name Announcement first.
+				 *   A NULL output-name buffer is our indicator.
+				 */
+				if (oname == NULL) {
+					/*  Quick way to suppress "finish"ing the i-l scan */
+					tried_stat = false;
+				}
+			}
+			fclose(infile);
 		}
-	    }
-	fclose(infile);
 	}
-    }
-	
-    FFLUSH_STDOUT	/*   Do this first  */
-    /*  Now we can deliver our postponed error and advisory messages  */
-    if ( !retval )
-    {
-	file_is_missing( (char *)name);
-	if ( inp_fil_acc_err )
-	{
-	    expansion_error();
-	    tokenization_error( TKERROR, 
-		"Could not access input file %s\n", name);
-	}else{
-	    if ( inp_fil_open_err )
-	    {
-		expansion_error();
-		could_not_open( TKERROR, (char *)name, "input");
-	    }else{
-		if ( inp_fil_read_err )
-		{
-		    expansion_error();
-		    tokenization_error( TKERROR, 
-			"Could not read input file %s\n", name);
-		}
-	    }
-	}
-	}
-	
-    if ( tried_stat )
-    {
-        finish_incl_list_scan( stat_succ);
-    }
 
-    /*  Don't change the input file name and line-number until after
-     *      the Advisory showing where the file was found.
-     */
-    if ( retval )
-    {
-	iname=strdup(name);
-	lineno=1;
-    }
-	
-    return ( retval );
-	
+	FFLUSH_STDOUT /*   Do this first  */
+		/*  Now we can deliver our postponed error and advisory messages  */
+		if (!retval)
+	{
+		file_is_missing((char *) name);
+		if (inp_fil_acc_err) {
+			expansion_error();
+			tokenization_error(TKERROR, "Could not access input file %s\n", name);
+		} else {
+			if (inp_fil_open_err) {
+				expansion_error();
+				could_not_open(TKERROR, (char *) name, "input");
+			} else {
+				if (inp_fil_read_err) {
+					expansion_error();
+					tokenization_error(TKERROR,
+							   "Could not read input file %s\n", name);
+				}
+			}
+		}
+	}
+
+	if (tried_stat) {
+		finish_incl_list_scan(stat_succ);
+	}
+
+	/*  Don't change the input file name and line-number until after
+	 *      the Advisory showing where the file was found.
+	 */
+	if (retval) {
+		iname = strdup(name);
+		lineno = 1;
+	}
+
+	return (retval);
 }
 
 /* **************************************************************************
  *
- *      Function name:  extend_filename 
+ *      Function name:  extend_filename
  *      Synopsis:       Change the filename to the given extension
  *
  *      Inputs:
@@ -1222,38 +1168,37 @@ bool init_stream( const char *name)
  *
  **************************************************************************** */
 
-static char *extend_filename( const char *base_name, const char *new_ext)
+static char *extend_filename(const char *base_name, const char *new_ext)
 {
-    char *retval;
-    const char *ext;
-  	unsigned int len; /* should this be size_t? */
-    const char *root;
+	char *retval;
+	const char *ext;
+	unsigned int len; /* should this be size_t? */
+	const char *root;
 
-    root = strrchr(base_name, '/');
-    if ( root == NULL )  root = base_name;
+	root = strrchr(base_name, '/');
+	if (root == NULL)
+		root = base_name;
 
-    ext = strrchr(root, '.');
-    if ( ext != NULL )
-    {
-        if ( strcasecmp(ext, new_ext) == 0 )
-	{
-	    ext = NULL;
+	ext = strrchr(root, '.');
+	if (ext != NULL) {
+		if (strcasecmp(ext, new_ext) == 0) {
+			ext = NULL;
+		}
 	}
-    }
 
-    len = ext ? (ext - base_name) : (unsigned int)strlen(base_name) ;
-    retval = safe_malloc(len+strlen(new_ext)+1, "extending file-name");
-    memcpy( retval, base_name, len);
-    retval[len] = 0;
-    strcat(retval, new_ext);
+	len = ext ? (ext - base_name) : (unsigned int) strlen(base_name);
+	retval = safe_malloc(len + strlen(new_ext) + 1, "extending file-name");
+	memcpy(retval, base_name, len);
+	retval[len] = 0;
+	strcat(retval, new_ext);
 
-    return( retval);
+	return (retval);
 }
 
 /* **************************************************************************
  *
  *      Function name:  init_output
- *      Synopsis:       After the Input Source File has been opened, assign 
+ *      Synopsis:       After the Input Source File has been opened, assign
  *                          the name for the Binary Output File; initialize
  *                          the FCode Output Buffer; assign names for the
  *                          FLoad List, Dependency-List, and Missing-Files
@@ -1296,7 +1241,7 @@ static char *extend_filename( const char *base_name, const char *new_ext)
  *             FCode Output Buffer
  *             FLoad List File Name Buffer
  *             Dependency List File Name Buffer
- *             
+ *
  *         When Freed?
  *             In  close_output()
  *         File Output:
@@ -1319,7 +1264,7 @@ static char *extend_filename( const char *base_name, const char *new_ext)
  *              name of the Binary (FCode) Output File will be derived
  *              from the name of the Input File by replacing its extension
  *              with  .fc , or, if  the Input File had no extension, by
- *              merely appending the extension  .fc 
+ *              merely appending the extension  .fc
  *          In the odd case where the Input File name has an extension
  *              of  .fc, we will merely append another  .fc  extension.
  *          If  fload_list  is TRUE (i.e., the "-l" option was specified on
@@ -1339,80 +1284,71 @@ static char *extend_filename( const char *base_name, const char *new_ext)
  *
  **************************************************************************** */
 
-void init_output( const char *in_name, const char *out_name )
+void init_output(const char *in_name, const char *out_name)
 {
 	/* preparing output */
 
-	if( out_name != NULL )
-	{
-		oname = strdup( out_name );
-	}else{
-		oname = extend_filename( in_name, ".fc"); 
+	if (out_name != NULL) {
+		oname = strdup(out_name);
+	} else {
+		oname = extend_filename(in_name, ".fc");
 	}
-	
+
 	/* output buffer size. this is 128k per default now, but we
 	 * could reallocate if we run out. KISS for now.
 	 */
 	olen = OUTPUT_SIZE;
-	ostart=safe_malloc(olen, "initting output buffer");
+	ostart = safe_malloc(olen, "initting output buffer");
 
-	init_emit();  /* Init'l'zns needed by our companion file, emit.c  */
+	init_emit(); /* Init'l'zns needed by our companion file, emit.c  */
 
 	printf("Binary output to %s ", oname);
-	if ( fload_list )
-	{
-	    load_list_name = extend_filename( oname, ".fl");
-	    load_list_file = fopen( load_list_name,"w");
-	    printf("  FLoad-list to %s ", load_list_name);
+	if (fload_list) {
+		load_list_name = extend_filename(oname, ".fl");
+		load_list_file = fopen(load_list_name, "w");
+		printf("  FLoad-list to %s ", load_list_name);
 	}
-	if ( dependency_list )
-	{
-	    depncy_list_name = extend_filename( oname, ".P");
-	    depncy_file = fopen( depncy_list_name,"w");
-	    printf("  Dependency-list to %s ", depncy_list_name);
+	if (dependency_list) {
+		depncy_list_name = extend_filename(oname, ".P");
+		depncy_file = fopen(depncy_list_name, "w");
+		printf("  Dependency-list to %s ", depncy_list_name);
 	}
 	printf("\n");
 
-	add_to_load_lists( in_name);
-	
+	add_to_load_lists(in_name);
+
 	/*  Let's avoid collisions between stdout and stderr  */
 	FFLUSH_STDOUT
 
 	/*  Now we can deliver our advisory and error messages  */
-	
+
 	{
-	    /* Suspend showing filename in advisory and error messages. */
-	    char *temp_iname = iname;
-	    iname = NULL; 
-	
-	    finish_incl_list_scan( true);
+		/* Suspend showing filename in advisory and error messages. */
+		char *temp_iname = iname;
+		iname = NULL;
 
-	    if ( fload_list && (load_list_file == NULL) )
-	    {
-	    	could_not_open( TKERROR, load_list_name, "Load-List");
-		free( load_list_name);
-	    }
-	    if ( dependency_list && (depncy_file == NULL) )
-	    {
-	    	could_not_open( TKERROR, depncy_list_name,
-		    "Dependency-List");
-		free( depncy_list_name);
-}
+		finish_incl_list_scan(true);
 
-	    if ( fload_list || dependency_list )
-	    {
-		missing_list_name = extend_filename( oname, ".fl.missing");
-		missing_list_file = fopen( missing_list_name,"w");
-		no_files_missing = true;
-
-		if ( missing_list_file == NULL )
-		{
-		    could_not_open( WARNING, missing_list_name,
-			"Missing-Files List" );
-	            free( missing_list_name);
+		if (fload_list && (load_list_file == NULL)) {
+			could_not_open(TKERROR, load_list_name, "Load-List");
+			free(load_list_name);
 		}
-	    }
-	    iname = temp_iname;
+		if (dependency_list && (depncy_file == NULL)) {
+			could_not_open(TKERROR, depncy_list_name, "Dependency-List");
+			free(depncy_list_name);
+		}
+
+		if (fload_list || dependency_list) {
+			missing_list_name = extend_filename(oname, ".fl.missing");
+			missing_list_file = fopen(missing_list_name, "w");
+			no_files_missing = true;
+
+			if (missing_list_file == NULL) {
+				could_not_open(WARNING, missing_list_name, "Missing-Files List");
+				free(missing_list_name);
+			}
+		}
+		iname = temp_iname;
 	}
 	abs_token_no = 1;
 }
@@ -1420,7 +1356,7 @@ void init_output( const char *in_name, const char *out_name )
 /* **************************************************************************
  *
  *      Function name:  increase_output_buffer
- *      Synopsis:       Reallocate the Output Buffer to double its prior size 
+ *      Synopsis:       Reallocate the Output Buffer to double its prior size
  *
  *      Inputs:
  *         Parameters:                  NONE
@@ -1439,7 +1375,7 @@ void init_output( const char *in_name, const char *out_name )
  *         When Freed?
  *             In  close_output()
  *         Memory Freed
- *             Former FCode Output Buffer, also by means of  realloc() 
+ *             Former FCode Output Buffer, also by means of  realloc()
  *
  *         Printout:
  *             Advisory message that this is taking place.
@@ -1463,38 +1399,34 @@ void init_output( const char *in_name, const char *out_name )
  *              nor the variable  olen  , but we will limit their exposure.
  *
  **************************************************************************** */
-void increase_output_buffer( void );  /*  Keep the prototype local  */
-void increase_output_buffer( void )
+void increase_output_buffer(void); /*  Keep the prototype local  */
+void increase_output_buffer(void)
 {
-    u8 *newout;
+	u8 *newout;
 
-    if ( olen == 0 )
-    {
-	tokenization_error( FATAL,
-		"Output Buffer reallocation overflow.");
-    }else{
-	unsigned int rea_len;
-	olen = olen * 2;
-	rea_len = olen;
-	if ( rea_len == 0 )
-	{
-	    rea_len = (unsigned int)-1;
+	if (olen == 0) {
+		tokenization_error(FATAL, "Output Buffer reallocation overflow.");
+	} else {
+		unsigned int rea_len;
+		olen = olen * 2;
+		rea_len = olen;
+		if (rea_len == 0) {
+			rea_len = (unsigned int) -1;
+		}
+		tokenization_error(INFO,
+				   "Output Buffer overflow.  "
+				   "Relocating and increasing to %d bytes.\n",
+				   rea_len);
+
+		newout = realloc(ostart, rea_len);
+		if (newout == NULL) {
+			tokenization_error(FATAL, "Could not reallocate %d bytes for Output Buffer",
+					   rea_len);
+		}
+
+		ostart = newout;
 	}
-	tokenization_error( INFO,
-	    "Output Buffer overflow.  "
-		"Relocating and increasing to %d bytes.\n", rea_len);
-
-	newout = realloc(ostart, rea_len);
-	if ( newout == NULL)
-	{
-	    tokenization_error( FATAL,
-		"Could not reallocate %d bytes for Output Buffer", rea_len);
-	}
-
-	ostart = newout;
-    }
 }
-
 
 /* **************************************************************************
  *
@@ -1503,12 +1435,12 @@ void increase_output_buffer( void )
  *                          whenever it is closed.  Reset pointers and
  *                          line-counter.  Close files as necessary.
  *
- *      The dummy parameter is there to accommodate Macro-recursion protection. 
+ *      The dummy parameter is there to accommodate Macro-recursion protection.
  *          It's a long story; don't get me started...
  *
  **************************************************************************** */
 
-void close_stream( _PTR dummy)
+void close_stream(_PTR dummy)
 {
 	free(start);
 	free(iname);
@@ -1525,75 +1457,64 @@ void close_stream( _PTR dummy)
  *
  **************************************************************************** */
 
-
 bool close_output(void)
 {
-    bool retval = true;  /*  "Failure"  */
-    if ( error_summary() )
-    { 
-	if ( opc == 0 )
-{
-	    retval = false;  /*  "Not a problem"  */
-	}else{
-	FILE *outfile;
+	bool retval = true; /*  "Failure"  */
+	if (error_summary()) {
+		if (opc == 0) {
+			retval = false; /*  "Not a problem"  */
+		} else {
+			FILE *outfile;
 
-	    outfile=fopen( oname,"w");
-	    if (!outfile)
-	    {
-		/*  Don't do this as a  tokenization_error( TKERROR
-		 *      because those are all counted, among other reasons...
-		 */ 
-		printf( "Could not open file %s for output.\n", oname);
-	    }else{
-	
-		if ( fwrite(ostart, opc, 1, outfile) != 1 )
-		{
-		    tokenization_error( FATAL, "While writing output.");
-	}
-	
-	fclose(outfile);
+			outfile = fopen(oname, "w");
+			if (!outfile) {
+				/*  Don't do this as a  tokenization_error( TKERROR
+				 *      because those are all counted, among other reasons...
+				 */
+				printf("Could not open file %s for output.\n", oname);
+			} else {
 
-		printf("toke: wrote %d bytes to bytecode file '%s'\n",
-		    opc, oname);
-		retval = false;  /*  "No problem"  */
-	    }
+				if (fwrite(ostart, opc, 1, outfile) != 1) {
+					tokenization_error(FATAL, "While writing output.");
+				}
+
+				fclose(outfile);
+
+				printf("toke: wrote %d bytes to bytecode file '%s'\n", opc, oname);
+				retval = false; /*  "No problem"  */
+			}
+		}
 	}
-    }
-	
+
 	free(oname);
-    free(ostart);
-    oname = NULL;
-    ostart = NULL;
-    opc = 0;
-    olen = OUTPUT_SIZE;
+	free(ostart);
+	oname = NULL;
+	ostart = NULL;
+	opc = 0;
+	olen = OUTPUT_SIZE;
 
-    if ( load_list_file != NULL )
-    {
-	fclose(load_list_file);
-	free(load_list_name);
-    }
-    if ( depncy_file != NULL )
-    {
-	fclose(depncy_file);
-	free(depncy_list_name);
-    }
-    if ( missing_list_file != NULL )
-    {
-	fclose( missing_list_file);
-	if ( no_files_missing )
-	{
-	    remove( missing_list_name);
+	if (load_list_file != NULL) {
+		fclose(load_list_file);
+		free(load_list_name);
 	}
-	free( missing_list_name);
-    }
+	if (depncy_file != NULL) {
+		fclose(depncy_file);
+		free(depncy_list_name);
+	}
+	if (missing_list_file != NULL) {
+		fclose(missing_list_file);
+		if (no_files_missing) {
+			remove(missing_list_name);
+		}
+		free(missing_list_name);
+	}
 
-    load_list_file = NULL;
-    load_list_name = NULL;
-    missing_list_file = NULL;
-    missing_list_name = NULL;
-    depncy_file = NULL;
-    depncy_list_name = NULL;
+	load_list_file = NULL;
+	load_list_name = NULL;
+	missing_list_file = NULL;
+	missing_list_name = NULL;
+	depncy_file = NULL;
+	depncy_list_name = NULL;
 
-    return ( retval );
+	return (retval);
 }
-

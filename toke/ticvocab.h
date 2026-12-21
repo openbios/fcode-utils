@@ -53,7 +53,7 @@
  *          (5)  The "Definer" of the entry; a member of the subset of FWord-
  *               -tokens that may be Definers.
  *          (6)  A flag indicating whether the item is one for which a
- *                      single-token FCode number is assigned. 
+ *                      single-token FCode number is assigned.
  *          (7)  A Pointer to a routine to be run when the word is encountered
  *               in a Conditional Compilation section that is being ignored.
  *               Certain functions still need to be recognized in that state,
@@ -156,36 +156,34 @@
  *
  **************************************************************************** */
 
-#define TIC_P_DEFLT_TYPE  long
-typedef union tic_param
-    {
-	TIC_P_DEFLT_TYPE  deflt_elem ;  /*  The "default element" aspect.  */
-	long              long_val ;    /*  Explicitly specifying "long"   */
-	bool             *bool_ptr ;    /*  Pointer to a boolean variable  */
-	char             *chr_ptr  ;    /*  Pointer to a character string  */
+#define TIC_P_DEFLT_TYPE long
+typedef union tic_param {
+	TIC_P_DEFLT_TYPE deflt_elem; /*  The "default element" aspect.  */
+	long long_val;		     /*  Explicitly specifying "long"   */
+	bool *bool_ptr;		     /*  Pointer to a boolean variable  */
+	char *chr_ptr;		     /*  Pointer to a character string  */
 
 	/*  The "character value" aspect behaves differently on big-
 	 *      versus little- -endian platforms (for initialization,
 	 *      anyway), so we cannot actually use it.
 	 *  Keep this commented-out, as a reminder.
 	 */
-     /* char             char_val ;    */
+	/* char             char_val ;    */
 	/*  We will recast "character value" as an integer.  */
 
-    } tic_param_t ;
+} tic_param_t;
 
-typedef struct tic_hdr
-    {
-        char             *name;
-	struct tic_hdr   *next;
-	void            (*funct)(tic_param_t);      /*  Function for active processing  */
-	tic_param_t       pfield;
-	fwtoken           fword_defr;    /*  FWord Token of entry's Definer  */
-	bool              is_token;      /*  Is entry a single-token FCode?  */
-	void            (*ign_func)(tic_param_t);   /*  Function in "Ignored" segment   */
-	int               pfld_size;
-	bool              tracing;       /*  TRUE if Invoc'n Msg required    */
-    }  tic_hdr_t ;
+typedef struct tic_hdr {
+	char *name;
+	struct tic_hdr *next;
+	void (*funct)(tic_param_t); /*  Function for active processing  */
+	tic_param_t pfield;
+	fwtoken fword_defr;	       /*  FWord Token of entry's Definer  */
+	bool is_token;		       /*  Is entry a single-token FCode?  */
+	void (*ign_func)(tic_param_t); /*  Function in "Ignored" segment   */
+	int pfld_size;
+	bool tracing; /*  TRUE if Invoc'n Msg required    */
+} tic_hdr_t;
 
 /* **************************************************************************
  *
@@ -193,28 +191,25 @@ typedef struct tic_hdr
  *
  **************************************************************************** */
 
-#define TIC_FWT_P_DEFLT_TYPE  long
-typedef union tic_fwt_param
-    {
-	TIC_FWT_P_DEFLT_TYPE  deflt_elem ;  /*  "Default element" aspect.  */
-	long              long_val ;    /*  Long integer                   */
-	bool             *bool_ptr ;    /*  Pointer to a boolean variable  */
-	char             *chr_ptr  ;    /*  Pointer to a character string  */
-    } tic_fwt_param_t ;
+#define TIC_FWT_P_DEFLT_TYPE long
+typedef union tic_fwt_param {
+	TIC_FWT_P_DEFLT_TYPE deflt_elem; /*  "Default element" aspect.  */
+	long long_val;			 /*  Long integer                   */
+	bool *bool_ptr;			 /*  Pointer to a boolean variable  */
+	char *chr_ptr;			 /*  Pointer to a character string  */
+} tic_fwt_param_t;
 
-typedef struct tic_fwt_hdr
-    {
-        char               *name;
+typedef struct tic_fwt_hdr {
+	char *name;
 	struct tic_fwt_hdr *next;
-	void              (*funct)(tic_param_t);    /*  Function for active processing  */
-	tic_fwt_param_t     pfield;
-	fwtoken             fword_defr;  /*  FWord Token of entry's Definer  */
-	bool                is_token;    /*  Is entry a single-token FCode?  */
-	void              (*ign_func)(tic_param_t); /*  Function in "Ignored" segment   */
-	int                 pfld_size;
-	bool                tracing;     /*  TRUE if Invoc'n Msg required    */
-    }  tic_fwt_hdr_t ;
-
+	void (*funct)(tic_param_t); /*  Function for active processing  */
+	tic_fwt_param_t pfield;
+	fwtoken fword_defr;	       /*  FWord Token of entry's Definer  */
+	bool is_token;		       /*  Is entry a single-token FCode?  */
+	void (*ign_func)(tic_param_t); /*  Function in "Ignored" segment   */
+	int pfld_size;
+	bool tracing; /*  TRUE if Invoc'n Msg required    */
+} tic_fwt_hdr_t;
 
 /* **************************************************************************
  *
@@ -228,27 +223,25 @@ typedef struct tic_fwt_hdr
  *
  **************************************************************************** */
 
-#define TIC_MAC_P_DEFLT_TYPE  char *
-typedef union tic_mac_param
-    {
-	TIC_MAC_P_DEFLT_TYPE  deflt_elem ;  /*  "Default element" aspect.  */
-	long              long_val ;    /*  Long integer                   */
-	bool             *bool_ptr ;    /*  Pointer to a boolean variable  */
-	char            *chr_ptr ;      /*  Explicit Pointer to char str.  */
-    } tic_mac_param_t ;
+#define TIC_MAC_P_DEFLT_TYPE char *
+typedef union tic_mac_param {
+	TIC_MAC_P_DEFLT_TYPE deflt_elem; /*  "Default element" aspect.  */
+	long long_val;			 /*  Long integer                   */
+	bool *bool_ptr;			 /*  Pointer to a boolean variable  */
+	char *chr_ptr;			 /*  Explicit Pointer to char str.  */
+} tic_mac_param_t;
 
-typedef struct tic_mac_hdr
-    {
-        char               *name;
+typedef struct tic_mac_hdr {
+	char *name;
 	struct tic_mac_hdr *next;
-	void              (*funct)(tic_param_t);
-	tic_mac_param_t     pfield;
-	fwtoken             fword_defr;
-	bool                is_token;    /*  Is entry a single-token FCode?  */
-	void              (*ign_func)(tic_param_t);
-	int                 pfld_size;
-	bool                tracing;     /*  TRUE if Invoc'n Msg required    */
-    }  tic_mac_hdr_t ;
+	void (*funct)(tic_param_t);
+	tic_mac_param_t pfield;
+	fwtoken fword_defr;
+	bool is_token; /*  Is entry a single-token FCode?  */
+	void (*ign_func)(tic_param_t);
+	int pfld_size;
+	bool tracing; /*  TRUE if Invoc'n Msg required    */
+} tic_mac_hdr_t;
 
 /* **************************************************************************
  *
@@ -257,29 +250,25 @@ typedef struct tic_mac_hdr
  *
  **************************************************************************** */
 
-#define TIC_BOOL_P_DEFLT_TYPE  bool *
-typedef union tic_bool_param
-    {
-	TIC_BOOL_P_DEFLT_TYPE deflt_elem ;  /*  "Default element" aspect.  */
-	long              long_val ;    /*  Long integer                   */
-	bool             *bool_ptr ;    /*  Explicit Ptr to boolean v'ble  */
-	char             *chr_ptr  ;    /*  Pointer to a character string  */
-    } tic_bool_param_t ;
+#define TIC_BOOL_P_DEFLT_TYPE bool *
+typedef union tic_bool_param {
+	TIC_BOOL_P_DEFLT_TYPE deflt_elem; /*  "Default element" aspect.  */
+	long long_val;			  /*  Long integer                   */
+	bool *bool_ptr;			  /*  Explicit Ptr to boolean v'ble  */
+	char *chr_ptr;			  /*  Pointer to a character string  */
+} tic_bool_param_t;
 
-typedef struct tic_bool_hdr
-    {
-        char                *name;
+typedef struct tic_bool_hdr {
+	char *name;
 	struct tic_bool_hdr *next;
-	void               (*funct)(tic_param_t);
-	tic_param_t          pfield;
-	fwtoken              fword_defr;
-	bool                is_token;    /*  Is entry a single-token FCode?  */
-	void               (*ign_func)(tic_param_t);
-	int                  pfld_size;
-	bool                 tracing;    /*  TRUE if Invoc'n Msg required    */
-    }  tic_bool_hdr_t ;
-
-
+	void (*funct)(tic_param_t);
+	tic_param_t pfield;
+	fwtoken fword_defr;
+	bool is_token; /*  Is entry a single-token FCode?  */
+	void (*ign_func)(tic_param_t);
+	int pfld_size;
+	bool tracing; /*  TRUE if Invoc'n Msg required    */
+} tic_bool_hdr_t;
 
 /* **************************************************************************
  *
@@ -298,34 +287,30 @@ typedef struct tic_bool_hdr
  *                        Create an entry in the initial "Built-In" portion
  *                            of a TIC_HDR -type vocabulary with an empty
  *                            "param field"
- *                            
+ *
  *   Arguments:
  *       nam      (string)         Name of the entry as seen in the source
  *       func     (routine-name)   Name of internal function to call
  *       The item is not one for which single-token FCode number is assigned.
  *
  **************************************************************************** */
-#define NO_PARAM_TIC(nam, func )  \
-  { nam , (tic_hdr_t *)NULL , func ,   \
-        { 0 }, UNSPECIFIED , false , NULL , 0 , false }
-
+#define NO_PARAM_TIC(nam, func) \
+	{ nam, (tic_hdr_t *) NULL, func, { 0 }, UNSPECIFIED, false, NULL, 0, false }
 
 /* **************************************************************************
  *          Macro Name:   NO_PARAM_IGN
  *                        Create an entry with an empty "param field"
  *                            whose action-function and "Ignore"-function
  *                            are the same.
- *                            
+ *
  *   Arguments:
  *       nam      (string)         Name of the entry as seen in the source
  *       func     (routine-name)   Name of internal function to call for both
  *       The item is not one for which single-token FCode number is assigned.
  *
  **************************************************************************** */
-#define NO_PARAM_IGN(nam, func )  \
-  { nam , (tic_hdr_t *)NULL , func ,   \
-        { 0 }, UNSPECIFIED , false , func , 0 , false }
-
+#define NO_PARAM_IGN(nam, func) \
+	{ nam, (tic_hdr_t *) NULL, func, { 0 }, UNSPECIFIED, false, func, 0, false }
 
 /* **************************************************************************
  *
@@ -350,10 +335,9 @@ typedef struct tic_bool_hdr
  *
  **************************************************************************** */
 
-#define VALPARAM_TIC(nam, func, pval, definr, is_tok )  \
-    { nam , (tic_hdr_t *)NULL , func ,  \
-        { (TIC_P_DEFLT_TYPE)(pval) }, definr , is_tok , NULL , 0 , false }
-
+#define VALPARAM_TIC(nam, func, pval, definr, is_tok)                                             \
+	{ nam,	(tic_hdr_t *) NULL, func, { (TIC_P_DEFLT_TYPE) (pval) }, definr, is_tok, NULL, 0, \
+	  false }
 
 /* **************************************************************************
  *          Macro Name:   DUALFUNC_TIC
@@ -362,7 +346,7 @@ typedef struct tic_bool_hdr
  *                            "active" and an "ignoring" function, a literal
  *                            value for the "param field" and a specifiable
  *                            "definer".
- *                            
+ *
  *   Arguments:
  *       nam      (string)         Name of the entry as seen in the source
  *       afunc    (routine-name)   Name of internal "active" function
@@ -374,21 +358,23 @@ typedef struct tic_bool_hdr
  *      The item is not one for which single-token FCode number is assigned.
  *
  **************************************************************************** */
-#define DUALFUNC_TIC(nam, afunc, pval, ifunc, definr )  \
-    { nam , (tic_hdr_t *)NULL , afunc ,  \
-        { (TIC_P_DEFLT_TYPE)(pval) }, definr , false , ifunc , 0 , false }
+#define DUALFUNC_TIC(nam, afunc, pval, ifunc, definr)                                              \
+	{ nam,	(tic_hdr_t *) NULL, afunc, { (TIC_P_DEFLT_TYPE) (pval) }, definr, false, ifunc, 0, \
+	  false }
 
 /*  Similar but a  tic_fwt_hdr_t  type structure  */
-#define DUFNC_FWT_PARM(nam, afunc, pval, ifunc, definr )  \
-    { nam , (tic_fwt_hdr_t *)NULL , afunc ,  \
-        { (TIC_FWT_P_DEFLT_TYPE)(pval) }, definr , false , ifunc , 0 , false }
-
+#define DUFNC_FWT_PARM(nam, afunc, pval, ifunc, definr) \
+	{ nam,	  (tic_fwt_hdr_t *) NULL,               \
+	  afunc,  { (TIC_FWT_P_DEFLT_TYPE) (pval) },    \
+	  definr, false,                                \
+	  ifunc,  0,                                    \
+	  false }
 
 /* **************************************************************************
  *          Macro Name:   FWORD_TKN_TIC
  *                        Create an entry in the initial "Built-In" portion
  *                            of an FWord Token list of  tic_fwt_hdr_t  type.
- *                            
+ *
  *   Arguments:
  *       nam         (string)         Name of the entry as seen in the source
  *       func        (routine-name)   Name of internal function to call
@@ -400,16 +386,15 @@ typedef struct tic_bool_hdr
  *
  **************************************************************************** */
 
-#define FWORD_TKN_TIC(nam, func, fw_tokval, definr )    \
-    { nam , (tic_fwt_hdr_t *)NULL , func , { fw_tokval },  \
-      definr , false , NULL , 0 , false }
+#define FWORD_TKN_TIC(nam, func, fw_tokval, definr) \
+	{ nam, (tic_fwt_hdr_t *) NULL, func, { fw_tokval }, definr, false, NULL, 0, false }
 
 /* **************************************************************************
  *          Macro Name:   DUALFUNC_FWT_TIC
  *                        Create an entry in the initial "Built-In" portion
  *                            of an FWord Token list of  tic_fwt_hdr_t  type
  *                            with both an action- and an "Ignore"- -function.
- *                            
+ *
  *   Arguments:
  *       nam         (string)         Name of the entry as seen in the source
  *       afunc       (routine-name)   Name of internal "Action" function
@@ -421,15 +406,14 @@ typedef struct tic_bool_hdr
  *      The item is not one for which single-token FCode number is assigned.
  *
  **************************************************************************** */
-#define DUALFUNC_FWT_TIC(nam, afunc, fw_tokval, ifunc, definr )    \
-    { nam , (tic_fwt_hdr_t *)NULL , afunc , { fw_tokval }, \
-      definr , false , ifunc , 0 , false }
+#define DUALFUNC_FWT_TIC(nam, afunc, fw_tokval, ifunc, definr) \
+	{ nam, (tic_fwt_hdr_t *) NULL, afunc, { fw_tokval }, definr, false, ifunc, 0, false }
 
 /* **************************************************************************
  *          Macro Name:   BUILTIN_MAC_TIC
  *                        Create an entry in the initial "Built-In" portion
  *                            of a Macros vocabulary of  tic_mac_hdr_t  type.
- *                            
+ *
  *   Arguments:
  *       nam         (string)         Name of the entry as seen in the source
  *       func        (routine-name)   Name of internal function to call
@@ -443,16 +427,14 @@ typedef struct tic_bool_hdr
  *
  **************************************************************************** */
 
-#define BUILTIN_MAC_TIC(nam, func, alias )    \
-    { nam , (tic_mac_hdr_t *)NULL , func , { alias }, \
-      MACRO_DEF , false , NULL , 0 , false }
-
+#define BUILTIN_MAC_TIC(nam, func, alias) \
+	{ nam, (tic_mac_hdr_t *) NULL, func, { alias }, MACRO_DEF, false, NULL, 0, false }
 
 /* **************************************************************************
  *          Macro Name:   BUILTIN_BOOL_TIC
  *                        Create an entry in the initial "Built-In" portion
  *                            of a Condtionals list of  tic_bool_hdr_t  type.
- *                            
+ *
  *   Arguments:
  *       nam         (string)          Name of the entry as seen in the source
  *       func        (routine-name)    Name of internal function to call
@@ -466,10 +448,12 @@ typedef struct tic_bool_hdr
  *
  **************************************************************************** */
 
-#define BUILTIN_BOOL_TIC(nam, func, bool_vbl )    \
-    { nam , (tic_bool_hdr_t *)NULL , func , { .bool_ptr = &bool_vbl },   \
-        COMMON_FWORD , false , func , 0 , false }
-
+#define BUILTIN_BOOL_TIC(nam, func, bool_vbl)      \
+	{ nam,		(tic_bool_hdr_t *) NULL,   \
+	  func,		{ .bool_ptr = &bool_vbl }, \
+	  COMMON_FWORD, false,                     \
+	  func,		0,                         \
+	  false }
 
 /* **************************************************************************
  *
@@ -479,23 +463,16 @@ typedef struct tic_bool_hdr
 
 extern tic_hdr_t *tic_found;
 
-void init_tic_vocab( tic_hdr_t *tic_vocab_tbl,
-                         int max_indx,
-			     tic_hdr_t **tic_vocab_ptr);
-void add_tic_entry( char *tname,
-                        void (*tfunct)(tic_param_t),
-                             TIC_P_DEFLT_TYPE tparam,
-                                 fwtoken fw_defr,
-				     int pfldsiz,
-                                         bool is_single,
-                                         void (*ign_fnc)(tic_param_t),
-                                             tic_hdr_t **tic_vocab );
-tic_hdr_t *lookup_tic_entry( char *tname, tic_hdr_t *tic_vocab );
-bool exists_in_tic_vocab( char *tname, tic_hdr_t *tic_vocab );
-bool handle_tic_vocab( char *tname, tic_hdr_t *tic_vocab );
-bool create_split_alias( char *new_name, char *old_name,
-                              tic_hdr_t **src_vocab, tic_hdr_t **dest_vocab );
-bool create_tic_alias( char *new_name, char *old_name, tic_hdr_t **tic_vocab );
-void reset_tic_vocab( tic_hdr_t **tic_vocab, tic_hdr_t *reset_position );
+void init_tic_vocab(tic_hdr_t *tic_vocab_tbl, int max_indx, tic_hdr_t **tic_vocab_ptr);
+void add_tic_entry(char *tname, void (*tfunct)(tic_param_t), TIC_P_DEFLT_TYPE tparam,
+		   fwtoken fw_defr, int pfldsiz, bool is_single, void (*ign_fnc)(tic_param_t),
+		   tic_hdr_t **tic_vocab);
+tic_hdr_t *lookup_tic_entry(char *tname, tic_hdr_t *tic_vocab);
+bool exists_in_tic_vocab(char *tname, tic_hdr_t *tic_vocab);
+bool handle_tic_vocab(char *tname, tic_hdr_t *tic_vocab);
+bool create_split_alias(char *new_name, char *old_name, tic_hdr_t **src_vocab,
+			tic_hdr_t **dest_vocab);
+bool create_tic_alias(char *new_name, char *old_name, tic_hdr_t **tic_vocab);
+void reset_tic_vocab(tic_hdr_t **tic_vocab, tic_hdr_t *reset_position);
 
-#endif   /*  _TOKE_TICVOCAB_H    */
+#endif /*  _TOKE_TICVOCAB_H    */
