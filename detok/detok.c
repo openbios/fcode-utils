@@ -47,7 +47,7 @@
 #include "report.h"
 #include "forth.h"
 
-#define DETOK_VERSION "1.2.0"
+#define DETOK_VERSION "1.2.1"
 
 #define CORE_COPYR                                  \
 	"(C) Copyright 2001-2026 Stefan Reinauer\n" \
