@@ -180,8 +180,13 @@ the tokenizer manual, in the fcode-utils sources
 Exit status is 1 if errors were found, unless
 .B \-i
 is given.
-It is also 1 if a
+It is also 1, even with
+.BR \-i ,
+if a
 .I file
-cannot be read.
+cannot be read or is empty, or if
+.B \-o
+is given with more than one
+.IR file .
 .SH AUTHORS
 Stefan Reinauer, David L. Paktor

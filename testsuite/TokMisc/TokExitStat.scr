@@ -1,10 +1,18 @@
 #!/bin/sh
 #
 #  Check the exit status of toke: 0 if all input files could be read,
-#  1 if any of them could not, also with -i.
+#  and 1 if any of them could not or was empty, also with -i, or if
+#  an output file name is given with more than one input file.
 
-for args in TokExitStat.fth NoSuchFile.fth "TokExitStat.fth NoSuchFile.fth" \
-    "NoSuchFile.fth TokExitStat.fth" "-i NoSuchFile.fth"; do
+: > TokExitEmpty.fth
+for args in TokExitStat.fth TokExitEmpty.fth NoSuchFile.fth \
+    "TokExitStat.fth NoSuchFile.fth" "NoSuchFile.fth TokExitStat.fth" \
+    "-i NoSuchFile.fth" "-o TokExitTwo.fc TokExitStat.fth TokExitEmpty.fth"; do
     toke $args > /dev/null 2>&1
     echo "toke $args: exit status $?"
 done
+
+#  A missing file does not keep toke from tokenizing the files after it.
+rm -f TokExitStat.fc
+toke NoSuchFile.fth TokExitStat.fth > /dev/null 2>&1
+[ -f TokExitStat.fc ] && echo "toke wrote TokExitStat.fc after NoSuchFile.fth"

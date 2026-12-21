@@ -9,7 +9,10 @@ toke: checksum is 0x0000 (9 bytes).  No FCodes assigned.
 Tokenization Completed.  2 Advisories.
 toke: wrote 9 bytes to bytecode file 'TokExitStat.fc'
 toke TokExitStat.fth: exit status 0
+toke TokExitEmpty.fth: exit status 1
 toke NoSuchFile.fth: exit status 1
 toke TokExitStat.fth NoSuchFile.fth: exit status 1
 toke NoSuchFile.fth TokExitStat.fth: exit status 1
 toke -i NoSuchFile.fth: exit status 1
+toke -o TokExitTwo.fc TokExitStat.fth TokExitEmpty.fth: exit status 1
+toke wrote TokExitStat.fc after NoSuchFile.fth
