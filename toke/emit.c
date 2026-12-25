@@ -630,6 +630,12 @@ void finish_pcihdr(void)
 		} else if (pci_fcode_off != -1) {
 			ptr = pci_fcode_off;
 		}
+		if (ptr > 0xffff) {
+			tokenization_error(TKERROR,
+					   "FCode at offset 0x%lx is not within 64K of the "
+					   "start of the PCI image.\n",
+					   ptr);
+		}
 		LITTLE_ENDIAN_WORD_STORE(pci_hdr->reserved, (u16) ptr);
 	}
 
@@ -640,6 +646,13 @@ void finish_pcihdr(void)
 	imagesize = opc - pci_hdr_ob_off;     /*  Padding includes PCI hdr  */
 	imageblocks = (imagesize + 511) >> 9; /*  Size in 512-byte blocks   */
 	padding = (imageblocks << 9) - imagesize;
+
+	if (imageblocks > 0xffff) {
+		tokenization_error(TKERROR,
+				   "PCI image size 0x%x is larger than 0xffff blocks "
+				   "of 512 bytes.\n",
+				   imagesize);
+	}
 
 	/* fix up image size. */
 	LITTLE_ENDIAN_WORD_STORE(pci_data_blk->ilen, imageblocks);
