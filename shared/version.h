@@ -24,6 +24,6 @@
 #ifndef _SHARED_VERSION_H
 #define _SHARED_VERSION_H
 
-#define FCODE_UTILS_VERSION "1.2.1"
+#define FCODE_UTILS_VERSION "1.3.0"
 
 #endif /* _SHARED_VERSION_H */
