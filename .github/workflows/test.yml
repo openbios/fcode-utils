@@ -55,6 +55,24 @@ jobs:
           chmod -R u+w .
           test -z "$(git status --porcelain --ignored)"
 
+  sanitizer:
+    name: AddressSanitizer
+    runs-on: ubuntu-latest
+    env:
+      # The programs leave some memory to be freed by the exit.
+      ASAN_OPTIONS: detect_leaks=0
+    steps:
+      - name: Checkout fcode-utils
+        uses: actions/checkout@v7
+
+      # Not stripped, so that reports have function names and line numbers.
+      - name: Build
+        run: make CC="gcc -fsanitize=address" CFLAGS="-O1 -g -Wall -Werror" STRIP=true
+
+      # A report ends up in the output of a test, which then differs.
+      - name: Run test suite
+        run: testsuite/run-tests.sh
+
   format:
     name: clang-format
     runs-on: ubuntu-latest
