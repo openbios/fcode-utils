@@ -1,0 +1,10 @@
+toke -v HighBitNums.fth
+
+
+
+Tokenizing  HighBitNums.fth   Binary output to HighBitNums.fc 
+Advisory:  File HighBitNums.fth, Line 5.  FCODE-VERSION2 encountered; processing...
+Advisory:  File HighBitNums.fth, Line 26.  (Output Position = 109).  FCODE-END encountered; processing...
+toke: checksum is 0x211d (110 bytes).  Last assigned FCode = 0x801
+Tokenization completed.  2 Advisories.
+toke: wrote 110 bytes to bytecode file 'HighBitNums.fc'
