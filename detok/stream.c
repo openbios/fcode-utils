@@ -458,6 +458,7 @@ bool calc_checksum(u32 *checksum)
 	u8 *cksmptr;
 	u8 *save_pc;
 	u32 fc_blk_len;
+	u32 avail;
 	u32 indx;
 
 	save_pc = pc;
@@ -470,7 +471,8 @@ bool calc_checksum(u32 *checksum)
 		return true;
 	}
 	/*  Make sure we have all our data  */
-	if (fc_blk_len - 8 > (u32) (max - pc)) {
+	avail = max - pc;
+	if (fc_blk_len > avail + 8) {
 		if (ignore_length) {
 			pc = save_pc;
 			return false;
