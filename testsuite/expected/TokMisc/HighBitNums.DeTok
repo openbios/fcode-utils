@@ -1,0 +1,27 @@
+\  
+     0: start1 ( 0x0f1 )   ( 16-bit offsets)
+     1:   format:    0x08
+     2:   checksum:  0x211d (Ok)
+     4:   len:       0x006e ( 110 bytes)
+     8: named-token ( 0x0b6 ) right-justified 0x800
+    27: b(:) ( 0x0b7 ) 
+    28:     b(lit) ( 0x010 ) 0xe9
+    33:     b(lit) ( 0x010 ) 0x41e9
+    38:     b(lit) ( 0x010 ) 0xe941
+    43:     b(lit) ( 0x010 ) 0xff414243
+    48:     b(lit) ( 0x010 ) 0x41428043
+    53:     b(lit) ( 0x010 ) 0xff424344
+    58: b(;) ( 0x0c2 ) 
+    59: named-token ( 0x0b6 ) left-justified 0x801
+    77: b(:) ( 0x0b7 ) 
+    78:     b(lit) ( 0x010 ) 0xe9000000
+    83:     b(lit) ( 0x010 ) 0x41e90000
+    88:     b(lit) ( 0x010 ) 0xe9410000
+    93:     b(lit) ( 0x010 ) 0xff414243
+    98:     b(lit) ( 0x010 ) 0x41428043
+   103:     b(lit) ( 0x010 ) 0xff424344
+   108: b(;) ( 0x0c2 ) 
+   109: end0 ( 0x000 ) 
+\  Detokenization finished normally after 110 bytes.
+End of file.
+
