@@ -11,3 +11,9 @@ toke: wrote 9 bytes to bytecode file 'DtkExitStat.fc'
 detok DtkExitStat.fc: exit status 0
 detok NoSuchFile.fc: exit status 1
 detok DtkExitStat.fc NoSuchFile.fc: exit status 1
+detok -h: exit status 0
+detok -?: exit status 0
+detok --help: exit status 0
+detok -Q: exit status 1
+detok --no-such-option: exit status 1
+detok -f: exit status 1
