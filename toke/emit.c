@@ -334,9 +334,10 @@ void emit_fcodehdr(const char *starter_name)
 	emit_token(starter_name);
 
 	fcode_hdr_ob_off = opc;
-	fcode_hdr = (fcode_header_t *) (ostart + fcode_hdr_ob_off);
 
 	EMIT_STRUCT(fcode_header_t);
+	/*  Not before:  emit_byte()  may relocate the Output Buffer  */
+	fcode_hdr = (fcode_header_t *) (ostart + fcode_hdr_ob_off);
 
 	fcode_body_ob_off = opc;
 
