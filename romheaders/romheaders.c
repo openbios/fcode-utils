@@ -42,6 +42,8 @@
  *       only with the endian-ness of the data.
  */
 
+#include "longopts.h"
+#include "version.h"
 #include "types.h"
 #include "pcihdr.h"
 
@@ -338,6 +340,11 @@ invalid:
 	return 1;
 }
 
+static void usage(FILE *dest, const char *name)
+{
+	fprintf(dest, "Usage: %s [-x|-X [-i image]] file\n", name);
+}
+
 int main(int argc, char **argv)
 {
 	char *name;
@@ -356,10 +363,27 @@ int main(int argc, char **argv)
 	unsigned long wanted = 0;
 	int opt;
 
-	while ((opt = getopt(argc, argv, "xXi:")) != -1) {
+	while (1) {
 		char *end;
+#ifdef HAVE_GETOPT_LONG
+		static const struct option long_options[] = { { "version", 0, 0, 'V' },
+							      { "help", 0, 0, 'h' },
+							      { 0, 0, 0, 0 } };
+
+		opt = getopt_long(argc, argv, "xXi:Vh", long_options, NULL);
+#else
+		opt = getopt(argc, argv, "xXi:Vh");
+#endif
+		if (opt == -1)
+			break;
 
 		switch (opt) {
+		case 'V':
+			printf("romheaders (fcode-utils) " FCODE_UTILS_VERSION "\n");
+			return 0;
+		case 'h':
+			usage(stdout, argv[0]);
+			return 0;
 		case 'x':
 		case 'X':
 			extract = true;
@@ -482,6 +506,6 @@ int main(int argc, char **argv)
 	return status;
 
 usage:
-	fprintf(stderr, "Usage: %s [-x|-X [-i image]] file\n", argv[0]);
+	usage(stderr, argv[0]);
 	return 1;
 }

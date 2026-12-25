@@ -59,6 +59,9 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+#include "longopts.h"
+#include "version.h"
+
 #define ITEM_HEADER 32
 #define ITEM_PREFIX 16
 
@@ -391,7 +394,8 @@ static void usage(void)
 	printf("usage: macrom [-d directory] rom-file\n\n"
 	       "         -d directory  unpack the first loader block's "
 	       "entries into directory\n"
-	       "         -h            print this help text\n\n");
+	       "         -V, --version print the version\n"
+	       "         -h, --help    print this help text\n\n");
 }
 
 int main(int argc, char **argv)
@@ -401,8 +405,23 @@ int main(int argc, char **argv)
 	size_t o;
 	int c, blocks = 0;
 
-	while ((c = getopt(argc, argv, "d:h")) != -1) {
+	while (1) {
+#ifdef HAVE_GETOPT_LONG
+		static const struct option long_options[] = { { "version", 0, 0, 'V' },
+							      { "help", 0, 0, 'h' },
+							      { 0, 0, 0, 0 } };
+
+		c = getopt_long(argc, argv, "d:Vh", long_options, NULL);
+#else
+		c = getopt(argc, argv, "d:Vh");
+#endif
+		if (c == -1)
+			break;
+
 		switch (c) {
+		case 'V':
+			printf("macrom (fcode-utils) " FCODE_UTILS_VERSION "\n");
+			return 0;
 		case 'd':
 			outdir = optarg;
 			break;

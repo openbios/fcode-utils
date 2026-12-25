@@ -41,7 +41,8 @@ and check that toke turns each .fth file back into the same bytes.
   -l        list the images: number, offset, length, code type
   -e image  write image to standard output
   -L        with -e, mark the image as the last one
-  -h        show this help
+  -V, --version  show the version
+  -h, --help     show this help
 EOF
 	exit "$1"
 }
@@ -64,13 +65,24 @@ dir=
 image=
 mark_last=false
 vflag=
-while getopts vd:le:Lh opt; do
+#  The version is the one of the tools
+version() {
+	"$ROMHEADERS" -V | sed 's/^romheaders /dump-pci-rom /'
+	exit
+}
+
+case ${1-} in
+--version)	version ;;
+--help)		usage 0 ;;
+esac
+while getopts vd:le:LhV opt; do
 	case $opt in
 	v)	vflag=-v ;;
 	d)	dir=$OPTARG ;;
 	l)	mode=list ;;
 	e)	mode=extract; image=$OPTARG ;;
 	L)	mark_last=true ;;
+	V)	version ;;
 	h)	usage 0 ;;
 	*)	usage 2 >&2 ;;
 	esac

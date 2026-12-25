@@ -31,6 +31,14 @@ By default the first Open Firmware image is used.
 selects a PCI image by number, counting all images from 1.
 Extraction follows the pointer at offset 2. A zero pointer selects
 the program immediately after the PCI data structure.
+.PP
+Other options are:
+.TP
+.BR \-V ", " \-\-version
+Print the version and exit.
+.TP
+.BR \-h ", " \-\-help
+Print a short help and exit.
 .SH EXAMPLES
 .nf
 romheaders \-x \-i 2 card.rom > driver.fc

@@ -36,7 +36,8 @@ Write into dir (default: file.dump):
 
   -v        pass -v to detok
   -d dir    the directory to write into
-  -h        show this help
+  -V, --version  show the version
+  -h, --help     show this help
 EOF
 	exit "$1"
 }
@@ -55,10 +56,21 @@ DETOK=${DETOK:-$(tool detok)}
 
 dir=
 vflag=
-while getopts vd:h opt; do
+#  The version is the one of the tools
+version() {
+	"$MACROM" -V | sed 's/^macrom /dump-mac-rom /'
+	exit
+}
+
+case ${1-} in
+--version)	version ;;
+--help)		usage 0 ;;
+esac
+while getopts vd:hV opt; do
 	case $opt in
 	v)	vflag=-v ;;
 	d)	dir=$OPTARG ;;
+	V)	version ;;
 	h)	usage 0 ;;
 	*)	usage 2 >&2 ;;
 	esac

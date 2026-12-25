@@ -22,7 +22,7 @@ code it is for, and the length of its FCode program.
 .PP
 The layout is that of the boot ROM of a 2005 Mac mini G4.
 .PP
-The option is:
+The options are:
 .TP
 .BI \-d " dir"
 Also unpack the entries of the first loader block into
@@ -42,6 +42,12 @@ and the FCode program of each item in
 or what follows its 16-byte prefix in
 .IB NN \- name .bin
 if that is not an FCode program.
+.TP
+.BR \-V ", " \-\-version
+Print the version and exit.
+.TP
+.BR \-h ", " \-\-help
+Print a short help and exit.
 .SH DIAGNOSTICS
 Exit status is 1 if
 .I file

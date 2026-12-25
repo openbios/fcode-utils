@@ -36,18 +36,13 @@
 #include <string.h>
 #include <unistd.h>
 
-#ifdef __GLIBC__
-#define _GNU_SOURCE
-#include <getopt.h>
-#endif
-
+#include "longopts.h"
+#include "version.h"
 #include "detok.h"
 #include "stream.h"
 #include "addfcodes.h"
 #include "report.h"
 #include "forth.h"
-
-#define DETOK_VERSION "1.2.1"
 
 #define CORE_COPYR                                  \
 	"(C) Copyright 2001-2026 Stefan Reinauer\n" \
@@ -64,14 +59,14 @@ bool fcode_v2 = false;
 bool mac_fcode = false;
 
 /*   Param is FALSE when beginning to detokenize,
- *       TRUE preceding error-exit   */
+ *       TRUE preceding an exit   */
 static void print_copyright(bool is_error)
 {
 	typedef void (*vfunct)(char *); /*  Pointer to function returning void  */
 	vfunct pfunct;
 	char buffr[512];
 
-	sprintf(buffr, "Welcome to detok - FCode detokenizer v" DETOK_VERSION "\n" CORE_COPYR
+	sprintf(buffr, "Welcome to detok - FCode detokenizer v" FCODE_UTILS_VERSION "\n" CORE_COPYR
 		       "\n" IBM_COPYR "\n"
 		       "Written by Stefan Reinauer\n"
 		       "This program is free software; you may redistribute it "
@@ -98,6 +93,7 @@ static void usage(char *name)
 	       "         -2, --fcode2      use FCode 2.x names\n"
 	       "         -3, --fcode3      use FCode 3.x names (default)\n"
 	       "         -m, --mac         read the FCode of Apple's Open Firmware\n"
+	       "         -V, --version     print the version and copyright\n"
 	       "         -h, --help        print this help text\n\n",
 	       name);
 }
@@ -105,24 +101,30 @@ static void usage(char *name)
 int main(int argc, char **argv)
 {
 	int c;
-	const char *optstring = "vhanortisf:23m?";
+	const char *optstring = "vVhanortisf:23m?";
 	int linenumbers = 0;
 	bool add_vfcodes = false;
 	char *vfc_filnam = NULL;
 	int status = 0; /*  1 if a file could not be read  */
 
 	while (1) {
-#ifdef __GLIBC__
+#ifdef HAVE_GETOPT_LONG
 		int option_index = 0;
-		static struct option long_options[] = {
-			{ "verbose", 0, 0, 'v' },	{ "help", 0, 0, 'h' },
-			{ "all", 0, 0, 'a' },		{ "linenumbers", 0, 0, 'n' },
-			{ "offsets", 0, 0, 'o' },	{ "report", 0, 0, 'r' },
-			{ "source", 0, 0, 's' },	{ "tabs", 0, 0, 't' },
-			{ "ignore-length", 0, 0, 'i' }, { "fcodes", 1, 0, 'f' },
-			{ "fcode2", 0, 0, '2' },	{ "fcode3", 0, 0, '3' },
-			{ "mac", 0, 0, 'm' },		{ 0, 0, 0, 0 }
-		};
+		static struct option long_options[] = { { "verbose", 0, 0, 'v' },
+							{ "version", 0, 0, 'V' },
+							{ "help", 0, 0, 'h' },
+							{ "all", 0, 0, 'a' },
+							{ "linenumbers", 0, 0, 'n' },
+							{ "offsets", 0, 0, 'o' },
+							{ "report", 0, 0, 'r' },
+							{ "source", 0, 0, 's' },
+							{ "tabs", 0, 0, 't' },
+							{ "ignore-length", 0, 0, 'i' },
+							{ "fcodes", 1, 0, 'f' },
+							{ "fcode2", 0, 0, '2' },
+							{ "fcode3", 0, 0, '3' },
+							{ "mac", 0, 0, 'm' },
+							{ 0, 0, 0, 0 } };
 
 		c = getopt_long(argc, argv, optstring, long_options, &option_index);
 #else
@@ -135,6 +137,9 @@ int main(int argc, char **argv)
 		case 'v':
 			verbose = true;
 			break;
+		case 'V':
+			print_copyright(true);
+			return 0;
 		case 'a':
 			decode_all = true;
 			break;
