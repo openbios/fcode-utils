@@ -64,6 +64,16 @@ void emit_of(void);
 void emit_endof(void);
 void emit_endcase(void);
 
+void ret_stk_reset(void);
+void ret_stk_push(void);
+void ret_stk_access(bool remove);
+void ret_stk_loop_word(void);
+void ret_stk_unloop(void);
+void ret_stk_leave(void);
+void ret_stk_exit(void);
+void ret_stk_begin(void);
+void ret_stk_end(void);
+
 bool only_long_ifs(void);
 void announce_control_structs(int severity, char *call_cond, unsigned int abs_token_limit);
 void clear_control_structs_to_limit(char *call_cond, unsigned int abs_token_limit);

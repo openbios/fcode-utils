@@ -102,6 +102,7 @@ MulPCI_LapFC , NoRst , -i -d NoCrash -d NoReset
 MulPCI_LapFC , NoRTwoVal , -i -d NoCrash -d NoReset -d RangeTwo
 
 RetStkDep , , -i
+RetStkFlow
 CondlDefn , , -i
 
 DecodProp

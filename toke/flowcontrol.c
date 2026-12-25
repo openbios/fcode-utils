@@ -73,26 +73,23 @@
 
 /* **************************************************************************
  *
- *      Still to be done:
- *          Correct analysis of Return-Stack usage around Flow-Control
- *              constructs, including within Do-Loops or before Loop
- *              Elements like I and J or UNLOOP or LEAVE.
- *          Similarly, Return-Stack usage around IF ... ELSE ... THEN
- *              statements needs analysis.  For instance, the following:
+ *      The Return-Stack is analyzed along with the Flow-Control constructs.
+ *          Each "Control Stack" entry records the state of the Return-Stack
+ *          at the start of its branch, and the state is compared where
+ *          branches meet.  For instance:
  *
  *          blablabla >R  yadayada IF  R> gubble ELSE flubble R>  THEN
  *
- *              is, in fact, correct, while something like:
+ *              is correct, while this gets a message:
  *
  *          blablabla >R  yadayada IF  R> gubble THEN
  *
- *              is an error.
+ *          What follows EXIT, LEAVE, AGAIN or ELSE can only be reached
+ *              through another branch, so its state comes from there.
  *
- *          Implementing an analysis that would be sufficiently accurate
- *              to justify reporting an ERROR with certainty (rather than
- *              a mere WARNING speculatively) would probably require full
- *              coordination with management of Flow-Control constructs,
- *              and so is noted here.
+ *          The messages are WARNINGs rather than ERRORs, because we do not
+ *              know which words return, nor whether the conditions of two
+ *              branches are related.
  *
  **************************************************************************** */
 
@@ -284,12 +281,19 @@ int control_stack_depth = 0;
  *       cs_offset16        TRUE if 16-bit offsets were in effect at the start
  *                              of the C-S:  the size of a reserved offset
  *       cs_datum           Data-Item of the Group
+ *       cs_ret_stk         State of the Return-Stack when C-S was started
  *       prev               Pointer to previous CSTAG-Group in linked-list
  *
  *       All data using this structure will remain private to this file,
  *           so we declare it here rather than in the  .h  file
  *
  **************************************************************************** */
+
+typedef struct ret_stk_state {
+	int depth;	  /*  Items placed there in the current definition  */
+	int unlooped;	  /*  Enclosing Do-Loops already left with UNLOOP   */
+	bool unreachable; /*  Nothing gets here, e.g., because of an EXIT   */
+} ret_stk_state_t;
 
 typedef struct cstag_group {
 	unsigned long cs_tag;
@@ -300,6 +304,7 @@ typedef struct cstag_group {
 	bool cs_not_dup;
 	bool cs_offset16;
 	unsigned long cs_datum;
+	ret_stk_state_t cs_ret_stk;
 	struct cstag_group *prev;
 } cstag_group_t;
 
@@ -308,6 +313,8 @@ typedef struct cstag_group {
  *          Internal Static Variables
  *     control_stack          "Thread" Pointer to the linked-list of
  *                                 "Control Stack" structure entries
+ *     ret_stk                State of the Return-Stack at this point
+ *     interp_ret_stk         The same, before the current definition
  *     not_cs_underflow       Flag used to prevent duplicate messages
  *     not_consuming_two      Flag used to prevent loss of messages
  *     didnt_print_otl        Flag used to prevent duplicate messages
@@ -315,6 +322,9 @@ typedef struct cstag_group {
  **************************************************************************** */
 
 static cstag_group_t *control_stack = NULL; /*  "Top" of the "Stack"  */
+
+static ret_stk_state_t ret_stk;	       /*  State of the Return-Stack at this point  */
+static ret_stk_state_t interp_ret_stk; /*  ... and before the current definition  */
 
 /* **************************************************************************
  *
@@ -399,6 +409,7 @@ static void push_cstag(unsigned long cstag, unsigned long datum)
 	control_stack->cs_not_dup = true;
 	control_stack->cs_offset16 = offs16;
 	control_stack->cs_datum = datum;
+	control_stack->cs_ret_stk = ret_stk;
 	control_stack->prev = cs_temp;
 
 	control_stack_depth++;
@@ -448,6 +459,172 @@ static void pop_cstag(void)
 
 		control_stack_depth--;
 	}
+}
+
+/* **************************************************************************
+ *
+ *      Return-Stack analysis
+ *
+ *      The rules are those of the ANSI Spec, 3.2.3.3, which FCode must
+ *          follow because some FORTHs keep the Loop-Control elements on
+ *          the Return-Stack:
+ *
+ *       	A program shall not access values on the return stack (using R@,
+ *       	    R>, 2R@ or 2R>) that it did not place there using >R or 2>R;
+ *       	A program shall not access from within a do-loop values placed
+ *       	    on the return stack before the loop was entered;
+ *       	All values placed on the return stack within a do-loop shall
+ *       	    be removed before I, J, LOOP, +LOOP, UNLOOP, or LEAVE is
+ *       	    executed;
+ *       	All values placed on the return stack within a definition
+ *       	    shall be removed before the definition is terminated
+ *       	    or before EXIT is executed.
+ *
+ *      After a message, the analysis continues as if the program were
+ *          correct at that point, to report each mistake only once.
+ *
+ **************************************************************************** */
+
+/*  The entry for the innermost Do-Loop that has not been left with UNLOOP  */
+static cstag_group_t *innermost_do(void)
+{
+	cstag_group_t *cs;
+	int skip = ret_stk.unlooped;
+
+	for (cs = control_stack; cs != NULL; cs = cs->prev) {
+		/*  There are two entries for each DO  */
+		if (cs->cs_tag == DO_CSTAG && cs->cs_not_dup && skip-- == 0) {
+			break;
+		}
+	}
+	return (cs);
+}
+
+/*  Items below this depth cannot be accessed here  */
+static int ret_stk_floor(void)
+{
+	cstag_group_t *cs = innermost_do();
+
+	return (cs == NULL ? 0 : cs->cs_ret_stk.depth);
+}
+
+static void ret_stk_balance_rpt(int wanted, char *before_what)
+{
+	if (!ret_stk.unreachable && ret_stk.depth != wanted) {
+		tokenization_error(WARNING, "Possible return-stack %s before %s",
+				   ret_stk.depth < wanted ? "deficit" : "excess", before_what);
+		in_last_colon(true);
+	}
+}
+
+/*  The branch that started at the top "Control Stack" entry arrives here  */
+static void ret_stk_join(void)
+{
+	ret_stk_state_t *branch = &control_stack->cs_ret_stk;
+
+	if (branch->unreachable) {
+		return;
+	}
+	if (ret_stk.unreachable) {
+		ret_stk = *branch;
+		return;
+	}
+	if (ret_stk.depth != branch->depth) {
+		tokenization_error(WARNING,
+				   "Possible return-stack imbalance between the branches "
+				   "from %s to %s",
+				   strupr(control_stack->cs_word), strupr(statbuf));
+		in_last_colon(true);
+		if (branch->depth < ret_stk.depth) {
+			ret_stk.depth = branch->depth;
+		}
+	}
+}
+
+/*  Branch back to the top "Control Stack" entry  */
+static void ret_stk_branch_back(void)
+{
+	ret_stk_balance_rpt(control_stack->cs_ret_stk.depth, strupr(statbuf));
+	ret_stk.depth = control_stack->cs_ret_stk.depth;
+	ret_stk.unlooped = control_stack->cs_ret_stk.unlooped;
+}
+
+void ret_stk_reset(void)
+{
+	ret_stk.depth = 0;
+	ret_stk.unlooped = 0;
+	ret_stk.unreachable = false;
+}
+
+/*  >R  */
+void ret_stk_push(void)
+{
+	ret_stk.depth++;
+}
+
+/*  R>  or, if  remove  is FALSE,  R@  */
+void ret_stk_access(bool remove)
+{
+	if (ret_stk.depth > ret_stk_floor()) {
+		if (remove) {
+			ret_stk.depth--;
+		}
+	} else if (!ret_stk.unreachable) {
+		tokenization_error(WARNING,
+				   "Possible return-stack access attempt by %s "
+				   "without value having been placed there",
+				   strupr(statbuf));
+		in_last_colon(true);
+	}
+}
+
+/*  I , J , UNLOOP and LEAVE  */
+void ret_stk_loop_word(void)
+{
+	cstag_group_t *cs = innermost_do();
+
+	if (cs != NULL) {
+		ret_stk_balance_rpt(cs->cs_ret_stk.depth, strupr(statbuf));
+	}
+}
+
+void ret_stk_unloop(void)
+{
+	ret_stk_loop_word();
+	if (innermost_do() != NULL) {
+		ret_stk.unlooped++;
+	}
+}
+
+void ret_stk_leave(void)
+{
+	ret_stk_loop_word();
+	if (innermost_do() != NULL) {
+		ret_stk.unreachable = true;
+	}
+}
+
+void ret_stk_exit(void)
+{
+	ret_stk_balance_rpt(0, strupr(statbuf));
+	/*  With the "Ignore Errors" flag, it might be outside of a definition  */
+	ret_stk.unreachable = incolon;
+}
+
+/*  Start of a colon-definition.  What was done in interpretation state does
+ *      not matter inside of it.
+ */
+void ret_stk_begin(void)
+{
+	interp_ret_stk = ret_stk;
+	ret_stk_reset();
+}
+
+/*  End of a colon-definition  */
+void ret_stk_end(void)
+{
+	ret_stk_balance_rpt(0, "termination,");
+	ret_stk = interp_ret_stk;
 }
 
 /* **************************************************************************
@@ -1016,6 +1193,7 @@ static void resolve_backward(unsigned long cstag)
 	if (matchup_control_structure(cstag)) {
 		targ_opc = control_stack->cs_datum;
 		fc_offset = targ_opc - opc;
+		ret_stk_branch_back();
 	}
 
 	emit_fc_offset(fc_offset);
@@ -1107,6 +1285,7 @@ static void resolve_forward(unsigned long cstag)
 		emit_fc_offset(fc_offset);
 		opc = saved_opc;
 		offs16 = saved_offs16;
+		ret_stk_join();
 	}
 	pop_cstag();
 }
@@ -1187,6 +1366,7 @@ static void resolve_long_branch(void)
 	opc = control_stack->cs_datum;
 	emit_offset16(fc_offset);
 	opc = saved_opc;
+	ret_stk_join();
 	pop_cstag();
 }
 
@@ -1304,6 +1484,7 @@ void emit_else(void)
 	if ((control_stack != NULL) && (control_stack->cs_tag == LONGIF_CSTAG)) {
 		emit_fcode(MAC_LBRANCH);
 		mark_long_branch();
+		ret_stk.unreachable = true;
 		control_structure_swap();
 		resolve_long_branch();
 		return;
@@ -1315,6 +1496,7 @@ void emit_else(void)
 	not_cs_underflow = true;
 	control_structure_swap();
 	if (not_cs_underflow) {
+		ret_stk.unreachable = true;
 		emit_then();
 	}
 }
@@ -1376,6 +1558,7 @@ void emit_again(void)
 {
 	emit_token("bbranch");
 	resolve_backward(BEGIN_CSTAG);
+	ret_stk.unreachable = true;
 }
 
 /* **************************************************************************
@@ -1809,6 +1992,7 @@ void emit_endof(void)
 		 *                       ...                          Of_FORw_OF -- )
 		 */
 		mark_forward_branch(ENDOF_CSTAG);
+		ret_stk.unreachable = true;
 		/* ( -- {Endof_FORw_ENDOF}1..n_ofs  N_OFs+1...CASE_CSTAG  ...
 		 *                       ...  Of_FORw_OF  {Endof_FORw_ENDOF}n_ofs+1 )
 		 */

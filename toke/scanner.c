@@ -122,7 +122,6 @@ static bool first_fc_starter = true;   /*  Only once per tokenization...   */
 static bool need_to_pop_source;
 
 /*       ... with the use of the return stack,                              */
-static int ret_stk_depth = 0; /*  Return-Stack-Usage-Depth counter */
 
 /*       ... and with control of error-messaging.                           */
 /*  Should a warning about a dangling "instance"
@@ -1973,7 +1972,6 @@ static void set_hdr_flag(headeredness new_flag)
  *             instance_definer_gap            FALSE
  *             need_to_pop_source              FALSE
  *             first_fc_starter                TRUE
- *             ret_stk_depth                   0
  *         Memory Freed
  *             Copies of input-file name in  last_colon_filename  and
  *                 instance_filename , if allocated.
@@ -1998,7 +1996,7 @@ void init_scan_state(void)
 	dev_change_instance_warning = true;
 	instance_definer_gap = false;
 	need_to_pop_source = false;
-	ret_stk_depth = 0;
+	ret_stk_reset();
 }
 
 /* **************************************************************************
@@ -2145,174 +2143,6 @@ static void must_be_deep_in_do(int how_deep)
 
 		tokenization_error(TKERROR, "%s outside of  %s  structure", strupr(statbuf),
 				   deep_do);
-		in_last_colon(true);
-	}
-}
-
-/* **************************************************************************
- *
- *      Function name:  bump_ret_stk_depth
- *      Synopsis:       Increment or decrement the Return-Stack-Usage-Depth
- *                          counter.
- *
- *      Inputs:
- *         Parameters:
- *             bump              Amount by which to increment;
- *                                   negative number to decrement.
- *         Local Static Variables:
- *             ret_stk_depth     The Return-Stack-Usage-Depth counter
- *
- *      Outputs:
- *         Returned Value:        NONE
- *         Local Static Variables:
- *             ret_stk_depth     Incremented or decremented
- *
- *      Process Explanation:
- *          This simple-seeming function is actually a place-holder
- *             for future expansion.  Proper error-detection of
- *             Return-Stack usage is considerably more complex than
- *             what we are implementing here, and is deferred for a
- *             later revision.
- *
- *      Still to be done:
- *          Full detection of whether the Return-Stack has been cleared
- *              when required, including analysis of Return-Stack usage
- *              within Flow-Control constructs, and before Loop elements...
- *
- *      Extraneous Remarks:
- *          Some FORTHs use a Loop-Control stack separate from the Return-
- *              -Stack, but others use the Return-Stack to keep LOOP-control
- *              elements.  An FCode program must be portable between different
- *              environments, and so must adhere to the restrictions listed
- *              in the ANSI Spec:
- *
- *       3.2.3.3   Return stack
- *        . . . . . .
- *       A program may use the return stack for temporary storage during the
- *          execution of a definition subject to the following restrictions:
- *       	A program shall not access values on the return stack (using R@,
- *       	    R>, 2R@ or 2R>) that it did not place there using >R or 2>R;
- *       	A program shall not access from within a do-loop values placed
- *       	    on the return stack before the loop was entered;
- *       	All values placed on the return stack within a do-loop shall
- *       	    be removed before I, J, LOOP, +LOOP, UNLOOP, or LEAVE is
- *       	    executed;
- *       	All values placed on the return stack within a definition
- *       	    shall be removed before the definition is terminated
- *       	    or before EXIT is executed.
- *
- **************************************************************************** */
-
-static void bump_ret_stk_depth(int bump)
-{
-	ret_stk_depth += bump;
-}
-
-/* **************************************************************************
- *
- *      Function name:  ret_stk_balance_rpt
- *      Synopsis:       Display a Message if usage of the Return-Stack
- *                          appears to be out of balance.
- *
- *      Inputs:
- *         Parameters:
- *             before_what         Phrase to use in Message;
- *                                     if NULL, use statbuf...
- *             clear_it            TRUE if this call should also clear the
- *                                     Return-Stack-Usage-Depth counter
- *         Global Variables:
- *             statbuf             Word currently being processed
- *         Local Static Variables:
- *             ret_stk_depth       The Return-Stack-Usage-Depth counter
- *
- *      Outputs:
- *         Returned Value:         NONE
- *         Local Static Variables:
- *             ret_stk_depth       May be cleared
- *
- *      Error Detection:
- *          Based simply on whether the Return-Stack-Usage-Depth counter
- *              is zero.  This is a weak and uncertain implementation;
- *              therefore, the Message will be a WARNING phrased with
- *              some equivocation.
- *
- *      Process Explanation:
- *          Proper detection of Return-Stack usage errors is considerably
- *              more complex, and is deferred for a future revision.
- *
- *      Still to be done:
- *          Correct analysis of Return-Stack usage around Flow-Control
- *              constructs.  Consider, for instance, the following:
- *
- *          blablabla >R  yadayada IF  R> gubble ELSE flubble R>  THEN
- *
- *              It is, in fact, correct, but the present scheme would
- *              tag it as a possible error.  Conversely, something like:
- *
- *          blablabla >R  yadayada IF  R> gubble THEN
- *
- *              would not get tagged, even though it is actually an error.
- *
- *          The current simple scheme also does not cover Return-Stack
- *              usage within Do-Loops or before Loop elements like I and
- *              J or UNLOOP or LEAVE.  Implementing something like that
- *              would probably need to be integrated in with Flow-Control
- *              constructs, and will be noted in  flowcontrol.c
- *
- **************************************************************************** */
-
-static void ret_stk_balance_rpt(char *before_what, bool clear_it)
-{
-	if (ret_stk_depth != 0) {
-		char *what_flow = ret_stk_depth < 0 ? "deficit" : "excess";
-		char *what_phr = before_what != NULL ? before_what : strupr(statbuf);
-
-		tokenization_error(WARNING, "Possible return-stack %s before %s", what_flow,
-				   what_phr);
-		in_last_colon(true);
-
-		if (clear_it) {
-			ret_stk_depth = 0;
-		}
-	}
-}
-
-/* **************************************************************************
- *
- *      Function name:  ret_stk_access_rpt
- *      Synopsis:       Display a Message if an attempt to access a value
- *                          on the Return-Stack appears to occur before
- *                          one was placed there.
- *
- *      Inputs:
- *         Parameters:                NONE
- *         Global Variables:
- *             statbuf                Word currently being processed
- *         Local Static Variables:
- *             ret_stk_depth          The Return-Stack-Usage-Depth counter
- *
- *      Outputs:
- *         Returned Value:             NONE
- *
- *      Error Detection:
- *          Equivocal WARNING, based simply on whether the Return-Stack-
- *              -Usage-Depth counter not positive.
- *
- *      Process Explanation:
- *          Proper detection is deferred...
- *
- *      Still to be done:
- *          Correct analysis of Return-Stack usage...
- *
- **************************************************************************** */
-
-static void ret_stk_access_rpt(void)
-{
-	if (ret_stk_depth <= 0) {
-		tokenization_error(WARNING,
-				   "Possible return-stack access attempt by %s "
-				   "without value having been placed there",
-				   strupr(statbuf));
 		in_last_colon(true);
 	}
 }
@@ -4322,10 +4152,7 @@ void handle_internal(tic_param_t pfield)
 	signed long wlen;
 	unsigned int sav_lineno = lineno; /*  For error message  */
 
-	bool handy_toggle = true;     /*  Various uses...   */
-	bool handy_toggle_too = true; /*  Various other uses...   */
-	char *handy_string = "";
-	int handy_int = 0;
+	bool handy_toggle = true; /*  Various uses...   */
 
 #ifdef DEBUG_SCANNER
 	printf("%s:%d: debug: tokenizing control word '%s'\n", iname, lineno, statbuf);
@@ -4374,6 +4201,7 @@ void handle_internal(tic_param_t pfield)
 
 			emit_token("b(:)");
 			incolon = true;
+			ret_stk_begin();
 			hide_last_colon();
 			lastcolon = opc;
 		}
@@ -4381,7 +4209,7 @@ void handle_internal(tic_param_t pfield)
 
 	case SEMICOLON:
 		if (test_in_colon("SEMICOLON", true, TKERROR, NULL)) {
-			ret_stk_balance_rpt("termination,", true);
+			ret_stk_end();
 			/*  Clear Control Structures just back to where
 			 *      the current Colon-definition began.
 			 */
@@ -4575,31 +4403,28 @@ void handle_internal(tic_param_t pfield)
 		emit_if();
 		break;
 
-		/* **************************************************************************
-		 *
-		 *      Still to be done:
-		 *          Correct analysis of Return-Stack usage within Do-Loops
-		 *              or before Loop Elements like I and J or UNLOOP or LEAVE.
-		 *
-		 **************************************************************************** */
 	case UNLOOP:
 		emit_token("unloop");
 		must_be_deep_in_do(1);
+		ret_stk_unloop();
 		break;
 
 	case LEAVE:
 		emit_token("b(leave)");
 		must_be_deep_in_do(1);
+		ret_stk_leave();
 		break;
 
 	case LOOP_I:
 		emit_token("i");
 		must_be_deep_in_do(1);
+		ret_stk_loop_word();
 		break;
 
 	case LOOP_J:
 		emit_token("j");
 		must_be_deep_in_do(2);
+		ret_stk_loop_word();
 		break;
 
 	case LOOP:
@@ -4860,7 +4685,7 @@ void handle_internal(tic_param_t pfield)
 
 	case EXIT:
 		if (test_in_colon(statbuf, true, TKERROR, NULL) || noerrors) {
-			ret_stk_balance_rpt(NULL, false);
+			ret_stk_exit();
 			if (ibm_locals || mac_fcode) {
 				finish_locals();
 			}
@@ -4924,49 +4749,20 @@ void handle_internal(tic_param_t pfield)
 		break;
 
 	case RET_STK_FETCH:
-		/*  handy_toggle controls reloading other "handy_"s
-		 *  handy_toggle_too controls calling ret_stk_access_rpt()
-		 *  handy_int, if non-zero, passed to bump_ret_stk_depth()
-		 */
-		/*  First in series doesn't need to check handy_toggle  */
-		handy_string = "r@";
-		/*  Will call ret_stk_access_rpt()       */
-		/*  handy_toggle_too  is already TRUE    */
-		/*  Will not call bump_ret_stk_depth()   */
-		/*  handy_int  is already zero    */
-		handy_toggle = false;
 	case RET_STK_FROM:
-		if (handy_toggle) {
-			handy_string = "r>";
-			/*  Will call ret_stk_access_rpt()  */
-			/*  handy_toggle_too  is already TRUE    */
-			/*  Will call bump_ret_stk_depth( -1)    */
-			handy_int = -1;
-			handy_toggle = false;
-		}
 	case RET_STK_TO:
-		if (handy_toggle) {
-			handy_string = ">r";
-			/*  Will not call ret_stk_access_rpt()   */
-			handy_toggle_too = false;
-			/*  Will call bump_ret_stk_depth( 1)     */
-			handy_int = 1;
-			/*  Last in series doesn't need to reset handy_toggle  */
-		}
-
-		/*  handy_toggle  is now free for other use  */
 		handy_toggle = allow_ret_stk_interp;
 		if (!handy_toggle) {
 			handy_toggle = test_in_colon(statbuf, true, TKERROR, NULL);
 		}
 		if (handy_toggle || noerrors) {
-			if (handy_toggle_too) {
-				ret_stk_access_rpt();
+			if (tok == RET_STK_TO) {
+				ret_stk_push();
+				emit_token(">r");
+			} else {
+				ret_stk_access(tok == RET_STK_FROM);
+				emit_token(tok == RET_STK_FROM ? "r>" : "r@");
 			}
-			if (handy_int != 0) {
-				bump_ret_stk_depth(handy_int);
-			}
-			emit_token(handy_string);
 		}
 		break;
 

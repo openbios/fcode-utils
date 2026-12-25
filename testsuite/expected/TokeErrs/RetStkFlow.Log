@@ -1,0 +1,24 @@
+toke -v RetStkFlow.fth
+
+
+
+Tokenizing  RetStkFlow.fth   Binary output to RetStkFlow.fc 
+Advisory:  File RetStkFlow.fth, Line 3.  Enabling:  Convert Token-Names to lower-Case
+Advisory:  File RetStkFlow.fth, Line 5.  FCODE-VERSION2 encountered; processing...
+Warning:  File RetStkFlow.fth, Line 22.  (Output Position = 320).  Possible return-stack imbalance between the branches from IF to THEN in definition of  BAD1 
+Warning:  File RetStkFlow.fth, Line 23.  (Output Position = 334).  Possible return-stack excess before UNTIL in definition of  BAD2 
+Warning:  File RetStkFlow.fth, Line 24.  (Output Position = 352).  Possible return-stack access attempt by R@ without value having been placed there in definition of  BAD3 
+Warning:  File RetStkFlow.fth, Line 25.  (Output Position = 377).  Possible return-stack excess before LOOP in definition of  BAD4 
+Warning:  File RetStkFlow.fth, Line 26.  (Output Position = 396).  Possible return-stack excess before I in definition of  BAD5 
+Warning:  File RetStkFlow.fth, Line 27.  (Output Position = 415).  Possible return-stack excess before EXIT in definition of  BAD6 
+Warning:  File RetStkFlow.fth, Line 28.  (Output Position = 446).  Possible return-stack imbalance between the branches from ENDOF to ENDCASE in definition of  BAD7 
+Warning:  File RetStkFlow.fth, Line 29.  (Output Position = 467).  Possible return-stack excess before EXIT in definition of  BAD8 
+Warning:  File RetStkFlow.fth, Line 30.  (Output Position = 484).  Possible return-stack access attempt by R> without value having been placed there in definition of  BAD9 
+Warning:  File RetStkFlow.fth, Line 31.  (Output Position = 502).  Possible return-stack excess before termination, in definition of  BAD10 
+Warning:  File RetStkFlow.fth, Line 32.  (Output Position = 520).  Possible return-stack excess before LEAVE in definition of  BAD11 
+Warning:  File RetStkFlow.fth, Line 33.  (Output Position = 544).  Possible return-stack imbalance between the branches from ELSE to THEN in definition of  BAD12 
+Warning:  File RetStkFlow.fth, Line 33.  (Output Position = 544).  Possible return-stack access attempt by R> without value having been placed there in definition of  BAD12 
+Advisory:  File RetStkFlow.fth, Line 35.  (Output Position = 546).  FCODE-END encountered; processing...
+toke: checksum is 0xb6a9 (547 bytes).  Last assigned FCode = 0x816
+Tokenization completed.  13 Warnings, 3 Advisories.
+toke: wrote 547 bytes to bytecode file 'RetStkFlow.fc'
