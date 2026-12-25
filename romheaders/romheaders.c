@@ -379,8 +379,16 @@ int main(int argc, char **argv)
 		goto usage;
 	name = argv[optind];
 
-	if (stat(name, &finfo)) {
+	/*  Take the size of the file that was opened, not of the name  */
+	romfile = fopen(name, "rb");
+	if (!romfile) {
+		fprintf(stderr, "Error while opening file\n");
+		return 1;
+	}
+
+	if (fstat(fileno(romfile), &finfo)) {
 		fprintf(stderr, "Error while reading file information.\n");
+		fclose(romfile);
 		return 1;
 	}
 
@@ -389,17 +397,13 @@ int main(int argc, char **argv)
 	rom = malloc(romlen);
 	if (!rom) {
 		fprintf(stderr, "Out of memory.\n");
-		return 1;
-	}
-
-	romfile = fopen(name, "rb");
-	if (!romfile) {
-		fprintf(stderr, "Error while opening file\n");
+		fclose(romfile);
 		return 1;
 	}
 
 	if (fread(rom, romlen, 1, romfile) != 1) {
 		fprintf(stderr, "Error while reading file\n");
+		fclose(romfile);
 		free(rom);
 		return 1;
 	}
