@@ -1,0 +1,46 @@
+\  
+     0: version1 ( 0x0fd )   ( 8-bit offsets)
+     1:   format:    0x08
+     2:   checksum:  0x025e (Ok)
+     4:   len:       0x0011 ( 17 bytes)
+     8: b?branch ( 0x014 ) 0x03 (  dest = 12 )
+    10:     offset16 ( 0x0cc ) 
+    11: b(>resolve) ( 0x0b2 ) 
+    12: b?branch ( 0x014 ) 0x0003 (  dest = 16 )
+    15: b(>resolve) ( 0x0b2 ) 
+    16: end0 ( 0x000 ) 
+\  Detokenization finished normally after 17 bytes.
+\  Subsequent FCode Block detected.  Detokenizing.
+    17: version1 ( 0x0fd )   ( 8-bit offsets)
+    18:   format:    0x08
+    19:   checksum:  0x06e9 (Ok)
+    21:   len:       0x0020 ( 32 bytes)
+    25: 0 ( 0x0a5 ) 
+    26: b(case) ( 0x0c4 ) 
+    27:     1 ( 0x0a6 ) 
+    28:     b(of) ( 0x01c ) 0x06 (  dest = 35 )
+    30:         2 ( 0x0a7 ) 
+    31:         offset16 ( 0x0cc ) 
+    32:     b(endof) ( 0x0c6 ) 0x000f ( =dec 15  dest = 48 )
+    35:     3 ( 0x0a8 ) 
+    36:     b(of) ( 0x01c ) 0x000a ( =dec 10  dest = 47 )
+    39:         b(lit) ( 0x010 ) 0x4
+    44:     b(endof) ( 0x0c6 ) 0x0003 (  dest = 48 )
+    47: b(endcase) ( 0x0c5 ) 
+    48: end0 ( 0x000 ) 
+\  Detokenization finished normally after 32 bytes.
+\  Subsequent FCode Block detected.  Detokenizing.
+    49: version1 ( 0x0fd )   ( 8-bit offsets)
+    50:   format:    0x08
+    51:   checksum:  0x04fb (Ok)
+    53:   len:       0x0012 ( 18 bytes)
+    57: b(<mark) ( 0x0b1 ) 
+    58:     0 ( 0x0a5 ) 
+    59:     b?branch ( 0x014 ) 0x06 (  dest = 66 )
+    61:         offset16 ( 0x0cc ) 
+    62:         bbranch ( 0x013 ) 0xfffb ( =dec -5  dest = 58 )
+    65: b(>resolve) ( 0x0b2 ) 
+    66: end0 ( 0x000 ) 
+\  Detokenization finished normally after 18 bytes.
+End of file.
+

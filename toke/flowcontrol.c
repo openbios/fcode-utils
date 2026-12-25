@@ -281,6 +281,8 @@ int control_stack_depth = 0;
  *       cs_abs_token_num  "Absolute" Token Number when C-S was started
  *       cs_word            The FORTH word that started the C-S
  *       cs_not_dup         FALSE if second "Control Stack" entry for same word
+ *       cs_offset16        TRUE if 16-bit offsets were in effect at the start
+ *                              of the C-S:  the size of a reserved offset
  *       cs_datum           Data-Item of the Group
  *       prev               Pointer to previous CSTAG-Group in linked-list
  *
@@ -296,6 +298,7 @@ typedef struct cstag_group {
 	unsigned int cs_abs_token_num;
 	char *cs_word;
 	bool cs_not_dup;
+	bool cs_offset16;
 	unsigned long cs_datum;
 	struct cstag_group *prev;
 } cstag_group_t;
@@ -394,6 +397,7 @@ static void push_cstag(unsigned long cstag, unsigned long datum)
 	control_stack->cs_abs_token_num = abs_token_no;
 	control_stack->cs_word = strdup(statbuf);
 	control_stack->cs_not_dup = true;
+	control_stack->cs_offset16 = offs16;
 	control_stack->cs_datum = datum;
 	control_stack->prev = cs_temp;
 
@@ -1067,6 +1071,8 @@ static void resolve_backward(unsigned long cstag)
  *              to which we will write it.
  *          The FCode-offset is calculated as the difference between our
  *              current OPC and the reserved OPC location.
+ *          The offset is written in the size that was reserved for it, even
+ *              if  OFFSET16  has changed the size since then.
  *          We will not be ignoring errors in these cases, because we would
  *              be over-writing something that might not be a place-holder
  *              for a forward-branch at an earlier location in the FCode
@@ -1089,15 +1095,18 @@ static void resolve_forward(unsigned long cstag)
 	if (cs_match_result) {
 		int saved_opc;
 		int fc_offset;
+		bool saved_offs16 = offs16;
 
 		resvd_opc = control_stack->cs_datum;
 		fc_offset = opc - resvd_opc;
 
 		saved_opc = opc;
 		opc = resvd_opc;
+		offs16 = control_stack->cs_offset16;
 
 		emit_fc_offset(fc_offset);
 		opc = saved_opc;
+		offs16 = saved_offs16;
 	}
 	pop_cstag();
 }
