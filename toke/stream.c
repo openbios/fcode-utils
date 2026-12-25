@@ -1474,11 +1474,15 @@ bool close_output(void)
 				printf("Could not open file %s for output.\n", oname);
 			} else {
 
-				if (fwrite(ostart, opc, 1, outfile) != 1) {
+				bool write_ok = (fwrite(ostart, opc, 1, outfile) == 1);
+
+				/*  Buffered output may fail as late as here  */
+				if (fclose(outfile) != 0) {
+					write_ok = false;
+				}
+				if (!write_ok) {
 					tokenization_error(FATAL, "While writing output.");
 				}
-
-				fclose(outfile);
 
 				printf("toke: wrote %d bytes to bytecode file '%s'\n", opc, oname);
 				retval = false; /*  "No problem"  */
