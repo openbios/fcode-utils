@@ -2109,7 +2109,7 @@ static unsigned int out_pci_image(unsigned int pos)
 	char word[16];
 
 	/*  is_rom_header()  has checked this already  */
-	if (p + sizeof(pci_data_t) > in_len) {
+	if (ds > in_len - pos || in_len - pos - ds < sizeof(pci_data_t)) {
 		out_bytes(pos, in_len - pos);
 		out_newline();
 		return in_len;
@@ -2154,8 +2154,8 @@ static unsigned int out_pci_image(unsigned int pos)
 
 	directives =
 		ds >= offsetof(rom_header_t, padd) && dlen >= sizeof(pci_data_t) &&
-		(!bad_pci_len || ignore_length) && ds_end <= fcode && fcode + 8 <= image_end &&
-		is_starter(in[fcode]) && all_zero(pos + 4, 0x14) &&
+		dlen <= in_len - p && (!bad_pci_len || ignore_length) && ds_end <= fcode &&
+		fcode + 8 <= image_end && is_starter(in[fcode]) && all_zero(pos + 4, 0x14) &&
 		all_zero(pos + offsetof(rom_header_t, padd), ds - offsetof(rom_header_t, padd)) &&
 		all_zero(p + sizeof(pci_data_t), dlen - sizeof(pci_data_t)) && in[p + 0x0c] == 0 &&
 		(in[p + 0x15] & 0x7f) == 0 && le16(p + 0x16) == 0;
