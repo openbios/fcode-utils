@@ -237,7 +237,7 @@ void skip_a_word(tic_param_t pfield)
  **************************************************************************** */
 void skip_a_word_in_line(tic_param_t pfield)
 {
-	/* bool isokay = */ get_word_in_line(statbuf);
+	(void) get_word_in_line(statbuf);
 }
 
 /* **************************************************************************
@@ -272,7 +272,7 @@ void skip_two_words_in_line(tic_param_t pfield)
 {
 	char *func_cpy = strupr(strdup(statbuf));
 	if (get_word_in_line(func_cpy)) {
-		/* bool isokay = */ get_word_in_line(func_cpy);
+		(void) get_word_in_line(func_cpy);
 	}
 	free(func_cpy);
 }
@@ -509,6 +509,7 @@ static void conditionally_tokenize(bool cond, bool alr_ign)
 			tokenize_one_word(wlen);
 		}
 	}
+	free(cond_strt_ifile_nam);
 }
 
 /* **************************************************************************

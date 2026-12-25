@@ -616,7 +616,7 @@ signed long get_word(void)
 	bool pop_result;
 
 	if (need_to_pop_source) {
-		pop_result = pop_source();
+		(void) pop_source();
 	}
 
 	do {
@@ -1415,6 +1415,7 @@ static signed long get_string(bool pack_str)
 				 *  Let  get_word()  handle that.
 				 */
 				pc++;
+				/* fall through */
 			case '\n':
 				run = false;
 				got_until_eof = false;
@@ -1443,6 +1444,7 @@ static signed long get_string(bool pack_str)
 			 *      newline in the string.  Account for it.
 			 */
 			lineno++;
+			/* fall through */
 		default:
 			/*  Control allowability of C-style escape-character
 			 *      syntax by means of a command-line switch.
@@ -3189,7 +3191,7 @@ static bool create_word(fwtoken definer)
 {
 	signed long wlen;
 	bool retval = false;
-	char *defn_type_name;
+	char *defn_type_name = "";
 
 	/*  If already inside a colon, ERROR and discontinue processing    */
 	/*  If an alias to a definer is used, show the name of the alias  */
@@ -3204,8 +3206,8 @@ static bool create_word(fwtoken definer)
 			/*  No need to check the return value  */
 			definer_name(definer, &defn_type_name);
 
-			strcat(defn_type_buffr, defn_type_name);
-			strcat(defn_type_buffr, " definition");
+			snprintf(defn_type_buffr, sizeof(defn_type_buffr), "%s definition",
+				 defn_type_name);
 		}
 		/*  If in a control-structure, ERROR but continue processing.
 		 *      Apple's FCode makes definitions inside long IFs.
@@ -3438,13 +3440,14 @@ static bool validate_to_target(void)
 						   "Applying %s to a VARIABLE (%s) is "
 						   "not recommended; use  !  instead.\n",
 						   cmd_cpy, statbuf);
+				/* fall through */
 			case DEFER:
 			case VALUE:
 				targ_err = false;
+				/* fall through */
 			case CONST:
 				retval = true;
-			/*  No default needed, likewise, no breaks;      */
-			/*  but some compilers get upset without 'em...  */
+				break;
 			default:
 				break;
 			}
@@ -4044,7 +4047,8 @@ static bool abort_quote(fwtoken tok)
 			retval = true;
 			tokenization_error(INFO, "ABORT\" in fcode not "
 						 "defined by IEEE 1275-1994\n");
-			test_in_colon("ABORT\"", true, TKERROR, NULL);
+			/*  Only for the message;  go on in any case  */
+			(void) test_in_colon("ABORT\"", true, TKERROR, NULL);
 			wlen = get_string(true);
 
 			if (sun_style_abort_quote)
@@ -4161,6 +4165,7 @@ static void create_alias(void)
 
 		if (get_word_in_line("ALIAS")) {
 			char *old_name = strdup(statbuf);
+			bool created = false;
 
 			/*
 			 *  Here is where we begin trying the  create_..._alias()
@@ -4172,8 +4177,7 @@ static void create_alias(void)
 			 *  and "Tokenizer Escape" mode
 			 */
 			if (in_tokz_esc) {
-				if (create_tokz_esc_alias(new_alias, old_name))
-					return;
+				created = create_tokz_esc_alias(new_alias, old_name);
 
 				/*
 				 *  Handle the classes of operatives that are common between
@@ -4181,19 +4185,14 @@ static void create_alias(void)
 				 *  Those classes include selected non-fcode forth constructs
 				 *     and Conditional-Compilation Operators.
 				 */
-				{
-					tic_hdr_t *found = lookup_shared_word(old_name);
-					if (found != NULL) {
-						if (create_core_alias(new_alias, old_name))
-							return;
-					}
+				if (!created && lookup_shared_word(old_name) != NULL) {
+					created = create_core_alias(new_alias, old_name);
 				}
 			} else {
 				/*  "Normal" tokenization mode  */
 
 				/*  Can create aliases for "Locals", why not?  */
-				if (create_local_alias(new_alias, old_name))
-					return;
+				created = create_local_alias(new_alias, old_name);
 
 				/*
 				 *  All other classes of operatives -- non-fcode forth
@@ -4203,17 +4202,24 @@ static void create_alias(void)
 				 *      active" vocabulary.
 				 */
 
-				if (create_current_alias(new_alias, old_name))
-					return;
+				if (!created) {
+					created = create_current_alias(new_alias, old_name);
+				}
 
 			} /*  End of separate handling for normal-tokenization mode
 			   *      versus  "Tokenizer-Escape" mode
 			   */
 
-			/*  It's not a word, a macro or any of that other stuff.  */
-			trace_create_failure(new_alias, old_name, 0);
-			tokenized_word_error(old_name);
+			if (!created) {
+				/*  It's not a word, a macro or any of that other stuff.  */
+				trace_create_failure(new_alias, old_name, 0);
+				tokenized_word_error(old_name);
+			}
 			free(old_name);
+			if (created) {
+				/*  The vocabulary keeps  new_alias  */
+				return;
+			}
 		}
 		free(new_alias);
 	}
@@ -4750,6 +4756,7 @@ void handle_internal(tic_param_t pfield)
 
 	case SSTRING: /*  Ess-Quote  ( s"  ) string  */
 		handy_toggle = false;
+		/* fall through */
 	case PBSTRING: /*  Dot-Paren  .(   string  */
 		if (*pc++ == '\n')
 			lineno++;
@@ -5192,6 +5199,7 @@ void skip_string(tic_param_t pfield)
 
 	case SSTRING: /*  Ess-Quote  ( s"  ) string  */
 		handy_toggle = false;
+		/* fall through */
 	case PBSTRING: /*  Dot-Paren  .(   string  */
 		if (*pc++ == '\n')
 			lineno++;
