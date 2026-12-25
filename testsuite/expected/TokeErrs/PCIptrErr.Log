@@ -1,0 +1,16 @@
+toke -v PCIptrErr.fth
+
+
+
+Tokenizing  PCIptrErr.fth   Binary output to PCIptrErr.fc 
+Advisory:  File PCIptrErr.fth, Line 6.  PCI Data Structure offset=0xff00
+Advisory:  File PCIptrErr.fth, Line 7.  PCI Data Structure length=0x0200
+Advisory:  File PCIptrErr.fth, Line 8.  (Output Position = 65792).  PCI header vendor id=0x1234, device id=0x5678, class=020000
+Advisory:  File PCIptrErr.fth, Line 11.  (Output Position = 65792).  (PCI-Block Position = 0).  FCODE-VERSION2 encountered; processing...
+Advisory:  File PCIptrErr.fth, Line 12.  (Output Position = 65800).  (PCI-Block Position = 8).  FCODE-END encountered; processing...
+toke: checksum is 0x0000 (9 bytes).  No FCodes assigned.
+Error:  File PCIptrErr.fth, Line 14.  (Output Position = 65801).  (PCI-Block Position = 9).  FCode at offset 0x10100 is not within 64K of the start of the PCI image.
+Adding 247 bytes of zero padding to PCI image.
+
+Tokenization Completed.  1 Error, 5 Advisories.
+Suppressing binary output.
