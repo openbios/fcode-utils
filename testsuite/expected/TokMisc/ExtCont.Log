@@ -6,5 +6,5 @@ Tokenizing  ExtCont.fth   Binary output to ExtCont.fc
 Advisory:  File ExtCont.fth, Line 5.  FCODE-VERSION2 encountered; processing...
 Advisory:  File ExtCont.fth, Line 32.  (Output Position = 239).  FCODE-END encountered; processing...
 toke: checksum is 0x4f21 (240 bytes).  Last assigned FCode = 0x802
-Tokenization Completed.  2 Advisories.
+Tokenization completed.  2 Advisories.
 toke: wrote 240 bytes to bytecode file 'ExtCont.fc'

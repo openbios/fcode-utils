@@ -81,6 +81,6 @@ Error:  File LocalTest.fth, Line 85.  (Output Position = 840).  Word  poop-de-mo
 Advisory:  File LocalTest.fth, Line 87.  (Output Position = 840).  FCODE-END encountered; processing...
 Warning:  File LocalTest.fth, Line 87.  (Output Position = 841).  Stack imbalance before end of tokenization.
 toke: checksum is 0xf53e (841 bytes).  Last assigned FCode = 0x811
-Tokenization Completed.  23 Errors, 2 Warnings, 24 Advisories.
+Tokenization completed.  23 Errors, 2 Warnings, 24 Advisories.
 Error-detection over-ridden; producing binary output.
 toke: wrote 841 bytes to bytecode file 'LocalTest.fc'

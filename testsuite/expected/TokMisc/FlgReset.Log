@@ -36,7 +36,7 @@ Message:  File FlgReset.fth, Line 15.  Special-Feature Flag settings:
 	  Ret-Stk-Interp
 	NoMac-FCode
 
-Nothing Tokenized.  10 Advisories, 2 Messages.
+Nothing tokenized.  10 Advisories, 2 Messages.
 
 Tokenizing  FlgReset_1.fth   Binary output to FlgReset_1.fc 
 Message:  File FlgReset_1.fth, Line 2.   Flipping a few switches
@@ -66,7 +66,7 @@ Message:  File FlgReset_1.fth, Line 9.  Special-Feature Flag settings:
 	  Ret-Stk-Interp
 	NoMac-FCode
 
-Nothing Tokenized.  4 Advisories, 2 Messages.
+Nothing tokenized.  4 Advisories, 2 Messages.
 
 Tokenizing  FlgReset_2.fth   Binary output to FlgReset_2.fc 
 Message:  File FlgReset_2.fth, Line 3.   Flipping no switches at all
@@ -92,4 +92,4 @@ Message:  File FlgReset_2.fth, Line 5.  Special-Feature Flag settings:
 	  Ret-Stk-Interp
 	NoMac-FCode
 
-Nothing Tokenized.  2 Messages.
+Nothing tokenized.  2 Messages.

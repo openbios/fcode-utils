@@ -23,5 +23,5 @@ Advisory:  File MulFCimg_01.fth, Line 49.  (Output Position = 579).  (PCI-Block 
 toke: checksum is 0x5166 (256 bytes).  Last assigned FCode = 0x807
 Adding 444 bytes of zero padding to PCI image.
 
-Tokenization Completed.  11 Advisories, 2 Messages.
+Tokenization completed.  11 Advisories, 2 Messages.
 toke: wrote 1024 bytes to bytecode file 'MulFCimg_01.MeF.fc'

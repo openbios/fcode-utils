@@ -11,5 +11,5 @@ Advisory:  File CaseTkns.fth, Line 28.  (Output Position = 227).  Disabling:  Co
 Advisory:  File CaseTkns.fth, Line 32.  (Output Position = 261).  Disabling:  Convert Token-Names to lower-Case
 Advisory:  File CaseTkns.fth, Line 36.  (Output Position = 286).  FCODE-END encountered; processing...
 toke: checksum is 0x5819 (287 bytes).  Last assigned FCode = 0x806
-Tokenization Completed.  7 Advisories.
+Tokenization completed.  7 Advisories.
 toke: wrote 287 bytes to bytecode file 'CaseTkns.fc'

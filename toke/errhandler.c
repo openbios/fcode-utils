@@ -907,9 +907,9 @@ bool error_summary(void)
 		/*  Without  -v , be silent if there is nothing to complain about  */
 		if (verbose || (opc == 0) || ((err_types_found & (TKERROR | WARNING)) != 0)) {
 			if (opc == 0) {
-				printf("Nothing Tokenized");
+				printf("Nothing tokenized");
 			} else {
-				printf("Tokenization Completed");
+				printf("Tokenization completed");
 			}
 
 			if (err_types_found != 0) {

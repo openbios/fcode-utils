@@ -11,6 +11,6 @@ Error:  File MulDev.fth, Line 31.  (Output Position = 195).  Word  err-shoot)  i
 Advisory:  File MulDev.fth, Line 40.  (Output Position = 257).  FCODE-END encountered; processing...
 Error:  File MulDev.fth, Line 40.  (Output Position = 258).  Missing FINISH-DEVICE for new device that started on line 26
 toke: checksum is 0x4fa7 (258 bytes).  Last assigned FCode = 0x805
-Tokenization Completed.  3 Errors, 4 Advisories.
+Tokenization completed.  3 Errors, 4 Advisories.
 Error-detection over-ridden; producing binary output.
 toke: wrote 258 bytes to bytecode file 'MulDev.fc'

@@ -41,5 +41,5 @@ Advisory:  File TooLargeQNoAbort.fth, Line 34.  (Output Position = 38).  FCODE-E
 Warning:  File TooLargeQNoAbort.fth, Line 34.  (Output Position = 39).  No DEVICE-DEFINITIONS directive encountered before end.  Compensating...
 Advisory:  File TooLargeQNoAbort.fth, Line 34.  (Output Position = 39).  Terminating Global Scope definitions; resuming Device-node definitions.
 toke: checksum is 0x0c2c (39 bytes).  Last assigned FCode = 0x801
-Tokenization Completed.  3 Errors, 5 Warnings, 6 Advisories, 1 Message.
+Tokenization completed.  3 Errors, 5 Warnings, 6 Advisories, 1 Message.
 Suppressing binary output.

@@ -22,5 +22,5 @@ Advisory:  File TokConstCondTst01.fth, Line 23.  (Output Position = 503).  (PCI-
 toke: checksum is 0x4684 (222 bytes).  Last assigned FCode = 0x803
 Adding 8 bytes of zero padding to PCI image.
 
-Tokenization Completed.  13 Advisories, 2 Messages.
+Tokenization completed.  13 Advisories, 2 Messages.
 toke: wrote 512 bytes to bytecode file 'MulFCimgFT.fc'

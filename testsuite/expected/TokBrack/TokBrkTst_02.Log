@@ -24,5 +24,5 @@ toke: checksum is 0x6d63 (378 bytes).  Last assigned FCode = 0x803
 Adding 82 bytes of zero padding to PCI image.
 Note:  PCI header is not last image.
 
-Tokenization Completed.  4 Warnings, 8 Advisories, 5 Messages.
+Tokenization completed.  4 Warnings, 8 Advisories, 5 Messages.
 toke: wrote 512 bytes to bytecode file 'TokBrkTst_02.fc'

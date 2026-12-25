@@ -17,6 +17,6 @@ Error:  File TooTooLargeBuffer.fth, Line 34.  (Output Position = 131213).  Branc
 Warning:  File TooTooLargeBuffer.fth, Line 34.  (Output Position = 131213).  Actual offset is 0xfffdffbb (=dec -131141), but it will be coded as 0xffffffbb (=dec -69).
 Advisory:  File TooTooLargeBuffer.fth, Line 58.  (Output Position = 131444).  FCODE-END encountered; processing...
 toke: checksum is 0xd6a4 (131445 bytes).  Last assigned FCode = 0x801
-Tokenization Completed.  4 Errors, 5 Warnings, 4 Advisories.
+Tokenization completed.  4 Errors, 5 Warnings, 4 Advisories.
 Error-detection over-ridden; producing binary output.
 toke: wrote 131445 bytes to bytecode file 'TooTooLargeBuffer.fc'

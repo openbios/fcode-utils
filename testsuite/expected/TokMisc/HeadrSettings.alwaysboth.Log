@@ -28,5 +28,5 @@ Tokenizing  HeadrSettings.fth   Binary output to HeadrSettings.alwaysboth.fc
 Advisory:  File HeadrSettings.fth, Line 4.  FCODE-VERSION2 encountered; processing...
 Advisory:  File HeadrSettings.fth, Line 20.  (Output Position = 183).  END0 encountered; processing...
 toke: checksum is 0x3a17 (184 bytes).  Last assigned FCode = 0x803
-Tokenization Completed.  2 Advisories.
+Tokenization completed.  2 Advisories.
 toke: wrote 184 bytes to bytecode file 'HeadrSettings.alwaysboth.fc'

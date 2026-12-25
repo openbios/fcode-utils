@@ -41,6 +41,6 @@ Error:  File MulDev_02.fth, Line 71.  (Output Position = 324).  Missing FINISH-D
 Error:  File MulDev_02.fth, Line 71.  (Output Position = 324).  Missing FINISH-DEVICE for new device that started on line 59
 Error:  File MulDev_02.fth, Line 71.  (Output Position = 324).  Missing FINISH-DEVICE for new device that started on line 41
 toke: checksum is 0x5d2e (324 bytes).  Last assigned FCode = 0x80d
-Tokenization Completed.  7 Errors, 1 Warning, 14 Advisories, 8 Messages, 5 Trace-Notes.
+Tokenization completed.  7 Errors, 1 Warning, 14 Advisories, 8 Messages, 5 Trace-Notes.
 Error-detection over-ridden; producing binary output.
 toke: wrote 324 bytes to bytecode file 'MulDev_02.fc'

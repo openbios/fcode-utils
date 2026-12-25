@@ -54,6 +54,6 @@ Trace-Note:  File TokBrkTst_04.fth, Line 70.  (Output Position = 322).  Invoking
 Advisory:  File TokBrkTst_04.fth, Line 73.  (Output Position = 325).  END0 encountered; processing...
 Error:  File TokBrkTst_04.fth, Line 73.  (Output Position = 326).  Unresolved "INSTANCE" on line 35
 toke: checksum is 0x64c6 (326 bytes).  Last assigned FCode = 0x80a
-Tokenization Completed.  7 Errors, 12 Warnings, 9 Advisories, 2 Messages, 16 Trace-Notes.
+Tokenization completed.  7 Errors, 12 Warnings, 9 Advisories, 2 Messages, 16 Trace-Notes.
 Error-detection over-ridden; producing binary output.
 toke: wrote 326 bytes to bytecode file 'TokBrkTst_04.fc'

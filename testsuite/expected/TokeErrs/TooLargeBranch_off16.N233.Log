@@ -20,6 +20,6 @@ Error:  File TooLargeBranch_off16.fth, Line 43.  (Output Position = 33091).  Bra
 Warning:  File TooLargeBranch_off16.fth, Line 43.  (Output Position = 33091).  Actual offset is 0xffff7f05 (=dec -33019), but it will be coded as 0x7f05 (=dec 32517).
 Advisory:  File TooLargeBranch_off16.fth, Line 67.  (Output Position = 33322).  FCODE-END encountered; processing...
 toke: checksum is 0x63d4 (33323 bytes).  Last assigned FCode = 0x801
-Tokenization Completed.  4 Errors, 5 Warnings, 3 Advisories, 1 Message.
+Tokenization completed.  4 Errors, 5 Warnings, 3 Advisories, 1 Message.
 Error-detection over-ridden; producing binary output.
 toke: wrote 33323 bytes to bytecode file 'TooLargeBranch_off16.N233.fc'

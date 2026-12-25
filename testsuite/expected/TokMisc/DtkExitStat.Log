@@ -6,7 +6,7 @@ Tokenizing  DtkExitStat.fth   Binary output to DtkExitStat.fc
 Advisory:  File DtkExitStat.fth, Line 2.  FCODE-VERSION2 encountered; processing...
 Advisory:  File DtkExitStat.fth, Line 3.  (Output Position = 8).  FCODE-END encountered; processing...
 toke: checksum is 0x0000 (9 bytes).  No FCodes assigned.
-Tokenization Completed.  2 Advisories.
+Tokenization completed.  2 Advisories.
 toke: wrote 9 bytes to bytecode file 'DtkExitStat.fc'
 detok DtkExitStat.fc: exit status 0
 detok NoSuchFile.fc: exit status 1

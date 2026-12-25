@@ -11,5 +11,5 @@ Warning:  File NumTooBig.fth, Line 13.  (Output Position = 43).  Number 42949672
 Warning:  File NumTooBig.fth, Line 18.  (Output Position = 48).  Numeric String after \ overflows byte.  Using 0x00.
 Advisory:  File NumTooBig.fth, Line 20.  (Output Position = 52).  FCODE-END encountered; processing...
 toke: checksum is 0x11aa (53 bytes).  No FCodes assigned.
-Tokenization Completed.  5 Warnings, 2 Advisories.
+Tokenization completed.  5 Warnings, 2 Advisories.
 toke: wrote 53 bytes to bytecode file 'NumTooBig.fc'

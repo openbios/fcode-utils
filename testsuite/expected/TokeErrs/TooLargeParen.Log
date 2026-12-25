@@ -12,5 +12,5 @@ Advisory:  File TooLargeParen.fth, Line 22.  (Output Position = 20).  FCODE-END 
 Warning:  File TooLargeParen.fth, Line 22.  (Output Position = 21).  No DEVICE-DEFINITIONS directive encountered before end.  Compensating...
 Advisory:  File TooLargeParen.fth, Line 22.  (Output Position = 21).  Terminating Global Scope definitions; resuming Device-node definitions.
 toke: checksum is 0x04b6 (21 bytes).  Last assigned FCode = 0x800
-Tokenization Completed.  3 Warnings, 5 Advisories.
+Tokenization completed.  3 Warnings, 5 Advisories.
 toke: wrote 21 bytes to bytecode file 'TooLargeParen.fc'

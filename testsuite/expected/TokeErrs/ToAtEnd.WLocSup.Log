@@ -25,6 +25,6 @@ Error:  File ToAtEnd.fth, Line 33.  (Output Position = 528).  Cannot apply  POO 
 Error:  File ToAtEnd.fth, Line 34.  (Output Position = 532).  Unterminated POO
 Warning:  File ToAtEnd.fth, Line 35.  (Output Position = 532).  End-of-file encountered without END0 or FCODE-END.  Supplying END0
 toke: checksum is 0xb276 (533 bytes).  Last assigned FCode = 0x80f
-Tokenization Completed.  8 Errors, 3 Warnings, 7 Advisories.
+Tokenization completed.  8 Errors, 3 Warnings, 7 Advisories.
 Error-detection over-ridden; producing binary output.
 toke: wrote 533 bytes to bytecode file 'ToAtEnd.WLocSup.fc'

@@ -139,6 +139,6 @@ toke: checksum is 0x5231 (5633 bytes).  FCodes assigned:
     From 0x800 to 0x87c in the range that started on line 100
     None assigned in the range that started on line 111
     From 0xf80 to 0xfff in the range that started on line 124
-Tokenization Completed.  10 Errors, 2 Warnings, 64 Advisories, 29 Messages.
+Tokenization completed.  10 Errors, 2 Warnings, 64 Advisories, 29 Messages.
 Error-detection over-ridden; producing binary output.
 toke: wrote 19952 bytes to bytecode file 'TooManyFCodes.NoCrash.fc'

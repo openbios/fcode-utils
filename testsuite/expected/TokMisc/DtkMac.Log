@@ -7,7 +7,7 @@ Advisory:  File DtkMac.fth, Line 4.  FCODE-VERSION1 encountered; processing...
 Advisory:  File DtkMac.fth, Line 4.  (Output Position = 8).  Using version1 header (8-bit offsets).
 Advisory:  File DtkMac.fth, Line 46.  (Output Position = 116).  FCODE-END encountered; processing...
 toke: checksum is 0x28cc (117 bytes).  No FCodes assigned.
-Tokenization Completed.  3 Advisories.
+Tokenization completed.  3 Advisories.
 toke: wrote 117 bytes to bytecode file 'DtkMac.fc'
 === detok -m
 version1   ( 8-bit offsets)

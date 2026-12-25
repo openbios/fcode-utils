@@ -59,6 +59,6 @@ Error:  File DevNodAli_01.fth, Line 151.  (Output Position = 816).  Word  bad-re
 Error:  File DevNodAli_01.fth, Line 153.  (Output Position = 817).  Word  refs-good-again  is not in dictionary.
 Advisory:  File DevNodAli_01.fth, Line 158.  (Output Position = 818).  FCODE-END encountered; processing...
 toke: checksum is 0xf2ea (819 bytes).  Last assigned FCode = 0x81f
-Tokenization Completed.  6 Errors, 3 Warnings, 14 Advisories, 8 Messages.
+Tokenization completed.  6 Errors, 3 Warnings, 14 Advisories, 8 Messages.
 Error-detection over-ridden; producing binary output.
 toke: wrote 819 bytes to bytecode file 'DevNodAli_01.fc'

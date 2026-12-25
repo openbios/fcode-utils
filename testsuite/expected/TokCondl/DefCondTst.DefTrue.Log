@@ -13,5 +13,5 @@ Advisory:  File TokConstCondTst01.fth, Line 19.  (Output Position = 58).  FLOADi
 Message:  File BooBalah.fth, Line 6.  (Output Position = 94).   The TRUE path has wisely been chosen, Boobalah!
 Advisory:  File TokConstCondTst01.fth, Line 23.  (Output Position = 213).  FCODE-END encountered; processing...
 toke: checksum is 0x4365 (214 bytes).  Last assigned FCode = 0x801
-Tokenization Completed.  1 Warning, 4 Advisories, 1 Message.
+Tokenization completed.  1 Warning, 4 Advisories, 1 Message.
 toke: wrote 214 bytes to bytecode file 'DefCondTst.DefTrue.fc'

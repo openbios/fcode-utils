@@ -67,6 +67,6 @@ Advisory:  File InclLst.fth, Line 39.  (Output Position = 1229).  File was found
 Advisory:  File InclLst.fth, Line 39.  (Output Position = 1229).  ENCODed 0 bytes.
 Advisory:  File InclLst.fth, Line 43.  (Output Position = 1246).  FCODE-END encountered; processing...
 toke: checksum is 0x17a0 (1247 bytes).  No FCodes assigned.
-Tokenization Completed.  7 Errors, 19 Advisories, 8 Messages.
+Tokenization completed.  7 Errors, 19 Advisories, 8 Messages.
 Error-detection over-ridden; producing binary output.
 toke: wrote 1247 bytes to bytecode file 'InclLst.fc'

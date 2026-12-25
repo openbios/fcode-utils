@@ -35,5 +35,5 @@ Message:  File LargeTextNoQte.fth, Line 12.          \  Okay, kids, here we go!
     Oh, four Bottles of Beer on the wall, cr
 	four Bottles of 
 Warning:  File LargeTextNoQte.fth, Line 12.  Unterminated user-generated message
-Nothing Tokenized.  1 Error, 1 Warning, 2 Advisories, 1 Message.
+Nothing tokenized.  1 Error, 1 Warning, 2 Advisories, 1 Message.
 Suppressing binary output.

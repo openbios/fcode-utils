@@ -10,7 +10,7 @@ Advisory:  File DtkReport.fth, Line 28.  (Output Position = 73).  Emitting FCode
 Advisory:  File DtkReport.fth, Line 28.  (Output Position = 75).  Emitting FCode value of 0x804
 Advisory:  File DtkReport.fth, Line 30.  (Output Position = 77).  FCODE-END encountered; processing...
 toke: checksum is 0x18fb (78 bytes).  Last assigned FCode = 0x802
-Tokenization Completed.  6 Advisories.
+Tokenization completed.  6 Advisories.
 toke: wrote 78 bytes to bytecode file 'DtkReport.fc'
 start1   ( 16-bit offsets)
   format:    0x08

@@ -6,7 +6,7 @@ Tokenizing  DumpPciRom.fth   Binary output to DumpPciRom.fc
 Advisory:  File DumpPciRom.fth, Line 6.  FCODE-VERSION2 encountered; processing...
 Advisory:  File DumpPciRom.fth, Line 9.  (Output Position = 28).  FCODE-END encountered; processing...
 toke: checksum is 0x079d (29 bytes).  Last assigned FCode = 0x800
-Tokenization Completed.  2 Advisories.
+Tokenization completed.  2 Advisories.
 toke: wrote 29 bytes to bytecode file 'DumpPciRom.fc'
 === dump-pci-rom -l PCIlayout.fc
 image  offset     length     code type

@@ -43,5 +43,5 @@ toke: checksum is 0xe4cf (786925 bytes).  Last assigned FCode = 0x805
 Advisory:  File TooLargeBufferMulPciFcb.fth, Line 103.  (Output Position = 1049633).  (PCI-Block Position = 786925).  Last image for PCI header.
 Adding 479 bytes of zero padding to PCI image.
 
-Tokenization Completed.  24 Advisories, 8 Messages.
+Tokenization completed.  24 Advisories, 8 Messages.
 toke: wrote 1050112 bytes to bytecode file 'TooLargeBufferMulPciFcb.fc'

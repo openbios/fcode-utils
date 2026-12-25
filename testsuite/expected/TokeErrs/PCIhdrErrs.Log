@@ -13,6 +13,6 @@ toke: checksum is 0x0926 (36 bytes).  Last assigned FCode = 0x800
 Adding 424 bytes of zero padding to PCI image.
 
 Error:  File PCIhdrErrs.fth, Line 31.  (Output Position = 528).  PCI-HEADER-END without PCI-HEADER
-Tokenization Completed.  3 Errors, 4 Advisories.
+Tokenization completed.  3 Errors, 4 Advisories.
 Error-detection over-ridden; producing binary output.
 toke: wrote 528 bytes to bytecode file 'PCIhdrErrs.fc'

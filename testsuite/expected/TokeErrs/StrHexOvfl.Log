@@ -8,5 +8,5 @@ Error:  File StrHexOvfl.fth, Line 6.  (Output Position = 8).  get_string buffer 
 Warning:  File StrHexOvfl.fth, Line 6.  (Output Position = 8).  String length being truncated to 255.
 Advisory:  File StrHexOvfl.fth, Line 8.  (Output Position = 279).  FCODE-END encountered; processing...
 toke: checksum is 0x82f4 (280 bytes).  No FCodes assigned.
-Tokenization Completed.  1 Error, 1 Warning, 2 Advisories.
+Tokenization completed.  1 Error, 1 Warning, 2 Advisories.
 Suppressing binary output.

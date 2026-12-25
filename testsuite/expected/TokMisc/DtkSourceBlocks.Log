@@ -10,7 +10,7 @@ Advisory:  File DtkSourceBlocks.fth, Line 11.  (Output Position = 21).  FCODE-VE
 Advisory:  File DtkSourceBlocks.fth, Line 12.  (Output Position = 40).  Emitting FCode value of 0x800
 Advisory:  File DtkSourceBlocks.fth, Line 13.  (Output Position = 43).  FCODE-END encountered; processing...
 toke: checksum is 0x04c2 (23 bytes).  Last assigned FCode = 0x801
-Tokenization Completed.  5 Advisories.
+Tokenization completed.  5 Advisories.
 toke: wrote 44 bytes to bytecode file 'DtkSourceBlocks.fc'
 \  Forth source from detok -s;  toke turns it back into the same bytes
 start1

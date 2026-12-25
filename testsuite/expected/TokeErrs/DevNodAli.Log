@@ -69,6 +69,6 @@ Error:  File DevNodAli.fth, Line 140.  (Output Position = 811).  Word  foop  is 
 Error:  File DevNodAli.fth, Line 141.  (Output Position = 811).  Word  refs-good-again  is not in dictionary.
 Advisory:  File DevNodAli.fth, Line 146.  (Output Position = 812).  FCODE-END encountered; processing...
 toke: checksum is 0xf14d (813 bytes).  Last assigned FCode = 0x81f
-Tokenization Completed.  11 Errors, 3 Warnings, 19 Advisories, 8 Messages.
+Tokenization completed.  11 Errors, 3 Warnings, 19 Advisories, 8 Messages.
 Error-detection over-ridden; producing binary output.
 toke: wrote 813 bytes to bytecode file 'DevNodAli.fc'

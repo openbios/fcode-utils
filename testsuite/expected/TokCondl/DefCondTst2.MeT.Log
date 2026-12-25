@@ -39,5 +39,5 @@ Advisory:  File DefCondTst2.fth, Line 104.  (Output Position = 1560).  (PCI-Bloc
 toke: checksum is 0x9e28 (485 bytes).  Last assigned FCode = 0x805
 Adding 487 bytes of zero padding to PCI image.
 
-Tokenization Completed.  1 Warning, 20 Advisories, 4 Messages.
+Tokenization completed.  1 Warning, 20 Advisories, 4 Messages.
 toke: wrote 2048 bytes to bytecode file 'DefCondTst2.MeT.fc'

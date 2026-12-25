@@ -10,5 +10,5 @@ Advisory:  File MinPCIHtst.fth, Line 23.  (Output Position = 87).  (PCI-Block Po
 toke: checksum is 0x0926 (36 bytes).  Last assigned FCode = 0x800
 Adding 424 bytes of zero padding to PCI image.
 
-Tokenization Completed.  4 Advisories.
+Tokenization completed.  4 Advisories.
 toke: wrote 512 bytes to bytecode file 'MinPCIHtst.fc'

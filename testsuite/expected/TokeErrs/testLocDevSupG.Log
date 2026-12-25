@@ -43,5 +43,5 @@ Warning:  File LocalValuesDevelSupport.fth, Line 38.  (Output Position = 661).  
 Advisory:  File testLocDevSupG.fth, Line 22.  (Output Position = 697).  Terminating Global Scope definitions; resuming Device-node definitions.
 Advisory:  File testLocDevSupG.fth, Line 26.  (Output Position = 716).  FCODE-END encountered; processing...
 toke: checksum is 0xf070 (717 bytes).  Last assigned FCode = 0x817
-Tokenization Completed.  5 Warnings, 9 Advisories.
+Tokenization completed.  5 Warnings, 9 Advisories.
 toke: wrote 717 bytes to bytecode file 'testLocDevSupG.fc'

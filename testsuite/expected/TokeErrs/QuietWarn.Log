@@ -1,4 +1,4 @@
 toke QuietWarn.fth
 
 Warning:  File QuietWarn.fth, Line 4.  (Output Position = 8).  Number 4294967296 does not fit into 32 bits.  Using 0x00000000.
-Tokenization Completed.  1 Warning.
+Tokenization completed.  1 Warning.

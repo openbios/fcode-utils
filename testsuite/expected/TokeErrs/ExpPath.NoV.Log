@@ -30,6 +30,6 @@ Message:  File ExpPath.fth, Line 53.  (Output Position = 1306).  Is this a synta
 Advisory:  File ExpPath.fth, Line 55.  (Output Position = 1340).  File name expanded to:  @TESTDIR@/TokeErrs}/../TokeCommon/BinData.bin
 Error:  File ExpPath.fth, Line 55.  (Output Position = 1340).  Failed to open file $PWD}/../TokeCommon/BinData.bin for encoding
 Message:  File ExpPath.fth, Line 57.  (Output Position = 1340).  Encode a Zero length data file
-Tokenization Completed.  13 Errors, 1 Warning, 7 Advisories, 9 Messages.
+Tokenization completed.  13 Errors, 1 Warning, 7 Advisories, 9 Messages.
 Error-detection over-ridden; producing binary output.
 Could not open file ExpPath.NoV.fc for output.

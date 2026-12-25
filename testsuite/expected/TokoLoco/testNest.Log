@@ -32,5 +32,5 @@ Advisory:  File testNest2.fth, Line 6.  (Output Position = 115).  FLOADing testN
 Advisory:  File testNest3.fth, Line 13.  (Output Position = 252).  FLOADing LocalValuesSupport.fth
 Advisory:  File testNest.fth, Line 27.  (Output Position = 965).  FCODE-END encountered; processing...
 toke: checksum is 0x429d (966 bytes).  Last assigned FCode = 0x81e
-Tokenization Completed.  6 Advisories.
+Tokenization completed.  6 Advisories.
 toke: wrote 966 bytes to bytecode file 'testNest.fc'

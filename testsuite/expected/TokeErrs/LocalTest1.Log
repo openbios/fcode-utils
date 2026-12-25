@@ -53,5 +53,5 @@ Error:  File LocalTest1.fth, Line 21.  (Output Position = 92).  Word  _{local}  
 Error:  File LocalTest1.fth, Line 22.  (Output Position = 94).  Word  {pop-locals}  is not in dictionary.
 Advisory:  File LocalTest1.fth, Line 24.  (Output Position = 95).  FCODE-END encountered; processing...
 toke: checksum is 0x1e1b (96 bytes).  Last assigned FCode = 0x801
-Tokenization Completed.  21 Errors, 3 Advisories.
+Tokenization completed.  21 Errors, 3 Advisories.
 Suppressing binary output.

@@ -43,5 +43,5 @@ Advisory:  File StringsGenl.fth, Line 39.  (Output Position = 522).  Substitutin
 Advisory:  File StringsGenl.fth, Line 42.  (Output Position = 559).  Substituting  TO  for deprecated  IS
 Advisory:  File StringsGenl.fth, Line 47.  (Output Position = 587).  FCODE-END encountered; processing...
 toke: checksum is 0xbc6e (588 bytes).  Last assigned FCode = 0x800
-Tokenization Completed.  11 Warnings, 6 Advisories.
+Tokenization completed.  11 Warnings, 6 Advisories.
 toke: wrote 588 bytes to bytecode file 'StringsGenl.noqbsrmk.fc'

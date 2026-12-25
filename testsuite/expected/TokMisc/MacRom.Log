@@ -6,7 +6,7 @@ Tokenizing  MacRom.fth   Binary output to MacRom.fc
 Advisory:  File MacRom.fth, Line 4.  FCODE-VERSION2 encountered; processing...
 Advisory:  File MacRom.fth, Line 6.  (Output Position = 13).  FCODE-END encountered; processing...
 toke: checksum is 0x0236 (14 bytes).  Last assigned FCode = 0x800
-Tokenization Completed.  2 Advisories.
+Tokenization completed.  2 Advisories.
 toke: wrote 14 bytes to bytecode file 'MacRom.fc'
 Loader block at 0x1000, dated 2026-12-19
   Entry 1: the loader block, 0x100 bytes

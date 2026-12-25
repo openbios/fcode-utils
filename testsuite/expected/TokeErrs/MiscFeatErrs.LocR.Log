@@ -118,6 +118,6 @@ Error:  File MiscFeatErrs.fth, Line 174.  (Output Position = 893).  Word  emit-d
 Error:  File MiscFeatErrs.fth, Line 175.  (Output Position = 893).  Word  fedt  is not in dictionary.
 Advisory:  File MiscFeatErrs.fth, Line 180.  (Output Position = 913).  FCODE-END encountered; processing...
 toke: checksum is 0x01dc (914 bytes).  Last assigned FCode = 0x81a
-Tokenization Completed.  67 Errors, 14 Warnings, 23 Advisories, 4 Messages.
+Tokenization completed.  67 Errors, 14 Warnings, 23 Advisories, 4 Messages.
 Error-detection over-ridden; producing binary output.
 toke: wrote 914 bytes to bytecode file 'MiscFeatErrs.LocR.fc'

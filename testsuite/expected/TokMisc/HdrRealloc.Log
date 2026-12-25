@@ -13,6 +13,6 @@ Advisory:  File HdrRealloc.fth, Line 14.  (Output Position = 131078).  (PCI-Bloc
 toke: checksum is 0x0000 (9 bytes).  No FCodes assigned.
 Adding 505 bytes of zero padding to PCI image.
 
-Tokenization Completed.  7 Advisories.
+Tokenization completed.  7 Advisories.
 toke: wrote 131584 bytes to bytecode file 'HdrRealloc.fc'
 f1 08

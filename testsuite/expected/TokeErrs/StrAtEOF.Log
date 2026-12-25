@@ -8,5 +8,5 @@ Warning:  File StrAtEOF.fth, Line 5.  (Output Position = 12).  Unterminated stri
 Warning:  File StrAtEOF.fth, Line 5.  (Output Position = 15).  End-of-file encountered without END0 or FCODE-END.  Supplying END0
 Error:  File StrAtEOF.fth, Line 5.  (Output Position = 16).  Unterminated Colon Definition of AT-EOF
 toke: checksum is 0x0216 (16 bytes).  Last assigned FCode = 0x800
-Tokenization Completed.  1 Error, 2 Warnings, 1 Advisory.
+Tokenization completed.  1 Error, 2 Warnings, 1 Advisory.
 Suppressing binary output.

@@ -127,5 +127,5 @@ Advisory:  File CondMacAlias.fth, Line 56.  (Output Position = 579).  Encountere
 Advisory:  File CondMacAlias.fth, Line 56.  (Output Position = 579).  Resuming definitions since start of tokenization.
 Advisory:  File CondMacAlias.fth, Line 58.  (Output Position = 581).  FCODE-END encountered; processing...
 toke: checksum is 0xb751 (582 bytes).  Last assigned FCode = 0x810
-Tokenization Completed.  25 Warnings, 50 Advisories, 19 Messages.
+Tokenization completed.  25 Warnings, 50 Advisories, 19 Messages.
 toke: wrote 582 bytes to bytecode file 'CondMacAlias.NoSpc.fc'

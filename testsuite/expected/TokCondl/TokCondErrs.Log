@@ -63,6 +63,6 @@ Advisory:  File TokCondErrs.fth, Line 82.  (Output Position = 559).  Concluding 
 Advisory:  File TokCondErrs.fth, Line 84.  (Output Position = 602).  Concluding Conditional that started on line 50
 Advisory:  File TokCondErrs.fth, Line 89.  (Output Position = 623).  FCODE-END encountered; processing...
 toke: checksum is 0xd00f (624 bytes).  Last assigned FCode = 0x800
-Tokenization Completed.  6 Errors, 2 Warnings, 29 Advisories.
+Tokenization completed.  6 Errors, 2 Warnings, 29 Advisories.
 Error-detection over-ridden; producing binary output.
 toke: wrote 624 bytes to bytecode file 'TokCondErrs.fc'

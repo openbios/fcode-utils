@@ -35,5 +35,5 @@ Advisory:  File DupLoadBody.fth, Line 5.  (Output Position = 69).  Tokenization-
 Advisory:  File DupLoadBody.fth, Line 13.  (Output Position = 69).  Concluding Conditional that started on line 5
 Advisory:  File DupLoadTst.fth, Line 17.  (Output Position = 79).  FCODE-END encountered; processing...
 toke: checksum is 0x175d (80 bytes).  No FCodes assigned.
-Tokenization Completed.  8 Advisories, 1 Message.
+Tokenization completed.  8 Advisories, 1 Message.
 toke: wrote 80 bytes to bytecode file 'DupLoadTst.fc'

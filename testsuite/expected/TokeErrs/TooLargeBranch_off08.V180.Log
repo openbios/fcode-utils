@@ -44,6 +44,6 @@ Advisory:  File TooLargeBranch_off08.fth, Line 106.  (Output Position = 33877). 
 Warning:  File TooLargeBranch_off08.fth, Line 106.  (Output Position = 33877).  Actual offset is 0xffff7f1d (=dec -32995), but it will be coded as 0x1d (=dec 29).
 Advisory:  File TooLargeBranch_off08.fth, Line 109.  (Output Position = 33903).  FCODE-END encountered; processing...
 toke: checksum is 0x15a1 (33904 bytes).  Last assigned FCode = 0x803
-Tokenization Completed.  9 Errors, 12 Warnings, 14 Advisories, 2 Messages.
+Tokenization completed.  9 Errors, 12 Warnings, 14 Advisories, 2 Messages.
 Error-detection over-ridden; producing binary output.
 toke: wrote 33904 bytes to bytecode file 'TooLargeBranch_off08.V180.fc'

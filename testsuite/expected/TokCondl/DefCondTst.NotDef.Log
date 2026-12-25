@@ -13,4 +13,4 @@ Message:  File DefCondTst.fth, Line 12.  	(Lower-case will be okay, too)
 Message:  File DefCondTst.fth, Line 14.  Use  -D moogoo=true   or  -D moogoo=false
 Message:  File DefCondTst.fth, Line 15.  	or even  -D moogoo=-1   or  -D moogoo=0
 Message:  File DefCondTst.fth, Line 16.  
-Nothing Tokenized.  1 Warning, 8 Messages.
+Nothing tokenized.  1 Warning, 8 Messages.

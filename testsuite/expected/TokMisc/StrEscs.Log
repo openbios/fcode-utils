@@ -11,5 +11,5 @@ Warning:  File StrEscs.fth, Line 16.  (Output Position = 56).  Multi-line string
 Advisory:  File StrEscs.fth, Line 17.  (Output Position = 85).  Substituting  TO  for deprecated  IS
 Advisory:  File StrEscs.fth, Line 19.  (Output Position = 88).  FCODE-END encountered; processing...
 toke: checksum is 0x1a84 (89 bytes).  No FCodes assigned.
-Tokenization Completed.  3 Warnings, 4 Advisories.
+Tokenization completed.  3 Warnings, 4 Advisories.
 toke: wrote 89 bytes to bytecode file 'StrEscs.fc'

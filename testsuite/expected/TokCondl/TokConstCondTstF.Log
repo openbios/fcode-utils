@@ -9,5 +9,5 @@ Advisory:  File TokConstCondTst01.fth, Line 19.  (Output Position = 58).  FLOADi
 Message:  File BooBalah.fth, Line 20.  (Output Position = 94).   Oy, Boobalah.  You have foolishly chosen the FALSE path.
 Advisory:  File TokConstCondTst01.fth, Line 23.  (Output Position = 229).  FCODE-END encountered; processing...
 toke: checksum is 0x48e4 (230 bytes).  Last assigned FCode = 0x801
-Tokenization Completed.  4 Advisories, 1 Message.
+Tokenization completed.  4 Advisories, 1 Message.
 toke: wrote 230 bytes to bytecode file 'TokConstCondTstF.fc'

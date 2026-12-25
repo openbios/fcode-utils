@@ -11,6 +11,6 @@ Advisory:  File TokCondUnconc_01.fth, Line 23.  (Output Position = 229).  FCODE-
 toke: checksum is 0x48e4 (230 bytes).  Last assigned FCode = 0x801
 Error:  File TokCondUnconcF.fth, Line 12.  (Output Position = 230).  Conditional without conclusion; started on line 5 of file PooPsalah.fth
 Error:  File TokCondUnconcF.fth, Line 12.  (Output Position = 230).  Conditional without conclusion; started on line 8
-Tokenization Completed.  2 Errors, 4 Advisories, 1 Message.
+Tokenization completed.  2 Errors, 4 Advisories, 1 Message.
 Error-detection over-ridden; producing binary output.
 toke: wrote 230 bytes to bytecode file 'TokCondUnconcF.fc'

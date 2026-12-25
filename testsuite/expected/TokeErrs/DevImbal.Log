@@ -47,6 +47,6 @@ Error:  File DevImbal.fth, Line 58.  (Output Position = 366).  End of tokenizati
 Error:  File DevImbal.fth, Line 58.  (Output Position = 366).  End of tokenization before completion of IF on line 41
 Error:  File DevImbal.fth, Line 58.  (Output Position = 366).  End of tokenization before completion of DO on line 17
 toke: checksum is 0x7085 (366 bytes).  Last assigned FCode = 0x809
-Tokenization Completed.  21 Errors, 3 Warnings, 7 Advisories, 12 Messages.
+Tokenization completed.  21 Errors, 3 Warnings, 7 Advisories, 12 Messages.
 Error-detection over-ridden; producing binary output.
 toke: wrote 366 bytes to bytecode file 'DevImbal.fc'

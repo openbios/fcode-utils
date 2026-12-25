@@ -23,5 +23,5 @@ Error:  File MulDev_02.fth, Line 68.  (Output Position = 321).  Word  kinky  is 
 Error:  File MulDev_02.fth, Line 71.  (Output Position = 324).  Missing FINISH-DEVICE for new device that started on line 64
 Error:  File MulDev_02.fth, Line 71.  (Output Position = 324).  Missing FINISH-DEVICE for new device that started on line 59
 Error:  File MulDev_02.fth, Line 71.  (Output Position = 324).  Missing FINISH-DEVICE for new device that started on line 41
-Tokenization Completed.  7 Errors, 1 Warning, 8 Messages, 5 Trace-Notes.
+Tokenization completed.  7 Errors, 1 Warning, 8 Messages, 5 Trace-Notes.
 Suppressing binary output.

@@ -293,6 +293,6 @@ toke: checksum is 0x5231 (5633 bytes).  FCodes assigned:
     From 0xf80 to 0xfff in the range that started on line 124
 Adding 476 bytes of zero padding to PCI image.
 
-Tokenization Completed.  22 Errors, 8 Warnings, 136 Advisories, 59 Messages.
+Tokenization completed.  22 Errors, 8 Warnings, 136 Advisories, 59 Messages.
 Error-detection over-ridden; producing binary output.
 toke: wrote 40960 bytes to bytecode file 'MulPCI_LapFC.NoRst.fc'

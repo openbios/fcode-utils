@@ -92,5 +92,5 @@ toke: checksum is 0x467e (222 bytes).  Last assigned FCode = 0x801
 Adding 238 bytes of zero padding to PCI image.
 
 Advisory:  File MulPCI_FC.fth, Line 35.  (Output Position = 1024).  Concluding Conditional that started on line 6
-Tokenization Completed.  1 Warning, 52 Advisories, 4 Messages.
+Tokenization completed.  1 Warning, 52 Advisories, 4 Messages.
 toke: wrote 1024 bytes to bytecode file 'MulPCI_FC.fpF.fc'

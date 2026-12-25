@@ -68,6 +68,6 @@ Advisory:  File GlobScopErrTst_01.fth, Line 87.  (Output Position = 792).  Resum
 Error:  File GlobScopErrTst_01.fth, Line 89.  (Output Position = 794).  Encountered finish-device without corresponding NEW-DEVICE.  Resetting definitions since start of tokenization.
 Advisory:  File GlobScopErrTst_01.fth, Line 91.  (Output Position = 796).  FCODE-END encountered; processing...
 toke: checksum is 0xf4be (797 bytes).  Last assigned FCode = 0x814
-Tokenization Completed.  8 Errors, 4 Warnings, 21 Advisories, 6 Messages.
+Tokenization completed.  8 Errors, 4 Warnings, 21 Advisories, 6 Messages.
 Error-detection over-ridden; producing binary output.
 toke: wrote 797 bytes to bytecode file 'GlobScopErrTst_01.fc'

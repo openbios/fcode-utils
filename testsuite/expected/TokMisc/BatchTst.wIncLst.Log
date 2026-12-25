@@ -15,13 +15,13 @@ Error:  File sub.w.dots/MulDev, Line 31.  (Output Position = 195).  Word  err-sh
 Advisory:  File sub.w.dots/MulDev, Line 40.  (Output Position = 257).  FCODE-END encountered; processing...
 Error:  File sub.w.dots/MulDev, Line 40.  (Output Position = 258).  Missing FINISH-DEVICE for new device that started on line 26
 toke: checksum is 0x4fa7 (258 bytes).  Last assigned FCode = 0x805
-Tokenization Completed.  3 Errors, 5 Advisories.
+Tokenization completed.  3 Errors, 5 Advisories.
 Suppressing binary output.
 
 Tokenizing  OneBeer.fth   Binary output to OneBeer.fc   FLoad-list to OneBeer.fl   Dependency-list to OneBeer.P 
 Advisory:  File was found in ../TokeCommon/OneBeer.fth
 Message:  File OneBeer.fth, Line 1.  Starting out with one Bottle of Beer on the wall
-Tokenization Completed.  1 Advisory, 1 Message.
+Tokenization completed.  1 Advisory, 1 Message.
 toke: wrote 198 bytes to bytecode file 'OneBeer.fc'
 
 Tokenizing  ZeroLen.bin   Error:  Could not read input file ZeroLen.bin
@@ -56,7 +56,7 @@ Warning:  File StringsGenl_cpy2.fth, Line 41.  (Output Position = 493).  Multi-l
 Advisory:  File StringsGenl_cpy2.fth, Line 42.  (Output Position = 517).  Substituting  TO  for deprecated  IS
 Advisory:  File StringsGenl_cpy2.fth, Line 47.  (Output Position = 545).  FCODE-END encountered; processing...
 toke: checksum is 0xac5a (546 bytes).  Last assigned FCode = 0x800
-Tokenization Completed.  15 Warnings, 7 Advisories.
+Tokenization completed.  15 Warnings, 7 Advisories.
 toke: wrote 546 bytes to bytecode file 'StringsGenl_cpy2.fc'
 
 Tokenizing  FlagSet.fth   Binary output to FlagSet.fc   FLoad-list to FlagSet.fl   Dependency-list to FlagSet.P 
@@ -109,7 +109,7 @@ Message:  File FlagSet.fth, Line 31.  Special-Feature Flag settings:
 
 Error:  File FlagSet.fth, Line 33.  Unknown Special-Feature Flag:  MoreGimmeMore!
 Error:  File FlagSet.fth, Line 34.  Unknown Special-Feature Flag:  noMorePleaseNoMore!
-Nothing Tokenized.  2 Errors, 25 Advisories, 1 Message.
+Nothing tokenized.  2 Errors, 25 Advisories, 1 Message.
 Suppressing binary output.
 
 Tokenizing  UserMacros_cpy1.fth   Binary output to UserMacros_cpy1.fc   FLoad-list to UserMacros_cpy1.fl   Dependency-list to UserMacros_cpy1.P 
@@ -127,5 +127,5 @@ toke: checksum is 0x43f3 (246 bytes).  FCodes assigned:
     From 0x800 to 0x807 in the range that started on line 10
     None assigned in the range that started on line 47
     None assigned in the range that started on line 48
-Tokenization Completed.  7 Advisories, 3 Messages.
+Tokenization completed.  7 Advisories, 3 Messages.
 toke: wrote 246 bytes to bytecode file 'UserMacros_cpy1.fc'

@@ -12,6 +12,6 @@ Advisory:  File SplitImbal.fth, Line 24.  (Output Position = 236).  FLOADing Spl
 Error:  File SplitImbal.fth, Line 26.  (Output Position = 254).  End of colon-definition before completion of ?DO on line 5 of file SplitImbal_01.fth in definition of  SECONDDEFN  , which started on line 19
 Advisory:  File SplitImbal.fth, Line 29.  (Output Position = 255).  FCODE-END encountered; processing...
 toke: checksum is 0x56c4 (256 bytes).  Last assigned FCode = 0x801
-Tokenization Completed.  1 Error, 7 Advisories.
+Tokenization completed.  1 Error, 7 Advisories.
 Error-detection over-ridden; producing binary output.
 toke: wrote 256 bytes to bytecode file 'SplitImbal.fc'
