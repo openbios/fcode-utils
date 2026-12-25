@@ -2109,7 +2109,7 @@ static unsigned int out_pci_image(unsigned int pos)
 	char word[16];
 
 	/*  is_rom_header()  has checked this already  */
-	if (ds > in_len - pos || in_len - pos - ds < sizeof(pci_data_t)) {
+	if (ds > in_len - pos || p + sizeof(pci_data_t) > in_len) {
 		out_bytes(pos, in_len - pos);
 		out_newline();
 		return in_len;
