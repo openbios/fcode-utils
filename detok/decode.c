@@ -605,7 +605,7 @@ static void decode_token(u16 token)
 	case 0x0f2: /* start2 */
 	case 0x0f3: /* start4 */
 		offs16 = handy_flag;
-		printremark("Unexpected FCode-Block Starter.");
+		printremark("Unexpected FCode-block starter.");
 		decode_start();
 		printremark("  Ignoring length field.");
 		break;
@@ -704,7 +704,7 @@ static void decode_fcode_header(void)
 		decode_start();
 		break;
 	default: {
-		char temp_bufr[128] = "Invalid FCode Start Byte.  Ignoring FCode header.";
+		char temp_bufr[128] = "Invalid FCode start byte.  Ignoring FCode header.";
 		set_streampos(err_pos);
 		fclen = (u32) (max - pc);
 		printf("\n");
@@ -789,7 +789,7 @@ static void decode_fcode_block(void)
 	{
 		char temp_bufr[80];
 		/*  Don't use  fclen  here, in case it got corrupted
-		 *      by an "Unexpected FCode-Block Starter"
+		 *      by an "Unexpected FCode-block starter"
 		 */
 		if (get_streampos() == fc_block_end) {
 			sprintf(temp_bufr, "Detokenization finished normally after %d bytes.",
@@ -848,7 +848,7 @@ static bool another_fcode_block(void)
 	case 0x0f2: /* start2 */
 	case 0x0f3: /* start4 */
 		retval = true;
-		printremark("Subsequent FCode Block detected.  Detokenizing.");
+		printremark("Subsequent FCode block detected.  Detokenizing.");
 		break;
 	case 0: /* Start of a zero-fill field  */
 		/* retval already = FALSE .  Nothing else to be done.  */

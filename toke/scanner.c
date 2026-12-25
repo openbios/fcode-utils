@@ -416,7 +416,7 @@ void push_source(void (*res_func)(_PTR), _PTR res_parm, bool file_chg)
 {
 	source_state_t *new_sav_src;
 
-	new_sav_src = safe_malloc(sizeof(source_state_t), "pushing Source state");
+	new_sav_src = safe_malloc(sizeof(source_state_t), "pushing source state");
 
 	new_sav_src->next = saved_source;
 	new_sav_src->old_start = start;
@@ -1108,7 +1108,7 @@ static void c_string_escape(char **walk)
 #endif
 			if (too_big || lval > 0x0ff) {
 				tokenization_error(WARNING,
-						   "Numeric String after \\ overflows byte.  "
+						   "Numeric string after \\ overflows byte.  "
 						   "Using 0x%02x.\n",
 						   val);
 			}
@@ -2267,7 +2267,7 @@ static void ret_stk_balance_rpt(char *before_what, bool clear_it)
 		char *what_flow = ret_stk_depth < 0 ? "deficit" : "excess";
 		char *what_phr = before_what != NULL ? before_what : strupr(statbuf);
 
-		tokenization_error(WARNING, "Possible Return-Stack %s before %s", what_flow,
+		tokenization_error(WARNING, "Possible return-stack %s before %s", what_flow,
 				   what_phr);
 		in_last_colon(true);
 
@@ -2310,7 +2310,7 @@ static void ret_stk_access_rpt(void)
 {
 	if (ret_stk_depth <= 0) {
 		tokenization_error(WARNING,
-				   "Possible Return-Stack access attempt by %s "
+				   "Possible return-stack access attempt by %s "
 				   "without value having been placed there",
 				   strupr(statbuf));
 		in_last_colon(true);
@@ -2337,7 +2337,7 @@ static void encode_file(const char *filename)
 	size_t s;
 	int num_encoded = 0;
 
-	tokenization_error(INFO, "ENCODing File %s\n", filename);
+	tokenization_error(INFO, "Encoding file %s\n", filename);
 
 	f = open_expanded_file(filename, "rb", "encoding");
 	if (f != NULL) {
@@ -3670,7 +3670,7 @@ void fcode_ender(void)
 		char *tmp_iname = iname;
 		iname = last_colon_filename;
 		unterm_is_colon = true;
-		warn_unterm(TKERROR, "Colon Definition", last_colon_lineno);
+		warn_unterm(TKERROR, "Colon definition", last_colon_lineno);
 		iname = tmp_iname;
 	}
 
@@ -5229,7 +5229,7 @@ void skip_string(tic_param_t pfield)
 		}
 
 		tokenization_error(FATAL,
-				   "Program Error.  "
+				   "Program error.  "
 				   "Unimplemented skip-string word '%s'\n",
 				   strupr(statbuf));
 	}

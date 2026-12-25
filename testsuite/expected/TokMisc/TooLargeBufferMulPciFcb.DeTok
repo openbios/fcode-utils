@@ -10363,7 +10363,7 @@
 131148: b(;) ( 0x0c2 ) 
 131149: end0 ( 0x000 ) 
 \  Detokenization finished normally after 131150 bytes.
-\  Subsequent FCode Block detected.  Detokenizing.
+\  Subsequent FCode block detected.  Detokenizing.
 131150: start1 ( 0x0f1 )   ( 16-bit offsets)
 131151:   format:    0x08
 131152:   checksum:  0xcf73 (Ok)

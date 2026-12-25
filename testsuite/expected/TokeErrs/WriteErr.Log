@@ -8,7 +8,7 @@ Advisory:  File WriteErr.fth, Line 4.  (Output Position = 8).  FCODE-END encount
 toke: checksum is 0x0000 (9 bytes).  No FCodes assigned.
 Tokenization completed.  2 Advisories.
 toke: wrote 9 bytes to bytecode file 'WriteErr.fc'
-Fatal Error:  (Output Position = 9).  While writing output.
+Fatal error:  (Output Position = 9).  While writing output.
 Tokenization terminating.
 Suppressing binary output.
 exit status 255

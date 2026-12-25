@@ -27,11 +27,11 @@ Special-Feature Flag settings:
 Tokenizing  StringsGenl.fth   Binary output to StringsGenl.nohexrmk.fc 
 Advisory:  File StringsGenl.fth, Line 5.  FCODE-VERSION2 encountered; processing...
 Warning:  File StringsGenl.fth, Line 10.  (Output Position = 8).  Multi-line string, started on line 9
-Warning:  File StringsGenl.fth, Line 12.  (Output Position = 32).  Numeric String after \ overflows byte.  Using 0xa9.
-Warning:  File StringsGenl.fth, Line 12.  (Output Position = 32).  Numeric String after \ overflows byte.  Using 0xce.
+Warning:  File StringsGenl.fth, Line 12.  (Output Position = 32).  Numeric string after \ overflows byte.  Using 0xa9.
+Warning:  File StringsGenl.fth, Line 12.  (Output Position = 32).  Numeric string after \ overflows byte.  Using 0xce.
 Warning:  File StringsGenl.fth, Line 14.  (Output Position = 56).  Unrecognized character, a, after \ in string.  Using it literally.
 Warning:  File StringsGenl.fth, Line 14.  (Output Position = 56).  Unrecognized character, c, after \ in string.  Using it literally.
-Warning:  File StringsGenl.fth, Line 15.  (Output Position = 78).  Numeric String after \ overflows byte.  Using 0xd8.
+Warning:  File StringsGenl.fth, Line 15.  (Output Position = 78).  Numeric string after \ overflows byte.  Using 0xd8.
 Warning:  File StringsGenl.fth, Line 20.  (Output Position = 183).  Unrecognized character, Q, after \ in string.  Using it literally.
 Advisory:  File StringsGenl.fth, Line 25.  (Output Position = 347).  Substituting  TO  for deprecated  IS
 Warning:  File StringsGenl.fth, Line 31.  (Output Position = 379).  Multi-line string, started on line 28

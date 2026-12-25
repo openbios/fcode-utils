@@ -8,9 +8,9 @@ Message:  File MulDev_02.fth, Line 25.  (Output Position = 183).   About to acce
 Error:  File MulDev_02.fth, Line 29.  (Output Position = 201).  Word  achin  is not in dictionary.
 Message:  File MulDev_02.fth, Line 33.  (Output Position = 220).   about to end child node
 Message:  File MulDev_02.fth, Line 35.  (Output Position = 222).   We can access methods from the root node now
-Trace-Note:  File MulDev_02.fth, Line 36.  (Output Position = 222).  Creating jeeky (FCode token = 0x809) as a Headered COLON in the top-level device-node, which began on line 10
+Trace-Note:  File MulDev_02.fth, Line 36.  (Output Position = 222).  Creating jeeky (FCode token = 0x809) as a headered COLON in the top-level device-node, which began on line 10
 Message:  File MulDev_02.fth, Line 40.  (Output Position = 237).  create sibling node
-Trace-Note:  File MulDev_02.fth, Line 43.  (Output Position = 249).  Creating kinky (FCode token = 0x80b) as a Headered COLON in the current device-node, which began on line 41
+Trace-Note:  File MulDev_02.fth, Line 43.  (Output Position = 249).  Creating kinky (FCode token = 0x80b) as a headered COLON in the current device-node, which began on line 41
 Warning:  File MulDev_02.fth, Line 54.  (Output Position = 259).  Multi-line string, started on line 44 in definition of  KINKY  , which started on line 43
 Message:  File MulDev_02.fth, Line 58.  (Output Position = 297).  creating nephew node
 Trace-Note:  File MulDev_02.fth, Line 61.  (Output Position = 308).  Attempt to invoke (undefined) kinky.

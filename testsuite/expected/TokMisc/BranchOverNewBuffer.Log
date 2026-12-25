@@ -7,7 +7,7 @@ Advisory:  File BranchOverNewBuffer.fth, Line 7.  FCODE-VERSION2 encountered; pr
 Advisory:  File BranchOverNewBuffer.fth, Line 15.  (Output Position = 8).  FLOADing LotsOfAliases.fth
 Advisory:  File BranchOverNewBuffer.fth, Line 22.  (Output Position = 124).  FLOADing Almost_a_Buffer_of_Beer.fth
 Advisory:  File BranchOverNewBuffer.fth, Line 26.  (Output Position = 131041).  FLOADing No_Beer.fth
-Advisory:  File No_Beer.fth, Line 1.  (Output Position = 131072).  Output Buffer overflow.  Relocating and increasing to 262144 bytes.
+Advisory:  File No_Beer.fth, Line 1.  (Output Position = 131072).  Output buffer overflow.  Relocating and increasing to 262144 bytes.
 Advisory:  File BranchOverNewBuffer.fth, Line 32.  (Output Position = 131152).  FCODE-END encountered; processing...
 toke: checksum is 0xcaf3 (131153 bytes).  Last assigned FCode = 0x800
 Tokenization completed.  6 Advisories.

@@ -10,7 +10,7 @@
     15: b(>resolve) ( 0x0b2 ) 
     16: end0 ( 0x000 ) 
 \  Detokenization finished normally after 17 bytes.
-\  Subsequent FCode Block detected.  Detokenizing.
+\  Subsequent FCode block detected.  Detokenizing.
     17: version1 ( 0x0fd )   ( 8-bit offsets)
     18:   format:    0x08
     19:   checksum:  0x06e9 (Ok)
@@ -29,7 +29,7 @@
     47: b(endcase) ( 0x0c5 ) 
     48: end0 ( 0x000 ) 
 \  Detokenization finished normally after 32 bytes.
-\  Subsequent FCode Block detected.  Detokenizing.
+\  Subsequent FCode block detected.  Detokenizing.
     49: version1 ( 0x0fd )   ( 8-bit offsets)
     50:   format:    0x08
     51:   checksum:  0x04fb (Ok)

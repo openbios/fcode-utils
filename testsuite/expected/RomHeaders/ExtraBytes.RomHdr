@@ -17,7 +17,7 @@ PCI Data Structure:
   Image Length: 0x0001 blocks (512 bytes)
   Revision Level of Code/Data: 0x0001
   Code Type: 0x03 (Intel EFI (unofficial))
-  Last-Image Flag: 0x80 (last image in rom)
+  Last-Image Flag: 0x80 (last image in ROM)
   Reserved: 0x0000
 
 Platform specific data for EFI compliant option rom:

@@ -14,7 +14,7 @@
 \  Detokenization finished prematurely after 80 of 117 bytes.
 \  Unexpected token, 0xfb, after end of FCode block.
 
-\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x0025 ( 37 bytes)
+\  Invalid FCode start byte.  Ignoring FCode header.  Remaining len = 0x0025 ( 37 bytes)
     80: ferror ( 0x0fb ) 
     81: b(;) ( 0x0c2 ) 
     82: named-token ( 0x0b6 ) swapper 0x0f4
