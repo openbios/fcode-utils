@@ -148,7 +148,7 @@ static void branch_cond(u32 insn, enum bc_kind kind)
 {
 	int bo = RD(insn), bi = RA(insn);
 	bool lk = RCBIT(insn), aa = (insn >> 1) & 1;
-	s32 disp = (s16) (insn & 0xfffc);
+	s32 disp = (s32) ((insn & 0xfffc) ^ 0x8000) - 0x8000; /*  Sign-extended  */
 	const char *to = kind == BC_LR ? "lr" : kind == BC_CTR ? "ctr" : "";
 	const char *hint = "";
 	char suffix[8];

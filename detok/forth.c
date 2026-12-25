@@ -1415,12 +1415,12 @@ static int out_definition(int indx, int last)
 		   usable_name((const u8 *) fnames[op->tok], strlen(fnames[op->tok])) &&
 		   find_name(fnames[op->tok]) == -1) {
 		/*  The name from  -f  */
-		strcpy(name, fnames[op->tok]);
+		snprintf(name, sizeof(name), "%s", fnames[op->tok]);
 	} else {
 		unnamed_name(name, sizeof(name), op->tok);
 	}
 
-	if (!by_name(indx)) {
+	if (def == NULL || !by_name(indx)) {
 		/*  Write the definition byte by byte  */
 		out_raw(op);
 		prog_kinds[op->tok] = PK_NONE;
@@ -1752,8 +1752,10 @@ static void pair_devices(void)
 	}
 
 	/*  Where each token is defined, and in which device node  */
-	for (indx = 0; indx < FCODE_COUNT; indx++)
+	for (indx = 0; indx < FCODE_COUNT; indx++) {
 		def_at[indx] = -1;
+		def_pair[indx] = -1;
+	}
 	depth = 0;
 	for (indx = 0; indx < ops_count; indx++) {
 		struct op *op = &ops[indx];
@@ -2096,20 +2098,29 @@ static unsigned int out_pci_image(unsigned int pos)
 {
 	unsigned int ds = le16(pos + 0x18);
 	unsigned int p = pos + ds; /*  PCI Data Structure  */
-	unsigned int dlen = le16(p + 0x0a);
-	unsigned int ilen = le16(p + 0x10) * 512;
-	unsigned int image_end = pos + ilen;
-	unsigned int fcode = pos + le16(pos + 2);
-	unsigned int ds_end = p + dlen;
+	unsigned int dlen, ilen, image_end, fcode, ds_end;
 	unsigned int at;
 	int arch = -1;	    /*  For pci-architecture  */
 	bool entry = false; /*  For pci-entry  */
 	bool sun, len_ignored, any_len_ignored = false;
 	int checksum;
-	bool bad_pci_len = (ilen == 0 || image_end > in_len);
+	bool bad_pci_len;
 	bool directives;
 	char word[16];
 
+	/*  is_rom_header()  has checked this already  */
+	if (p + sizeof(pci_data_t) > in_len) {
+		out_bytes(pos, in_len - pos);
+		out_newline();
+		return in_len;
+	}
+	dlen = le16(p + 0x0a);
+	ilen = le16(p + 0x10) * 512;
+	image_end = pos + ilen;
+	fcode = pos + le16(pos + 2);
+	ds_end = p + dlen;
+
+	bad_pci_len = (ilen == 0 || image_end > in_len);
 	if (bad_pci_len)
 		image_end = in_len;
 

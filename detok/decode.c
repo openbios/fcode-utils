@@ -440,6 +440,8 @@ static void code_s(void)
 	output_token();
 	len = get_num32();
 	printf("0x%x bytes\n", len);
+	/*  If  len  is too large, reading past the end of the file ends this  */
+	/* coverity[tainted_data] */
 	for (indx = 0; indx < len; indx += 4) {
 		token_streampos = get_streampos();
 		decode_lines();
@@ -597,6 +599,7 @@ static void decode_token(u16 token)
 		break;
 	case 0x0fd: /* version1 */
 		handy_flag = false;
+		/* fall through */
 	case 0x0f0: /* start0 */
 	case 0x0f1: /* start1 */
 	case 0x0f2: /* start2 */
@@ -692,6 +695,7 @@ static void decode_fcode_header(void)
 	switch (token) {
 	case 0x0fd: /* version1 */
 		new_offs16 = false;
+		/* fall through */
 	case 0x0f0: /* start0 */
 	case 0x0f1: /* start1 */
 	case 0x0f2: /* start2 */
