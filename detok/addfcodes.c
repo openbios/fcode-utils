@@ -293,7 +293,7 @@ bool add_fcodes_from_list(char *vf_file_name)
 
 	if (init_stream(vf_file_name) != 0) {
 		char *strbfr = malloc(strlen(vf_file_name) + 65);
-		sprintf(strbfr, "Could not open Additional FCodes file:  %s\n", vf_file_name);
+		sprintf(strbfr, "Could not open additional FCodes file:  %s\n", vf_file_name);
 		printremark(strbfr);
 		free(strbfr);
 		exit(1);
@@ -373,7 +373,7 @@ bool add_fcodes_from_list(char *vf_file_name)
 					link_token(&spcl_func_list[indx]);
 					added_fc_count++;
 					sprintf(strbuf,
-						"Added Special Function FCode "
+						"Added special function FCode "
 						"number 0x%03x, name %s\n",
 						vs_fc_number, vs_fc_name);
 					printremark(strbuf);

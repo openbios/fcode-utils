@@ -2220,7 +2220,7 @@
  14316: finish-device ( 0x127 ) 
  14318: end0 ( 0x000 ) 
 \  Detokenization finished normally after 14319 bytes.
-\  Subsequent FCode Block detected.  Detokenizing.
+\  Subsequent FCode block detected.  Detokenizing.
  14319: start1 ( 0x0f1 )   ( 16-bit offsets)
  14320:   format:    0x08
  14321:   checksum:  0x5231 (Ok)
@@ -5469,7 +5469,7 @@
  14316: finish-device ( 0x127 ) 
  14318: end0 ( 0x000 ) 
 \  Detokenization finished normally after 14319 bytes.
-\  Subsequent FCode Block detected.  Detokenizing.
+\  Subsequent FCode block detected.  Detokenizing.
  14319: start1 ( 0x0f1 )   ( 16-bit offsets)
  14320:   format:    0x08
  14321:   checksum:  0x5231 (Ok)

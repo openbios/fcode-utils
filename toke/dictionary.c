@@ -363,7 +363,7 @@ tic_hdr_t *lookup_fcode_name(char *tname)
 static void obsolete_warning(void)
 {
 	if (obso_fcode_warning) {
-		tokenization_error(WARNING, "%s is an Obsolete FCode.\n", strupr(statbuf));
+		tokenization_error(WARNING, "%s is an obsolete FCode.\n", strupr(statbuf));
 	}
 }
 

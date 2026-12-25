@@ -435,8 +435,8 @@ static void conditionally_tokenize(bool cond, bool alr_ign)
 
 	if (trace_conditionals) {
 		char *cond_val = cond ? "True" : "False";
-		char *cond_junct = alr_ign ? ", but Already " : "; ";
-		char *processg = ignoring ? "Ignoring" : "Processing";
+		char *cond_junct = alr_ign ? ", but already " : "; ";
+		char *processg = ignoring ? "ignoring" : "processing";
 		tokenization_error(INFO, "Tokenization-Condition is %s%s%s.\n", cond_val,
 				   cond_junct, processg);
 	}
@@ -483,8 +483,8 @@ static void conditionally_tokenize(bool cond, bool alr_ign)
 				if (trace_conditionals) {
 					char *when_enc = alr_ign ? "While already" : "Now";
 					char *processg = alr_ign    ? "ignoring"
-							 : ignoring ? "Ignoring"
-								    : "Processing";
+							 : ignoring ? "ignoring"
+								    : "processing";
 					char *enc = alr_ign ? ", e" : ".  E";
 
 					tokenization_error(

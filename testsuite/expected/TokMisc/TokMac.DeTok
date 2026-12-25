@@ -19,7 +19,7 @@
 \  Detokenization finished prematurely after 78 of 544 bytes.
 \  Unexpected token, 0x20, after end of FCode block.
 
-\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x01d2 ( 466 bytes)
+\  Invalid FCode start byte.  Ignoring FCode header.  Remaining len = 0x01d2 ( 466 bytes)
     78: * ( 0x020 ) 
     79: new-token ( 0x0b5 ) 0x0f4
     81: b(") ( 0x012 ) ( len=5 )
@@ -31,7 +31,7 @@
     93: u#s ( 0x09a ) 
     94: b(defer) ( 0x0bc ) 
     95: behavior ( 0x0de ) 
-\  Unexpected FCode-Block Starter.
+\  Unexpected FCode-block starter.
     96: start0 ( 0x0f0 )   ( 16-bit offsets)
     97:   format:    0xa4
     98: Premature unexpected end of file.

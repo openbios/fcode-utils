@@ -6,7 +6,7 @@ Tokenizing  StrAtEOF.fth   Binary output to StrAtEOF.fc
 Advisory:  File StrAtEOF.fth, Line 4.  FCODE-VERSION2 encountered; processing...
 Warning:  File StrAtEOF.fth, Line 5.  (Output Position = 12).  Unterminated string in definition of  AT-EOF 
 Warning:  File StrAtEOF.fth, Line 5.  (Output Position = 15).  End-of-file encountered without END0 or FCODE-END.  Supplying END0
-Error:  File StrAtEOF.fth, Line 5.  (Output Position = 16).  Unterminated Colon Definition of AT-EOF
+Error:  File StrAtEOF.fth, Line 5.  (Output Position = 16).  Unterminated Colon definition of AT-EOF
 toke: checksum is 0x0216 (16 bytes).  Last assigned FCode = 0x800
 Tokenization completed.  1 Error, 2 Warnings, 1 Advisory.
 Suppressing binary output.

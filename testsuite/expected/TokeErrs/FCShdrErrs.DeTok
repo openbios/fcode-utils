@@ -1,10 +1,10 @@
 \  
 
-\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x0034 ( 52 bytes)
+\  Invalid FCode start byte.  Ignoring FCode header.  Remaining len = 0x0034 ( 52 bytes)
      0: b(") ( 0x012 ) ( len=0xd [13 bytes] )
         " What is this?"
     15: type ( 0x090 ) 
-\  Unexpected FCode-Block Starter.
+\  Unexpected FCode-block starter.
     16: start1 ( 0x0f1 )   ( 16-bit offsets)
     17:   format:    0x08
     18:   checksum:  0x0926 (Ok)

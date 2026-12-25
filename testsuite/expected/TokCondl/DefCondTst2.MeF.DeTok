@@ -49,7 +49,7 @@
    241: b(;) ( 0x0c2 ) 
    242: end0 ( 0x000 ) 
 \  Detokenization finished normally after 243 bytes.
-\  Subsequent FCode Block detected.  Detokenizing.
+\  Subsequent FCode block detected.  Detokenizing.
    243: start1 ( 0x0f1 )   ( 16-bit offsets)
    244:   format:    0x08
    245:   checksum:  0x55fd (Ok)
@@ -142,7 +142,7 @@
   1202: b(:) ( 0x0b7 ) 
   1203:     whatziz ( 0x800 ) 
   1205: b(;) ( 0x0c2 ) 
-\  Unexpected FCode-Block Starter.
+\  Unexpected FCode-block starter.
   1206: start1 ( 0x0f1 )   ( 16-bit offsets)
   1207:   format:    0x08
   1208:   checksum should be:  0x03d6, but is 0x2195

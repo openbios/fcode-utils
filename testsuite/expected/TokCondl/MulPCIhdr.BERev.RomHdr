@@ -17,10 +17,10 @@ PCI Data Structure:
   Image Length: 0x0001 blocks (512 bytes)
   Revision Level of Code/Data: 0xa7f2
   Code Type: 0x01 (Open Firmware)
-  Last-Image Flag: 0x00 (not last image in rom)
+  Last-Image Flag: 0x00 (not last image in ROM)
   Reserved: 0x0000
 
-Platform specific data for Open Firmware compliant rom:
+Platform specific data for Open Firmware compliant ROM:
   Pointer to FCode program: 0x0034
 
 
@@ -42,9 +42,9 @@ PCI Data Structure:
   Image Length: 0x0001 blocks (512 bytes)
   Revision Level of Code/Data: 0x57ea
   Code Type: 0x01 (Open Firmware)
-  Last-Image Flag: 0x80 (last image in rom)
+  Last-Image Flag: 0x80 (last image in ROM)
   Reserved: 0x0000
 
-Platform specific data for Open Firmware compliant rom:
+Platform specific data for Open Firmware compliant ROM:
   Pointer to FCode program: 0x0034
 

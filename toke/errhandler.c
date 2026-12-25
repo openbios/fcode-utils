@@ -197,7 +197,7 @@ typedef struct {
 static const err_category error_categories[] = {
 	/*  FATAL  must be the first entry in the table.   */
 	/*  No plural is needed; only one is allowed....   */
-	{ FATAL, "Fatal Error", "", "", &err_count, true },
+	{ FATAL, "Fatal error", "", "", &err_count, true },
 
 	{ TKERROR, "Error", "", "s", &err_count, false },
 	{ WARNING, "Warning", "", "s", &warn_count, false },
@@ -497,8 +497,8 @@ void tokenization_error(int err_type, char *msg, ...)
 	/*  Special message if  err_type  not in list; treat as an Error.  */
 	if (catgy_name == NULL) {
 		fprintf(ERRMSG_DESTINATION,
-			"Program error: Unknown Error-Type, 0x%08x.  "
-			"  Will treat as Error.\n",
+			"Program error: Unknown error-type, 0x%08x.  "
+			"  Will treat as error.\n",
 			err_type);
 		err_types_found |= TKERROR;
 		print_msg = true;

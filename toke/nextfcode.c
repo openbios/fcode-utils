@@ -490,7 +490,7 @@ void set_next_fcode(u16 new_fcode)
 
 		} else { /*  Create the data structure for the first Range  */
 			first_fc_range =
-				safe_malloc(sizeof(fcode_range_t), "creating first FCode Range");
+				safe_malloc(sizeof(fcode_range_t), "creating first FCode range");
 			first_fc_range->fcr_start = range_start;
 			first_fc_range->fcr_end = range_end;
 			first_fc_range->fcr_infile = first_fcr_infile;
@@ -510,7 +510,7 @@ void set_next_fcode(u16 new_fcode)
 	}
 
 	/*  Previous Ranges exist now for sure!  */
-	current_fc_range->fcr_next = safe_malloc(sizeof(fcode_range_t), "creating new FCode Range");
+	current_fc_range->fcr_next = safe_malloc(sizeof(fcode_range_t), "creating new FCode range");
 	current_fc_range = current_fc_range->fcr_next;
 
 	nextfcode = new_fcode;

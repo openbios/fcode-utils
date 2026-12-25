@@ -107,7 +107,7 @@ static bool dump_pci_data(pci_data_t *data)
 	printf("  Revision Level of Code/Data: 0x%04x\n",
 	       (u32) LITTLE_ENDIAN_WORD_FETCH(data->irevision));
 	printf("  Code Type: 0x%02x (%s)\n", data->code_type, pci_code_type_name(data->code_type));
-	printf("  Last-Image Flag: 0x%02x (%slast image in rom)\n", data->last_image_flag,
+	printf("  Last-Image Flag: 0x%02x (%slast image in ROM)\n", data->last_image_flag,
 	       data->last_image_flag & 0x80 ? "" : "not ");
 	printf("  Reserved: 0x%04x\n\n", little_word(data->reserved_2));
 
@@ -185,7 +185,7 @@ static void dump_platform_extensions(u8 type, rom_header_t *data, size_t left)
 
 		break;
 	case 0x01:
-		printf("Platform specific data for Open Firmware compliant rom:\n");
+		printf("Platform specific data for Open Firmware compliant ROM:\n");
 		printf("  Pointer to FCode program: 0x%04x\n\n",
 		       data->reserved[1] << 8 | data->reserved[0]);
 		break;
@@ -424,12 +424,12 @@ int main(int argc, char **argv)
 
 		printf("\nImage %d:\n", i);
 		if (left < sizeof(rom_header_t)) {
-			printf("Rom Header is truncated. Bailing out.\n");
+			printf("ROM header is truncated. Bailing out.\n");
 			status = 1;
 			break;
 		}
 		if (!dump_rom_header(rom_header)) {
-			printf("Rom Header error occurred. Bailing out.\n");
+			printf("ROM header error occurred. Bailing out.\n");
 			if (i == 1)
 				printf("  Check for extra bytes before the "
 				       "option rom.\n");

@@ -846,7 +846,7 @@ static char *expand_pathname(const char *input_pathname)
 			}
 			if (braced) {
 				if (*in != '}' || len == 0) {
-					tokenization_error(TKERROR, "Expansion Syntax.\n");
+					tokenization_error(TKERROR, "Expansion syntax.\n");
 					return (NULL);
 				}
 				in++;
@@ -1410,7 +1410,7 @@ void increase_output_buffer(void)
 	u8 *newout;
 
 	if (olen == 0) {
-		tokenization_error(FATAL, "Output Buffer reallocation overflow.");
+		tokenization_error(FATAL, "Output buffer reallocation overflow.");
 	} else {
 		unsigned int rea_len;
 		olen = olen * 2;
@@ -1419,13 +1419,13 @@ void increase_output_buffer(void)
 			rea_len = (unsigned int) -1;
 		}
 		tokenization_error(INFO,
-				   "Output Buffer overflow.  "
+				   "Output buffer overflow.  "
 				   "Relocating and increasing to %d bytes.\n",
 				   rea_len);
 
 		newout = realloc(ostart, rea_len);
 		if (newout == NULL) {
-			tokenization_error(FATAL, "Could not reallocate %d bytes for Output Buffer",
+			tokenization_error(FATAL, "Could not reallocate %d bytes for output buffer",
 					   rea_len);
 		}
 

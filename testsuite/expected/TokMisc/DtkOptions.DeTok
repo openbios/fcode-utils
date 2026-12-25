@@ -17,7 +17,7 @@
 \  Detokenization finished normally after 32 bytes.
 \  Unexpected token, 0xa6, after end of FCode block.
 
-\  Invalid FCode Start Byte.  Ignoring FCode header.  Remaining len = 0x0003 ( 3 bytes)
+\  Invalid FCode start byte.  Ignoring FCode header.  Remaining len = 0x0003 ( 3 bytes)
      0: 1 ( 0x0a6 ) 
      1: 2 ( 0x0a7 ) 
      2: end0 ( 0x000 ) 

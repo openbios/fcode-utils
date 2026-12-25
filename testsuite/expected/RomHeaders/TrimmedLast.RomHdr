@@ -17,7 +17,7 @@ PCI Data Structure:
   Image Length: 0x0001 blocks (512 bytes)
   Revision Level of Code/Data: 0x0001
   Code Type: 0x00 (Intel x86)
-  Last-Image Flag: 0x00 (not last image in rom)
+  Last-Image Flag: 0x00 (not last image in ROM)
   Reserved: 0x0000
 
 Platform specific data for x86 compliant option rom:
@@ -44,7 +44,7 @@ PCI Data Structure:
   Image Length: 0x0001 blocks (512 bytes)
   Revision Level of Code/Data: 0x0001
   Code Type: 0xff (unknown as of PCI specs 2.2)
-  Last-Image Flag: 0x80 (last image in rom)
+  Last-Image Flag: 0x80 (last image in ROM)
   Reserved: 0x0000
 
 This looks like an iPXE ROM (full length). If there is

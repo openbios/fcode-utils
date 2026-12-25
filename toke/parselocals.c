@@ -411,7 +411,7 @@ static bool gather_locals(bool initted, int *counter)
 		wlen = get_word();
 
 		if (wlen <= 0) {
-			warn_unterm(TKERROR, "Local-Values Declaration", l_d_lineno);
+			warn_unterm(TKERROR, "Local-Values declaration", l_d_lineno);
 			break;
 		}
 
@@ -586,11 +586,11 @@ static bool error_check_locals(void)
 
 	if (!incolon) {
 		tokenization_error(TKERROR,
-				   "Can only declare Locals inside of a Colon-definition.\n");
+				   "Can only declare Locals inside of a colon-definition.\n");
 		retval = true;
 	} else {
 		if (last_local_colon == lastcolon) {
-			tokenization_error(TKERROR, "Excess Locals Declaration");
+			tokenization_error(TKERROR, "Excess Locals declaration");
 			in_last_colon(true);
 			retval = true;
 		} else {
@@ -598,10 +598,10 @@ static bool error_check_locals(void)
 			if (opc > lastcolon) {
 				tokenization_error(
 					WARNING,
-					"Declaring Locals after the body of a Colon-definition "
+					"Declaring Locals after the body of a colon-definition "
 					"has begun is not recommended.\n");
 			}
-			announce_control_structs(TKERROR, "Local-Values Declaration encountered",
+			announce_control_structs(TKERROR, "Local-Values declaration encountered",
 						 last_colon_abs_token_no);
 		}
 	}
@@ -660,7 +660,7 @@ void declare_locals(bool ignoring)
 
 	if (ignoring || error_check_locals()) {
 		if (skip_until('}')) {
-			warn_unterm(TKERROR, "misplaced Local-Values Declaration", l_d_lineno);
+			warn_unterm(TKERROR, "misplaced Local-Values declaration", l_d_lineno);
 		} else {
 			pc++; /*  Get past the close-curly-brace  */
 		}
@@ -839,7 +839,7 @@ void assign_local(void)
 	wlen = get_word();
 
 	if (wlen <= 0) {
-		warn_unterm(TKERROR, "Locals Assignment", lineno);
+		warn_unterm(TKERROR, "Locals assignment", lineno);
 		return;
 	}
 

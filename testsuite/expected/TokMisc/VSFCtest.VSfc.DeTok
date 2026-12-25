@@ -1,6 +1,6 @@
 \  
 \  Reading additional FCodes from file:  VendSpecFCodes
-\  Added Special Function FCode number 0x369, name double(lit)
+\  Added special function FCode number 0x369, name double(lit)
 \  Added 2 FCode numbers
      0: version1 ( 0x0fd )   ( 8-bit offsets)
      1:   format:    0x08

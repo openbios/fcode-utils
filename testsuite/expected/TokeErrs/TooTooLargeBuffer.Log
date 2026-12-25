@@ -5,7 +5,7 @@ toke -v -i -l TooTooLargeBuffer.fth
 Tokenizing  TooTooLargeBuffer.fth   Binary output to TooTooLargeBuffer.fc   FLoad-list to TooTooLargeBuffer.fl 
 Advisory:  File TooTooLargeBuffer.fth, Line 7.  FCODE-VERSION2 encountered; processing...
 Advisory:  File TooTooLargeBuffer.fth, Line 23.  (Output Position = 182).  FLOADing TooTooLargeBuffer_body.fth
-Advisory:  File TooTooLargeBuffer_body.fth, Line 3697.  (Output Position = 131072).  Output Buffer overflow.  Relocating and increasing to 262144 bytes.
+Advisory:  File TooTooLargeBuffer_body.fth, Line 3697.  (Output Position = 131072).  Output buffer overflow.  Relocating and increasing to 262144 bytes.
 Error:  File TooTooLargeBuffer.fth, Line 25.  (Output Position = 154).  Branch offset is too large between ENDCASE and the ENDOF on line 20 in definition of  TOO-LARGE-CASE  , which started on line 11
 Warning:  File TooTooLargeBuffer.fth, Line 25.  (Output Position = 154).  Actual offset is 0x1ff98 (=dec 130968), but it will be coded as 0xffffff98 (=dec -104).
 Error:  File TooTooLargeBuffer.fth, Line 27.  (Output Position = 116).  Branch offset is too large between THEN and the IF on line 17 in definition of  TOO-LARGE-CASE  , which started on line 11

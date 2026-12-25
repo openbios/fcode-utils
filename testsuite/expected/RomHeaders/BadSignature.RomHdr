@@ -6,6 +6,6 @@ PCI Expansion ROM Header:
                    0x00 0x00 0x00 0x00 0x00 0x00 0x00 0x00
   Pointer to PCI Data Structure: 0x001c
 
-Rom Header error occurred. Bailing out.
+ROM header error occurred. Bailing out.
   Check for extra bytes before the option rom.
 romheaders exit status: 1

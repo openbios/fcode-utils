@@ -355,15 +355,15 @@ void trace_creation(tic_hdr_t *trace_entry, char *nu_name, bool is_global)
 			if (!creating_alias) {
 				switch (hdr_flag) {
 				case FLAG_HEADERS:
-					head_ness = " Headered";
+					head_ness = " headered";
 					break;
 
 				case FLAG_EXTERNAL:
-					head_ness = "n External";
+					head_ness = "n external";
 					break;
 
 				default: /*   FLAG_HEADERLESS   */
-					head_ness = " Headerless";
+					head_ness = " headerless";
 				}
 			}
 		}

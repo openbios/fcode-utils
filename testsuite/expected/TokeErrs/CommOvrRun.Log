@@ -28,7 +28,7 @@ Message:  File CommOvrRun_05.fth, Line 5.  (Output Position = 135).  Is everybod
 
 Warning:  File CommOvrRun_05.fth, Line 5.  (Output Position = 135).  Unterminated user-generated message in definition of  DUDDY  , which started on line 4 of file CommOvrRun_04.fth
 Advisory:  File CommOvrRun.fth, Line 26.  (Output Position = 135).  FCODE-END encountered; processing...
-Error:  File CommOvrRun_04.fth, Line 4.  (Output Position = 136).  Unterminated Colon Definition of DUDDY
+Error:  File CommOvrRun_04.fth, Line 4.  (Output Position = 136).  Unterminated Colon definition of DUDDY
 toke: checksum is 0x27bd (136 bytes).  Last assigned FCode = 0x801
 Tokenization completed.  1 Error, 8 Warnings, 7 Advisories, 7 Messages.
 Error-detection over-ridden; producing binary output.

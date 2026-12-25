@@ -52,16 +52,16 @@ Trace-Note:  File DupNams.fth, Line 56.  Creating drop as an ALIAS to floop, whi
 Warning:  File DupNams.fth, Line 56.  Duplicate definition:   drop  already exists in the core vocabulary.
 Advisory:  File DupNams.fth, Line 58.  Terminating Global Scope definitions; resuming Device-node definitions.
 Advisory:  File DupNams.fth, Line 62.  FCODE-VERSION2 encountered; processing...
-Trace-Note:  File DupNams.fth, Line 64.  (Output Position = 8).  Creating noop (FCode token = 0x800) as a Headerless COLON in the top-level device-node, which began on line 62
+Trace-Note:  File DupNams.fth, Line 64.  (Output Position = 8).  Creating noop (FCode token = 0x800) as a headerless COLON in the top-level device-node, which began on line 62
 Warning:  File DupNams.fth, Line 64.  (Output Position = 8).  Duplicate definition:   noop  already exists in the core vocabulary.
 Trace-Note:  File DupNams.fth, Line 65.  (Output Position = 25).  Creating zoop as a MACRO in the top-level device-node, which began on line 62
-Trace-Note:  File DupNams.fth, Line 66.  (Output Position = 25).  Creating poop (FCode token = 0x801) as a Headerless COLON in the top-level device-node, which began on line 62
+Trace-Note:  File DupNams.fth, Line 66.  (Output Position = 25).  Creating poop (FCode token = 0x801) as a headerless COLON in the top-level device-node, which began on line 62
 Advisory:  File DupNams.fth, Line 68.  (Output Position = 35).  Encountered new-device.  Starting new device-node.
-Trace-Note:  File DupNams.fth, Line 69.  (Output Position = 37).  Creating zoop (FCode token = 0x802) as a Headerless COLON in the current device-node, which began on line 68
+Trace-Note:  File DupNams.fth, Line 69.  (Output Position = 37).  Creating zoop (FCode token = 0x802) as a headerless COLON in the current device-node, which began on line 68
 Trace-Note:  File DupNams.fth, Line 69.  (Output Position = 71).  Attempt to invoke (undefined) croop.
 Error:  File DupNams.fth, Line 69.  (Output Position = 71).  Word  croop  is not in dictionary.
 Advisory:  File DupNams.fth, Line 69.  (Output Position = 71).  croop is defined as a MACRO in the top-level device-node, which began on line 62
-Trace-Note:  File DupNams.fth, Line 70.  (Output Position = 72).  Creating croop (FCode token = 0x803) as a Headerless COLON in the current device-node, which began on line 68
+Trace-Note:  File DupNams.fth, Line 70.  (Output Position = 72).  Creating croop (FCode token = 0x803) as a headerless COLON in the current device-node, which began on line 68
 Trace-Note:  File DupNams.fth, Line 71.  (Output Position = 120).  Attempt to invoke (undefined) foop.
 Error:  File DupNams.fth, Line 71.  (Output Position = 120).  Word  foop  is not in dictionary.
 Advisory:  File DupNams.fth, Line 71.  (Output Position = 120).  foop is defined in the top-level device-node, which began on line 62
@@ -71,10 +71,10 @@ Message:  File DupNams.fth, Line 72.  (Output Position = 121).  Using FLOOP
 Trace-Note:  File DupNams.fth, Line 73.  (Output Position = 121).  Invoking floop defined as a MACRO.
 Trace-Note:  File DupNams.fth, Line 73.  (Output Position = 121).  Invoking flop (FCode token = 0x046).
 Message:  File DupNams.fth, Line 73.  (Output Position = 122).  Using FLOOP 
-Trace-Note:  File DupNams.fth, Line 75.  (Output Position = 123).  Creating foop (FCode token = 0x804) as a Headerless COLON in the current device-node, which began on line 68
-Trace-Note:  File DupNams.fth, Line 76.  (Output Position = 164).  Creating floop (FCode token = 0x805) as a Headerless COLON in the current device-node, which began on line 68
+Trace-Note:  File DupNams.fth, Line 75.  (Output Position = 123).  Creating foop (FCode token = 0x804) as a headerless COLON in the current device-node, which began on line 68
+Trace-Note:  File DupNams.fth, Line 76.  (Output Position = 164).  Creating floop (FCode token = 0x805) as a headerless COLON in the current device-node, which began on line 68
 Warning:  File DupNams.fth, Line 76.  (Output Position = 164).  Duplicate definition:   floop  already exists as a MACRO in the core vocabulary.
-Trace-Note:  File DupNams.fth, Line 77.  (Output Position = 183).  Creating boop (FCode token = 0x806) as a Headerless COLON in the current device-node, which began on line 68
+Trace-Note:  File DupNams.fth, Line 77.  (Output Position = 183).  Creating boop (FCode token = 0x806) as a headerless COLON in the current device-node, which began on line 68
 Trace-Note:  File DupNams.fth, Line 77.  (Output Position = 187).  Creating _harpo as a Local Value name  in definition of  BOOP 
 Error:  File DupNams.fth, Line 77.  (Output Position = 189).  The word {push-locals} is only recognized in tokenizer-escape mode.
 Trace-Note:  File DupNams.fth, Line 78.  (Output Position = 189).  Creating _harpo as a CONSTANT in Tokenizer-Escape mode.

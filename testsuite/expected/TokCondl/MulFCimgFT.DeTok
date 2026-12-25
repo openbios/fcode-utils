@@ -46,7 +46,7 @@
    228: b(;) ( 0x0c2 ) 
    229: end0 ( 0x000 ) 
 \  Detokenization finished normally after 230 bytes.
-\  Subsequent FCode Block detected.  Detokenizing.
+\  Subsequent FCode block detected.  Detokenizing.
    230: start1 ( 0x0f1 )   ( 16-bit offsets)
    231:   format:    0x08
    232:   checksum:  0x4684 (Ok)

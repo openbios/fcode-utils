@@ -27,7 +27,7 @@ end0
 \  Detokenization finished normally after 32 bytes.
 \  Unexpected token, 0xa6, after end of FCode block.
 
-\  Invalid FCode Start Byte.  Ignoring FCode header.
+\  Invalid FCode start byte.  Ignoring FCode header.
 1 
 2 
 end0 
@@ -53,7 +53,7 @@ end0
 \  Detokenization finished normally after 32 bytes.
 \  Unexpected token, 0xa6, after end of FCode block.
 
-\  Invalid FCode Start Byte.  Ignoring FCode header.
+\  Invalid FCode start byte.  Ignoring FCode header.
 1 
 2 
 end0 

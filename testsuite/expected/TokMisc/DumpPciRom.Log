@@ -68,7 +68,7 @@ image5.hex
 image5.rom
 rom.fth
 === dump-pci-rom -e 2 -L ../RomHeaders/MultiImage.rom
-  Last-Image Flag: 0x80 (last image in rom)
+  Last-Image Flag: 0x80 (last image in ROM)
 image2.bin multi.dump/image2.rom differ: char 50, line 1
 === dump-pci-rom -d plain.dump DumpPciRom.fc
 DumpPciRom.fc: no PCI ROM header; decompiling it as FCode.

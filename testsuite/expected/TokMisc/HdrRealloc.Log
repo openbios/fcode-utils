@@ -8,7 +8,7 @@ Advisory:  File HdrRealloc.fth, Line 8.  PCI Data Structure length=0xffff
 Advisory:  File HdrRealloc.fth, Line 9.  PCI ROM header offset 2=0x0034
 Advisory:  File HdrRealloc.fth, Line 10.  (Output Position = 131070).  PCI header vendor id=0x1234, device id=0x5678, class=020000
 Advisory:  File HdrRealloc.fth, Line 13.  (Output Position = 131070).  (PCI-Block Position = 0).  FCODE-VERSION2 encountered; processing...
-Advisory:  File HdrRealloc.fth, Line 13.  (Output Position = 131072).  (PCI-Block Position = 2).  Output Buffer overflow.  Relocating and increasing to 262144 bytes.
+Advisory:  File HdrRealloc.fth, Line 13.  (Output Position = 131072).  (PCI-Block Position = 2).  Output buffer overflow.  Relocating and increasing to 262144 bytes.
 Advisory:  File HdrRealloc.fth, Line 14.  (Output Position = 131078).  (PCI-Block Position = 8).  FCODE-END encountered; processing...
 toke: checksum is 0x0000 (9 bytes).  No FCodes assigned.
 Adding 505 bytes of zero padding to PCI image.

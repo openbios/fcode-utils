@@ -15,7 +15,7 @@ Error:  File ContErr1.fth, Line 43.  (Output Position = 258).  The ENDOF is mism
 Error:  File ContErr1.fth, Line 44.  (Output Position = 266).  The LOOP is mismatched with the BEGIN on line 41 in definition of  NERMAL  , which started on line 40
 Error:  File ContErr1.fth, Line 44.  (Output Position = 266).  The LOOP is mismatched with the ENDOF on line 43 in definition of  NERMAL  , which started on line 40
 Advisory:  File ContErr1.fth, Line 50.  (Output Position = 311).  FCODE-END encountered; processing...
-Error:  File ContErr1.fth, Line 47.  (Output Position = 312).  Unterminated Colon Definition of LIZ-THE-VET
+Error:  File ContErr1.fth, Line 47.  (Output Position = 312).  Unterminated Colon definition of LIZ-THE-VET
 toke: checksum is 0x6556 (312 bytes).  Last assigned FCode = 0x803
 Tokenization completed.  11 Errors, 2 Advisories.
 Error-detection over-ridden; producing binary output.

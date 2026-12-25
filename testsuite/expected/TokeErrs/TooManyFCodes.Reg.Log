@@ -130,6 +130,6 @@ Advisory:  File TooManyFCodes.fth, Line 141.  (Output Position = 19956).  FCodes
     From 0x800 to 0x87c in the range that started on line 100
     None assigned in the range that started on line 111
     From 0xf80 to 0xfff in the range that started on line 124
-Fatal Error:  File TooManyFCodes.fth, Line 141.  (Output Position = 19956).  Too many definitions.  Assigned FCode exceeds limit specified by IEEE-1275.
+Fatal error:  File TooManyFCodes.fth, Line 141.  (Output Position = 19956).  Too many definitions.  Assigned FCode exceeds limit specified by IEEE-1275.
 Tokenization terminating.
 Suppressing binary output.

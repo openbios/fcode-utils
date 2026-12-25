@@ -12,10 +12,10 @@ Trace-Note:  File TokBrkTst_04.fth, Line 10.  (Output Position = 13).  Attempt t
 Error:  File TokBrkTst_04.fth, Line 10.  (Output Position = 13).  Word  whatsis  is not in dictionary.
 Trace-Note:  File TokBrkTst_04.fth, Line 11.  (Output Position = 13).  Failed to create whatsis as an ALIAS to whoosis
 Error:  File TokBrkTst_04.fth, Line 11.  (Output Position = 13).  Word  whoosis  is not in dictionary.
-Trace-Note:  File TokBrkTst_04.fth, Line 16.  (Output Position = 18).  Creating pele_yoetz_ne-ema-an_anochi_hu_ha-omer_v-oseh_v-ain_c-moni_bchol_ha_aretz (FCode token = 0x801) as an External CONSTANT with Global scope.
+Trace-Note:  File TokBrkTst_04.fth, Line 16.  (Output Position = 18).  Creating pele_yoetz_ne-ema-an_anochi_hu_ha-omer_v-oseh_v-ain_c-moni_bchol_ha_aretz (FCode token = 0x801) as an external CONSTANT with Global scope.
 Error:  File TokBrkTst_04.fth, Line 16.  (Output Position = 18).  ANSI Forth does not permit definition of names longer than 31 characters.
 Advisory:  File TokBrkTst_04.fth, Line 18.  (Output Position = 96).  Terminating Global Scope definitions; resuming Device-node definitions.
-Trace-Note:  File TokBrkTst_04.fth, Line 22.  (Output Position = 101).  Creating whatsis (FCode token = 0x802) as a Headered CONSTANT in the top-level device-node, which began on line 4
+Trace-Note:  File TokBrkTst_04.fth, Line 22.  (Output Position = 101).  Creating whatsis (FCode token = 0x802) as a headered CONSTANT in the top-level device-node, which began on line 4
 Message:  File TokBrkTst_04.fth, Line 24.  (Output Position = 113).  Sync Up Diffs w/ prev. release.
 
 Trace-Note:  File TokBrkTst_04.fth, Line 25.  (Output Position = 113).  Creating whoosis as an ALIAS to pele_yoetz_ne-ema-an_anochi_hu_ha-omer_v-oseh_v-ain_c-moni_bchol_ha_aretz (FCode token = 0x801), which is defined as a CONSTANT with Global scope.
@@ -23,7 +23,7 @@ Trace-Note:  File TokBrkTst_04.fth, Line 25.  (Output Position = 113).  PELE_YOE
 Warning:  File TokBrkTst_04.fth, Line 27.  (Output Position = 113).  Multi-line string, started on line 26
 Message:  File TokBrkTst_04.fth, Line 26.  (Output Position = 113).  Sync Up again.
 
-Trace-Note:  File TokBrkTst_04.fth, Line 29.  (Output Position = 113).  Creating pele_yoetz_ne-ema-an_anochi_hu_ha-omer_v-oseh_v-ain_c-moni_bchol_ha_aretz (FCode token = 0x803) as a Headerless COLON in the top-level device-node, which began on line 4
+Trace-Note:  File TokBrkTst_04.fth, Line 29.  (Output Position = 113).  Creating pele_yoetz_ne-ema-an_anochi_hu_ha-omer_v-oseh_v-ain_c-moni_bchol_ha_aretz (FCode token = 0x803) as a headerless COLON in the top-level device-node, which began on line 4
 Warning:  File TokBrkTst_04.fth, Line 29.  (Output Position = 113).  Duplicate definition:   pele_yoetz_ne-ema-an_anochi_hu_ha-omer_v-oseh_v-ain_c-moni_bchol_ha_aretz  already exists as a CONSTANT in the core vocabulary.
 Warning:  File TokBrkTst_04.fth, Line 29.  (Output Position = 113).  ANSI Forth does not permit definition of names longer than 31 characters.
 Trace-Note:  File TokBrkTst_04.fth, Line 32.  (Output Position = 123).  Invoking pele_yoetz_ne-ema-an_anochi_hu_ha-omer_v-oseh_v-ain_c-moni_bchol_ha_aretz (FCode token = 0x803) defined as a COLON.
