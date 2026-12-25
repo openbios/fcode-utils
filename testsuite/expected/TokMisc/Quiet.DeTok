@@ -1,0 +1,23 @@
+\  
+\  PCI Header identified
+\    Offset to Data Structure = 0x001c (28)
+\  PCI Data Structure identified
+\    Data Structure Length = 0x0018 (24)
+\    Vendor ID: 0x1234
+\    Device ID: 0x5678
+\    Class Code: 0x020000  (Ethernet controller)
+\    Image Revision: 0x01
+\    Code Type: 0x01 (Open Firmware)
+\    Image Length: 0x0001 blocks (512 bytes)
+\    Not last PCI Image.
+     0: start1 ( 0x0f1 )   ( 16-bit offsets)
+     1:   format:    0x08
+     2:   checksum:  0x016b (Ok)
+     4:   len:       0x000c ( 12 bytes)
+     8: 1 ( 0x0a6 ) 
+     9: 2 ( 0x0a7 ) 
+    10: + ( 0x01e ) 
+    11: end0 ( 0x000 ) 
+\  Detokenization finished normally after 12 bytes.
+\  PCI Image padded with 448 bytes of zero
+

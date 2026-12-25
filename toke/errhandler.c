@@ -904,39 +904,42 @@ bool error_summary(void)
 		suppressing = true;
 	} else {
 
-		if (opc == 0) {
-			printf("Nothing Tokenized");
-		} else {
-			printf("Tokenization Completed");
-		}
+		/*  Without  -v , be silent if there is nothing to complain about  */
+		if (verbose || (opc == 0) || ((err_types_found & (TKERROR | WARNING)) != 0)) {
+			if (opc == 0) {
+				printf("Nothing Tokenized");
+			} else {
+				printf("Tokenization Completed");
+			}
 
-		if (err_types_found != 0) {
-			int indx;
-			bool tally_started = false;
-			printf(". ");
-			/*
-			 *  Print a tally of the error-types;
-			 *  handle plurals and punctuation appropriately.
-			 */
-			/*  Start at indx = 1 to skip examining FATALs   */
-			for (indx = 1; indx < num_categories; indx++) {
-				if (*(error_categories[indx].counter) > 0) {
-					printf("%s %d %s%s", tally_started ? "," : "",
-					       *(error_categories[indx].counter),
-					       error_categories[indx].category_name,
-					       *(error_categories[indx].counter) > 1
-						       ? error_categories[indx].plural
-						       : error_categories[indx].single);
-					/*  Zero out the counter, to prevent displaying the
-					 *      number of Messages twice, since it's shared
-					 *      by the "Messages" and "P_Messages" categories.
-					 */
-					*(error_categories[indx].counter) = 0;
-					tally_started = true;
+			if (err_types_found != 0) {
+				int indx;
+				bool tally_started = false;
+				printf(". ");
+				/*
+				 *  Print a tally of the error-types;
+				 *  handle plurals and punctuation appropriately.
+				 */
+				/*  Start at indx = 1 to skip examining FATALs   */
+				for (indx = 1; indx < num_categories; indx++) {
+					if (*(error_categories[indx].counter) > 0) {
+						printf("%s %d %s%s", tally_started ? "," : "",
+						       *(error_categories[indx].counter),
+						       error_categories[indx].category_name,
+						       *(error_categories[indx].counter) > 1
+							       ? error_categories[indx].plural
+							       : error_categories[indx].single);
+						/*  Zero out the counter, to prevent displaying the
+						 *      number of Messages twice, since it's shared
+						 *      by the "Messages" and "P_Messages" categories.
+						 */
+						*(error_categories[indx].counter) = 0;
+						tally_started = true;
+					}
 				}
 			}
+			printf(".\n");
 		}
-		printf(".\n");
 
 		if ((err_types_found & suppress_mask) !=
 		    0) { /*  Errors found.  Not  OK to produce output    */

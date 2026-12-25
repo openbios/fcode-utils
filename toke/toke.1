@@ -107,7 +107,12 @@ the name is found after all other words.
 The options are:
 .TP
 .BR \-v ", " \-\-verbose
-Print advisory messages.
+Print the version, advisory messages, the names of the files,
+and a summary.
+Without this option,
+.I toke
+prints nothing unless there are errors or warnings,
+or the source prints a message.
 .TP
 .BR \-i ", " \-\-ignore\-errors
 Write the output even if errors were found.
@@ -152,6 +157,9 @@ adds the current directory.
 .BR \-T ", " \-\-Trace " \fIsymbol\fP"
 Report each definition and invocation of
 .IR symbol .
+.TP
+.BR \-V ", " \-\-version
+Print the version and the copyright notice.
 .TP
 .BR \-h ", " \-\-help
 Print a summary of the options.

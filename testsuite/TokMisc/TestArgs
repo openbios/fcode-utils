@@ -118,3 +118,5 @@ MixedOffsets
 #  The FCode header at the end of the output buffer.  Too large to keep:
 #  check the start byte and the format byte, and remove the results.
 HdrRealloc , , , echo $(od -An -tx1 -j131070 -N2 HdrRealloc.fc) ; rm -f HdrRealloc.fc HdrRealloc.DeTok HdrRealloc.RomHdr
+#  Silent without -v;  the version is printed only on request
+Quiet , , , +V toke -V | grep -c 'FCode tokenizer' ; toke Quiet.fth | grep -c .

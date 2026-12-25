@@ -1,10 +1,7 @@
 toke -T jeeky -T kinky -o MulDev_02.NoV.fc MulDev_02.fth
 
 
-
 Tracing these symbols:   jeeky   kinky
-
-Tokenizing  MulDev_02.fth   Binary output to MulDev_02.NoV.fc 
 Message:  File MulDev_02.fth, Line 14.  (Output Position = 8).   Top-Level (root) device-node
 Message:  File MulDev_02.fth, Line 20.  (Output Position = 101).   Subsidiary (child) device-node
 Message:  File MulDev_02.fth, Line 25.  (Output Position = 183).   About to access method from parent node

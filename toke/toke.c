@@ -35,7 +35,12 @@
 #include <string.h>
 #include <unistd.h>
 
-#ifdef __GLIBC__
+#if defined(__GLIBC__) || defined(__APPLE__) || defined(__FreeBSD__) || defined(__NetBSD__) || \
+	defined(__OpenBSD__)
+#define HAVE_GETOPT_LONG
+#endif
+
+#ifdef HAVE_GETOPT_LONG
 #define _GNU_SOURCE
 #include <getopt.h>
 #endif
@@ -133,6 +138,7 @@ static void usage(char *name)
 	printf("  -f|--flag             set (or clear) Special-Feature flag\n");
 	printf("  -I|--Include          add a directory to the Include-List\n");
 	printf("  -T|--Trace            add a symbol to the Trace List\n");
+	printf("  -V|--version          print the version and copyright\n");
 	printf("  -h|--help             print this help message\n\n");
 	printf("  -f|--flag    help     Help for Special-Feature flags\n");
 }
@@ -162,11 +168,8 @@ static void usage(char *name)
  *                optind             Index into argv vector of the position
  *                                       from which to take input file names.
  *         Printout:
- *                (Copyright was already printed by the main body as a
- *                    matter of course, rather than here depending on
- *                    the Verbose flag, because  getopt()  prints its
- *                    own error messages and we want to be sure to show
- *                    the Copyright notice before any error messages.)
+ *                The Copyright notice is printed on request, with the
+ *                    Usage message, and if the Verbose flag is set.
  *                Rules for Usage and Flags-list or Flags-help display:
  *                  Usage message on Help-Request or error.
  *                  Ask for usage help, get Usage plus list of Flag Names.
@@ -189,6 +192,7 @@ static void usage(char *name)
  *      Process Explanation:
  *           The following switches are recognized:
  *               v
+ *               V
  *               h
  *               ?
  *               i
@@ -228,26 +232,23 @@ static void usage(char *name)
 
 static void get_args(int argc, char **argv)
 {
-	const char *optstring = "vhilPo:d:f:I:T:?";
+	const char *optstring = "vVhilPo:d:f:I:T:?";
 	int c;
 	bool inval_opt = false;
 	bool help_mssg = false;
 	bool cl_flag_error = false;
 
 	while (1) {
-#ifdef __GLIBC__
+#ifdef HAVE_GETOPT_LONG
 		int option_index = 0;
-		static struct option long_options[] = { { "verbose", 0, 0, 'v' },
-							{ "help", 0, 0, 'h' },
-							{ "ignore-errors", 0, 0, 'i' },
-							{ "load-list", 0, 0, 'l' },
-							{ "dependencies", 0, 0, 'P' },
-							{ "output-name", 1, 0, 'o' },
-							{ "define", 1, 0, 'd' },
-							{ "flag", 1, 0, 'f' },
-							{ "Include", 1, 0, 'I' },
-							{ "Trace", 1, 0, 'T' },
-							{ 0, 0, 0, 0 } };
+		static struct option long_options[] = {
+			{ "verbose", 0, 0, 'v' },     { "version", 0, 0, 'V' },
+			{ "help", 0, 0, 'h' },	      { "ignore-errors", 0, 0, 'i' },
+			{ "load-list", 0, 0, 'l' },   { "dependencies", 0, 0, 'P' },
+			{ "output-name", 1, 0, 'o' }, { "define", 1, 0, 'd' },
+			{ "flag", 1, 0, 'f' },	      { "Include", 1, 0, 'I' },
+			{ "Trace", 1, 0, 'T' },	      { 0, 0, 0, 0 }
+		};
 
 		c = getopt_long(argc, argv, optstring, long_options, &option_index);
 #else
@@ -260,6 +261,9 @@ static void get_args(int argc, char **argv)
 		case 'v':
 			verbose = true;
 			break;
+		case 'V':
+			print_copyright();
+			exit(0);
 		case 'o':
 			outputname = optarg;
 			break;
@@ -288,9 +292,10 @@ static void get_args(int argc, char **argv)
 			break;
 		case '?':
 			/*  Distinguish between a '?' from the user
-			 *  and one  getopt()  returned
+			 *  and one  getopt()  returned.  It does not
+			 *  set  optopt  for an unknown long option.
 			 */
-			if (optopt) {
+			if (optopt || (strncmp(argv[optind - 1], "--", 2) == 0)) {
 				inval_opt = true;
 				break;
 			}
@@ -304,6 +309,7 @@ static void get_args(int argc, char **argv)
 			 *    "unknown option -- X"
 			 *  message and returns a '?'
 			 */
+			print_copyright();
 			printf("%s: unknown options.\n", argv[0]);
 			usage(argv[0]);
 			exit(1);
@@ -311,6 +317,7 @@ static void get_args(int argc, char **argv)
 	}
 
 	if (help_mssg) {
+		print_copyright();
 		usage(argv[0]);
 		if (!clflag_help) {
 			list_cl_flag_names();
@@ -322,6 +329,8 @@ static void get_args(int argc, char **argv)
 		exit(0);
 	}
 
+	if (inval_opt || (optind >= argc))
+		print_copyright();
 	if (inval_opt)
 		printf("unknown options.\n");
 	if (optind >= argc)
@@ -337,6 +346,7 @@ static void get_args(int argc, char **argv)
 	}
 
 	if (verbose) {
+		print_copyright();
 		list_user_symbols();
 		list_cl_flag_settings();
 		display_include_list();
@@ -365,7 +375,6 @@ int main(int argc, char **argv)
 {
 	int retval = 0;
 
-	print_copyright();
 	get_args(argc, argv);
 
 	init_error_handler();
@@ -390,7 +399,8 @@ int main(int argc, char **argv)
 	for (; optind < argc; optind++) {
 		bool stream_ok;
 
-		printf("\nTokenizing  %s   ", argv[optind]);
+		if (verbose)
+			printf("\nTokenizing  %s   ", argv[optind]);
 		init_error_handler();
 		stream_ok = init_stream(argv[optind]);
 		if (stream_ok) {

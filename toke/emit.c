@@ -669,13 +669,16 @@ void finish_pcihdr(void)
 
 	/* align to 512bytes */
 
-	printf("Adding %d bytes of zero padding to PCI image.\n", padding);
+	if (verbose)
+		printf("Adding %d bytes of zero padding to PCI image.\n", padding);
 	while (padding--)
 		emit_byte(0);
-	if (!pci_is_last_image) {
-		printf("Note:  PCI header is not last image.\n");
+	if (verbose) {
+		if (!pci_is_last_image) {
+			printf("Note:  PCI header is not last image.\n");
+		}
+		printf("\n");
 	}
-	printf("\n");
 
 	pci_hdr_ob_off = -1;
 	pci_data_blk_ob_off = -1;
@@ -706,7 +709,10 @@ void finish_headers(void)
 					   "of %d bytes.\n",
 					   opc, rom_size);
 		} else {
-			printf("Adding %d bytes of 0xFF padding to the ROM.\n", rom_size - opc);
+			if (verbose) {
+				printf("Adding %d bytes of 0xFF padding to the ROM.\n",
+				       rom_size - opc);
+			}
 			while (opc < rom_size)
 				emit_byte(0xff);
 		}

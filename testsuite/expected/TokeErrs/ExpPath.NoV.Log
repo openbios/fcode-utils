@@ -1,8 +1,5 @@
 toke -i -l -P -o ExpPath.NoV.fc ExpPath.fth
 
-
-
-Tokenizing  ExpPath.fth   Binary output to ExpPath.NoV.fc   FLoad-list to ExpPath.NoV.fl   Dependency-list to ExpPath.NoV.P 
 Error:  Could not open file ExpPath.NoV.fl for Load-List.
 Error:  Could not open file ExpPath.NoV.P for Dependency-List.
 Warning:  Could not open file ExpPath.NoV.fl.missing for Missing-Files List.
