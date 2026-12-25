@@ -30,6 +30,6 @@ Adding 451 bytes of zero padding to PCI image.
 
 Advisory:  File PCIlayoutErr.fth, Line 32.  (Output Position = 1024).  ROM size=0x10
 Error:  File PCIlayoutErr.fth, Line 33.  (Output Position = 1024).  Output is 1024 bytes, larger than the ROM-SIZE of 16 bytes.
-Tokenization Completed.  11 Errors, 1 Warning, 9 Advisories.
+Tokenization completed.  11 Errors, 1 Warning, 9 Advisories.
 Error-detection over-ridden; producing binary output.
 toke: wrote 1024 bytes to bytecode file 'PCIlayoutErr.fc'

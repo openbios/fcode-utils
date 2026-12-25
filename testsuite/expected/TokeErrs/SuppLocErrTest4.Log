@@ -64,6 +64,6 @@ Warning:  File SuppLocErrTest4.fth, Line 99.  (Output Position = 962).  Declarin
 Error:  File SuppLocErrTest4.fth, Line 99.  (Output Position = 962).  Local-Values Declaration encountered before completion of IF on line 98 in definition of  WIRE-FENCE  , which started on line 96
 Advisory:  File SuppLocErrTest4.fth, Line 111.  (Output Position = 1106).  FCODE-END encountered; processing...
 toke: checksum is 0x49d3 (1107 bytes).  Last assigned FCode = 0x814
-Tokenization Completed.  19 Errors, 10 Warnings, 6 Advisories.
+Tokenization completed.  19 Errors, 10 Warnings, 6 Advisories.
 Error-detection over-ridden; producing binary output.
 toke: wrote 1107 bytes to bytecode file 'SuppLocErrTest4.fc'

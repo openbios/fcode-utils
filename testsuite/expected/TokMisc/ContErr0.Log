@@ -24,6 +24,6 @@ Error:  File ContErr0.fth, Line 70.  (Output Position = 717).  The ENDCASE is mi
 Error:  File ContErr0.fth, Line 71.  (Output Position = 752).  End of colon-definition before completion of CASE on line 62 in definition of  CRAZY-ACES  , which started on line 61
 Advisory:  File ContErr0.fth, Line 73.  (Output Position = 753).  FCODE-END encountered; processing...
 toke: checksum is 0xf466 (754 bytes).  Last assigned FCode = 0x805
-Tokenization Completed.  18 Errors, 2 Advisories.
+Tokenization completed.  18 Errors, 2 Advisories.
 Error-detection over-ridden; producing binary output.
 toke: wrote 754 bytes to bytecode file 'ContErr0.fc'

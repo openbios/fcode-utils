@@ -19,6 +19,6 @@ Error:  File ContErr2.fth, Line 72.  (Output Position = 774).  End of colon-defi
 Error:  File ContErr2.fth, Line 72.  (Output Position = 774).  End of colon-definition before completion of ENDOF on line 70 in definition of  SCHLOCKSKY  , which started on line 63
 Advisory:  File ContErr2.fth, Line 74.  (Output Position = 775).  FCODE-END encountered; processing...
 toke: checksum is 0x0069 (776 bytes).  Last assigned FCode = 0x805
-Tokenization Completed.  13 Errors, 2 Advisories.
+Tokenization completed.  13 Errors, 2 Advisories.
 Error-detection over-ridden; producing binary output.
 toke: wrote 776 bytes to bytecode file 'ContErr2.fc'

@@ -147,6 +147,6 @@ Error:  File SupportedLocalTest2.fth, Line 36.  (Output Position = 748).  Word  
 Warning:  File SupportedLocalTest.fth, Line 57.  (Output Position = 750).  Applying H# to non-numeric value.  Ignoring.
 Advisory:  File SupportedLocalTest.fth, Line 59.  (Output Position = 752).  FCODE-END encountered; processing...
 toke: checksum is 0xe2a0 (753 bytes).  Last assigned FCode = 0x813
-Tokenization Completed.  116 Errors, 1 Warning, 4 Advisories.
+Tokenization completed.  116 Errors, 1 Warning, 4 Advisories.
 Error-detection over-ridden; producing binary output.
 toke: wrote 753 bytes to bytecode file 'SupportedLocalTest.nolocals.fc'

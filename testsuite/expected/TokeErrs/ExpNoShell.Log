@@ -21,6 +21,6 @@ Error:  File ExpNoShell.fth, Line 16.  (Output Position = 206).  Expansion Synta
 Error:  File ExpNoShell.fth, Line 16.  (Output Position = 206).  Could not access input file ${}/NonExist.fth
 Advisory:  File ExpNoShell.fth, Line 18.  (Output Position = 206).  FCODE-END encountered; processing...
 toke: checksum is 0x3f5e (207 bytes).  No FCodes assigned.
-Tokenization Completed.  5 Errors, 11 Advisories, 1 Message.
+Tokenization completed.  5 Errors, 11 Advisories, 1 Message.
 Error-detection over-ridden; producing binary output.
 toke: wrote 207 bytes to bytecode file 'ExpNoShell.fc'

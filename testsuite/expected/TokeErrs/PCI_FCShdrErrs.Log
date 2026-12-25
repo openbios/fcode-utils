@@ -11,6 +11,6 @@ Advisory:  File PCI_FCShdrErrs.fth, Line 26.  (Output Position = 103).  (PCI-Blo
 toke: checksum is 0x0926 (36 bytes).  Last assigned FCode = 0x800
 Adding 408 bytes of zero padding to PCI image.
 
-Tokenization Completed.  1 Error, 4 Advisories.
+Tokenization completed.  1 Error, 4 Advisories.
 Error-detection over-ridden; producing binary output.
 toke: wrote 512 bytes to bytecode file 'PCI_FCShdrErrs.fc'

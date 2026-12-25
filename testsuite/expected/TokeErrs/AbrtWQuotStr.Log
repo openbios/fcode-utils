@@ -11,5 +11,5 @@ Advisory:  File AbrtWQuotStr.fth, Line 20.  (Output Position = 143).  ABORT" in 
 Warning:  File AbrtWQuotStr.fth, Line 21.  (Output Position = 143).  Multi-line string, started on line 20 in definition of  APPLE-PI-ALAMO  , which started on line 19
 Advisory:  File AbrtWQuotStr.fth, Line 26.  (Output Position = 241).  FCODE-END encountered; processing...
 toke: checksum is 0x542d (242 bytes).  Last assigned FCode = 0x801
-Tokenization Completed.  2 Warnings, 5 Advisories.
+Tokenization completed.  2 Warnings, 5 Advisories.
 toke: wrote 242 bytes to bytecode file 'AbrtWQuotStr.fc'

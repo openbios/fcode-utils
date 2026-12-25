@@ -6,5 +6,5 @@ Tokenizing  TokDefCondTst.fth   Binary output to TokDefCondTst.NotDef.fc
 Advisory:  File TokDefCondTst.fth, Line 6.  FCODE-VERSION2 encountered; processing...
 Advisory:  File TokDefCondTst.fth, Line 73.  (Output Position = 479).  FCODE-END encountered; processing...
 toke: checksum is 0x9d97 (480 bytes).  No FCodes assigned.
-Tokenization Completed.  2 Advisories.
+Tokenization completed.  2 Advisories.
 toke: wrote 480 bytes to bytecode file 'TokDefCondTst.NotDef.fc'

@@ -66,6 +66,6 @@ Error:  File MiscFeatures.fth, Line 134.  (Output Position = 1161).  Word  .x  i
 Message:  File MiscFeatures.fth, Line 136.  (Output Position = 1237).  After definition of  DROOP  , which started on line 127
 Advisory:  File MiscFeatures.fth, Line 146.  (Output Position = 1426).  FCODE-END encountered; processing...
 toke: checksum is 0xb9d7 (1427 bytes).  Last assigned FCode = 0x816
-Tokenization Completed.  6 Errors, 11 Warnings, 21 Advisories, 2 Messages.
+Tokenization completed.  6 Errors, 11 Warnings, 21 Advisories, 2 Messages.
 Error-detection over-ridden; producing binary output.
 toke: wrote 1427 bytes to bytecode file 'MiscFeatures.noabrtq.fc'

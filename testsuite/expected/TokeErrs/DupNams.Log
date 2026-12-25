@@ -154,5 +154,5 @@ Error:  File DupNams.fth, Line 134.  (Output Position = 265).  Cannot create FCo
 Advisory:  File DupNams.fth, Line 136.  (Output Position = 305).  END0 encountered; processing...
 Error:  File DupNams.fth, Line 136.  (Output Position = 306).  Missing FCode header.
 Advisory:  File DupNams.fth, Line 138.  (Output Position = 306).  Output is redirected to file:  poop.fc
-Tokenization Completed.  26 Errors, 12 Warnings, 34 Advisories, 4 Messages, 39 Trace-Notes.
+Tokenization completed.  26 Errors, 12 Warnings, 34 Advisories, 4 Messages, 39 Trace-Notes.
 Suppressing binary output.

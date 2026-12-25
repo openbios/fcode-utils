@@ -7,5 +7,5 @@ Advisory:  File MsgFormat.fth, Line 3.  FCODE-VERSION2 encountered; processing..
 Message:  File MsgFormat.fth, Line 5.  (Output Position = 8).  100% sure: %s %x %d %n %%
 Advisory:  File MsgFormat.fth, Line 7.  (Output Position = 8).  FCODE-END encountered; processing...
 toke: checksum is 0x0000 (9 bytes).  No FCodes assigned.
-Tokenization Completed.  2 Advisories, 1 Message.
+Tokenization completed.  2 Advisories, 1 Message.
 toke: wrote 9 bytes to bytecode file 'MsgFormat.fc'

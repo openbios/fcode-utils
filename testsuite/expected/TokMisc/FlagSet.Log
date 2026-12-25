@@ -51,4 +51,4 @@ Message:  File FlagSet.fth, Line 31.  Special-Feature Flag settings:
 
 Error:  File FlagSet.fth, Line 33.  Unknown Special-Feature Flag:  MoreGimmeMore!
 Error:  File FlagSet.fth, Line 34.  Unknown Special-Feature Flag:  noMorePleaseNoMore!
-Nothing Tokenized.  2 Errors, 24 Advisories, 1 Message.
+Nothing tokenized.  2 Errors, 24 Advisories, 1 Message.

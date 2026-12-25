@@ -12,5 +12,5 @@ toke: checksum is 0x0000 (9 bytes).  No FCodes assigned.
 Error:  File PCIptrErr.fth, Line 14.  (Output Position = 65801).  (PCI-Block Position = 9).  FCode at offset 0x10100 is not within 64K of the start of the PCI image.
 Adding 247 bytes of zero padding to PCI image.
 
-Tokenization Completed.  1 Error, 5 Advisories.
+Tokenization completed.  1 Error, 5 Advisories.
 Suppressing binary output.

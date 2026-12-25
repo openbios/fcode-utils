@@ -296,6 +296,6 @@ toke: checksum is 0x5231 (5633 bytes).  FCodes assigned:
 Adding 476 bytes of zero padding to PCI image.
 
 Advisory:  File MulPCI_LapFC.fth, Line 74.  (Output Position = 40960).  Encountered FCODE-RESET.  Resetting FCode-token Assignment Counter.  No FCodes assigned.
-Tokenization Completed.  18 Errors, 8 Warnings, 140 Advisories, 58 Messages.
+Tokenization completed.  18 Errors, 8 Warnings, 140 Advisories, 58 Messages.
 Error-detection over-ridden; producing binary output.
 toke: wrote 40960 bytes to bytecode file 'MulPCI_LapFC.RngTwo.fc'

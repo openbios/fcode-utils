@@ -9,5 +9,5 @@ Advisory:  File CondOpInIgndMssg.fth, Line 17.  (Output Position = 8).  Terminat
 Error:  File CondOpInIgndMssg.fth, Line 42.  (Output Position = 8).  Conditional without conclusion; started on line 24
 Warning:  File CondOpInIgndMssg.fth, Line 42.  (Output Position = 8).  End-of-file encountered without END0 or FCODE-END.  Supplying END0
 toke: checksum is 0x0000 (9 bytes).  No FCodes assigned.
-Tokenization Completed.  1 Error, 1 Warning, 3 Advisories.
+Tokenization completed.  1 Error, 1 Warning, 3 Advisories.
 Suppressing binary output.

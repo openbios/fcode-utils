@@ -35,6 +35,6 @@ Warning:  File Frinstnce.fth, Line 87.  (Output Position = 409).  Unresolved "IN
 Advisory:  File Frinstnce.fth, Line 89.  (Output Position = 410).  FCODE-END encountered; processing...
 Error:  File Frinstnce.fth, Line 89.  (Output Position = 411).  Unresolved "INSTANCE" on line 87
 toke: checksum is 0x8662 (411 bytes).  Last assigned FCode = 0x80e
-Tokenization Completed.  5 Errors, 16 Warnings, 10 Advisories.
+Tokenization completed.  5 Errors, 16 Warnings, 10 Advisories.
 Error-detection over-ridden; producing binary output.
 toke: wrote 411 bytes to bytecode file 'Frinstnce.fc'

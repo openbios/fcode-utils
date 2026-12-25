@@ -31,5 +31,5 @@ Warning:  File SupportedLocalTest4.fth, Line 31.  (Output Position = 492).  Mult
 Warning:  File SupportedLocalTest4.fth, Line 60.  (Output Position = 839).  Applying H# to non-numeric value.  Ignoring.
 Advisory:  File SupportedLocalTest4.fth, Line 62.  (Output Position = 841).  FCODE-END encountered; processing...
 toke: checksum is 0xe5da (842 bytes).  Last assigned FCode = 0x80f
-Tokenization Completed.  2 Warnings, 3 Advisories.
+Tokenization completed.  2 Warnings, 3 Advisories.
 toke: wrote 842 bytes to bytecode file 'SupportedLocalTest4.fc'

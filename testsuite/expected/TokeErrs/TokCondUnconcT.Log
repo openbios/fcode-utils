@@ -11,6 +11,6 @@ Error:  File TokCondUnconcT.fth, Line 12.  (Output Position = 198).  Conditional
 Error:  File TokCondUnconcT.fth, Line 12.  (Output Position = 198).  Conditional without conclusion; started on line 8
 Warning:  File TokCondUnconcT.fth, Line 12.  (Output Position = 198).  End-of-file encountered without END0 or FCODE-END.  Supplying END0
 toke: checksum is 0x3e0b (199 bytes).  Last assigned FCode = 0x800
-Tokenization Completed.  2 Errors, 1 Warning, 3 Advisories, 1 Message.
+Tokenization completed.  2 Errors, 1 Warning, 3 Advisories, 1 Message.
 Error-detection over-ridden; producing binary output.
 toke: wrote 199 bytes to bytecode file 'TokCondUnconcT.fc'

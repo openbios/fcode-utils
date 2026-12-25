@@ -145,6 +145,6 @@ Error:  File LocOvrRun_04.fth, Line 22.  (Output Position = 637).  Unterminated 
 Advisory:  File LocOvrRun.fth, Line 31.  (Output Position = 637).  FCODE-END encountered; processing...
 Error:  File LocOvrRun_04.fth, Line 19.  (Output Position = 638).  Unterminated Colon Definition of HORSE-FEATHERS
 toke: checksum is 0xccff (638 bytes).  Last assigned FCode = 0x811
-Tokenization Completed.  93 Errors, 9 Warnings, 13 Advisories, 1 Message.
+Tokenization completed.  93 Errors, 9 Warnings, 13 Advisories, 1 Message.
 Error-detection over-ridden; producing binary output.
 toke: wrote 638 bytes to bytecode file 'LocOvrRun.fc'

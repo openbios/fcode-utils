@@ -136,5 +136,5 @@ toke: checksum is 0x9e28 (485 bytes).  Last assigned FCode = 0x805
 Adding 487 bytes of zero padding to PCI image.
 
 Advisory:  File DefCondTst2.fth, Line 108.  (Output Position = 2048).  Concluding Conditional that started on line 7
-Tokenization Completed.  1 Warning, 95 Advisories, 4 Messages.
+Tokenization completed.  1 Warning, 95 Advisories, 4 Messages.
 toke: wrote 2048 bytes to bytecode file 'DefCondTst2.MeF.fc'

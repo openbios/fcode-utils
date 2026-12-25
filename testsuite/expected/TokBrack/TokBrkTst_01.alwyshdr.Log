@@ -31,6 +31,6 @@ Error:  File TokBrkTst_01.fth, Line 29.  (Output Position = 166).  ANSI Forth do
 Advisory:  File TokBrkTst_01.fth, Line 33.  (Output Position = 296).  ANSI Forth does not permit definition of names longer than 31 characters.
 Advisory:  File TokBrkTst_01.fth, Line 46.  (Output Position = 404).  END0 encountered; processing...
 toke: checksum is 0x856b (405 bytes).  Last assigned FCode = 0x804
-Tokenization Completed.  2 Errors, 3 Advisories.
+Tokenization completed.  2 Errors, 3 Advisories.
 Error-detection over-ridden; producing binary output.
 toke: wrote 405 bytes to bytecode file 'TokBrkTst_01.alwyshdr.fc'

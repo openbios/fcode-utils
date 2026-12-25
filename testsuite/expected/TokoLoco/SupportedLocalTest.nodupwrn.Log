@@ -36,5 +36,5 @@ Warning:  File SupportedLocalTest2.fth, Line 34.  (Output Position = 1072).  Mul
 Warning:  File SupportedLocalTest.fth, Line 57.  (Output Position = 1107).  Applying H# to non-numeric value.  Ignoring.
 Advisory:  File SupportedLocalTest.fth, Line 59.  (Output Position = 1109).  FCODE-END encountered; processing...
 toke: checksum is 0x2ca3 (1110 bytes).  Last assigned FCode = 0x813
-Tokenization Completed.  6 Warnings, 4 Advisories.
+Tokenization completed.  6 Warnings, 4 Advisories.
 toke: wrote 1110 bytes to bytecode file 'SupportedLocalTest.nodupwrn.fc'

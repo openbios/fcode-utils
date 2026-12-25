@@ -33,5 +33,5 @@ Advisory:  File SupportedLocalTest3.fth, Line 11.  (Output Position = 38).  FLOA
 Warning:  File LocalValuesSupport.fth, Line 53.  (Output Position = 43).  Duplicate definition:   _local-storage-size_  already exists as a CONSTANT in the top-level device-node, which began on line 5 of file SupportedLocalTest3.fth
 Advisory:  File SupportedLocalTest3.fth, Line 21.  (Output Position = 533).  FCODE-END encountered; processing...
 toke: checksum is 0xab37 (534 bytes).  Last assigned FCode = 0x80e
-Tokenization Completed.  1 Warning, 3 Advisories.
+Tokenization completed.  1 Warning, 3 Advisories.
 toke: wrote 534 bytes to bytecode file 'SupportedLocalTest3.DefLocStgSiz.fc'

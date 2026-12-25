@@ -12,7 +12,7 @@ Advisory:  File DtkSource.fth, Line 45.  (Output Position = 596).  FCODE-END enc
 toke: checksum is 0xbd9b (597 bytes).  FCodes assigned:
     From 0x800 to 0x818 in the range that started on line 4
     From 0x830 to 0x831 in the range that started on line 37
-Tokenization Completed.  6 Advisories.
+Tokenization completed.  6 Advisories.
 toke: wrote 597 bytes to bytecode file 'DtkSource.fc'
 \  Forth source from detok -s;  toke turns it back into the same bytes
 start1

@@ -26,6 +26,6 @@ Message:  File UserMacroErrors.fth, Line 44.  (Output Position = 175).  It's a c
 Error:  File UserMacroErrors.fth, Line 44.  (Output Position = 175).  Recursive invocation of macro named dup
 Advisory:  File UserMacroErrors.fth, Line 47.  (Output Position = 176).  FCODE-END encountered; processing...
 toke: checksum is 0x3685 (177 bytes).  Last assigned FCode = 0x801
-Tokenization Completed.  7 Errors, 2 Warnings, 4 Advisories, 8 Messages.
+Tokenization completed.  7 Errors, 2 Warnings, 4 Advisories, 8 Messages.
 Error-detection over-ridden; producing binary output.
 toke: wrote 177 bytes to bytecode file 'UserMacroErrors.fc'

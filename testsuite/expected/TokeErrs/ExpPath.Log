@@ -50,6 +50,6 @@ Advisory:  File ExpPath.fth, Line 59.  (Output Position = 1373).  File name expa
 Advisory:  File ExpPath.fth, Line 59.  (Output Position = 1373).  ENCODed 0 bytes.
 Advisory:  File ExpPath.fth, Line 63.  (Output Position = 1390).  FCODE-END encountered; processing...
 toke: checksum is 0x46bc (1391 bytes).  No FCodes assigned.
-Tokenization Completed.  11 Errors, 26 Advisories, 9 Messages.
+Tokenization completed.  11 Errors, 26 Advisories, 9 Messages.
 Error-detection over-ridden; producing binary output.
 toke: wrote 1391 bytes to bytecode file 'ExpPath.fc'

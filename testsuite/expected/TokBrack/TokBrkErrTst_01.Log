@@ -26,6 +26,6 @@ Warning:  File TokBrkErrTst_01.fth, Line 54.  (Output Position = 159).  Value on
 Error:  File TokBrkErrTst_01.fth, Line 54.  (Output Position = 159).  Attempt to set next fcode to 0x6e6b, which violates limit specified by IEEE-1275.  Disallowing.
 Advisory:  File TokBrkErrTst_01.fth, Line 57.  (Output Position = 159).  END0 encountered; processing...
 toke: checksum is 0x29b1 (160 bytes).  FCodes assigned:  0x802 to 0x804
-Tokenization Completed.  15 Errors, 2 Warnings, 5 Advisories.
+Tokenization completed.  15 Errors, 2 Warnings, 5 Advisories.
 Error-detection over-ridden; producing binary output.
 toke: wrote 160 bytes to bytecode file 'TokBrkErrTst_01.fc'

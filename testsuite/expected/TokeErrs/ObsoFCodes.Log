@@ -46,6 +46,6 @@ Error:  File ObsoFCodes.fth, Line 56.  (Output Position = 99).  J outside of  DO
 Advisory:  File ObsoFCodes.fth, Line 58.  (Output Position = 99).  FCODE-END encountered; processing...
 Error:  File ObsoFCodes.fth, Line 58.  (Output Position = 100).  End of tokenization before completion of IF on line 22
 toke: checksum is 0x126c (100 bytes).  No FCodes assigned.
-Tokenization Completed.  4 Errors, 36 Warnings, 2 Advisories.
+Tokenization completed.  4 Errors, 36 Warnings, 2 Advisories.
 Error-detection over-ridden; producing binary output.
 toke: wrote 100 bytes to bytecode file 'ObsoFCodes.fc'

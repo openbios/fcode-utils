@@ -13,6 +13,6 @@ Advisory:  File TooLargeSQuote.fth, Line 22.  (Output Position = 277).  FCODE-EN
 Warning:  File TooLargeSQuote.fth, Line 22.  (Output Position = 278).  No DEVICE-DEFINITIONS directive encountered before end.  Compensating...
 Advisory:  File TooLargeSQuote.fth, Line 22.  (Output Position = 278).  Terminating Global Scope definitions; resuming Device-node definitions.
 toke: checksum is 0x54ad (278 bytes).  Last assigned FCode = 0x800
-Tokenization Completed.  3 Errors, 1 Warning, 5 Advisories.
+Tokenization completed.  3 Errors, 1 Warning, 5 Advisories.
 Error-detection over-ridden; producing binary output.
 toke: wrote 278 bytes to bytecode file 'TooLargeSQuote.fc'

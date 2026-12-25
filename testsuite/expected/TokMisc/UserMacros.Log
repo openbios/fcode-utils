@@ -16,5 +16,5 @@ toke: checksum is 0x43f3 (246 bytes).  FCodes assigned:
     From 0x800 to 0x807 in the range that started on line 10
     None assigned in the range that started on line 47
     None assigned in the range that started on line 48
-Tokenization Completed.  6 Advisories, 3 Messages.
+Tokenization completed.  6 Advisories, 3 Messages.
 toke: wrote 246 bytes to bytecode file 'UserMacros.fc'

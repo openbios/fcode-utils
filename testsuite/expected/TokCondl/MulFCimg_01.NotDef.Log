@@ -5,4 +5,4 @@ toke -v -l -o MulFCimg_01.NotDef.fc MulFCimg_01.fth
 Tokenizing  MulFCimg_01.fth   Binary output to MulFCimg_01.NotDef.fc   FLoad-list to MulFCimg_01.NotDef.fl 
 Message:  File MulFCimg_01.fth, Line 9.  Y'gotta define MooGoo on the command-line.
 Message:  File MulFCimg_01.fth, Line 10.  Use  -D moogoo=true   or  -D moogoo=false
-Nothing Tokenized.  2 Messages.
+Nothing tokenized.  2 Messages.

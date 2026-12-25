@@ -35,5 +35,5 @@ Adding 440 bytes of zero padding to PCI image.
 
 Advisory:  File PCIlayout.fth, Line 59.  (Output Position = 1536).  ROM size=0x1000
 Adding 2560 bytes of 0xFF padding to the ROM.
-Tokenization Completed.  19 Advisories.
+Tokenization completed.  19 Advisories.
 toke: wrote 4096 bytes to bytecode file 'PCIlayout.fc'

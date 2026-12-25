@@ -7,7 +7,7 @@ Advisory:  File DtkPpc.fth, Line 5.  FCODE-VERSION1 encountered; processing...
 Advisory:  File DtkPpc.fth, Line 5.  (Output Position = 8).  Using version1 header (8-bit offsets).
 Advisory:  File DtkPpc.fth, Line 186.  (Output Position = 720).  FCODE-END encountered; processing...
 toke: checksum is 0xfdac (721 bytes).  No FCodes assigned.
-Tokenization Completed.  3 Advisories.
+Tokenization completed.  3 Advisories.
 toke: wrote 721 bytes to bytecode file 'DtkPpc.fc'
 version1   ( 8-bit offsets)
   format:    0x08

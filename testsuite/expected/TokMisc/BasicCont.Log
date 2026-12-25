@@ -6,5 +6,5 @@ Tokenizing  BasicCont.fth   Binary output to BasicCont.fc
 Advisory:  File BasicCont.fth, Line 5.  FCODE-VERSION2 encountered; processing...
 Advisory:  File BasicCont.fth, Line 48.  (Output Position = 394).  FCODE-END encountered; processing...
 toke: checksum is 0x8411 (395 bytes).  Last assigned FCode = 0x803
-Tokenization Completed.  2 Advisories.
+Tokenization completed.  2 Advisories.
 toke: wrote 395 bytes to bytecode file 'BasicCont.fc'

@@ -113,6 +113,6 @@ Advisory:  File TokExstCondNadaTst.fth, Line 58.  (Output Position = 1248).  Con
 Error:  File TokExstCondNadaTst.fth, Line 61.  (Output Position = 1248).  Conditional without conclusion; started on line 46
 Warning:  File TokExstCondNadaTst.fth, Line 61.  (Output Position = 1248).  End-of-file encountered without END0 or FCODE-END.  Supplying END0
 toke: checksum is 0xa1d5 (1249 bytes).  Last assigned FCode = 0x800
-Tokenization Completed.  31 Errors, 1 Warning, 48 Advisories, 7 Messages.
+Tokenization completed.  31 Errors, 1 Warning, 48 Advisories, 7 Messages.
 Error-detection over-ridden; producing binary output.
 toke: wrote 1249 bytes to bytecode file 'TokExstCondNadaTst.fc'

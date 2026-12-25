@@ -29,6 +29,6 @@ Advisory:  File ControlMismatch.fth, Line 75.  (Output Position = 317).  tokeniz
 Error:  File ControlMismatch.fth, Line 75.  (Output Position = 317).  The word ]tokenizer is only recognized in tokenizer-escape mode.
 Advisory:  File ControlMismatch.fth, Line 76.  (Output Position = 317).  FCODE-END encountered; processing...
 toke: checksum is 0x65dc (318 bytes).  Last assigned FCode = 0x808
-Tokenization Completed.  22 Errors, 3 Advisories.
+Tokenization completed.  22 Errors, 3 Advisories.
 Error-detection over-ridden; producing binary output.
 toke: wrote 318 bytes to bytecode file 'ControlMismatch.fc'

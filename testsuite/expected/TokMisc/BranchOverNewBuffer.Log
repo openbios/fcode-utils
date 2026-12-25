@@ -10,5 +10,5 @@ Advisory:  File BranchOverNewBuffer.fth, Line 26.  (Output Position = 131041).  
 Advisory:  File No_Beer.fth, Line 1.  (Output Position = 131072).  Output Buffer overflow.  Relocating and increasing to 262144 bytes.
 Advisory:  File BranchOverNewBuffer.fth, Line 32.  (Output Position = 131152).  FCODE-END encountered; processing...
 toke: checksum is 0xcaf3 (131153 bytes).  Last assigned FCode = 0x800
-Tokenization Completed.  6 Advisories.
+Tokenization completed.  6 Advisories.
 toke: wrote 131153 bytes to bytecode file 'BranchOverNewBuffer.fc'

@@ -54,6 +54,6 @@ Message:  File ContErr3.fth, Line 140.  (Output Position = 1581).  Missing an un
 Error:  File ContErr3.fth, Line 141.  (Output Position = 1581).  End of colon-definition before completion of BEGIN on line 137 in definition of  RUNNY_STUFF  , which started on line 137
 Advisory:  File ContErr3.fth, Line 144.  (Output Position = 1586).  FCODE-END encountered; processing...
 toke: checksum is 0x070b (1587 bytes).  Last assigned FCode = 0x80a
-Tokenization Completed.  36 Errors, 1 Warning, 2 Advisories, 11 Messages.
+Tokenization completed.  36 Errors, 1 Warning, 2 Advisories, 11 Messages.
 Error-detection over-ridden; producing binary output.
 toke: wrote 1587 bytes to bytecode file 'ContErr3.fc'

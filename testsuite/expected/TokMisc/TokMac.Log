@@ -17,7 +17,7 @@ Advisory:  File TokMac.fth, Line 49.  (Output Position = 543).  FCODE-END encoun
 toke: checksum is 0x5110 (544 bytes).  FCodes assigned:
     From 0x1200 to 0x1207 in the range that started on line 15
     From 0x44 to 0x44 in the range that started on line 47
-Tokenization Completed.  1 Warning, 10 Advisories.
+Tokenization completed.  1 Warning, 10 Advisories.
 toke: wrote 544 bytes to bytecode file 'TokMac.fc'
      0: version1   ( 8-bit offsets)
      1:   format:    0x08

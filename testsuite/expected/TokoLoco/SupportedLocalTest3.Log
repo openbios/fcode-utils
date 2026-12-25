@@ -29,5 +29,5 @@ Advisory:  File SupportedLocalTest3.fth, Line 5.  FCODE-VERSION2 encountered; pr
 Advisory:  File SupportedLocalTest3.fth, Line 11.  (Output Position = 38).  FLOADing LocalValuesSupport.fth
 Advisory:  File SupportedLocalTest3.fth, Line 21.  (Output Position = 503).  FCODE-END encountered; processing...
 toke: checksum is 0xa15b (504 bytes).  Last assigned FCode = 0x80d
-Tokenization Completed.  3 Advisories.
+Tokenization completed.  3 Advisories.
 toke: wrote 504 bytes to bytecode file 'SupportedLocalTest3.fc'

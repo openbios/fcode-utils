@@ -11,5 +11,5 @@ Advisory:  File TooLargeBranch_off16.fth, Line 31.  (Output Position = 182).  FL
 Message:  File TooLargeBranch_N231_body.fth, Line 1.  (Output Position = 182).  Starting out with 231 Bottles of Beer on the wall
 Advisory:  File TooLargeBranch_off16.fth, Line 67.  (Output Position = 33038).  FCODE-END encountered; processing...
 toke: checksum is 0x07ae (33039 bytes).  Last assigned FCode = 0x801
-Tokenization Completed.  3 Advisories, 1 Message.
+Tokenization completed.  3 Advisories, 1 Message.
 toke: wrote 33039 bytes to bytecode file 'TooLargeBranch_off16.N231.fc'

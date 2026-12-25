@@ -49,4 +49,4 @@ Message:  File CondAlias.fth, Line 36.
 	WE GOT MooGoo!!!
 Advisory:  File CondAlias.fth, Line 39.  Now Ignoring.  Encountered [UDDERWISE] belonging to Conditional that started on line 33
 Advisory:  File CondAlias.fth, Line 42.  Concluding Conditional that started on line 33
-Nothing Tokenized.  1 Warning, 14 Advisories, 4 Messages.
+Nothing tokenized.  1 Warning, 14 Advisories, 4 Messages.

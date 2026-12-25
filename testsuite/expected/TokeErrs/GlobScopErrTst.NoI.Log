@@ -64,5 +64,5 @@ Advisory:  File GlobScopErrTst.fth, Line 91.  (Output Position = 791).  FCODE-EN
 Warning:  File GlobScopErrTst.fth, Line 91.  (Output Position = 792).  No DEVICE-DEFINITIONS directive encountered before end.  Compensating...
 Advisory:  File GlobScopErrTst.fth, Line 91.  (Output Position = 792).  Terminating Global Scope definitions; resuming Device-node definitions.
 toke: checksum is 0xf3a8 (792 bytes).  Last assigned FCode = 0x814
-Tokenization Completed.  7 Errors, 7 Warnings, 15 Advisories, 6 Messages.
+Tokenization completed.  7 Errors, 7 Warnings, 15 Advisories, 6 Messages.
 Suppressing binary output.

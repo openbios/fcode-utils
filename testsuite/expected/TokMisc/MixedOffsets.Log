@@ -18,5 +18,5 @@ Advisory:  File MixedOffsets.fth, Line 20.  (Output Position = 57).  Using versi
 Advisory:  File MixedOffsets.fth, Line 22.  (Output Position = 61).  Switching to 16-bit offsets.
 Advisory:  File MixedOffsets.fth, Line 24.  (Output Position = 66).  FCODE-END encountered; processing...
 toke: checksum is 0x04fb (18 bytes).  
-Tokenization Completed.  12 Advisories.
+Tokenization completed.  12 Advisories.
 toke: wrote 67 bytes to bytecode file 'MixedOffsets.fc'

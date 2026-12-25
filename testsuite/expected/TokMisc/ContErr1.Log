@@ -17,6 +17,6 @@ Error:  File ContErr1.fth, Line 44.  (Output Position = 266).  The LOOP is misma
 Advisory:  File ContErr1.fth, Line 50.  (Output Position = 311).  FCODE-END encountered; processing...
 Error:  File ContErr1.fth, Line 47.  (Output Position = 312).  Unterminated Colon Definition of LIZ-THE-VET
 toke: checksum is 0x6556 (312 bytes).  Last assigned FCode = 0x803
-Tokenization Completed.  11 Errors, 2 Advisories.
+Tokenization completed.  11 Errors, 2 Advisories.
 Error-detection over-ridden; producing binary output.
 toke: wrote 312 bytes to bytecode file 'ContErr1.fc'

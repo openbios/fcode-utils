@@ -33,6 +33,6 @@ Error:  File AbrtQuot.fth, Line 17.  (Output Position = 62).  Unimplemented cont
 Error:  File AbrtQuot.fth, Line 21.  (Output Position = 149).  Word  strumburkle  is not in dictionary.
 Advisory:  File AbrtQuot.fth, Line 24.  (Output Position = 150).  FCODE-END encountered; processing...
 toke: checksum is 0x2f66 (151 bytes).  Last assigned FCode = 0x802
-Tokenization Completed.  5 Errors, 2 Advisories.
+Tokenization completed.  5 Errors, 2 Advisories.
 Error-detection over-ridden; producing binary output.
 toke: wrote 151 bytes to bytecode file 'AbrtQuot.noabrtq.fc'

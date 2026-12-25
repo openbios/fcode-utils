@@ -32,5 +32,5 @@ Error:  File DecodProp.fth, Line 15.  (Output Position = 133).  The word  R@  sh
 Error:  File DecodProp.fth, Line 15.  (Output Position = 135).  The word  R>  should not be used outside of a colon definition.
 Advisory:  File DecodProp.fth, Line 26.  (Output Position = 235).  FCODE-END encountered; processing...
 toke: checksum is 0x44fa (236 bytes).  No FCodes assigned.
-Tokenization Completed.  4 Errors, 2 Advisories.
+Tokenization completed.  4 Errors, 2 Advisories.
 Suppressing binary output.

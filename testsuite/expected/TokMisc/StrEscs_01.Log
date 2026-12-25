@@ -6,5 +6,5 @@ Tokenizing  StrEscs_01.fth   Binary output to StrEscs_01.fc
 Advisory:  File StrEscs_01.fth, Line 6.  FCODE-VERSION2 encountered; processing...
 Warning:  File StrEscs_01.fth, Line 12.  (Output Position = 20).  End-of-file encountered without END0 or FCODE-END.  Supplying END0
 toke: checksum is 0x03b3 (21 bytes).  No FCodes assigned.
-Tokenization Completed.  1 Warning, 1 Advisory.
+Tokenization completed.  1 Warning, 1 Advisory.
 toke: wrote 21 bytes to bytecode file 'StrEscs_01.fc'

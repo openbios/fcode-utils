@@ -11,14 +11,14 @@ Error:  File sub.w.dots/MulDev, Line 31.  (Output Position = 195).  Word  err-sh
 Advisory:  File sub.w.dots/MulDev, Line 40.  (Output Position = 257).  FCODE-END encountered; processing...
 Error:  File sub.w.dots/MulDev, Line 40.  (Output Position = 258).  Missing FINISH-DEVICE for new device that started on line 26
 toke: checksum is 0x4fa7 (258 bytes).  Last assigned FCode = 0x805
-Tokenization Completed.  3 Errors, 4 Advisories.
+Tokenization completed.  3 Errors, 4 Advisories.
 Suppressing binary output.
 
 Tokenizing  ../TokeCommon/ZeroLen.bin   Error:  Could not read input file ../TokeCommon/ZeroLen.bin
 
 Tokenizing  ../TokeCommon/OneBeer.fth   Binary output to ../TokeCommon/OneBeer.fc   FLoad-list to ../TokeCommon/OneBeer.fl 
 Message:  File ../TokeCommon/OneBeer.fth, Line 1.  Starting out with one Bottle of Beer on the wall
-Tokenization Completed.  1 Message.
+Tokenization completed.  1 Message.
 toke: wrote 198 bytes to bytecode file '../TokeCommon/OneBeer.fc'
 
 Tokenizing  NoBeerAnywhere.fth   Error:  Could not access input file NoBeerAnywhere.fth
@@ -48,7 +48,7 @@ Warning:  File StringsGenl_cpy1.fth, Line 41.  (Output Position = 493).  Multi-l
 Advisory:  File StringsGenl_cpy1.fth, Line 42.  (Output Position = 517).  Substituting  TO  for deprecated  IS
 Advisory:  File StringsGenl_cpy1.fth, Line 47.  (Output Position = 545).  FCODE-END encountered; processing...
 toke: checksum is 0xac5a (546 bytes).  Last assigned FCode = 0x800
-Tokenization Completed.  15 Warnings, 6 Advisories.
+Tokenization completed.  15 Warnings, 6 Advisories.
 toke: wrote 546 bytes to bytecode file 'StringsGenl_cpy1.fc'
 
 Tokenizing  FlagSet.fth   Binary output to FlagSet.fc   FLoad-list to FlagSet.fl 
@@ -100,5 +100,5 @@ Message:  File FlagSet.fth, Line 31.  Special-Feature Flag settings:
 
 Error:  File FlagSet.fth, Line 33.  Unknown Special-Feature Flag:  MoreGimmeMore!
 Error:  File FlagSet.fth, Line 34.  Unknown Special-Feature Flag:  noMorePleaseNoMore!
-Nothing Tokenized.  2 Errors, 24 Advisories, 1 Message.
+Nothing tokenized.  2 Errors, 24 Advisories, 1 Message.
 Suppressing binary output.

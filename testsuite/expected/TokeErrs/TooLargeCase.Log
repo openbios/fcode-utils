@@ -13,6 +13,6 @@ Error:  File TooLargeCase.fth, Line 20.  (Output Position = 32968).  Branch offs
 Warning:  File TooLargeCase.fth, Line 20.  (Output Position = 32968).  Actual offset is 0xffff7f80 (=dec -32896), but it will be coded as 0x7f80 (=dec 32640).
 Advisory:  File TooLargeCase.fth, Line 33.  (Output Position = 33116).  FCODE-END encountered; processing...
 toke: checksum is 0x3f9a (33117 bytes).  Last assigned FCode = 0x801
-Tokenization Completed.  3 Errors, 3 Warnings, 3 Advisories.
+Tokenization completed.  3 Errors, 3 Warnings, 3 Advisories.
 Error-detection over-ridden; producing binary output.
 toke: wrote 33117 bytes to bytecode file 'TooLargeCase.fc'
