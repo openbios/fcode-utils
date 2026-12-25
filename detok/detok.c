@@ -176,9 +176,20 @@ int main(int argc, char **argv)
 			mac_fcode = true;
 			break;
 		case 'h':
-		case '?':
 			print_copyright(true);
 			usage(argv[0]);
+			return 0;
+		case '?':
+			/*  getopt() returns a '?' for "-?", but also for an
+			 *  option that is unknown or lacks its argument.
+			 *  For "-?", optopt is 0 or '?', depending on the
+			 *  C library; for a wrong short option, it is that
+			 *  option. An unknown long option may leave it 0.
+			 */
+			print_copyright(true);
+			usage(argv[0]);
+			if ((optopt && optopt != '?') || strncmp(argv[optind - 1], "--", 2) == 0)
+				return 1;
 			return 0;
 		default:
 			print_copyright(true);
