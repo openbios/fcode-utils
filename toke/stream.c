@@ -1508,7 +1508,9 @@ bool close_output(void)
 	if (missing_list_file != NULL) {
 		fclose(missing_list_file);
 		if (no_files_missing) {
-			remove(missing_list_name);
+			if (remove(missing_list_name) != 0) {
+				printf("Could not remove empty file %s\n", missing_list_name);
+			}
 		}
 		free(missing_list_name);
 	}
