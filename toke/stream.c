@@ -1250,7 +1250,8 @@ static char *extend_filename(const char *base_name, const char *new_ext)
  *                 are written as the first entry to each.
  *         Printout:
  *             (Announcement of input file name has already been made)
- *             Announce binary output, fload- and dependency- -list file names
+ *             Announce binary output, fload- and dependency- -list file names,
+ *                 if  verbose  is set
  *
  *      Error Detection:
  *          Failure to open FLoad List or Dependency List file:  ERROR;
@@ -1302,18 +1303,22 @@ void init_output(const char *in_name, const char *out_name)
 
 	init_emit(); /* Init'l'zns needed by our companion file, emit.c  */
 
-	printf("Binary output to %s ", oname);
+	if (verbose)
+		printf("Binary output to %s ", oname);
 	if (fload_list) {
 		load_list_name = extend_filename(oname, ".fl");
 		load_list_file = fopen(load_list_name, "w");
-		printf("  FLoad-list to %s ", load_list_name);
+		if (verbose)
+			printf("  FLoad-list to %s ", load_list_name);
 	}
 	if (dependency_list) {
 		depncy_list_name = extend_filename(oname, ".P");
 		depncy_file = fopen(depncy_list_name, "w");
-		printf("  Dependency-list to %s ", depncy_list_name);
+		if (verbose)
+			printf("  Dependency-list to %s ", depncy_list_name);
 	}
-	printf("\n");
+	if (verbose)
+		printf("\n");
 
 	add_to_load_lists(in_name);
 
@@ -1471,7 +1476,9 @@ bool close_output(void)
 				/*  Don't do this as a  tokenization_error( TKERROR
 				 *      because those are all counted, among other reasons...
 				 */
-				printf("Could not open file %s for output.\n", oname);
+				FFLUSH_STDOUT
+				fprintf(ERRMSG_DESTINATION, "Could not open file %s for output.\n",
+					oname);
 			} else {
 
 				bool write_ok = (fwrite(ostart, opc, 1, outfile) == 1);
@@ -1484,7 +1491,10 @@ bool close_output(void)
 					tokenization_error(FATAL, "While writing output.");
 				}
 
-				printf("toke: wrote %d bytes to bytecode file '%s'\n", opc, oname);
+				if (verbose) {
+					printf("toke: wrote %d bytes to bytecode file '%s'\n", opc,
+					       oname);
+				}
 				retval = false; /*  "No problem"  */
 			}
 		}
@@ -1509,7 +1519,9 @@ bool close_output(void)
 		fclose(missing_list_file);
 		if (no_files_missing) {
 			if (remove(missing_list_name) != 0) {
-				printf("Could not remove empty file %s\n", missing_list_name);
+				FFLUSH_STDOUT
+				fprintf(ERRMSG_DESTINATION, "Could not remove empty file %s\n",
+					missing_list_name);
 			}
 		}
 		free(missing_list_name);

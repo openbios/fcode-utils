@@ -14,6 +14,7 @@ usage: toke [-v] [-i] [-l] [-P] [-o target] <[-d name[=value]]> <[-f [no]flagnam
   -f|--flag             set (or clear) Special-Feature flag
   -I|--Include          add a directory to the Include-List
   -T|--Trace            add a symbol to the Trace List
+  -V|--version          print the version and copyright
   -h|--help             print this help message
 
   -f|--flag    help     Help for Special-Feature flags
