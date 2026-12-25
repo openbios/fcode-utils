@@ -1,0 +1,18 @@
+toke -v WriteErr.fth
+
+
+
+Tokenizing  WriteErr.fth   Binary output to WriteErr.fc 
+Advisory:  File WriteErr.fth, Line 3.  FCODE-VERSION2 encountered; processing...
+Advisory:  File WriteErr.fth, Line 4.  (Output Position = 8).  FCODE-END encountered; processing...
+toke: checksum is 0x0000 (9 bytes).  No FCodes assigned.
+Tokenization Completed.  2 Advisories.
+toke: wrote 9 bytes to bytecode file 'WriteErr.fc'
+
+
+Tokenizing  WriteErr.fth   Binary output to WriteErr.full.fc 
+Fatal Error:  (Output Position = 9).  While writing output.
+Tokenization terminating.
+Tokenization Completed. .
+Suppressing binary output.
+exit status 255
