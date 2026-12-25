@@ -493,15 +493,13 @@ void handle_pci_filler(u8 *filler_ptr)
 	int filler_len;
 	char temp_buf[80];
 	bool all_zero = true;
-	u8 filler_byte;
 
 	filler_len = pci_image_end - filler_ptr;
 	if (filler_len <= 0)
 		return;
-	filler_byte = *filler_ptr;
 
-	for (scan_ptr = filler_ptr; scan_ptr < pci_image_end; filler_byte = *(++scan_ptr)) {
-		if (filler_byte != 0) {
+	for (scan_ptr = filler_ptr; scan_ptr < pci_image_end; scan_ptr++) {
+		if (*scan_ptr != 0) {
 			all_zero = false;
 			break;
 		}
