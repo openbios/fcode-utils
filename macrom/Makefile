@@ -28,6 +28,7 @@ CC	 ?= gcc
 STRIP    ?= strip
 CFLAGS   ?= -O2 -Wall -Werror -Wextra
 LDFLAGS  ?=
+INCLUDES = -I../shared
 
 BUILDDIR ?=
 O := $(if $(BUILDDIR),$(BUILDDIR:%/=%)/)
@@ -49,7 +50,7 @@ clean:
 
 $(O)%.o: %.c
 	@mkdir -p $(@D)
-	$(CC) -c $(CFLAGS) -MMD -MP $< -o $@
+	$(CC) -c $(CFLAGS) -MMD -MP $(INCLUDES) $< -o $@
 
 install:
 	mkdir -p $(DESTDIR)$(prefix)/bin $(DESTDIR)$(mandir)/man1

@@ -1,0 +1,13 @@
+#!/bin/sh
+#
+#  Each program prints its version with -V, exits with 0, and all have the
+#  same version.  The version itself is not shown, as it changes.
+
+for prog in toke detok romheaders macrom dump-pci-rom dump-mac-rom; do
+    version=$($prog -V)
+    status=$?
+    number=$(echo "$version" | sed -n '1s/.*[ v]\([0-9][0-9.]*\)$/\1/p')
+    echo "$version" | sed -n "1s/$number\$/VERSION/p"
+    echo "$prog -V: exit status $status"
+    [ "$number" = "${first=$number}" ] || echo "$prog has version $number, not $first"
+done

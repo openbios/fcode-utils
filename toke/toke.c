@@ -35,23 +35,13 @@
 #include <string.h>
 #include <unistd.h>
 
-#if defined(__GLIBC__) || defined(__APPLE__) || defined(__FreeBSD__) || defined(__NetBSD__) || \
-	defined(__OpenBSD__)
-#define HAVE_GETOPT_LONG
-#endif
-
-#ifdef HAVE_GETOPT_LONG
-#define _GNU_SOURCE
-#include <getopt.h>
-#endif
-
+#include "longopts.h"
+#include "version.h"
 #include "types.h"
 #include "toke.h"
 #include "stream.h"
 #include "stack.h"
 #include "emit.h"
-
-#define TOKE_VERSION "1.2.1"
 
 #include "vocabfuncts.h"
 #include "scanner.h"
@@ -105,8 +95,8 @@ static char *outputname = NULL;
  **************************************************************************** */
 static void print_copyright(void)
 {
-	printf("Welcome to toke - FCode tokenizer v" TOKE_VERSION "\n" CORE_COPYR "\n" IBM_COPYR
-	       "\n"
+	printf("Welcome to toke - FCode tokenizer v" FCODE_UTILS_VERSION "\n" CORE_COPYR
+	       "\n" IBM_COPYR "\n"
 	       "This program is free software; you may redistribute it "
 	       "under the terms of\nthe GNU General Public License v2. "
 	       "This program has absolutely no warranty.\n\n");

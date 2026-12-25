@@ -1,0 +1,20 @@
+toke -v Version.fth
+
+
+
+Tokenizing  Version.fth   Binary output to Version.fc 
+Advisory:  File Version.fth, Line 3.  FCODE-VERSION2 encountered; processing...
+Advisory:  File Version.fth, Line 4.  (Output Position = 8).  FCODE-END encountered; processing...
+toke: checksum is 0x0000 (9 bytes).  No FCodes assigned.
+Tokenization completed.  2 Advisories.
+toke: wrote 9 bytes to bytecode file 'Version.fc'
+toke -V: exit status 0
+detok -V: exit status 0
+romheaders (fcode-utils) VERSION
+romheaders -V: exit status 0
+macrom (fcode-utils) VERSION
+macrom -V: exit status 0
+dump-pci-rom (fcode-utils) VERSION
+dump-pci-rom -V: exit status 0
+dump-mac-rom (fcode-utils) VERSION
+dump-mac-rom -V: exit status 0
