@@ -1,0 +1,19 @@
+\  
+     0: start1 ( 0x0f1 )   ( 16-bit offsets)
+     1:   format:    0x08
+     2:   checksum:  0x11aa (Ok)
+     4:   len:       0x0035 ( 53 bytes)
+     8: b(lit) ( 0x010 ) 0xffffffff
+    13: b(lit) ( 0x010 ) 0x80000000
+    18: b(lit) ( 0x010 ) 0xffffffff
+    23: b(lit) ( 0x010 ) 0x0
+    28: b(lit) ( 0x010 ) 0x7fffffff
+    33: b(lit) ( 0x010 ) 0x12345678
+    38: b(lit) ( 0x010 ) 0xffffffff
+    43: b(lit) ( 0x010 ) 0x0
+    48: b(") ( 0x012 ) ( len=2 )
+        " "( 12 00 )"
+    52: end0 ( 0x000 ) 
+\  Detokenization finished normally after 53 bytes.
+End of file.
+

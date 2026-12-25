@@ -915,9 +915,13 @@ static void string_remark(char *errmsg_txt)
  *  the calling routine is responsible for ascertaining
  *  the validity of the string being passed.
  */
-static long parse_number(char *start, char **endptr, int lbase)
+/*  The  too_big  param will be set to TRUE if the number does not fit into
+ *      the 32 bits of an FCode literal, as a signed or unsigned number.
+ */
+static long parse_number(char *start, char **endptr, int lbase, bool *too_big)
 {
-	long val = 0;
+	unsigned long val = 0; /*  Unsigned, so that overflow is defined  */
+	u32 limit = 0xffffffff;
 	bool negative = false;
 	int curr;
 	char *nptr = start;
@@ -925,9 +929,11 @@ static long parse_number(char *start, char **endptr, int lbase)
 	curr = (unsigned char) *nptr;
 	if (curr == '-') {
 		negative = true;
+		limit = 0x80000000;
 		nptr++;
 	}
 
+	*too_big = false;
 	for (curr = (unsigned char) *nptr; (curr = (unsigned char) *nptr); nptr++) {
 		if (curr == '.')
 			continue;
@@ -943,6 +949,8 @@ static long parse_number(char *start, char **endptr, int lbase)
 		if (curr >= lbase)
 			break;
 
+		if (val > (limit - curr) / lbase)
+			*too_big = true;
 		val *= lbase;
 		val += curr;
 	}
@@ -959,7 +967,7 @@ static long parse_number(char *start, char **endptr, int lbase)
 	if (negative) {
 		val = -val;
 	}
-	return val;
+	return (long) val;
 }
 
 /* **************************************************************************
@@ -1086,9 +1094,10 @@ static void c_string_escape(char **walk)
 		 */
 		{
 			long lval;
+			bool too_big;
 			u8 *sav_pc = pc;
 			char *num_end;
-			lval = parse_number((char *) pc, &num_end, base);
+			lval = parse_number((char *) pc, &num_end, base, &too_big);
 			pc = (u8 *) num_end;
 			val = (u8) lval;
 #ifdef DEBUG_SCANNER
@@ -1097,7 +1106,7 @@ static void c_string_escape(char **walk)
 				       "0x%x\n",
 				       iname, lineno, val);
 #endif
-			if (lval > 0x0ff) {
+			if (too_big || lval > 0x0ff) {
 				tokenization_error(WARNING,
 						   "Numeric String after \\ overflows byte.  "
 						   "Using 0x%02x.\n",
@@ -1275,7 +1284,8 @@ static bool get_sequence(char **walk)
 			}
 		}
 		if (ready_to_parse) {
-			u8 val = parse_number(pval, NULL, 16);
+			bool too_big;
+			u8 val = parse_number(pval, NULL, 16, &too_big);
 			add_byte_to_string(val, walk);
 #ifdef DEBUG_SCANNER
 			printf(" %02x", val);
@@ -1653,6 +1663,7 @@ void skip_user_message(tic_param_t pfield)
  *      Inputs:
  *         Parameters:
  *             *result             Pointer to place to return the number
+ *             *too_big            Pointer to place to return the overflow flag
  *         Global Variables:
  *             statbuf             The word just read that is to be converted.
  *             base                The current numeric-interpretation base.
@@ -1662,6 +1673,7 @@ void skip_user_message(tic_param_t pfield)
  *         Supplied Pointers:
  *             *result             The converted number, if valid
  *                                     otherwise undefined
+ *             *too_big            TRUE if it does not fit into 32 bits
  *
  *      Revision History:
  *          Updated Mon, 28 Mar 2005 by David L. Paktor
@@ -1670,13 +1682,13 @@ void skip_user_message(tic_param_t pfield)
  *
  **************************************************************************** */
 
-bool get_number(long *result)
+bool get_number(long *result, bool *too_big)
 {
 	char *until;
 	long val;
 	bool retval = false;
 
-	val = parse_number(statbuf, &until, base);
+	val = parse_number(statbuf, &until, base, too_big);
 
 #ifdef DEBUG_SCANNER
 	printf("%s:%d: debug: parsing number: base 0x%x, val 0x%lx, "
@@ -1747,15 +1759,26 @@ static void deliver_number(long numval)
  *         If input string was a valid number, the converted number will
  *             be delivered, as appropriate, by  deliver_number().
  *
+ *      Error Detection:
+ *          WARNING if an FCode literal does not fit into 32 bits.  Numbers on
+ *              the Data Stack have the size of a long on the host.
+ *
  **************************************************************************** */
 
 static bool handle_number(void)
 {
 	bool retval;
+	bool too_big;
 	long numval;
 
-	retval = get_number(&numval);
+	retval = get_number(&numval, &too_big);
 	if (retval) {
+		if (too_big && !in_tokz_esc) {
+			tokenization_error(WARNING,
+					   "Number %s does not fit into 32 bits.  "
+					   "Using 0x%08x.\n",
+					   statbuf, (u32) numval);
+		}
 		deliver_number(numval);
 	}
 
