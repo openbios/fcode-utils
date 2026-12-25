@@ -1,0 +1,15 @@
+toke -v NumTooBig.fth
+
+
+
+Tokenizing  NumTooBig.fth   Binary output to NumTooBig.fc 
+Advisory:  File NumTooBig.fth, Line 3.  FCODE-VERSION2 encountered; processing...
+Warning:  File NumTooBig.fth, Line 9.  (Output Position = 23).  Number 100000000 does not fit into 32 bits.  Using 0x00000000.
+Warning:  File NumTooBig.fth, Line 10.  (Output Position = 28).  Number -80000001 does not fit into 32 bits.  Using 0x7fffffff.
+Warning:  File NumTooBig.fth, Line 11.  (Output Position = 33).  Number 123456789abcdef012345678 does not fit into 32 bits.  Using 0x12345678.
+Warning:  File NumTooBig.fth, Line 13.  (Output Position = 43).  Number 4294967296 does not fit into 32 bits.  Using 0x00000000.
+Warning:  File NumTooBig.fth, Line 18.  (Output Position = 48).  Numeric String after \ overflows byte.  Using 0x00.
+Advisory:  File NumTooBig.fth, Line 20.  (Output Position = 52).  FCODE-END encountered; processing...
+toke: checksum is 0x11aa (53 bytes).  No FCodes assigned.
+Tokenization Completed.  5 Warnings, 2 Advisories.
+toke: wrote 53 bytes to bytecode file 'NumTooBig.fc'

@@ -446,6 +446,7 @@ static bool gather_locals(bool initted, int *counter)
 		/*  It was not the terminator or the separator  */
 		{
 			long tmp;
+			bool too_big;
 			char *where_pt1;
 			char *where_pt2;
 			/*  Error-check for duplicated names  */
@@ -458,7 +459,7 @@ static bool gather_locals(bool initted, int *counter)
 				continue;
 			}
 			/*  Error-check for numbers.  */
-			if (get_number(&tmp)) {
+			if (get_number(&tmp, &too_big)) {
 				tokenization_error(TKERROR,
 						   "Cannot declare %s "
 						   "as a Local-Name; it's a number.\n",

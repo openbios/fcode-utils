@@ -95,7 +95,7 @@ void warn_unterm(int severity, char *something, unsigned int saved_lineno);
 void warn_if_multiline(char *something, unsigned int start_lineno);
 void user_message(tic_param_t pfield);
 void skip_user_message(tic_param_t pfield);
-bool get_number(long *result);
+bool get_number(long *result, bool *too_big);
 void eval_string(char *inp_bufr);
 
 void process_remark(tic_param_t pfield);
