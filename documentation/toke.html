@@ -1744,7 +1744,10 @@ commands, resulting in a block of byte-encoded binary data.<br>
 <h4><a name="Extern_Words"></a><big>Words that are defined elsewhere</big></h4>
 A program may use words that it does not define, such as those of another
 FCode-block, or of the ROM of the system.&nbsp; Three directives make them
-known to the Tokenizer.<br>
+known to the Tokenizer.&nbsp; They are extensions of this Tokenizer, not
+part of the IEEE-1275 Standard, so other tokenizers may not accept them;
+the FCode that is written has only standard tokens, and the FCode-numbers
+declared for such words.<br>
 <p>Between&nbsp; <span
  style="font-family: courier new,courier,monospace; font-weight: bold;">EXTERN[</span>&nbsp; and&nbsp; <span
  style="font-family: courier new,courier,monospace; font-weight: bold;">]EXTERN</span>
