@@ -1,0 +1,2060 @@
+toke -v DtkMacVers.fth
+
+
+
+Tokenizing  DtkMacVers.fth   Binary output to DtkMacVers.fc 
+Advisory:  File DtkMacVers.fth, Line 5.  FCODE-VERSION2 encountered; processing...
+Advisory:  File DtkMacVers.fth, Line 7.  (Output Position = 8).  Emitting FCode value of 0x400
+Advisory:  File DtkMacVers.fth, Line 7.  (Output Position = 10).  Emitting FCode value of 0x402
+Advisory:  File DtkMacVers.fth, Line 7.  (Output Position = 12).  Emitting FCode value of 0x403
+Advisory:  File DtkMacVers.fth, Line 7.  (Output Position = 14).  Emitting FCode value of 0x404
+Advisory:  File DtkMacVers.fth, Line 8.  (Output Position = 16).  Emitting FCode value of 0x405
+Advisory:  File DtkMacVers.fth, Line 8.  (Output Position = 18).  Emitting FCode value of 0x406
+Advisory:  File DtkMacVers.fth, Line 8.  (Output Position = 20).  Emitting FCode value of 0x407
+Advisory:  File DtkMacVers.fth, Line 8.  (Output Position = 22).  Emitting FCode value of 0x408
+Advisory:  File DtkMacVers.fth, Line 9.  (Output Position = 24).  Emitting FCode value of 0x409
+Advisory:  File DtkMacVers.fth, Line 9.  (Output Position = 26).  Emitting FCode value of 0x40a
+Advisory:  File DtkMacVers.fth, Line 9.  (Output Position = 28).  Emitting FCode value of 0x40b
+Advisory:  File DtkMacVers.fth, Line 9.  (Output Position = 30).  Emitting FCode value of 0x40c
+Advisory:  File DtkMacVers.fth, Line 10.  (Output Position = 32).  Emitting FCode value of 0x40d
+Advisory:  File DtkMacVers.fth, Line 10.  (Output Position = 34).  Emitting FCode value of 0x40e
+Advisory:  File DtkMacVers.fth, Line 10.  (Output Position = 36).  Emitting FCode value of 0x40f
+Advisory:  File DtkMacVers.fth, Line 10.  (Output Position = 38).  Emitting FCode value of 0x410
+Advisory:  File DtkMacVers.fth, Line 11.  (Output Position = 40).  Emitting FCode value of 0x411
+Advisory:  File DtkMacVers.fth, Line 11.  (Output Position = 42).  Emitting FCode value of 0x412
+Advisory:  File DtkMacVers.fth, Line 11.  (Output Position = 44).  Emitting FCode value of 0x413
+Advisory:  File DtkMacVers.fth, Line 11.  (Output Position = 46).  Emitting FCode value of 0x414
+Advisory:  File DtkMacVers.fth, Line 12.  (Output Position = 48).  Emitting FCode value of 0x415
+Advisory:  File DtkMacVers.fth, Line 12.  (Output Position = 50).  Emitting FCode value of 0x416
+Advisory:  File DtkMacVers.fth, Line 12.  (Output Position = 52).  Emitting FCode value of 0x417
+Advisory:  File DtkMacVers.fth, Line 12.  (Output Position = 54).  Emitting FCode value of 0x418
+Advisory:  File DtkMacVers.fth, Line 13.  (Output Position = 56).  Emitting FCode value of 0x419
+Advisory:  File DtkMacVers.fth, Line 13.  (Output Position = 58).  Emitting FCode value of 0x41a
+Advisory:  File DtkMacVers.fth, Line 13.  (Output Position = 60).  Emitting FCode value of 0x41b
+Advisory:  File DtkMacVers.fth, Line 13.  (Output Position = 62).  Emitting FCode value of 0x41c
+Advisory:  File DtkMacVers.fth, Line 14.  (Output Position = 64).  Emitting FCode value of 0x41d
+Advisory:  File DtkMacVers.fth, Line 14.  (Output Position = 66).  Emitting FCode value of 0x41e
+Advisory:  File DtkMacVers.fth, Line 14.  (Output Position = 68).  Emitting FCode value of 0x41f
+Advisory:  File DtkMacVers.fth, Line 14.  (Output Position = 70).  Emitting FCode value of 0x420
+Advisory:  File DtkMacVers.fth, Line 15.  (Output Position = 72).  Emitting FCode value of 0x421
+Advisory:  File DtkMacVers.fth, Line 15.  (Output Position = 74).  Emitting FCode value of 0x422
+Advisory:  File DtkMacVers.fth, Line 15.  (Output Position = 76).  Emitting FCode value of 0x423
+Advisory:  File DtkMacVers.fth, Line 15.  (Output Position = 78).  Emitting FCode value of 0x424
+Advisory:  File DtkMacVers.fth, Line 16.  (Output Position = 80).  Emitting FCode value of 0x425
+Advisory:  File DtkMacVers.fth, Line 16.  (Output Position = 82).  Emitting FCode value of 0x426
+Advisory:  File DtkMacVers.fth, Line 16.  (Output Position = 84).  Emitting FCode value of 0x427
+Advisory:  File DtkMacVers.fth, Line 16.  (Output Position = 86).  Emitting FCode value of 0x428
+Advisory:  File DtkMacVers.fth, Line 17.  (Output Position = 88).  Emitting FCode value of 0x429
+Advisory:  File DtkMacVers.fth, Line 17.  (Output Position = 90).  Emitting FCode value of 0x42a
+Advisory:  File DtkMacVers.fth, Line 17.  (Output Position = 92).  Emitting FCode value of 0x42b
+Advisory:  File DtkMacVers.fth, Line 17.  (Output Position = 94).  Emitting FCode value of 0x42c
+Advisory:  File DtkMacVers.fth, Line 18.  (Output Position = 96).  Emitting FCode value of 0x42d
+Advisory:  File DtkMacVers.fth, Line 18.  (Output Position = 98).  Emitting FCode value of 0x42e
+Advisory:  File DtkMacVers.fth, Line 18.  (Output Position = 100).  Emitting FCode value of 0x42f
+Advisory:  File DtkMacVers.fth, Line 18.  (Output Position = 102).  Emitting FCode value of 0x430
+Advisory:  File DtkMacVers.fth, Line 19.  (Output Position = 104).  Emitting FCode value of 0x431
+Advisory:  File DtkMacVers.fth, Line 19.  (Output Position = 106).  Emitting FCode value of 0x432
+Advisory:  File DtkMacVers.fth, Line 19.  (Output Position = 108).  Emitting FCode value of 0x433
+Advisory:  File DtkMacVers.fth, Line 19.  (Output Position = 110).  Emitting FCode value of 0x434
+Advisory:  File DtkMacVers.fth, Line 20.  (Output Position = 112).  Emitting FCode value of 0x435
+Advisory:  File DtkMacVers.fth, Line 20.  (Output Position = 114).  Emitting FCode value of 0x436
+Advisory:  File DtkMacVers.fth, Line 20.  (Output Position = 116).  Emitting FCode value of 0x437
+Advisory:  File DtkMacVers.fth, Line 20.  (Output Position = 118).  Emitting FCode value of 0x438
+Advisory:  File DtkMacVers.fth, Line 21.  (Output Position = 120).  Emitting FCode value of 0x439
+Advisory:  File DtkMacVers.fth, Line 21.  (Output Position = 122).  Emitting FCode value of 0x43a
+Advisory:  File DtkMacVers.fth, Line 21.  (Output Position = 124).  Emitting FCode value of 0x43b
+Advisory:  File DtkMacVers.fth, Line 21.  (Output Position = 126).  Emitting FCode value of 0x43c
+Advisory:  File DtkMacVers.fth, Line 22.  (Output Position = 128).  Emitting FCode value of 0x43d
+Advisory:  File DtkMacVers.fth, Line 22.  (Output Position = 130).  Emitting FCode value of 0x43e
+Advisory:  File DtkMacVers.fth, Line 22.  (Output Position = 132).  Emitting FCode value of 0x43f
+Advisory:  File DtkMacVers.fth, Line 22.  (Output Position = 134).  Emitting FCode value of 0x440
+Advisory:  File DtkMacVers.fth, Line 23.  (Output Position = 136).  Emitting FCode value of 0x441
+Advisory:  File DtkMacVers.fth, Line 23.  (Output Position = 138).  Emitting FCode value of 0x442
+Advisory:  File DtkMacVers.fth, Line 23.  (Output Position = 140).  Emitting FCode value of 0x443
+Advisory:  File DtkMacVers.fth, Line 23.  (Output Position = 142).  Emitting FCode value of 0x444
+Advisory:  File DtkMacVers.fth, Line 24.  (Output Position = 144).  Emitting FCode value of 0x445
+Advisory:  File DtkMacVers.fth, Line 24.  (Output Position = 146).  Emitting FCode value of 0x446
+Advisory:  File DtkMacVers.fth, Line 24.  (Output Position = 148).  Emitting FCode value of 0x447
+Advisory:  File DtkMacVers.fth, Line 24.  (Output Position = 150).  Emitting FCode value of 0x448
+Advisory:  File DtkMacVers.fth, Line 25.  (Output Position = 152).  Emitting FCode value of 0x449
+Advisory:  File DtkMacVers.fth, Line 25.  (Output Position = 154).  Emitting FCode value of 0x44a
+Advisory:  File DtkMacVers.fth, Line 25.  (Output Position = 156).  Emitting FCode value of 0x44b
+Advisory:  File DtkMacVers.fth, Line 25.  (Output Position = 158).  Emitting FCode value of 0x44c
+Advisory:  File DtkMacVers.fth, Line 26.  (Output Position = 160).  Emitting FCode value of 0x44d
+Advisory:  File DtkMacVers.fth, Line 26.  (Output Position = 162).  Emitting FCode value of 0x44e
+Advisory:  File DtkMacVers.fth, Line 26.  (Output Position = 164).  Emitting FCode value of 0x44f
+Advisory:  File DtkMacVers.fth, Line 26.  (Output Position = 166).  Emitting FCode value of 0x450
+Advisory:  File DtkMacVers.fth, Line 27.  (Output Position = 168).  Emitting FCode value of 0x451
+Advisory:  File DtkMacVers.fth, Line 27.  (Output Position = 170).  Emitting FCode value of 0x452
+Advisory:  File DtkMacVers.fth, Line 27.  (Output Position = 172).  Emitting FCode value of 0x453
+Advisory:  File DtkMacVers.fth, Line 27.  (Output Position = 174).  Emitting FCode value of 0x454
+Advisory:  File DtkMacVers.fth, Line 28.  (Output Position = 176).  Emitting FCode value of 0x455
+Advisory:  File DtkMacVers.fth, Line 28.  (Output Position = 178).  Emitting FCode value of 0x456
+Advisory:  File DtkMacVers.fth, Line 28.  (Output Position = 180).  Emitting FCode value of 0x457
+Advisory:  File DtkMacVers.fth, Line 28.  (Output Position = 182).  Emitting FCode value of 0x458
+Advisory:  File DtkMacVers.fth, Line 29.  (Output Position = 184).  Emitting FCode value of 0x459
+Advisory:  File DtkMacVers.fth, Line 29.  (Output Position = 186).  Emitting FCode value of 0x45a
+Advisory:  File DtkMacVers.fth, Line 29.  (Output Position = 188).  Emitting FCode value of 0x45b
+Advisory:  File DtkMacVers.fth, Line 29.  (Output Position = 190).  Emitting FCode value of 0x45c
+Advisory:  File DtkMacVers.fth, Line 30.  (Output Position = 192).  Emitting FCode value of 0x45d
+Advisory:  File DtkMacVers.fth, Line 30.  (Output Position = 194).  Emitting FCode value of 0x45e
+Advisory:  File DtkMacVers.fth, Line 30.  (Output Position = 196).  Emitting FCode value of 0x45f
+Advisory:  File DtkMacVers.fth, Line 30.  (Output Position = 198).  Emitting FCode value of 0x460
+Advisory:  File DtkMacVers.fth, Line 31.  (Output Position = 200).  Emitting FCode value of 0x461
+Advisory:  File DtkMacVers.fth, Line 31.  (Output Position = 202).  Emitting FCode value of 0x462
+Advisory:  File DtkMacVers.fth, Line 34.  (Output Position = 204).  Emitting FCode value of 0x401
+Advisory:  File DtkMacVers.fth, Line 37.  (Output Position = 208).  Emitting FCode value of 0x3fe
+Advisory:  File DtkMacVers.fth, Line 38.  (Output Position = 212).  Emitting FCode value of 0x3ff
+Advisory:  File DtkMacVers.fth, Line 39.  (Output Position = 216).  Emitting FCode value of 0x55d
+Advisory:  File DtkMacVers.fth, Line 40.  (Output Position = 220).  Emitting FCode value of 0x55e
+Advisory:  File DtkMacVers.fth, Line 47.  (Output Position = 228).  Emitting FCode value of 0x3fe
+Advisory:  File DtkMacVers.fth, Line 49.  (Output Position = 236).  FCODE-END encountered; processing...
+toke: checksum is 0x1d83 (237 bytes).  No FCodes assigned.
+Tokenization completed.  106 Advisories.
+toke: wrote 237 bytes to bytecode file 'DtkMacVers.fc'
+=== detok -v -M 0.992j
+b(immediate) ( 0x400 ) 
+b(allot) ( 0x402 ) 
+(abort") ( 0x403 ) 
+spin ( 0x404 ) 
+spin-every ( 0x405 ) 
+brpatch ( 0x406 ) 
+blpatch ( 0x407 ) 
+ferror ( 0x408 ) 
+ferror ( 0x409 ) 
+ferror ( 0x40a ) 
+ferror ( 0x40b ) 
+ferror ( 0x40c ) 
+ferror ( 0x40d ) 
+ferror ( 0x40e ) 
+ferror ( 0x40f ) 
+b(local@) ( 0x410 ) 0
+b(local@) ( 0x411 ) 1
+b(local@) ( 0x412 ) 2
+b(local@) ( 0x413 ) 3
+b(local@) ( 0x414 ) 4
+b(local@) ( 0x415 ) 5
+b(local@) ( 0x416 ) 6
+b(local@) ( 0x417 ) 7
+b(local!) ( 0x418 ) 0
+b(local!) ( 0x419 ) 1
+b(local!) ( 0x41a ) 2
+b(local!) ( 0x41b ) 3
+b(local!) ( 0x41c ) 4
+b(local!) ( 0x41d ) 5
+b(local!) ( 0x41e ) 6
+b(local!) ( 0x41f ) 7
+ferror ( 0x420 ) 
+ferror ( 0x421 ) 
+ferror ( 0x422 ) 
+ferror ( 0x423 ) 
+ferror ( 0x424 ) 
+ferror ( 0x425 ) 
+ferror ( 0x426 ) 
+ferror ( 0x427 ) 
+ferror ( 0x428 ) 
+ferror ( 0x429 ) 
+ferror ( 0x42a ) 
+ferror ( 0x42b ) 
+ferror ( 0x42c ) 
+ferror ( 0x42d ) 
+ferror ( 0x42e ) 
+ferror ( 0x42f ) 
+(gdoes) ( 0x430 ) 
+(val) ( 0x431 ) 
+(i-val) ( 0x432 ) 
+b<to> ( 0x433 ) 
+b<to>1 ( 0x434 ) 
+(i-to) ( 0x435 ) 
+(var) ( 0x436 ) 
+(i-var) ( 0x437 ) 
+ferror ( 0x438 ) 
+ferror ( 0x439 ) 
+ferror ( 0x43a ) 
+(defer) ( 0x43b ) 
+(i-defer) ( 0x43c ) 
+(field) ( 0x43d ) 
+b<lit> ( 0x43e ) 
+b<'> ( 0x43f ) 
+{'} ( 0x440 ) 
+ferror ( 0x441 ) 
+ferror ( 0x442 ) 
+ferror ( 0x443 ) 
+ferror ( 0x444 ) 
+ferror ( 0x445 ) 
+ferror ( 0x446 ) 
+ferror ( 0x447 ) 
+ferror ( 0x448 ) 
+ferror ( 0x449 ) 
+ferror ( 0x44a ) 
+ferror ( 0x44b ) 
+ferror ( 0x44c ) 
+ferror ( 0x44d ) 
+ferror ( 0x44e ) 
+b<"> ( 0x44f ) 
+ferror ( 0x450 ) 
+ferror ( 0x451 ) 
+ferror ( 0x452 ) 
+ferror ( 0x453 ) 
+ferror ( 0x454 ) 
+ferror ( 0x455 ) 
+ferror ( 0x456 ) 
+ferror ( 0x457 ) 
+ferror ( 0x458 ) 
+ferror ( 0x459 ) 
+ferror ( 0x45a ) 
+ferror ( 0x45b ) 
+ferror ( 0x45c ) 
+ferror ( 0x45d ) 
+ferror ( 0x45e ) 
+ferror ( 0x45f ) 
+ferror ( 0x460 ) 
+ferror ( 0x461 ) 
+ferror ( 0x462 ) 
+b(pushlocals) ( 0x401 ) 2
+dup ( 0x047 ) 
+lb?branch ( 0x3fe ) 0x1d1e ( =dec 7454  dest = 7664 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+lbbranch ( 0x3ff ) 0x1d1e ( =dec 7454  dest = 7668 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x55d ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x55e ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x0f8 ) 
+ferror ( 0x0f4 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+lb?branch ( 0x3fe ) 0x0005 ()
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+b(>resolve) ( 0x0b2 ) 
+end0 ( 0x000 ) 
+\  Detokenization finished normally after 237 bytes.
+End of file.
+
+=== detok -v -M 1.0.5
+b(immediate) ( 0x400 ) 
+b(allot) ( 0x402 ) 
+(abort") ( 0x403 ) 
+spin ( 0x404 ) 
+spin-every ( 0x405 ) 
+brpatch ( 0x406 ) 
+blpatch ( 0x407 ) 
+ferror ( 0x408 ) 
+ferror ( 0x409 ) 
+ferror ( 0x40a ) 
+ferror ( 0x40b ) 
+ferror ( 0x40c ) 
+ferror ( 0x40d ) 
+ferror ( 0x40e ) 
+ferror ( 0x40f ) 
+b(local@) ( 0x410 ) 0
+b(local@) ( 0x411 ) 1
+b(local@) ( 0x412 ) 2
+b(local@) ( 0x413 ) 3
+b(local@) ( 0x414 ) 4
+b(local@) ( 0x415 ) 5
+b(local@) ( 0x416 ) 6
+b(local@) ( 0x417 ) 7
+b(local!) ( 0x418 ) 0
+b(local!) ( 0x419 ) 1
+b(local!) ( 0x41a ) 2
+b(local!) ( 0x41b ) 3
+b(local!) ( 0x41c ) 4
+b(local!) ( 0x41d ) 5
+b(local!) ( 0x41e ) 6
+b(local!) ( 0x41f ) 7
+ferror ( 0x420 ) 
+ferror ( 0x421 ) 
+ferror ( 0x422 ) 
+ferror ( 0x423 ) 
+ferror ( 0x424 ) 
+ferror ( 0x425 ) 
+ferror ( 0x426 ) 
+ferror ( 0x427 ) 
+ferror ( 0x428 ) 
+ferror ( 0x429 ) 
+ferror ( 0x42a ) 
+ferror ( 0x42b ) 
+ferror ( 0x42c ) 
+ferror ( 0x42d ) 
+ferror ( 0x42e ) 
+ferror ( 0x42f ) 
+ferror ( 0x430 ) 
+(gdoes) ( 0x431 ) 
+(val) ( 0x432 ) 
+(i-val) ( 0x433 ) 
+b<to> ( 0x434 ) 
+b<to>1 ( 0x435 ) 
+(i-to) ( 0x436 ) 
+(var) ( 0x437 ) 
+(i-var) ( 0x438 ) 
+ferror ( 0x439 ) 
+ferror ( 0x43a ) 
+ferror ( 0x43b ) 
+(defer) ( 0x43c ) 
+(i-defer) ( 0x43d ) 
+(field) ( 0x43e ) 
+b<lit> ( 0x43f ) 
+b<'> ( 0x440 ) 
+{'} ( 0x441 ) 
+ferror ( 0x442 ) 
+ferror ( 0x443 ) 
+ferror ( 0x444 ) 
+ferror ( 0x445 ) 
+ferror ( 0x446 ) 
+ferror ( 0x447 ) 
+ferror ( 0x448 ) 
+ferror ( 0x449 ) 
+ferror ( 0x44a ) 
+ferror ( 0x44b ) 
+ferror ( 0x44c ) 
+ferror ( 0x44d ) 
+ferror ( 0x44e ) 
+ferror ( 0x44f ) 
+ferror ( 0x450 ) 
+ferror ( 0x451 ) 
+ferror ( 0x452 ) 
+ferror ( 0x453 ) 
+b<"> ( 0x454 ) 
+ferror ( 0x455 ) 
+ferror ( 0x456 ) 
+ferror ( 0x457 ) 
+ferror ( 0x458 ) 
+ferror ( 0x459 ) 
+ferror ( 0x45a ) 
+ferror ( 0x45b ) 
+ferror ( 0x45c ) 
+ferror ( 0x45d ) 
+ferror ( 0x45e ) 
+ferror ( 0x45f ) 
+ferror ( 0x460 ) 
+ferror ( 0x461 ) 
+ferror ( 0x462 ) 
+b(pushlocals) ( 0x401 ) 2
+dup ( 0x047 ) 
+lb?branch ( 0x3fe ) 0x1d1e ( =dec 7454  dest = 7664 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+lbbranch ( 0x3ff ) 0x1d1e ( =dec 7454  dest = 7668 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x55d ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x55e ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x0f8 ) 
+ferror ( 0x0f4 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+lb?branch ( 0x3fe ) 0x0005 ()
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+b(>resolve) ( 0x0b2 ) 
+end0 ( 0x000 ) 
+\  Detokenization finished normally after 237 bytes.
+End of file.
+
+=== detok -v -M 1.1.22
+b(immediate) ( 0x400 ) 
+b(allot) ( 0x402 ) 
+(abort") ( 0x403 ) 
+spin ( 0x404 ) 
+spin-every ( 0x405 ) 
+brpatch ( 0x406 ) 
+blpatch ( 0x407 ) 
+ferror ( 0x408 ) 
+ferror ( 0x409 ) 
+ferror ( 0x40a ) 
+ferror ( 0x40b ) 
+ferror ( 0x40c ) 
+ferror ( 0x40d ) 
+ferror ( 0x40e ) 
+ferror ( 0x40f ) 
+b(local@) ( 0x410 ) 0
+b(local@) ( 0x411 ) 1
+b(local@) ( 0x412 ) 2
+b(local@) ( 0x413 ) 3
+b(local@) ( 0x414 ) 4
+b(local@) ( 0x415 ) 5
+b(local@) ( 0x416 ) 6
+b(local@) ( 0x417 ) 7
+b(local!) ( 0x418 ) 0
+b(local!) ( 0x419 ) 1
+b(local!) ( 0x41a ) 2
+b(local!) ( 0x41b ) 3
+b(local!) ( 0x41c ) 4
+b(local!) ( 0x41d ) 5
+b(local!) ( 0x41e ) 6
+b(local!) ( 0x41f ) 7
+ferror ( 0x420 ) 
+ferror ( 0x421 ) 
+ferror ( 0x422 ) 
+ferror ( 0x423 ) 
+ferror ( 0x424 ) 
+ferror ( 0x425 ) 
+ferror ( 0x426 ) 
+ferror ( 0x427 ) 
+ferror ( 0x428 ) 
+ferror ( 0x429 ) 
+ferror ( 0x42a ) 
+ferror ( 0x42b ) 
+ferror ( 0x42c ) 
+ferror ( 0x42d ) 
+ferror ( 0x42e ) 
+ferror ( 0x42f ) 
+ferror ( 0x430 ) 
+ferror ( 0x431 ) 
+ferror ( 0x432 ) 
+ferror ( 0x433 ) 
+ferror ( 0x434 ) 
+ferror ( 0x435 ) 
+ferror ( 0x436 ) 
+ferror ( 0x437 ) 
+ferror ( 0x438 ) 
+ferror ( 0x439 ) 
+ferror ( 0x43a ) 
+ferror ( 0x43b ) 
+ferror ( 0x43c ) 
+ferror ( 0x43d ) 
+ferror ( 0x43e ) 
+ferror ( 0x43f ) 
+ferror ( 0x440 ) 
+ferror ( 0x441 ) 
+ferror ( 0x442 ) 
+ferror ( 0x443 ) 
+ferror ( 0x444 ) 
+ferror ( 0x445 ) 
+ferror ( 0x446 ) 
+ferror ( 0x447 ) 
+ferror ( 0x448 ) 
+ferror ( 0x449 ) 
+ferror ( 0x44a ) 
+ferror ( 0x44b ) 
+ferror ( 0x44c ) 
+ferror ( 0x44d ) 
+ferror ( 0x44e ) 
+ferror ( 0x44f ) 
+ferror ( 0x450 ) 
+ferror ( 0x451 ) 
+ferror ( 0x452 ) 
+ferror ( 0x453 ) 
+ferror ( 0x454 ) 
+ferror ( 0x455 ) 
+ferror ( 0x456 ) 
+ferror ( 0x457 ) 
+ferror ( 0x458 ) 
+ferror ( 0x459 ) 
+ferror ( 0x45a ) 
+ferror ( 0x45b ) 
+ferror ( 0x45c ) 
+ferror ( 0x45d ) 
+ferror ( 0x45e ) 
+ferror ( 0x45f ) 
+ferror ( 0x460 ) 
+ferror ( 0x461 ) 
+ferror ( 0x462 ) 
+b(pushlocals) ( 0x401 ) 2
+dup ( 0x047 ) 
+lb?branch ( 0x3fe ) 0x1d1e ( =dec 7454  dest = 7664 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+lbbranch ( 0x3ff ) 0x1d1e ( =dec 7454  dest = 7668 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x55d ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x55e ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x0f8 ) 
+ferror ( 0x0f4 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+lb?branch ( 0x3fe ) 0x0005 ()
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+b(>resolve) ( 0x0b2 ) 
+end0 ( 0x000 ) 
+\  Detokenization finished normally after 237 bytes.
+End of file.
+
+=== detok -v -M 2.0
+b(immediate) ( 0x400 ) 
+(abort") ( 0x402 ) 
+spin ( 0x403 ) 
+spin-every ( 0x404 ) 
+brpatch ( 0x405 ) 
+blpatch ( 0x406 ) 
+b(pushlocals) ( 0x407 ) 
+b(pushlocals) ( 0x408 ) 1
+b(pushlocals) ( 0x409 ) 2
+b(pushlocals) ( 0x40a ) 3
+b(pushlocals) ( 0x40b ) 4
+b(pushlocals) ( 0x40c ) 5
+b(pushlocals) ( 0x40d ) 6
+b(pushlocals) ( 0x40e ) 7
+b(pushlocals) ( 0x40f ) 8
+b(local@) ( 0x410 ) 0
+b(local@) ( 0x411 ) 1
+b(local@) ( 0x412 ) 2
+b(local@) ( 0x413 ) 3
+b(local@) ( 0x414 ) 4
+b(local@) ( 0x415 ) 5
+b(local@) ( 0x416 ) 6
+b(local@) ( 0x417 ) 7
+b(local!) ( 0x418 ) 0
+b(local!) ( 0x419 ) 1
+b(local!) ( 0x41a ) 2
+b(local!) ( 0x41b ) 3
+b(local!) ( 0x41c ) 4
+b(local!) ( 0x41d ) 5
+b(local!) ( 0x41e ) 6
+b(local!) ( 0x41f ) 7
+ferror ( 0x420 ) 
+ferror ( 0x421 ) 
+ferror ( 0x422 ) 
+ferror ( 0x423 ) 
+ferror ( 0x424 ) 
+ferror ( 0x425 ) 
+ferror ( 0x426 ) 
+ferror ( 0x427 ) 
+ferror ( 0x428 ) 
+ferror ( 0x429 ) 
+ferror ( 0x42a ) 
+ferror ( 0x42b ) 
+ferror ( 0x42c ) 
+ferror ( 0x42d ) 
+ferror ( 0x42e ) 
+ferror ( 0x42f ) 
+ferror ( 0x430 ) 
+ferror ( 0x431 ) 
+ferror ( 0x432 ) 
+ferror ( 0x433 ) 
+ferror ( 0x434 ) 
+ferror ( 0x435 ) 
+ferror ( 0x436 ) 
+ferror ( 0x437 ) 
+ferror ( 0x438 ) 
+ferror ( 0x439 ) 
+ferror ( 0x43a ) 
+ferror ( 0x43b ) 
+(gdoes) ( 0x43c ) 
+(val) ( 0x43d ) 
+(i-val) ( 0x43e ) 
+b<to> ( 0x43f ) 
+b<to>1 ( 0x440 ) 
+(i-to) ( 0x441 ) 
+(var) ( 0x442 ) 
+(i-var) ( 0x443 ) 
+ferror ( 0x444 ) 
+ferror ( 0x445 ) 
+ferror ( 0x446 ) 
+(defer) ( 0x447 ) 
+(i-defer) ( 0x448 ) 
+(field) ( 0x449 ) 
+b<lit> ( 0x44a ) 
+b<'> ( 0x44b ) 
+{'} ( 0x44c ) 
+ferror ( 0x44d ) 
+ferror ( 0x44e ) 
+ferror ( 0x44f ) 
+ferror ( 0x450 ) 
+ferror ( 0x451 ) 
+ferror ( 0x452 ) 
+ferror ( 0x453 ) 
+ferror ( 0x454 ) 
+ferror ( 0x455 ) 
+ferror ( 0x456 ) 
+ferror ( 0x457 ) 
+ferror ( 0x458 ) 
+ferror ( 0x459 ) 
+ferror ( 0x45a ) 
+ferror ( 0x45b ) 
+ferror ( 0x45c ) 
+ferror ( 0x45d ) 
+ferror ( 0x45e ) 
+b<"> ( 0x45f ) 
+ferror ( 0x460 ) 
+ferror ( 0x461 ) 
+ferror ( 0x462 ) 
+b(allot) ( 0x401 ) 
+x! ( 0x247 ) 
+lb?branch ( 0x3fe ) 0x1d1e ( =dec 7454  dest = 7664 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+lbbranch ( 0x3ff ) 0x1d1e ( =dec 7454  dest = 7668 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x55d ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x55e ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x0f8 ) 
+ferror ( 0x0f4 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+lb?branch ( 0x3fe ) 0x0005 ()
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+b(>resolve) ( 0x0b2 ) 
+end0 ( 0x000 ) 
+\  Detokenization finished normally after 237 bytes.
+End of file.
+
+=== detok -v -M 2.0.1
+b(immediate) ( 0x400 ) 
+(abort") ( 0x402 ) 
+spin ( 0x403 ) 
+spin-every ( 0x404 ) 
+brpatch ( 0x405 ) 
+blpatch ( 0x406 ) 
+b(pushlocals) ( 0x407 ) 
+b(pushlocals) ( 0x408 ) 1
+b(pushlocals) ( 0x409 ) 2
+b(pushlocals) ( 0x40a ) 3
+b(pushlocals) ( 0x40b ) 4
+b(pushlocals) ( 0x40c ) 5
+b(pushlocals) ( 0x40d ) 6
+b(pushlocals) ( 0x40e ) 7
+b(pushlocals) ( 0x40f ) 8
+b(local@) ( 0x410 ) 0
+b(local@) ( 0x411 ) 1
+b(local@) ( 0x412 ) 2
+b(local@) ( 0x413 ) 3
+b(local@) ( 0x414 ) 4
+b(local@) ( 0x415 ) 5
+b(local@) ( 0x416 ) 6
+b(local@) ( 0x417 ) 7
+b(local!) ( 0x418 ) 0
+b(local!) ( 0x419 ) 1
+b(local!) ( 0x41a ) 2
+b(local!) ( 0x41b ) 3
+b(local!) ( 0x41c ) 4
+b(local!) ( 0x41d ) 5
+b(local!) ( 0x41e ) 6
+b(local!) ( 0x41f ) 7
+ferror ( 0x420 ) 
+ferror ( 0x421 ) 
+ferror ( 0x422 ) 
+ferror ( 0x423 ) 
+ferror ( 0x424 ) 
+ferror ( 0x425 ) 
+ferror ( 0x426 ) 
+ferror ( 0x427 ) 
+ferror ( 0x428 ) 
+ferror ( 0x429 ) 
+ferror ( 0x42a ) 
+ferror ( 0x42b ) 
+ferror ( 0x42c ) 
+ferror ( 0x42d ) 
+ferror ( 0x42e ) 
+ferror ( 0x42f ) 
+ferror ( 0x430 ) 
+ferror ( 0x431 ) 
+ferror ( 0x432 ) 
+ferror ( 0x433 ) 
+ferror ( 0x434 ) 
+ferror ( 0x435 ) 
+ferror ( 0x436 ) 
+ferror ( 0x437 ) 
+ferror ( 0x438 ) 
+ferror ( 0x439 ) 
+ferror ( 0x43a ) 
+ferror ( 0x43b ) 
+ferror ( 0x43c ) 
+ferror ( 0x43d ) 
+(gdoes) ( 0x43e ) 
+(val) ( 0x43f ) 
+(i-val) ( 0x440 ) 
+b<to> ( 0x441 ) 
+b<to>1 ( 0x442 ) 
+(i-to) ( 0x443 ) 
+(var) ( 0x444 ) 
+(i-var) ( 0x445 ) 
+ferror ( 0x446 ) 
+ferror ( 0x447 ) 
+ferror ( 0x448 ) 
+(defer) ( 0x449 ) 
+(i-defer) ( 0x44a ) 
+(field) ( 0x44b ) 
+b<lit> ( 0x44c ) 
+b<'> ( 0x44d ) 
+{'} ( 0x44e ) 
+ferror ( 0x44f ) 
+ferror ( 0x450 ) 
+ferror ( 0x451 ) 
+ferror ( 0x452 ) 
+ferror ( 0x453 ) 
+ferror ( 0x454 ) 
+ferror ( 0x455 ) 
+ferror ( 0x456 ) 
+ferror ( 0x457 ) 
+ferror ( 0x458 ) 
+ferror ( 0x459 ) 
+ferror ( 0x45a ) 
+ferror ( 0x45b ) 
+ferror ( 0x45c ) 
+ferror ( 0x45d ) 
+ferror ( 0x45e ) 
+ferror ( 0x45f ) 
+ferror ( 0x460 ) 
+ferror ( 0x461 ) 
+b<"> ( 0x462 ) 
+b(allot) ( 0x401 ) 
+x! ( 0x247 ) 
+lb?branch ( 0x3fe ) 0x1d1e ( =dec 7454  dest = 7664 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+lbbranch ( 0x3ff ) 0x1d1e ( =dec 7454  dest = 7668 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x55d ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x55e ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x0f8 ) 
+ferror ( 0x0f4 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+lb?branch ( 0x3fe ) 0x0005 ()
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+b(>resolve) ( 0x0b2 ) 
+end0 ( 0x000 ) 
+\  Detokenization finished normally after 237 bytes.
+End of file.
+
+=== detok -v -M 2.0.1-3400
+b(immediate) ( 0x400 ) 
+(abort") ( 0x402 ) 
+spin ( 0x403 ) 
+spin-every ( 0x404 ) 
+brpatch ( 0x405 ) 
+blpatch ( 0x406 ) 
+b(pushlocals) ( 0x407 ) 
+b(pushlocals) ( 0x408 ) 1
+b(pushlocals) ( 0x409 ) 2
+b(pushlocals) ( 0x40a ) 3
+b(pushlocals) ( 0x40b ) 4
+b(pushlocals) ( 0x40c ) 5
+b(pushlocals) ( 0x40d ) 6
+b(pushlocals) ( 0x40e ) 7
+b(pushlocals) ( 0x40f ) 8
+b(local@) ( 0x410 ) 0
+b(local@) ( 0x411 ) 1
+b(local@) ( 0x412 ) 2
+b(local@) ( 0x413 ) 3
+b(local@) ( 0x414 ) 4
+b(local@) ( 0x415 ) 5
+b(local@) ( 0x416 ) 6
+b(local@) ( 0x417 ) 7
+b(local!) ( 0x418 ) 0
+b(local!) ( 0x419 ) 1
+b(local!) ( 0x41a ) 2
+b(local!) ( 0x41b ) 3
+b(local!) ( 0x41c ) 4
+b(local!) ( 0x41d ) 5
+b(local!) ( 0x41e ) 6
+b(local!) ( 0x41f ) 7
+ferror ( 0x420 ) 
+ferror ( 0x421 ) 
+ferror ( 0x422 ) 
+ferror ( 0x423 ) 
+ferror ( 0x424 ) 
+ferror ( 0x425 ) 
+ferror ( 0x426 ) 
+ferror ( 0x427 ) 
+ferror ( 0x428 ) 
+ferror ( 0x429 ) 
+ferror ( 0x42a ) 
+ferror ( 0x42b ) 
+ferror ( 0x42c ) 
+ferror ( 0x42d ) 
+ferror ( 0x42e ) 
+ferror ( 0x42f ) 
+ferror ( 0x430 ) 
+ferror ( 0x431 ) 
+ferror ( 0x432 ) 
+ferror ( 0x433 ) 
+ferror ( 0x434 ) 
+ferror ( 0x435 ) 
+ferror ( 0x436 ) 
+ferror ( 0x437 ) 
+ferror ( 0x438 ) 
+ferror ( 0x439 ) 
+ferror ( 0x43a ) 
+ferror ( 0x43b ) 
+ferror ( 0x43c ) 
+(gdoes) ( 0x43d ) 
+(val) ( 0x43e ) 
+(i-val) ( 0x43f ) 
+b<to> ( 0x440 ) 
+b<to>1 ( 0x441 ) 
+(i-to) ( 0x442 ) 
+(var) ( 0x443 ) 
+(i-var) ( 0x444 ) 
+ferror ( 0x445 ) 
+ferror ( 0x446 ) 
+ferror ( 0x447 ) 
+(defer) ( 0x448 ) 
+(i-defer) ( 0x449 ) 
+(field) ( 0x44a ) 
+b<lit> ( 0x44b ) 
+b<'> ( 0x44c ) 
+{'} ( 0x44d ) 
+ferror ( 0x44e ) 
+ferror ( 0x44f ) 
+ferror ( 0x450 ) 
+ferror ( 0x451 ) 
+ferror ( 0x452 ) 
+ferror ( 0x453 ) 
+ferror ( 0x454 ) 
+ferror ( 0x455 ) 
+ferror ( 0x456 ) 
+ferror ( 0x457 ) 
+ferror ( 0x458 ) 
+ferror ( 0x459 ) 
+ferror ( 0x45a ) 
+ferror ( 0x45b ) 
+ferror ( 0x45c ) 
+ferror ( 0x45d ) 
+ferror ( 0x45e ) 
+ferror ( 0x45f ) 
+ferror ( 0x460 ) 
+b<"> ( 0x461 ) 
+ferror ( 0x462 ) 
+b(allot) ( 0x401 ) 
+x! ( 0x247 ) 
+lb?branch ( 0x3fe ) 0x1d1e ( =dec 7454  dest = 7664 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+lbbranch ( 0x3ff ) 0x1d1e ( =dec 7454  dest = 7668 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x55d ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x55e ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x0f8 ) 
+ferror ( 0x0f4 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+lb?branch ( 0x3fe ) 0x0005 ()
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+b(>resolve) ( 0x0b2 ) 
+end0 ( 0x000 ) 
+\  Detokenization finished normally after 237 bytes.
+End of file.
+
+=== detok -v -M 2.0.2
+b(immediate) ( 0x400 ) 
+(abort") ( 0x402 ) 
+spin ( 0x403 ) 
+spin-every ( 0x404 ) 
+brpatch ( 0x405 ) 
+blpatch ( 0x406 ) 
+b(pushlocals) ( 0x407 ) 
+b(pushlocals) ( 0x408 ) 1
+b(pushlocals) ( 0x409 ) 2
+b(pushlocals) ( 0x40a ) 3
+b(pushlocals) ( 0x40b ) 4
+b(pushlocals) ( 0x40c ) 5
+b(pushlocals) ( 0x40d ) 6
+b(pushlocals) ( 0x40e ) 7
+b(pushlocals) ( 0x40f ) 8
+b(local@) ( 0x410 ) 0
+b(local@) ( 0x411 ) 1
+b(local@) ( 0x412 ) 2
+b(local@) ( 0x413 ) 3
+b(local@) ( 0x414 ) 4
+b(local@) ( 0x415 ) 5
+b(local@) ( 0x416 ) 6
+b(local@) ( 0x417 ) 7
+b(local!) ( 0x418 ) 0
+b(local!) ( 0x419 ) 1
+b(local!) ( 0x41a ) 2
+b(local!) ( 0x41b ) 3
+b(local!) ( 0x41c ) 4
+b(local!) ( 0x41d ) 5
+b(local!) ( 0x41e ) 6
+b(local!) ( 0x41f ) 7
+ferror ( 0x420 ) 
+ferror ( 0x421 ) 
+ferror ( 0x422 ) 
+ferror ( 0x423 ) 
+ferror ( 0x424 ) 
+ferror ( 0x425 ) 
+ferror ( 0x426 ) 
+ferror ( 0x427 ) 
+ferror ( 0x428 ) 
+ferror ( 0x429 ) 
+ferror ( 0x42a ) 
+ferror ( 0x42b ) 
+ferror ( 0x42c ) 
+ferror ( 0x42d ) 
+ferror ( 0x42e ) 
+ferror ( 0x42f ) 
+ferror ( 0x430 ) 
+ferror ( 0x431 ) 
+ferror ( 0x432 ) 
+ferror ( 0x433 ) 
+ferror ( 0x434 ) 
+ferror ( 0x435 ) 
+ferror ( 0x436 ) 
+ferror ( 0x437 ) 
+ferror ( 0x438 ) 
+ferror ( 0x439 ) 
+ferror ( 0x43a ) 
+ferror ( 0x43b ) 
+ferror ( 0x43c ) 
+(gdoes) ( 0x43d ) 
+(val) ( 0x43e ) 
+(i-val) ( 0x43f ) 
+b<to> ( 0x440 ) 
+b<to>1 ( 0x441 ) 
+(i-to) ( 0x442 ) 
+(var) ( 0x443 ) 
+(i-var) ( 0x444 ) 
+ferror ( 0x445 ) 
+ferror ( 0x446 ) 
+ferror ( 0x447 ) 
+(defer) ( 0x448 ) 
+(i-defer) ( 0x449 ) 
+(field) ( 0x44a ) 
+b<lit> ( 0x44b ) 
+b<'> ( 0x44c ) 
+{'} ( 0x44d ) 
+ferror ( 0x44e ) 
+ferror ( 0x44f ) 
+ferror ( 0x450 ) 
+ferror ( 0x451 ) 
+ferror ( 0x452 ) 
+ferror ( 0x453 ) 
+ferror ( 0x454 ) 
+ferror ( 0x455 ) 
+ferror ( 0x456 ) 
+ferror ( 0x457 ) 
+ferror ( 0x458 ) 
+ferror ( 0x459 ) 
+ferror ( 0x45a ) 
+ferror ( 0x45b ) 
+ferror ( 0x45c ) 
+ferror ( 0x45d ) 
+ferror ( 0x45e ) 
+ferror ( 0x45f ) 
+ferror ( 0x460 ) 
+b<"> ( 0x461 ) 
+ferror ( 0x462 ) 
+b(allot) ( 0x401 ) 
+x! ( 0x247 ) 
+lb?branch ( 0x3fe ) 0x1d1e ( =dec 7454  dest = 7664 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+lbbranch ( 0x3ff ) 0x1d1e ( =dec 7454  dest = 7668 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x55d ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x55e ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x0f8 ) 
+ferror ( 0x0f4 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+lb?branch ( 0x3fe ) 0x0005 ()
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+b(>resolve) ( 0x0b2 ) 
+end0 ( 0x000 ) 
+\  Detokenization finished normally after 237 bytes.
+End of file.
+
+=== detok -v -M 2.0.3
+b(immediate) ( 0x400 ) 
+(abort") ( 0x402 ) 
+spin ( 0x403 ) 
+spin-every ( 0x404 ) 
+brpatch ( 0x405 ) 
+blpatch ( 0x406 ) 
+b(pushlocals) ( 0x407 ) 
+b(pushlocals) ( 0x408 ) 1
+b(pushlocals) ( 0x409 ) 2
+b(pushlocals) ( 0x40a ) 3
+b(pushlocals) ( 0x40b ) 4
+b(pushlocals) ( 0x40c ) 5
+b(pushlocals) ( 0x40d ) 6
+b(pushlocals) ( 0x40e ) 7
+b(pushlocals) ( 0x40f ) 8
+b(local@) ( 0x410 ) 0
+b(local@) ( 0x411 ) 1
+b(local@) ( 0x412 ) 2
+b(local@) ( 0x413 ) 3
+b(local@) ( 0x414 ) 4
+b(local@) ( 0x415 ) 5
+b(local@) ( 0x416 ) 6
+b(local@) ( 0x417 ) 7
+b(local!) ( 0x418 ) 0
+b(local!) ( 0x419 ) 1
+b(local!) ( 0x41a ) 2
+b(local!) ( 0x41b ) 3
+b(local!) ( 0x41c ) 4
+b(local!) ( 0x41d ) 5
+b(local!) ( 0x41e ) 6
+b(local!) ( 0x41f ) 7
+ferror ( 0x420 ) 
+ferror ( 0x421 ) 
+ferror ( 0x422 ) 
+ferror ( 0x423 ) 
+ferror ( 0x424 ) 
+ferror ( 0x425 ) 
+ferror ( 0x426 ) 
+ferror ( 0x427 ) 
+ferror ( 0x428 ) 
+ferror ( 0x429 ) 
+ferror ( 0x42a ) 
+ferror ( 0x42b ) 
+ferror ( 0x42c ) 
+ferror ( 0x42d ) 
+ferror ( 0x42e ) 
+ferror ( 0x42f ) 
+ferror ( 0x430 ) 
+ferror ( 0x431 ) 
+ferror ( 0x432 ) 
+ferror ( 0x433 ) 
+ferror ( 0x434 ) 
+ferror ( 0x435 ) 
+ferror ( 0x436 ) 
+ferror ( 0x437 ) 
+ferror ( 0x438 ) 
+ferror ( 0x439 ) 
+ferror ( 0x43a ) 
+ferror ( 0x43b ) 
+ferror ( 0x43c ) 
+(gdoes) ( 0x43d ) 
+(val) ( 0x43e ) 
+(i-val) ( 0x43f ) 
+b<to> ( 0x440 ) 
+b<to>1 ( 0x441 ) 
+(i-to) ( 0x442 ) 
+(var) ( 0x443 ) 
+(i-var) ( 0x444 ) 
+ferror ( 0x445 ) 
+ferror ( 0x446 ) 
+ferror ( 0x447 ) 
+(defer) ( 0x448 ) 
+(i-defer) ( 0x449 ) 
+(field) ( 0x44a ) 
+b<lit> ( 0x44b ) 
+b<'> ( 0x44c ) 
+{'} ( 0x44d ) 
+ferror ( 0x44e ) 
+ferror ( 0x44f ) 
+ferror ( 0x450 ) 
+ferror ( 0x451 ) 
+ferror ( 0x452 ) 
+ferror ( 0x453 ) 
+ferror ( 0x454 ) 
+ferror ( 0x455 ) 
+ferror ( 0x456 ) 
+ferror ( 0x457 ) 
+ferror ( 0x458 ) 
+ferror ( 0x459 ) 
+ferror ( 0x45a ) 
+ferror ( 0x45b ) 
+ferror ( 0x45c ) 
+ferror ( 0x45d ) 
+ferror ( 0x45e ) 
+ferror ( 0x45f ) 
+ferror ( 0x460 ) 
+b<"> ( 0x461 ) 
+ferror ( 0x462 ) 
+b(allot) ( 0x401 ) 
+x! ( 0x247 ) 
+lb?branch ( 0x3fe ) 0x1d1e ( =dec 7454  dest = 7664 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+lbbranch ( 0x3ff ) 0x1d1e ( =dec 7454  dest = 7668 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x55d ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x55e ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x0f8 ) 
+ferror ( 0x0f4 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+lb?branch ( 0x3fe ) 0x0005 ()
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+b(>resolve) ( 0x0b2 ) 
+end0 ( 0x000 ) 
+\  Detokenization finished normally after 237 bytes.
+End of file.
+
+=== detok -v -M 2.0f1
+b(immediate) ( 0x400 ) 
+(abort") ( 0x402 ) 
+spin ( 0x403 ) 
+spin-every ( 0x404 ) 
+brpatch ( 0x405 ) 
+blpatch ( 0x406 ) 
+b(pushlocals) ( 0x407 ) 
+b(pushlocals) ( 0x408 ) 1
+b(pushlocals) ( 0x409 ) 2
+b(pushlocals) ( 0x40a ) 3
+b(pushlocals) ( 0x40b ) 4
+b(pushlocals) ( 0x40c ) 5
+b(pushlocals) ( 0x40d ) 6
+b(pushlocals) ( 0x40e ) 7
+b(pushlocals) ( 0x40f ) 8
+b(local@) ( 0x410 ) 0
+b(local@) ( 0x411 ) 1
+b(local@) ( 0x412 ) 2
+b(local@) ( 0x413 ) 3
+b(local@) ( 0x414 ) 4
+b(local@) ( 0x415 ) 5
+b(local@) ( 0x416 ) 6
+b(local@) ( 0x417 ) 7
+b(local!) ( 0x418 ) 0
+b(local!) ( 0x419 ) 1
+b(local!) ( 0x41a ) 2
+b(local!) ( 0x41b ) 3
+b(local!) ( 0x41c ) 4
+b(local!) ( 0x41d ) 5
+b(local!) ( 0x41e ) 6
+b(local!) ( 0x41f ) 7
+ferror ( 0x420 ) 
+ferror ( 0x421 ) 
+ferror ( 0x422 ) 
+ferror ( 0x423 ) 
+ferror ( 0x424 ) 
+ferror ( 0x425 ) 
+ferror ( 0x426 ) 
+ferror ( 0x427 ) 
+ferror ( 0x428 ) 
+ferror ( 0x429 ) 
+ferror ( 0x42a ) 
+ferror ( 0x42b ) 
+ferror ( 0x42c ) 
+ferror ( 0x42d ) 
+ferror ( 0x42e ) 
+ferror ( 0x42f ) 
+ferror ( 0x430 ) 
+ferror ( 0x431 ) 
+ferror ( 0x432 ) 
+ferror ( 0x433 ) 
+ferror ( 0x434 ) 
+ferror ( 0x435 ) 
+ferror ( 0x436 ) 
+ferror ( 0x437 ) 
+ferror ( 0x438 ) 
+ferror ( 0x439 ) 
+ferror ( 0x43a ) 
+ferror ( 0x43b ) 
+ferror ( 0x43c ) 
+ferror ( 0x43d ) 
+(gdoes) ( 0x43e ) 
+(val) ( 0x43f ) 
+(i-val) ( 0x440 ) 
+b<to> ( 0x441 ) 
+b<to>1 ( 0x442 ) 
+(i-to) ( 0x443 ) 
+(var) ( 0x444 ) 
+(i-var) ( 0x445 ) 
+ferror ( 0x446 ) 
+ferror ( 0x447 ) 
+ferror ( 0x448 ) 
+(defer) ( 0x449 ) 
+(i-defer) ( 0x44a ) 
+(field) ( 0x44b ) 
+b<lit> ( 0x44c ) 
+b<'> ( 0x44d ) 
+{'} ( 0x44e ) 
+ferror ( 0x44f ) 
+ferror ( 0x450 ) 
+ferror ( 0x451 ) 
+ferror ( 0x452 ) 
+ferror ( 0x453 ) 
+ferror ( 0x454 ) 
+ferror ( 0x455 ) 
+ferror ( 0x456 ) 
+ferror ( 0x457 ) 
+ferror ( 0x458 ) 
+ferror ( 0x459 ) 
+ferror ( 0x45a ) 
+ferror ( 0x45b ) 
+ferror ( 0x45c ) 
+ferror ( 0x45d ) 
+ferror ( 0x45e ) 
+ferror ( 0x45f ) 
+ferror ( 0x460 ) 
+ferror ( 0x461 ) 
+b<"> ( 0x462 ) 
+b(allot) ( 0x401 ) 
+x! ( 0x247 ) 
+lb?branch ( 0x3fe ) 0x1d1e ( =dec 7454  dest = 7664 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+lbbranch ( 0x3ff ) 0x1d1e ( =dec 7454  dest = 7668 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x55d ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x55e ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x0f8 ) 
+ferror ( 0x0f4 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+lb?branch ( 0x3fe ) 0x0005 ()
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+b(>resolve) ( 0x0b2 ) 
+end0 ( 0x000 ) 
+\  Detokenization finished normally after 237 bytes.
+End of file.
+
+=== detok -v -M 2.3
+b(immediate) ( 0x400 ) 
+(abort") ( 0x402 ) 
+spin ( 0x403 ) 
+spin-every ( 0x404 ) 
+brpatch ( 0x405 ) 
+blpatch ( 0x406 ) 
+b(pushlocals) ( 0x407 ) 
+b(pushlocals) ( 0x408 ) 1
+b(pushlocals) ( 0x409 ) 2
+b(pushlocals) ( 0x40a ) 3
+b(pushlocals) ( 0x40b ) 4
+b(pushlocals) ( 0x40c ) 5
+b(pushlocals) ( 0x40d ) 6
+b(pushlocals) ( 0x40e ) 7
+b(pushlocals) ( 0x40f ) 8
+b(local@) ( 0x410 ) 0
+b(local@) ( 0x411 ) 1
+b(local@) ( 0x412 ) 2
+b(local@) ( 0x413 ) 3
+b(local@) ( 0x414 ) 4
+b(local@) ( 0x415 ) 5
+b(local@) ( 0x416 ) 6
+b(local@) ( 0x417 ) 7
+b(local!) ( 0x418 ) 0
+b(local!) ( 0x419 ) 1
+b(local!) ( 0x41a ) 2
+b(local!) ( 0x41b ) 3
+b(local!) ( 0x41c ) 4
+b(local!) ( 0x41d ) 5
+b(local!) ( 0x41e ) 6
+b(local!) ( 0x41f ) 7
+ferror ( 0x420 ) 
+ferror ( 0x421 ) 
+ferror ( 0x422 ) 
+ferror ( 0x423 ) 
+ferror ( 0x424 ) 
+ferror ( 0x425 ) 
+ferror ( 0x426 ) 
+ferror ( 0x427 ) 
+ferror ( 0x428 ) 
+ferror ( 0x429 ) 
+ferror ( 0x42a ) 
+ferror ( 0x42b ) 
+ferror ( 0x42c ) 
+ferror ( 0x42d ) 
+ferror ( 0x42e ) 
+ferror ( 0x42f ) 
+ferror ( 0x430 ) 
+ferror ( 0x431 ) 
+ferror ( 0x432 ) 
+ferror ( 0x433 ) 
+ferror ( 0x434 ) 
+ferror ( 0x435 ) 
+ferror ( 0x436 ) 
+ferror ( 0x437 ) 
+ferror ( 0x438 ) 
+ferror ( 0x439 ) 
+ferror ( 0x43a ) 
+ferror ( 0x43b ) 
+ferror ( 0x43c ) 
+ferror ( 0x43d ) 
+(gdoes) ( 0x43e ) 
+(val) ( 0x43f ) 
+(i-val) ( 0x440 ) 
+b<to> ( 0x441 ) 
+b<to>1 ( 0x442 ) 
+(i-to) ( 0x443 ) 
+(var) ( 0x444 ) 
+(i-var) ( 0x445 ) 
+ferror ( 0x446 ) 
+ferror ( 0x447 ) 
+ferror ( 0x448 ) 
+(defer) ( 0x449 ) 
+(i-defer) ( 0x44a ) 
+(field) ( 0x44b ) 
+b<lit> ( 0x44c ) 
+b<'> ( 0x44d ) 
+{'} ( 0x44e ) 
+ferror ( 0x44f ) 
+ferror ( 0x450 ) 
+ferror ( 0x451 ) 
+ferror ( 0x452 ) 
+ferror ( 0x453 ) 
+ferror ( 0x454 ) 
+ferror ( 0x455 ) 
+ferror ( 0x456 ) 
+ferror ( 0x457 ) 
+ferror ( 0x458 ) 
+ferror ( 0x459 ) 
+ferror ( 0x45a ) 
+ferror ( 0x45b ) 
+ferror ( 0x45c ) 
+ferror ( 0x45d ) 
+ferror ( 0x45e ) 
+ferror ( 0x45f ) 
+ferror ( 0x460 ) 
+ferror ( 0x461 ) 
+b<"> ( 0x462 ) 
+b(allot) ( 0x401 ) 
+x! ( 0x247 ) 
+lb?branch ( 0x3fe ) 0x1d1e ( =dec 7454  dest = 7664 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+lbbranch ( 0x3ff ) 0x1d1e ( =dec 7454  dest = 7668 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x55d ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x55e ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x0f8 ) 
+ferror ( 0x0f4 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+lb?branch ( 0x3fe ) 0x0005 ()
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+b(>resolve) ( 0x0b2 ) 
+end0 ( 0x000 ) 
+\  Detokenization finished normally after 237 bytes.
+End of file.
+
+=== detok -v -M 2.4
+b(immediate) ( 0x400 ) 
+(abort") ( 0x402 ) 
+spin ( 0x403 ) 
+spin-every ( 0x404 ) 
+brpatch ( 0x405 ) 
+blpatch ( 0x406 ) 
+b(pushlocals) ( 0x407 ) 
+b(pushlocals) ( 0x408 ) 1
+b(pushlocals) ( 0x409 ) 2
+b(pushlocals) ( 0x40a ) 3
+b(pushlocals) ( 0x40b ) 4
+b(pushlocals) ( 0x40c ) 5
+b(pushlocals) ( 0x40d ) 6
+b(pushlocals) ( 0x40e ) 7
+b(pushlocals) ( 0x40f ) 8
+b(local@) ( 0x410 ) 0
+b(local@) ( 0x411 ) 1
+b(local@) ( 0x412 ) 2
+b(local@) ( 0x413 ) 3
+b(local@) ( 0x414 ) 4
+b(local@) ( 0x415 ) 5
+b(local@) ( 0x416 ) 6
+b(local@) ( 0x417 ) 7
+b(local!) ( 0x418 ) 0
+b(local!) ( 0x419 ) 1
+b(local!) ( 0x41a ) 2
+b(local!) ( 0x41b ) 3
+b(local!) ( 0x41c ) 4
+b(local!) ( 0x41d ) 5
+b(local!) ( 0x41e ) 6
+b(local!) ( 0x41f ) 7
+ferror ( 0x420 ) 
+ferror ( 0x421 ) 
+ferror ( 0x422 ) 
+ferror ( 0x423 ) 
+ferror ( 0x424 ) 
+ferror ( 0x425 ) 
+ferror ( 0x426 ) 
+ferror ( 0x427 ) 
+ferror ( 0x428 ) 
+ferror ( 0x429 ) 
+ferror ( 0x42a ) 
+ferror ( 0x42b ) 
+ferror ( 0x42c ) 
+ferror ( 0x42d ) 
+ferror ( 0x42e ) 
+ferror ( 0x42f ) 
+ferror ( 0x430 ) 
+ferror ( 0x431 ) 
+ferror ( 0x432 ) 
+ferror ( 0x433 ) 
+ferror ( 0x434 ) 
+ferror ( 0x435 ) 
+ferror ( 0x436 ) 
+ferror ( 0x437 ) 
+ferror ( 0x438 ) 
+ferror ( 0x439 ) 
+ferror ( 0x43a ) 
+ferror ( 0x43b ) 
+ferror ( 0x43c ) 
+ferror ( 0x43d ) 
+(gdoes) ( 0x43e ) 
+(val) ( 0x43f ) 
+(i-val) ( 0x440 ) 
+b<to> ( 0x441 ) 
+b<to>1 ( 0x442 ) 
+(i-to) ( 0x443 ) 
+(var) ( 0x444 ) 
+(i-var) ( 0x445 ) 
+ferror ( 0x446 ) 
+ferror ( 0x447 ) 
+ferror ( 0x448 ) 
+(defer) ( 0x449 ) 
+(i-defer) ( 0x44a ) 
+(field) ( 0x44b ) 
+b<lit> ( 0x44c ) 
+b<'> ( 0x44d ) 
+{'} ( 0x44e ) 
+ferror ( 0x44f ) 
+ferror ( 0x450 ) 
+ferror ( 0x451 ) 
+ferror ( 0x452 ) 
+ferror ( 0x453 ) 
+ferror ( 0x454 ) 
+ferror ( 0x455 ) 
+ferror ( 0x456 ) 
+ferror ( 0x457 ) 
+ferror ( 0x458 ) 
+ferror ( 0x459 ) 
+ferror ( 0x45a ) 
+ferror ( 0x45b ) 
+ferror ( 0x45c ) 
+ferror ( 0x45d ) 
+ferror ( 0x45e ) 
+ferror ( 0x45f ) 
+ferror ( 0x460 ) 
+ferror ( 0x461 ) 
+b<"> ( 0x462 ) 
+b(allot) ( 0x401 ) 
+x! ( 0x247 ) 
+lb?branch ( 0x3fe ) 0x1d1e ( =dec 7454  dest = 7664 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+lbbranch ( 0x3ff ) 0x1d1e ( =dec 7454  dest = 7668 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x55d ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x55e ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x0f8 ) 
+ferror ( 0x0f4 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+lb?branch ( 0x3fe ) 0x0005 ()
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+b(>resolve) ( 0x0b2 ) 
+end0 ( 0x000 ) 
+\  Detokenization finished normally after 237 bytes.
+End of file.
+
+=== detok -v -M 3
+b(immediate) ( 0x400 ) 
+(abort") ( 0x402 ) 
+spin ( 0x403 ) 
+spin-every ( 0x404 ) 
+brpatch ( 0x405 ) 
+blpatch ( 0x406 ) 
+b(pushlocals) ( 0x407 ) 
+b(pushlocals) ( 0x408 ) 1
+b(pushlocals) ( 0x409 ) 2
+b(pushlocals) ( 0x40a ) 3
+b(pushlocals) ( 0x40b ) 4
+b(pushlocals) ( 0x40c ) 5
+b(pushlocals) ( 0x40d ) 6
+b(pushlocals) ( 0x40e ) 7
+b(pushlocals) ( 0x40f ) 8
+b(local@) ( 0x410 ) 0
+b(local@) ( 0x411 ) 1
+b(local@) ( 0x412 ) 2
+b(local@) ( 0x413 ) 3
+b(local@) ( 0x414 ) 4
+b(local@) ( 0x415 ) 5
+b(local@) ( 0x416 ) 6
+b(local@) ( 0x417 ) 7
+b(local!) ( 0x418 ) 0
+b(local!) ( 0x419 ) 1
+b(local!) ( 0x41a ) 2
+b(local!) ( 0x41b ) 3
+b(local!) ( 0x41c ) 4
+b(local!) ( 0x41d ) 5
+b(local!) ( 0x41e ) 6
+b(local!) ( 0x41f ) 7
+ferror ( 0x420 ) 
+ferror ( 0x421 ) 
+ferror ( 0x422 ) 
+ferror ( 0x423 ) 
+ferror ( 0x424 ) 
+ferror ( 0x425 ) 
+ferror ( 0x426 ) 
+ferror ( 0x427 ) 
+ferror ( 0x428 ) 
+ferror ( 0x429 ) 
+ferror ( 0x42a ) 
+ferror ( 0x42b ) 
+ferror ( 0x42c ) 
+ferror ( 0x42d ) 
+ferror ( 0x42e ) 
+ferror ( 0x42f ) 
+ferror ( 0x430 ) 
+ferror ( 0x431 ) 
+ferror ( 0x432 ) 
+ferror ( 0x433 ) 
+ferror ( 0x434 ) 
+ferror ( 0x435 ) 
+ferror ( 0x436 ) 
+ferror ( 0x437 ) 
+(gdoes) ( 0x438 ) 
+(val) ( 0x439 ) 
+(i-val) ( 0x43a ) 
+b<to> ( 0x43b ) 
+b<to>1 ( 0x43c ) 
+(i-to) ( 0x43d ) 
+(var) ( 0x43e ) 
+(i-var) ( 0x43f ) 
+ferror ( 0x440 ) 
+ferror ( 0x441 ) 
+ferror ( 0x442 ) 
+(defer) ( 0x443 ) 
+(i-defer) ( 0x444 ) 
+(field) ( 0x445 ) 
+b<lit> ( 0x446 ) 
+b<'> ( 0x447 ) 
+{'} ( 0x448 ) 
+ferror ( 0x449 ) 
+ferror ( 0x44a ) 
+ferror ( 0x44b ) 
+ferror ( 0x44c ) 
+ferror ( 0x44d ) 
+ferror ( 0x44e ) 
+ferror ( 0x44f ) 
+ferror ( 0x450 ) 
+ferror ( 0x451 ) 
+ferror ( 0x452 ) 
+ferror ( 0x453 ) 
+ferror ( 0x454 ) 
+ferror ( 0x455 ) 
+ferror ( 0x456 ) 
+ferror ( 0x457 ) 
+b<"> ( 0x458 ) 
+ferror ( 0x459 ) 
+ferror ( 0x45a ) 
+ferror ( 0x45b ) 
+ferror ( 0x45c ) 
+ferror ( 0x45d ) 
+ferror ( 0x45e ) 
+ferror ( 0x45f ) 
+ferror ( 0x460 ) 
+ferror ( 0x461 ) 
+ferror ( 0x462 ) 
+b(allot) ( 0x401 ) 
+x! ( 0x247 ) 
+lb?branch ( 0x3fe ) 0x1d1e ( =dec 7454  dest = 7664 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+lbbranch ( 0x3ff ) 0x1d1e ( =dec 7454  dest = 7668 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x55d ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x55e ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x0f8 ) 
+ferror ( 0x0f4 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+lb?branch ( 0x3fe ) 0x0005 ()
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+b(>resolve) ( 0x0b2 ) 
+end0 ( 0x000 ) 
+\  Detokenization finished normally after 237 bytes.
+End of file.
+
+=== detok -v -M CHRP-1.1b3
+b(immediate) ( 0x400 ) 
+(abort") ( 0x402 ) 
+spin ( 0x403 ) 
+spin-every ( 0x404 ) 
+brpatch ( 0x405 ) 
+blpatch ( 0x406 ) 
+b(pushlocals) ( 0x407 ) 
+b(pushlocals) ( 0x408 ) 1
+b(pushlocals) ( 0x409 ) 2
+b(pushlocals) ( 0x40a ) 3
+b(pushlocals) ( 0x40b ) 4
+b(pushlocals) ( 0x40c ) 5
+b(pushlocals) ( 0x40d ) 6
+b(pushlocals) ( 0x40e ) 7
+b(pushlocals) ( 0x40f ) 8
+b(local@) ( 0x410 ) 0
+b(local@) ( 0x411 ) 1
+b(local@) ( 0x412 ) 2
+b(local@) ( 0x413 ) 3
+b(local@) ( 0x414 ) 4
+b(local@) ( 0x415 ) 5
+b(local@) ( 0x416 ) 6
+b(local@) ( 0x417 ) 7
+b(local!) ( 0x418 ) 0
+b(local!) ( 0x419 ) 1
+b(local!) ( 0x41a ) 2
+b(local!) ( 0x41b ) 3
+b(local!) ( 0x41c ) 4
+b(local!) ( 0x41d ) 5
+b(local!) ( 0x41e ) 6
+b(local!) ( 0x41f ) 7
+ferror ( 0x420 ) 
+ferror ( 0x421 ) 
+ferror ( 0x422 ) 
+ferror ( 0x423 ) 
+ferror ( 0x424 ) 
+ferror ( 0x425 ) 
+ferror ( 0x426 ) 
+ferror ( 0x427 ) 
+ferror ( 0x428 ) 
+ferror ( 0x429 ) 
+ferror ( 0x42a ) 
+ferror ( 0x42b ) 
+ferror ( 0x42c ) 
+ferror ( 0x42d ) 
+ferror ( 0x42e ) 
+ferror ( 0x42f ) 
+ferror ( 0x430 ) 
+(gdoes) ( 0x431 ) 
+(val) ( 0x432 ) 
+(i-val) ( 0x433 ) 
+b<to> ( 0x434 ) 
+b<to>1 ( 0x435 ) 
+(i-to) ( 0x436 ) 
+(var) ( 0x437 ) 
+(i-var) ( 0x438 ) 
+ferror ( 0x439 ) 
+ferror ( 0x43a ) 
+ferror ( 0x43b ) 
+(defer) ( 0x43c ) 
+(i-defer) ( 0x43d ) 
+(field) ( 0x43e ) 
+b<lit> ( 0x43f ) 
+b<'> ( 0x440 ) 
+{'} ( 0x441 ) 
+ferror ( 0x442 ) 
+ferror ( 0x443 ) 
+ferror ( 0x444 ) 
+ferror ( 0x445 ) 
+ferror ( 0x446 ) 
+ferror ( 0x447 ) 
+ferror ( 0x448 ) 
+ferror ( 0x449 ) 
+ferror ( 0x44a ) 
+ferror ( 0x44b ) 
+ferror ( 0x44c ) 
+ferror ( 0x44d ) 
+ferror ( 0x44e ) 
+ferror ( 0x44f ) 
+ferror ( 0x450 ) 
+ferror ( 0x451 ) 
+b<"> ( 0x452 ) 
+ferror ( 0x453 ) 
+ferror ( 0x454 ) 
+ferror ( 0x455 ) 
+ferror ( 0x456 ) 
+ferror ( 0x457 ) 
+ferror ( 0x458 ) 
+ferror ( 0x459 ) 
+ferror ( 0x45a ) 
+ferror ( 0x45b ) 
+ferror ( 0x45c ) 
+ferror ( 0x45d ) 
+ferror ( 0x45e ) 
+ferror ( 0x45f ) 
+ferror ( 0x460 ) 
+ferror ( 0x461 ) 
+ferror ( 0x462 ) 
+b(allot) ( 0x401 ) 
+x! ( 0x247 ) 
+lb?branch ( 0x3fe ) 0x1d1e ( =dec 7454  dest = 7664 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+lbbranch ( 0x3ff ) 0x1d1e ( =dec 7454  dest = 7668 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x55d ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x55e ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x0f8 ) 
+ferror ( 0x0f4 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+lb?branch ( 0x3fe ) 0x0005 ()
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+b(>resolve) ( 0x0b2 ) 
+end0 ( 0x000 ) 
+\  Detokenization finished normally after 237 bytes.
+End of file.
+
+=== detok -v -M 43p-140
+b(immediate) ( 0x400 ) 
+(abort") ( 0x402 ) 
+spin ( 0x403 ) 
+spin-every ( 0x404 ) 
+brpatch ( 0x405 ) 
+blpatch ( 0x406 ) 
+b(pushlocals) ( 0x407 ) 
+b(pushlocals) ( 0x408 ) 1
+b(pushlocals) ( 0x409 ) 2
+b(pushlocals) ( 0x40a ) 3
+b(pushlocals) ( 0x40b ) 4
+b(pushlocals) ( 0x40c ) 5
+b(pushlocals) ( 0x40d ) 6
+b(pushlocals) ( 0x40e ) 7
+b(pushlocals) ( 0x40f ) 8
+b(local@) ( 0x410 ) 0
+b(local@) ( 0x411 ) 1
+b(local@) ( 0x412 ) 2
+b(local@) ( 0x413 ) 3
+b(local@) ( 0x414 ) 4
+b(local@) ( 0x415 ) 5
+b(local@) ( 0x416 ) 6
+b(local@) ( 0x417 ) 7
+b(local!) ( 0x418 ) 0
+b(local!) ( 0x419 ) 1
+b(local!) ( 0x41a ) 2
+b(local!) ( 0x41b ) 3
+b(local!) ( 0x41c ) 4
+b(local!) ( 0x41d ) 5
+b(local!) ( 0x41e ) 6
+b(local!) ( 0x41f ) 7
+ferror ( 0x420 ) 
+ferror ( 0x421 ) 
+ferror ( 0x422 ) 
+ferror ( 0x423 ) 
+ferror ( 0x424 ) 
+ferror ( 0x425 ) 
+ferror ( 0x426 ) 
+ferror ( 0x427 ) 
+ferror ( 0x428 ) 
+ferror ( 0x429 ) 
+ferror ( 0x42a ) 
+ferror ( 0x42b ) 
+ferror ( 0x42c ) 
+ferror ( 0x42d ) 
+ferror ( 0x42e ) 
+ferror ( 0x42f ) 
+ferror ( 0x430 ) 
+ferror ( 0x431 ) 
+(gdoes) ( 0x432 ) 
+(val) ( 0x433 ) 
+(i-val) ( 0x434 ) 
+b<to> ( 0x435 ) 
+b<to>1 ( 0x436 ) 
+(i-to) ( 0x437 ) 
+(var) ( 0x438 ) 
+(i-var) ( 0x439 ) 
+ferror ( 0x43a ) 
+ferror ( 0x43b ) 
+ferror ( 0x43c ) 
+(defer) ( 0x43d ) 
+(i-defer) ( 0x43e ) 
+(field) ( 0x43f ) 
+b<lit> ( 0x440 ) 
+b<'> ( 0x441 ) 
+{'} ( 0x442 ) 
+ferror ( 0x443 ) 
+ferror ( 0x444 ) 
+ferror ( 0x445 ) 
+ferror ( 0x446 ) 
+ferror ( 0x447 ) 
+ferror ( 0x448 ) 
+ferror ( 0x449 ) 
+ferror ( 0x44a ) 
+ferror ( 0x44b ) 
+ferror ( 0x44c ) 
+ferror ( 0x44d ) 
+ferror ( 0x44e ) 
+ferror ( 0x44f ) 
+ferror ( 0x450 ) 
+ferror ( 0x451 ) 
+ferror ( 0x452 ) 
+ferror ( 0x453 ) 
+ferror ( 0x454 ) 
+b<"> ( 0x455 ) 
+ferror ( 0x456 ) 
+ferror ( 0x457 ) 
+ferror ( 0x458 ) 
+ferror ( 0x459 ) 
+ferror ( 0x45a ) 
+ferror ( 0x45b ) 
+ferror ( 0x45c ) 
+ferror ( 0x45d ) 
+ferror ( 0x45e ) 
+ferror ( 0x45f ) 
+ferror ( 0x460 ) 
+ferror ( 0x461 ) 
+ferror ( 0x462 ) 
+b(allot) ( 0x401 ) 
+x! ( 0x247 ) 
+ferror ( 0x3fe ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x3ff ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+lbbranch ( 0x55d ) 0x1d1e ( =dec 7454  dest = 7672 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+lb?branch ( 0x55e ) 0x1d1e ( =dec 7454  dest = 7676 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x0f8 ) 
+ferror ( 0x0f4 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+ferror ( 0x3fe ) 
+end0 ( 0x000 ) 
+\  Detokenization finished prematurely after 231 of 237 bytes.
+\  Unexpected token, 0x547, after end of FCode block.
+
+\  Invalid FCode start byte.  Ignoring FCode header.
+ferror ( 0x547 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+b(>resolve) ( 0x0b2 ) 
+end0 ( 0x000 ) 
+\  Detokenization finished normally after 6 bytes.
+End of file.
+
+=== detok -v -M 43p-150
+b(immediate) ( 0x400 ) 
+(abort") ( 0x402 ) 
+spin ( 0x403 ) 
+spin-every ( 0x404 ) 
+brpatch ( 0x405 ) 
+blpatch ( 0x406 ) 
+b(pushlocals) ( 0x407 ) 
+b(pushlocals) ( 0x408 ) 1
+b(pushlocals) ( 0x409 ) 2
+b(pushlocals) ( 0x40a ) 3
+b(pushlocals) ( 0x40b ) 4
+b(pushlocals) ( 0x40c ) 5
+b(pushlocals) ( 0x40d ) 6
+b(pushlocals) ( 0x40e ) 7
+b(pushlocals) ( 0x40f ) 8
+b(local@) ( 0x410 ) 0
+b(local@) ( 0x411 ) 1
+b(local@) ( 0x412 ) 2
+b(local@) ( 0x413 ) 3
+b(local@) ( 0x414 ) 4
+b(local@) ( 0x415 ) 5
+b(local@) ( 0x416 ) 6
+b(local@) ( 0x417 ) 7
+b(local!) ( 0x418 ) 0
+b(local!) ( 0x419 ) 1
+b(local!) ( 0x41a ) 2
+b(local!) ( 0x41b ) 3
+b(local!) ( 0x41c ) 4
+b(local!) ( 0x41d ) 5
+b(local!) ( 0x41e ) 6
+b(local!) ( 0x41f ) 7
+ferror ( 0x420 ) 
+ferror ( 0x421 ) 
+ferror ( 0x422 ) 
+ferror ( 0x423 ) 
+ferror ( 0x424 ) 
+ferror ( 0x425 ) 
+ferror ( 0x426 ) 
+ferror ( 0x427 ) 
+ferror ( 0x428 ) 
+ferror ( 0x429 ) 
+ferror ( 0x42a ) 
+ferror ( 0x42b ) 
+ferror ( 0x42c ) 
+ferror ( 0x42d ) 
+ferror ( 0x42e ) 
+ferror ( 0x42f ) 
+ferror ( 0x430 ) 
+(gdoes) ( 0x431 ) 
+(val) ( 0x432 ) 
+(i-val) ( 0x433 ) 
+b<to> ( 0x434 ) 
+b<to>1 ( 0x435 ) 
+(i-to) ( 0x436 ) 
+(var) ( 0x437 ) 
+(i-var) ( 0x438 ) 
+ferror ( 0x439 ) 
+ferror ( 0x43a ) 
+ferror ( 0x43b ) 
+(defer) ( 0x43c ) 
+(i-defer) ( 0x43d ) 
+(field) ( 0x43e ) 
+b<lit> ( 0x43f ) 
+b<'> ( 0x440 ) 
+{'} ( 0x441 ) 
+ferror ( 0x442 ) 
+ferror ( 0x443 ) 
+ferror ( 0x444 ) 
+ferror ( 0x445 ) 
+ferror ( 0x446 ) 
+ferror ( 0x447 ) 
+ferror ( 0x448 ) 
+ferror ( 0x449 ) 
+ferror ( 0x44a ) 
+ferror ( 0x44b ) 
+ferror ( 0x44c ) 
+ferror ( 0x44d ) 
+ferror ( 0x44e ) 
+ferror ( 0x44f ) 
+ferror ( 0x450 ) 
+ferror ( 0x451 ) 
+ferror ( 0x452 ) 
+ferror ( 0x453 ) 
+b<"> ( 0x454 ) 
+ferror ( 0x455 ) 
+ferror ( 0x456 ) 
+ferror ( 0x457 ) 
+ferror ( 0x458 ) 
+ferror ( 0x459 ) 
+ferror ( 0x45a ) 
+ferror ( 0x45b ) 
+ferror ( 0x45c ) 
+ferror ( 0x45d ) 
+ferror ( 0x45e ) 
+ferror ( 0x45f ) 
+ferror ( 0x460 ) 
+ferror ( 0x461 ) 
+ferror ( 0x462 ) 
+b(allot) ( 0x401 ) 
+x! ( 0x247 ) 
+lb?branch ( 0x3fe ) 0x1d1e ( =dec 7454  dest = 7664 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+lbbranch ( 0x3ff ) 0x1d1e ( =dec 7454  dest = 7668 )
+\  Error:  Invalid offset.  Ignoring...
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x55d ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x55e ) 
+execute ( 0x01d ) 
++ ( 0x01e ) 
+ferror ( 0x0f8 ) 
+ferror ( 0x0f4 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+lb?branch ( 0x3fe ) 0x0005 ()
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+dup ( 0x047 ) 
+b(>resolve) ( 0x0b2 ) 
+end0 ( 0x000 ) 
+\  Detokenization finished normally after 237 bytes.
+End of file.
+
+=== errors
+detok: unknown version 9.9.  The versions are:
+    0.992j      Power Mac development ROMs
+    1.0.5       Power Mac 7500, 8600, 9500, Pippin
+    1.1.22      only the names all versions have
+    2.0         Power Mac 5400
+    2.0.1       all but the PowerBook 3400
+    2.0.1-3400  PowerBook 3400
+    2.0.2       as 2.0.3
+    2.0.3       Power Mac 6500
+    2.0f1       Power Mac G3
+    2.3         as 2.4
+    2.4         Power Mac G3
+    3           Blue and White Power Mac G3
+    chrp-1.1b3  CHRP machines
+    43p-140     RS/6000 43P-140, tig97161
+    43p-150     RS/6000 43P-150, tcp09267
+detok: -s cannot be used with -M.
+detok -M 9.9: exit status 1
+detok -M 2.4 -s: exit status 1
+detok -M 2.4: exit status 0

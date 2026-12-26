@@ -33,6 +33,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <errno.h>
+#include <strings.h>
 
 #include "detok.h"
 
@@ -210,6 +211,50 @@ static token_t mac_table[] = {
 #undef LOCAL
 };
 
+#define NEW_LONGS MAC_LQBRANCH, MAC_LBRANCH
+
+static const struct mac_version mac_versions[] = {
+	{ "0.992j", "Power Mac development ROMs", 0x430, 0x44f, NEW_LONGS, true },
+	{ "1.0.5", "Power Mac 7500, 8600, 9500, Pippin", 0x431, 0x454, NEW_LONGS, true },
+	{ "1.1.22", "only the names all versions have", 0, 0, NEW_LONGS, true },
+	{ "2.0", "Power Mac 5400", 0x43c, 0x45f, NEW_LONGS, false },
+	{ "2.0.1", "all but the PowerBook 3400", 0x43e, 0x462, NEW_LONGS, false },
+	{ "2.0.1-3400", "PowerBook 3400", 0x43d, 0x461, NEW_LONGS, false },
+	{ "2.0.2", "as 2.0.3", 0x43d, 0x461, NEW_LONGS, false },
+	{ "2.0.3", "Power Mac 6500", 0x43d, 0x461, NEW_LONGS, false },
+	{ "2.0f1", "Power Mac G3", 0x43e, 0x462, NEW_LONGS, false },
+	{ "2.3", "as 2.4", 0x43e, 0x462, NEW_LONGS, false },
+	{ "2.4", "Power Mac G3", 0x43e, 0x462, NEW_LONGS, false },
+	{ "3", "Blue and White Power Mac G3", 0x438, 0x458, NEW_LONGS, false },
+	{ "chrp-1.1b3", "CHRP machines", 0x431, 0x452, NEW_LONGS, false },
+	{ "43p-140", "RS/6000 43P-140, tig97161", 0x432, 0x455, 0x55e, 0x55d, false },
+	{ "43p-150", "RS/6000 43P-150, tcp09267", 0x431, 0x454, NEW_LONGS, false },
+};
+
+#define MAC_VERSIONS (sizeof(mac_versions) / sizeof(mac_versions[0]))
+
+const struct mac_version *mac_version = NULL;
+
+bool set_mac_version(const char *version)
+{
+	unsigned int indx;
+
+	for (indx = 0; indx < MAC_VERSIONS; indx++)
+		if (strcasecmp(version, mac_versions[indx].version) == 0) {
+			mac_version = &mac_versions[indx];
+			return true;
+		}
+	return false;
+}
+
+void list_mac_versions(void)
+{
+	unsigned int indx;
+
+	for (indx = 0; indx < MAC_VERSIONS; indx++)
+		printf("    %-12s%s\n", mac_versions[indx].version, mac_versions[indx].found_in);
+}
+
 static token_t *dictionary_reset_position;
 static token_t *builtin_end; /*  The last of the built-in tokens  */
 
@@ -249,6 +294,60 @@ static char *v2_listing_name(token_t *token)
 	}
 }
 
+static void mac_name(u16 number, char *name)
+{
+	token_t *curr = malloc(sizeof(token_t));
+
+	if (!curr) {
+		printf("Out of memory while adding token.\n");
+		exit(-ENOMEM);
+	}
+	curr->name = name;
+	curr->fcode = number;
+	link_token(curr);
+}
+
+/*  The names of the tokens of one version (-M)  */
+static void add_mac_version(void)
+{
+	/*  From 0x401, before and after  b(pushlocals)  moved to 0x407  */
+	static char *const old_start[] = { "b(pushlocals)", "b(allot)", "(abort\")", "spin",
+					   "spin-every",    "brpatch",	"blpatch" };
+	static char *const new_start[] = { "b(allot)",	 "(abort\")", "spin",
+					   "spin-every", "brpatch",   "blpatch" };
+	/*  From  (gdoes) , in the same order in every version.  The
+	 *      names of the three in the middle are not known.
+	 */
+	static char *const run[] = { "(gdoes)", "(val)",   "(i-val)",	"b<to>",   "b<to>1",
+				     "(i-to)",	"(var)",   "(i-var)",	NULL,	   NULL,
+				     NULL,	"(defer)", "(i-defer)", "(field)", "b<lit>",
+				     "b<'>",	"{'}" };
+	unsigned int indx;
+
+	mac_name(0x400, "b(immediate)");
+	if (mac_version->count_locals) {
+		for (indx = 0; indx < sizeof(old_start) / sizeof(old_start[0]); indx++)
+			mac_name(0x401 + indx, old_start[indx]);
+	} else {
+		for (indx = 0; indx < sizeof(new_start) / sizeof(new_start[0]); indx++)
+			mac_name(0x401 + indx, new_start[indx]);
+		for (indx = MAC_PUSHLOCALS; indx < MAC_LOCAL_FETCH; indx++)
+			mac_name(indx, "b(pushlocals)");
+	}
+	for (indx = MAC_LOCAL_FETCH; indx < MAC_LOCAL_STORE; indx++)
+		mac_name(indx, "b(local@)");
+	for (indx = MAC_LOCAL_STORE; indx < MAC_LOCALS_END; indx++)
+		mac_name(indx, "b(local!)");
+	mac_name(mac_version->lqbranch, "lb?branch");
+	mac_name(mac_version->lbranch, "lbbranch");
+	if (mac_version->run) {
+		for (indx = 0; indx < sizeof(run) / sizeof(run[0]); indx++)
+			if (run[indx])
+				mac_name(mac_version->run + indx, run[indx]);
+		mac_name(mac_version->string, "b<\">");
+	}
+}
+
 void init_dictionary(void)
 {
 	int indx;
@@ -262,7 +361,10 @@ void init_dictionary(void)
 		detok_table[indx].prev = &detok_table[indx - 1];
 	}
 
-	if (mac_fcode) {
+	if (mac_version) {
+		add_mac_version();
+		dictionary_reset_position = dictionary;
+	} else if (mac_fcode) {
 		int count = sizeof(mac_table) / sizeof(token_t);
 
 		mac_table[0].prev = dictionary;

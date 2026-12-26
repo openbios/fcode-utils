@@ -93,6 +93,7 @@ static void usage(char *name)
 	       "         -2, --fcode2      use FCode 2.x names\n"
 	       "         -3, --fcode3      use FCode 3.x names (default)\n"
 	       "         -m, --mac         read the FCode of Apple's Open Firmware\n"
+	       "         -M, --mac-version VERSION  -m, for an older version of it\n"
 	       "         -V, --version     print the version and copyright\n"
 	       "         -h, --help        print this help text\n\n",
 	       name);
@@ -101,7 +102,7 @@ static void usage(char *name)
 int main(int argc, char **argv)
 {
 	int c;
-	const char *optstring = "vVhanortisf:23m?";
+	const char *optstring = "vVhanortisf:23mM:?";
 	int linenumbers = 0;
 	bool add_vfcodes = false;
 	char *vfc_filnam = NULL;
@@ -110,21 +111,16 @@ int main(int argc, char **argv)
 	while (1) {
 #ifdef HAVE_GETOPT_LONG
 		int option_index = 0;
-		static struct option long_options[] = { { "verbose", 0, 0, 'v' },
-							{ "version", 0, 0, 'V' },
-							{ "help", 0, 0, 'h' },
-							{ "all", 0, 0, 'a' },
-							{ "linenumbers", 0, 0, 'n' },
-							{ "offsets", 0, 0, 'o' },
-							{ "report", 0, 0, 'r' },
-							{ "source", 0, 0, 's' },
-							{ "tabs", 0, 0, 't' },
-							{ "ignore-length", 0, 0, 'i' },
-							{ "fcodes", 1, 0, 'f' },
-							{ "fcode2", 0, 0, '2' },
-							{ "fcode3", 0, 0, '3' },
-							{ "mac", 0, 0, 'm' },
-							{ 0, 0, 0, 0 } };
+		static struct option long_options[] = {
+			{ "verbose", 0, 0, 'v' },     { "version", 0, 0, 'V' },
+			{ "help", 0, 0, 'h' },	      { "all", 0, 0, 'a' },
+			{ "linenumbers", 0, 0, 'n' }, { "offsets", 0, 0, 'o' },
+			{ "report", 0, 0, 'r' },      { "source", 0, 0, 's' },
+			{ "tabs", 0, 0, 't' },	      { "ignore-length", 0, 0, 'i' },
+			{ "fcodes", 1, 0, 'f' },      { "fcode2", 0, 0, '2' },
+			{ "fcode3", 0, 0, '3' },      { "mac", 0, 0, 'm' },
+			{ "mac-version", 1, 0, 'M' }, { 0, 0, 0, 0 }
+		};
 
 		c = getopt_long(argc, argv, optstring, long_options, &option_index);
 #else
@@ -175,6 +171,15 @@ int main(int argc, char **argv)
 		case 'm':
 			mac_fcode = true;
 			break;
+		case 'M':
+			mac_fcode = true;
+			if (!set_mac_version(optarg)) {
+				printf("%s: unknown version %s.  The versions are:\n", argv[0],
+				       optarg);
+				list_mac_versions();
+				return 1;
+			}
+			break;
 		case 'h':
 			print_copyright(true);
 			usage(argv[0]);
@@ -197,6 +202,12 @@ int main(int argc, char **argv)
 			usage(argv[0]);
 			return 1;
 		}
+	}
+
+	/*  toke writes the FCode of the versions that  -m  reads  */
+	if (mac_version && forth_output) {
+		printf("%s: -s cannot be used with -M.\n", argv[0]);
+		return 1;
 	}
 
 	if (verbose)
