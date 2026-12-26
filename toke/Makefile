@@ -74,7 +74,7 @@ documentation:: *.c *.h toke.doxygen
 
 $(O)%.o: %.c
 	@mkdir -p $(@D)
-	$(CC) -c $(CFLAGS) -MMD -MP $(INCLUDES) $< -o $@
+	$(CC) $(CPPFLAGS) -c $(CFLAGS) -MMD -MP $(INCLUDES) $< -o $@
 
 install:
 	mkdir -p $(DESTDIR)$(prefix)/bin $(DESTDIR)$(mandir)/man1
