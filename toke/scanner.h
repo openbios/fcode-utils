@@ -61,6 +61,7 @@ extern int do_loop_depth; /*  How deep we are inside DO ... LOOP variants */
 /*  State of headered-ness for name-creation  */
 typedef enum headeredness_t { FLAG_HEADERLESS, FLAG_EXTERNAL, FLAG_HEADERS } headeredness;
 extern headeredness hdr_flag;
+extern bool in_extern; /*  Between  extern[  and  ]extern    */
 
 /*  For special-case error detection or reporting */
 extern int lastcolon;		       /*  Loc'n in output stream of latest colon-def'n.  */
@@ -109,6 +110,7 @@ void check_name_length(signed long wlen);
 bool definer_name(fwtoken definer, char **reslt_ptr);
 
 void tokenize(void);
+void finish_extern(void);
 
 /* **************************************************************************
  *

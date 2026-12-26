@@ -124,3 +124,5 @@ HdrRealloc , , , echo $(od -An -tx1 -j131070 -N2 HdrRealloc.fc) ; rm -f HdrReall
 Quiet , , , +V toke -V | grep -c 'FCode tokenizer' ; toke Quiet.fth | grep -c .
 #  All programs print the same version with -V
 Version , , , ./Version.scr
+#  extern[ ... ]extern  and  import
+Extern

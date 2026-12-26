@@ -1741,6 +1741,63 @@ with&nbsp; <span
 and&nbsp;&nbsp;<span
  style="font-family: courier new,courier,monospace; font-weight: bold;">encode+</span>&nbsp;
 commands, resulting in a block of byte-encoded binary data.<br>
+<h4><a name="Extern_Words"></a><big>Words that are defined elsewhere</big></h4>
+A program may use words that it does not define, such as those of another
+FCode-block, or of the ROM of the system.&nbsp; Three directives make them
+known to the Tokenizer.<br>
+<p>Between&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">EXTERN[</span>&nbsp; and&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">]EXTERN</span>
+, definitions are read as usual, but nothing is written to the
+output.&nbsp; The FCode-number of the first word has to be set with&nbsp;
+<a href="#next_fcode"><span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">next-fcode</span></a>
+, which may be any from 0x10 up here; the words after it are numbered
+from there.&nbsp; For example:<br>
+</p>
+<pre style="margin-left: 40px;">extern[
+   tokenizer[ 5a0 next-fcode ]tokenizer
+   : map-regs ;
+   0 value reg-base
+   fload other-words.fth
+]extern</pre>
+<p>The type of the words is known, so that&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">to reg-base</span>&nbsp;
+is allowed afterwards; the body of a definition may be left out.&nbsp;
+After&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">]EXTERN</span>
+, the number of the next FCode, the size of branch offsets, and
+<span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">headers</span>
+, <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">headerless</span>&nbsp; or
+<span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">external</span>&nbsp; are the same as before.&nbsp; The numbers of these
+words are not part of the records of FCode-number assignments, but the
+program gets a <a href="#A_WARNING">Warning</a> if it assigns one of them
+itself.&nbsp; The directives that begin an FCode-block, a PCI-Image or a
+device-node are not allowed in between.<br>
+</p>
+<p>To give a name to a single FCode-number, without a type, use&nbsp;
+<a href="#fcode_name"><span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">fcode-name</span></a>
+.<br>
+</p>
+<p><a name="Import"></a>If only the name of a word is known, but not its
+number,&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">IMPORT</span>&nbsp; takes the name as its argument
+<a href="#Expected_on_same_line">on the same line</a> and creates a&nbsp;
+<span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">defer</span>&nbsp; word that calls it.&nbsp; Thus,&nbsp;
+<span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">import dma-sync</span>&nbsp; is the same as:<br>
+</p>
+<pre style="margin-left: 40px;">defer dma-sync
+" dma-sync" $find if  to dma-sync  else  2drop  then</pre>
+<p>The program looks for the word when it is run.&nbsp; If there is no such
+word, the&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">defer</span>&nbsp; word is left as it was created.<br>
+</p>
 <h4><a name="mozTocId69109"></a><big><a name="Gen_Specl_Txt_Strs"></a>Generating
 Special Text-Strings and Literals</big></h4>
 This Tokenizer supports a set of directives that will present a string

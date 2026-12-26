@@ -56,6 +56,9 @@ void list_fcode_ranges(bool final_tally);
 void set_next_fcode(u16 new_fcode);
 void assigning_fcode(void);
 void bump_fcode(void);
+void begin_extern_fcodes(void);
+void end_extern_fcodes(void);
+void forget_extern_fcodes(void);
 
 #include "clflags.h"
 

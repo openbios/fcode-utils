@@ -1,0 +1,18 @@
+toke -v Extern.fth
+
+
+
+Tokenizing  Extern.fth   Binary output to Extern.fc 
+Advisory:  File Extern.fth, Line 6.  FCode-token Assignment Counter was 0x800; has been reset to 0x7f0.
+Advisory:  File Extern.fth, Line 10.  FCODE-VERSION2 encountered; processing...
+Advisory:  File Extern.fth, Line 17.  (Output Position = 21).  FCode-token Assignment Counter was 0x801; has been reset to 0x5a0.
+Advisory:  File Extern.fth, Line 19.  (Output Position = 21).  FLOADing ExternWords.fth
+Advisory:  File Extern.fth, Line 31.  (Output Position = 169).  FCODE-END encountered; processing...
+toke: checksum is 0x32d9 (170 bytes).  Last assigned FCode = 0x805
+Advisory:  File Extern.fth, Line 35.  (Output Position = 170).  FCODE-VERSION1 encountered; processing...
+Advisory:  File Extern.fth, Line 35.  (Output Position = 178).  Using version1 header (8-bit offsets).
+Advisory:  File Extern.fth, Line 37.  (Output Position = 178).  FCode-token Assignment Counter was 0x806; has been reset to 0x801.
+Advisory:  File Extern.fth, Line 43.  (Output Position = 214).  FCODE-END encountered; processing...
+toke: checksum is 0x0c4c (45 bytes).  Last assigned FCode = 0x807
+Tokenization completed.  9 Advisories.
+toke: wrote 215 bytes to bytecode file 'Extern.fc'

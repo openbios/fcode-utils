@@ -132,6 +132,16 @@ static bool dev_change_instance_warning = true;
 /*  Has a gap developed between "instance" and its application?  */
 static bool instance_definer_gap = false;
 
+/*  For  extern[  ...  ]extern :  the state to go back to, and where it
+ *      began, for error messages.
+ */
+bool in_extern = false;
+static headeredness extern_saved_hdr_flag;
+static bool extern_saved_offs16;
+static unsigned int extern_abs_token_no;
+static char *extern_filename = NULL;
+static unsigned int extern_lineno;
+
 /* **************************************************************************
  *
  *      Function name:  get_source_date_epoch
@@ -1996,6 +2006,7 @@ void init_scan_state(void)
 	dev_change_instance_warning = true;
 	instance_definer_gap = false;
 	need_to_pop_source = false;
+	in_extern = false;
 	ret_stk_reset();
 }
 
@@ -4097,6 +4108,164 @@ static bool string_err_check(bool is_paren, unsigned int sav_lineno, unsigned in
 
 /* **************************************************************************
  *
+ *      Function name:  begin_extern
+ *      Synopsis:       Declare words without writing them to the output,
+ *                          until  ]extern .  Their FCode numbers, set
+ *                          with  next-fcode , are known;  the words are
+ *                          defined elsewhere, e.g. in the ROM.
+ *
+ *      Associated Tokenizer directive:        extern[
+ *
+ *      Error Detection:
+ *          ERROR if inside of a colon definition, a control structure,
+ *              or another  extern[
+ *
+ **************************************************************************** */
+
+static void begin_extern(void)
+{
+	if (in_extern) {
+		tokenization_error(TKERROR, "EXTERN[ is already in effect");
+		started_at(extern_filename, extern_lineno);
+		return;
+	}
+	if (!test_in_colon(statbuf, false, TKERROR, NULL)) {
+		return;
+	}
+	if (control_stack_depth != 0) {
+		announce_control_structs(TKERROR, "EXTERN[", 0);
+		return;
+	}
+	in_extern = true;
+	extern_saved_hdr_flag = hdr_flag;
+	extern_saved_offs16 = offs16;
+	extern_abs_token_no = abs_token_no;
+	collect_input_filename(&extern_filename);
+	extern_lineno = lineno;
+	begin_extern_fcodes();
+	begin_no_output();
+}
+
+/* **************************************************************************
+ *
+ *      Function name:  end_extern
+ *      Synopsis:       Go back to the state before  extern[
+ *
+ *      Associated Tokenizer directive:        ]extern
+ *
+ *      Error Detection:
+ *          ERROR if there was no  extern[ , or if a colon definition or
+ *              a control structure inside of it is not complete.
+ *
+ **************************************************************************** */
+
+static void end_extern(void)
+{
+	if (!in_extern) {
+		tokenization_error(TKERROR, "No EXTERN[ before ]EXTERN\n");
+		return;
+	}
+	(void) test_in_colon("]EXTERN", false, TKERROR, NULL);
+	/*  Their branches would be written to what is dropped  */
+	clear_control_structs_to_limit("]EXTERN", extern_abs_token_no);
+	end_no_output();
+	end_extern_fcodes();
+	hdr_flag = extern_saved_hdr_flag;
+	offs16 = extern_saved_offs16;
+	in_extern = false;
+}
+
+/*  At the end of the input or of the FCode block  */
+void finish_extern(void)
+{
+	if (in_extern) {
+		tokenization_error(TKERROR, "No ]EXTERN for the EXTERN[");
+		just_started_at(extern_filename, extern_lineno);
+		end_extern();
+	}
+}
+
+/*  Whether a word is out of place between  extern[  and  ]extern :
+ *      it changes the image or the device tree, or it only makes sense
+ *      if it is written.
+ */
+static bool not_in_extern(fwtoken tok)
+{
+	switch (tok) {
+	case VERSION1:
+	case START0:
+	case START1:
+	case START2:
+	case START4:
+	case FCODE_V1:
+	case FCODE_V2:
+	case FCODE_V3:
+	case RESET_FCODE:
+	case RESETSYMBS:
+	case PCIHDR:
+	case PCIEND:
+	case PCI_ENTRY:
+	case NEW_DEVICE:
+	case FINISH_DEVICE:
+	case IMPORT:
+		return true;
+	default:
+		return false;
+	}
+}
+
+/* **************************************************************************
+ *
+ *      Function name:  import_word
+ *      Synopsis:       Make a  defer  word for a word whose name is known
+ *                          but not its FCode number:  when the program
+ *                          runs, it looks for the name.
+ *
+ *      Associated Tokenizer directive:        import
+ *
+ *      Process Explanation:
+ *          import name  writes the FCode of
+ *              defer name  " name" $find if to name else 2drop then
+ *          so if there is no such word, the  defer  word stays as it
+ *              was created, and the stack is balanced.
+ *
+ **************************************************************************** */
+
+static void import_word(void)
+{
+	u8 *save_pc = pc;
+	unsigned int save_abs_token_no = abs_token_no;
+	u16 number = nextfcode;
+	char *name;
+
+	if (!test_in_colon(statbuf, false, TKERROR, NULL)) {
+		return;
+	}
+	/*  create_word()  reads the name again, and may change its case  */
+	if (!get_word_in_line(statbuf)) {
+		return;
+	}
+	name = strdup(statbuf);
+	pc = save_pc;
+	abs_token_no = save_abs_token_no;
+
+	if (create_word(DEFER)) {
+		emit_token("b(defer)");
+		emit_token("b(\")");
+		emit_string(name, strlen(name));
+		emit_token("$find");
+		emit_if();
+		emit_token("b(to)");
+		emit_fcode(number);
+		emit_else();
+		emit_token("2drop");
+		emit_then();
+	}
+	free(name);
+}
+
+/* **************************************************************************
+ *
  *      Function name:  handle_internal
  *      Synopsis:       Perform the functions associated with FORTH words
  *                      that do not map directly to a single token.  This
@@ -4157,6 +4326,12 @@ void handle_internal(tic_param_t pfield)
 #ifdef DEBUG_SCANNER
 	printf("%s:%d: debug: tokenizing control word '%s'\n", iname, lineno, statbuf);
 #endif
+	if (in_extern && not_in_extern(tok)) {
+		tokenization_error(TKERROR, "%s is not allowed after EXTERN[", strupr(statbuf));
+		started_at(extern_filename, extern_lineno);
+		return;
+	}
+
 	switch (tok) {
 	case BEGIN:
 		emit_begin();
@@ -4728,6 +4903,7 @@ void handle_internal(tic_param_t pfield)
 		handy_toggle = false;
 	case END0:
 	case FCODE_END:
+		finish_extern();
 		if (handy_toggle) {
 			you_are_here();
 		}
@@ -4888,6 +5064,18 @@ void handle_internal(tic_param_t pfield)
 		if (get_word_in_line(statbuf)) {
 			encode_file((char *) statbuf);
 		}
+		break;
+
+	case IMPORT:
+		import_word();
+		break;
+
+	case BEGIN_EXTERN:
+		begin_extern();
+		break;
+
+	case END_EXTERN:
+		end_extern();
 		break;
 
 	default:

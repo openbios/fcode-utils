@@ -157,6 +157,10 @@ typedef enum fword_token {
 
 	ENCODEFILE, /*   0xdd   */
 
+	IMPORT,	      /*  A  defer  word for a word found by its name  */
+	BEGIN_EXTERN, /*  Declare words without writing them           */
+	END_EXTERN,
+
 	FCODE_V1,   /*   0xde   */
 	FCODE_V3,   /*   0xdf   */
 	NOTLAST,    /*   0xef   */

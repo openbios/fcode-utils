@@ -114,6 +114,8 @@ void emit_offset16(s16 offs);
 void emit_code_s(const u8 *code, u32 len);
 void emit_string(const char *string, signed int cnt);
 void emit_fcodehdr(const char *starter_name);
+void begin_no_output(void);
+void end_no_output(void);
 void finish_fcodehdr(void);
 void emit_pcihdr(void);
 void finish_pcihdr(void);

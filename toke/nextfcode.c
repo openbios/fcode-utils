@@ -127,6 +127,16 @@ u16 nextfcode; /*  The next FCode-number to be assigned              */
 /*  nextfcode  went past 0xffff, the limit for Apple's Open Firmware  */
 static bool fcode_wrapped = false;
 
+/*  Between  extern[  and  ]extern  the numbers are those of words that
+ *      exist elsewhere, so they are not in the records of the ranges.
+ *      The program's own numbers go on after it where they were.
+ */
+static bool extern_active = false;
+static bool extern_num_given = false; /*  By  next-fcode , since  extern[  */
+static u16 extern_saved_fcode;
+static bool extern_saved_wrapped;
+static u8 extern_fcodes[0x10000 / 8]; /*  A bit for each number declared  */
+
 /* **************************************************************************
  *
  *      Internal (Static) Structure:
@@ -469,6 +479,13 @@ void list_fcode_ranges(bool final_tally)
 
 void set_next_fcode(u16 new_fcode)
 {
+	if (extern_active) {
+		nextfcode = new_fcode;
+		fcode_wrapped = false;
+		extern_num_given = true;
+		return;
+	}
+
 	if (!ranges_exist) { /*  The current range is the first and only.  */
 
 		if (new_fcode == nextfcode) {
@@ -622,6 +639,23 @@ void assigning_fcode(void)
 		 */
 	}
 
+	if (extern_active) {
+		if (!extern_num_given) {
+			tokenization_error(TKERROR, "No FCode number was given with NEXT-FCODE "
+						    "since EXTERN[\n");
+			extern_num_given = true; /*  Once is enough  */
+		}
+		extern_fcodes[nextfcode / 8] |= 1 << (nextfcode % 8);
+		return;
+	}
+
+	if (extern_fcodes[nextfcode / 8] & (1 << (nextfcode % 8))) {
+		tokenization_error(WARNING,
+				   "Assigning FCode of 0x%x, which a word declared "
+				   "with EXTERN[ has.\n",
+				   nextfcode);
+	}
+
 	changes_listed = false;
 
 	if (!ranges_exist) { /*  No Overlap Error checking needed here.  */
@@ -673,4 +707,35 @@ void bump_fcode(void)
 {
 	nextfcode++;
 	fcode_wrapped = (nextfcode == 0);
+}
+
+/* **************************************************************************
+ *
+ *      Function names:  begin_extern_fcodes , end_extern_fcodes ,
+ *                       forget_extern_fcodes
+ *      Synopsis:       Number the words declared between  extern[  and
+ *                          ]extern , and go back to the numbers of the
+ *                          program.  Forget which numbers were declared
+ *                          when the names are forgotten.
+ *
+ **************************************************************************** */
+
+void begin_extern_fcodes(void)
+{
+	extern_saved_fcode = nextfcode;
+	extern_saved_wrapped = fcode_wrapped;
+	extern_num_given = false;
+	extern_active = true;
+}
+
+void end_extern_fcodes(void)
+{
+	nextfcode = extern_saved_fcode;
+	fcode_wrapped = extern_saved_wrapped;
+	extern_active = false;
+}
+
+void forget_extern_fcodes(void)
+{
+	memset(extern_fcodes, 0, sizeof(extern_fcodes));
 }

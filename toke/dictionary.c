@@ -41,6 +41,7 @@
 #include "emit.h"
 #include "macros.h"
 #include "scanner.h"
+#include "nextfcode.h"
 #include "ticvocab.h"
 #include "dictionary.h"
 #include "vocabfuncts.h"
@@ -1151,6 +1152,10 @@ static tic_fwt_hdr_t fwords_list[] = {
 
 	BUILTIN_FWORD(ENCODEFILE, "encode-file"),
 
+	BI_FWD_SKP_OW(IMPORT, "import"),
+	BUILTIN_FWORD(BEGIN_EXTERN, "extern["),
+	BUILTIN_FWORD(END_EXTERN, "]extern"),
+
 	BI_IG_FW_HDLR(ESCAPETOK, "tokenizer["),
 	BI_IG_FW_HDLR(ESCAPETOK, "f["), /*  An IBM-ish synonym  */
 };
@@ -1513,6 +1518,7 @@ void init_dictionary(void)
 
 void reset_normal_vocabs(void)
 {
+	forget_extern_fcodes();
 	reset_tic_vocab(&global_voc_dict_ptr, global_voc_reset_ptr);
 
 	/*  Delete the top-level device-node vocab.
