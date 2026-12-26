@@ -382,6 +382,34 @@ tokens of its Forth kernel, whose names&nbsp; <span
 can add, and redefines standard ones.<br>
 </div>
 <ul style="margin-left: 40px;">
+  <li><span style="font-family: courier new; font-weight: bold;">-M
+&lt;Version&gt;</span></li>
+</ul>
+<div style="margin-left: 80px;">Mac version.&nbsp; Like&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">-m</span>
+, for an older version of Apple's Open Firmware, or firmware related to
+it, whose kernel does not name all of its tokens.&nbsp; The versions
+are:&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">0.992j 1.0.5 1.1.22 2.0 2.0.1 2.0.1-3400 2.0.2 2.0.3 2.0f1 2.3 2.4 3 chrp-1.1b3 43p-140 43p-150</span>
+.&nbsp; Version&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">2.0.1-3400</span>&nbsp;
+is 2.0.1 of the PowerBook 3400,&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">3</span>&nbsp;
+is that of the Blue and White Power Mac G3, and&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">43p-140</span>&nbsp;
+and&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">43p-150</span>&nbsp;
+are for the firmware of these RS/6000 models.&nbsp; These versions have no
+16-bit FCode numbers and no&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">code,s</span>
+.&nbsp; Up to version 1.1.22,&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">b(pushlocals)</span>&nbsp;
+is 0x401, and a byte after it gives the number of locals.&nbsp; This
+option cannot be used with&nbsp; <span
+ style="font-family: courier new,courier,monospace; font-weight: bold;">-s</span>
+.<br>
+</div>
+<ul style="margin-left: 40px;">
   <li><span style="font-family: courier new; font-weight: bold;">-f
 &lt;FCode-List-File&gt;</span></li>
 </ul>

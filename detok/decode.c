@@ -463,13 +463,32 @@ static void code_s(void)
 	}
 }
 
+static bool is_mac_long_branch(u16 token)
+{
+	if (mac_version)
+		return token == mac_version->lbranch || token == mac_version->lqbranch;
+	return mac_fcode && (token == MAC_LBRANCH || token == MAC_LQBRANCH);
+}
+
+/*  A local variable, or their declaration with a number of them  */
+static bool is_mac_local(u16 token)
+{
+	if (mac_version && mac_version->count_locals)
+		return token == MAC_COUNT_LOCALS ||
+		       (token >= MAC_LOCAL_FETCH && token < MAC_LOCALS_END);
+	return mac_fcode && token > MAC_PUSHLOCALS && token < MAC_LOCALS_END;
+}
+
 /*  The local variables of Apple's Open Firmware.  The token gives the
- *      number:  of locals taken from the stack, or of the local.
+ *      number:  of locals taken from the stack, or of the local.  Up to
+ *      version 1.1.22 a byte after  b(pushlocals)  gives the first.
  */
 static void mac_local(u16 token)
 {
 	output_token();
-	if (token < MAC_LOCAL_FETCH)
+	if (token == MAC_COUNT_LOCALS)
+		printf("%d\n", get_num8());
+	else if (token < MAC_LOCAL_FETCH)
 		printf("%d\n", token - MAC_PUSHLOCALS);
 	else
 		printf("%d\n", (token - MAC_LOCAL_FETCH) & 7);
@@ -629,15 +648,15 @@ static void decode_token(u16 token)
 			double_length_literal();
 			break;
 		}
-		if (mac_fcode && token == MAC_CODE_S) {
+		if (mac_fcode && !mac_version && token == MAC_CODE_S) {
 			code_s();
 			break;
 		}
-		if (mac_fcode && token > MAC_PUSHLOCALS && token < MAC_LOCALS_END) {
+		if (is_mac_local(token)) {
 			mac_local(token);
 			break;
 		}
-		if (mac_fcode && (token == MAC_LBRANCH || token == MAC_LQBRANCH)) {
+		if (is_mac_long_branch(token)) {
 			decode_long_branch();
 			break;
 		}
