@@ -263,8 +263,10 @@ static bool get_fcode_from_stack(u16 *the_num, bool setting_fc)
 
 	if (setting_fc) {
 		the_action = "set next fcode to";
-		/*  Apple's Open Firmware defines standard FCodes  */
-		legal_minimum = mac_fcode ? 0x10 : 0x800;
+		/*  Apple's Open Firmware defines standard FCodes, and
+		 *      words declared with  extern[  can have any number.
+		 */
+		legal_minimum = (mac_fcode || in_extern) ? 0x10 : 0x800;
 	}
 	if (test_fcode != num_on_stk) {
 		tokenization_error(WARNING,
@@ -312,6 +314,8 @@ static void tokz_esc_next_fcode(tic_param_t pfield)
 					   "FCode-token Assignment Counter "
 					   "is unchanged from 0x%x.\n",
 					   nextfcode);
+			if (in_extern)
+				set_next_fcode(test_fcode);
 		} else {
 			tokenization_error(INFO,
 					   "FCode-token Assignment Counter "

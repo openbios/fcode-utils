@@ -1,0 +1,88 @@
+\  
+     0: start1 ( 0x0f1 )   ( 16-bit offsets)
+     1:   format:    0x08
+     2:   checksum:  0x32d9 (Ok)
+     4:   len:       0x00aa ( 170 bytes)
+     8: named-token ( 0x0b6 ) before 0x800
+    18: b(:) ( 0x0b7 ) 
+    19:     1 ( 0x0a6 ) 
+    20: b(;) ( 0x0c2 ) 
+    21: named-token ( 0x0b6 ) user 0x801
+    29: b(:) ( 0x0b7 ) 
+    30:     ferror ( 0x5a0 ) 
+    32:     ferror ( 0x5a1 ) 
+    34:     drop ( 0x046 ) 
+    35:     ferror ( 0x5a3 ) 
+    37:     drop ( 0x046 ) 
+    38:     ferror ( 0x7f0 ) 
+    40: b(;) ( 0x0c2 ) 
+    41: b(lit) ( 0x010 ) 0x5
+    46: b(to) ( 0x0c3 ) ferror ( 0x5a1 ) 
+    49: b(') ( 0x011 ) user ( 0x801 ) 
+    52: b(to) ( 0x0c3 ) ferror ( 0x5a2 ) 
+    55: named-token ( 0x0b6 ) dma-sync 0x802
+    67: b(defer) ( 0x0bc ) 
+    68: b(") ( 0x012 ) ( len=8 )
+        " dma-sync"
+    78: $find ( 0x0cb ) 
+    79: b?branch ( 0x014 ) 0x0009 (  dest = 89 )
+    82:     b(to) ( 0x0c3 ) dma-sync ( 0x802 ) 
+    85:     bbranch ( 0x013 ) 0x0005 (  dest = 91 )
+    88:     b(>resolve) ( 0x0b2 ) 
+    89:     2drop ( 0x052 ) 
+    90: b(>resolve) ( 0x0b2 ) 
+    91: instance ( 0x0c0 ) 
+    92: named-token ( 0x0b6 ) MixedCase 0x803
+   105: b(defer) ( 0x0bc ) 
+   106: b(") ( 0x012 ) ( len=9 )
+        " MixedCase"
+   117: $find ( 0x0cb ) 
+   118: b?branch ( 0x014 ) 0x0009 (  dest = 128 )
+   121:     b(to) ( 0x0c3 ) MixedCase ( 0x803 ) 
+   124:     bbranch ( 0x013 ) 0x0005 (  dest = 130 )
+   127:     b(>resolve) ( 0x0b2 ) 
+   128:     2drop ( 0x052 ) 
+   129: b(>resolve) ( 0x0b2 ) 
+   130: new-token ( 0x0b5 ) 0x804
+   133: b(defer) ( 0x0bc ) 
+   134: b(") ( 0x012 ) ( len=9 )
+        " no-header"
+   145: $find ( 0x0cb ) 
+   146: b?branch ( 0x014 ) 0x0009 (  dest = 156 )
+   149:     b(to) ( 0x0c3 ) (unnamed-fcode) [0x804] 
+   152:     bbranch ( 0x013 ) 0x0005 (  dest = 158 )
+   155:     b(>resolve) ( 0x0b2 ) 
+   156:     2drop ( 0x052 ) 
+   157: b(>resolve) ( 0x0b2 ) 
+   158: new-token ( 0x0b5 ) 0x805
+   161: b(:) ( 0x0b7 ) 
+   162:     dma-sync ( 0x802 ) 
+   164:     MixedCase ( 0x803 ) 
+   166:     (unnamed-fcode) [0x804] 
+   168: b(;) ( 0x0c2 ) 
+   169: end0 ( 0x000 ) 
+\  Detokenization finished normally after 170 bytes.
+\  Subsequent FCode block detected.  Detokenizing.
+   170: version1 ( 0x0fd )   ( 8-bit offsets)
+   171:   format:    0x08
+   172:   checksum:  0x0c4c (Ok)
+   174:   len:       0x002d ( 45 bytes)
+   178: new-token ( 0x0b5 ) 0x806
+   181: b(:) ( 0x0b7 ) 
+   182:     user ( 0x801 ) 
+   184: b(;) ( 0x0c2 ) 
+   185: new-token ( 0x0b5 ) 0x807
+   188: b(defer) ( 0x0bc ) 
+   189: b(") ( 0x012 ) ( len=0xc [12 bytes] )
+        " short-offset"
+   203: $find ( 0x0cb ) 
+   204: b?branch ( 0x014 ) 0x07 (  dest = 212 )
+   206:     b(to) ( 0x0c3 ) (unnamed-fcode) [0x807] 
+   209:     bbranch ( 0x013 ) 0x04 (  dest = 214 )
+   211:     b(>resolve) ( 0x0b2 ) 
+   212:     2drop ( 0x052 ) 
+   213: b(>resolve) ( 0x0b2 ) 
+   214: end0 ( 0x000 ) 
+\  Detokenization finished normally after 45 bytes.
+End of file.
+

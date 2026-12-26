@@ -402,6 +402,7 @@ int main(int argc, char **argv)
 			reset_cl_flags();
 
 			tokenize();
+			finish_extern();
 			finish_headers();
 
 			close_stream(NULL);

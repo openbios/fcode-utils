@@ -1,0 +1,35 @@
+toke -v -i ExternErr.fth
+
+
+
+Tokenizing  ExternErr.fth   Binary output to ExternErr.fc 
+Error:  File ExternErr.fth, Line 3.  No EXTERN[ before ]EXTERN
+Error:  File ExternErr.fth, Line 4.  No FCode number was given with NEXT-FCODE since EXTERN[
+Advisory:  File ExternErr.fth, Line 6.  FCODE-VERSION2 encountered; processing...
+Advisory:  File ExternErr.fth, Line 8.  (Output Position = 8).  FCode-token Assignment Counter was 0x800; has been advanced to 0x803.
+Error:  File ExternErr.fth, Line 10.  (Output Position = 13).  EXTERN[ is already in effect that started on line 7
+Error:  File ExternErr.fth, Line 11.  (Output Position = 13).  NEW-DEVICE is not allowed after EXTERN[ that started on line 7
+Error:  File ExternErr.fth, Line 12.  (Output Position = 13).  IMPORT is not allowed after EXTERN[ that started on line 7
+Error:  File ExternErr.fth, Line 12.  (Output Position = 13).  Word  nested  is not in dictionary.
+Error:  File ExternErr.fth, Line 13.  (Output Position = 13).  FCODE-RESET is not allowed after EXTERN[ that started on line 7
+Error:  File ExternErr.fth, Line 14.  (Output Position = 13).  Attempt to set next fcode to 0x5, which violates limit specified by IEEE-1275.  Disallowing.
+Error:  File ExternErr.fth, Line 16.  (Output Position = 17).  The word  ]EXTERN  should not be used inside of a colon definition.
+Warning:  File ExternErr.fth, Line 20.  (Output Position = 9).  Assigning FCode of 0x800, which a word declared with EXTERN[ has.
+Warning:  File ExternErr.fth, Line 20.  (Output Position = 24).  Assigning FCode of 0x803, which a word declared with EXTERN[ has.
+Warning:  File ExternErr.fth, Line 20.  (Output Position = 29).  Assigning FCode of 0x804, which a word declared with EXTERN[ has.
+Error:  File ExternErr.fth, Line 22.  (Output Position = 38).  The word  EXTERN[  should not be used inside of a colon definition.
+Error:  File ExternErr.fth, Line 23.  (Output Position = 43).  The word  IMPORT  should not be used inside of a colon definition.
+Error:  File ExternErr.fth, Line 23.  (Output Position = 43).  Word  some-word  is not in dictionary.
+Error:  File ExternErr.fth, Line 24.  (Output Position = 44).  Operator IMPORT expects its target on the same line
+Error:  File ExternErr.fth, Line 25.  (Output Position = 48).  EXTERN[ before completion of IF
+Error:  File ExternErr.fth, Line 26.  (Output Position = 53).  ]EXTERN before completion of IF
+Error:  File ExternErr.fth, Line 28.  (Output Position = 49).  No ]EXTERN for the EXTERN[ that started on line 27
+Advisory:  File ExternErr.fth, Line 28.  (Output Position = 49).  FCODE-END encountered; processing...
+toke: checksum is 0x11c0 (50 bytes).  Last assigned FCode = 0x806
+Advisory:  File ExternErr.fth, Line 30.  (Output Position = 50).  FCODE-VERSION2 encountered; processing...
+Error:  File ExternErr.fth, Line 32.  (Output Position = 58).  No ]EXTERN for the EXTERN[ that started on line 31
+Warning:  File ExternErr.fth, Line 32.  (Output Position = 58).  End-of-file encountered without END0 or FCODE-END.  Supplying END0
+toke: checksum is 0x0000 (9 bytes).  
+Tokenization completed.  17 Errors, 4 Warnings, 4 Advisories.
+Error-detection over-ridden; producing binary output.
+toke: wrote 59 bytes to bytecode file 'ExternErr.fc'

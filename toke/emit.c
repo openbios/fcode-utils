@@ -314,6 +314,24 @@ void emit_string(const char *string, signed int cnt)
 		emit_byte((u8) string[i]);
 }
 
+/*  Drop what is written between these two:  the words declared with
+ *      extern[  are in the vocabulary, but not in the output.
+ */
+static unsigned int no_output_opc;
+static bool no_output_written;
+
+void begin_no_output(void)
+{
+	no_output_opc = opc;
+	no_output_written = fcode_written;
+}
+
+void end_no_output(void)
+{
+	opc = no_output_opc;
+	fcode_written = no_output_written;
+}
+
 void emit_fcodehdr(const char *starter_name)
 {
 

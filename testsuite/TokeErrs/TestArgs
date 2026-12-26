@@ -129,3 +129,5 @@ PCIptrErr
 WriteErr , , , ( trap '' XFSZ ; ulimit -f 0 ; toke -o WriteErr.full.fc WriteErr.fth ; echo "exit status $?" ) 2>&1 | cat ; rm -f WriteErr.full.fc
 #  A warning without -v
 QuietWarn , , , +V
+#  Errors in  extern[ ... ]extern  and  import
+ExternErr , , -i
