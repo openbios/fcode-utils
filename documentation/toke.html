@@ -17,7 +17,7 @@ User's Guide)
 </h1>
 <div class="document-control">
 <ul>
-  <li>Updated Wed, 18 Oct 2006 at 12:39 PDT by David L. Paktor </li>
+  <li>Updated Sat, 26 Dec 2026 at 21:16 PST by Stefan Reinauer </li>
 </ul>
 </div>
 <p class="copyright">Copyright &copy; 2005 International Business
@@ -31,8 +31,7 @@ License (CPL) version 1.0</a><br>
 <h2><a class="mozTocH2" name="mozTocId700910"></a><a name="TOC"></a>Table
 Of Contents</h2>
 <ol id="mozToc">
-<!--mozToc h1 1 h2 2 h3 3 h4 4 h5 5 h6 6--><a href="#mozTocId459488">New
-Features in OpenBIOS Tokenizer toke (A User's Guide)</a><br>
+<!--mozToc h1 1 h2 2 h3 3 h4 4 h5 5 h6 6-->
   <li><a href="#mozTocId601312">Overview</a></li>
   <li><a href="#mozTocId119716">Scope of this Document</a>
     <ol>
@@ -74,7 +73,7 @@ Invocation of FCode or
 command</a></li>
         <li><a href="#mozTocId446081">Other commands</a></li>
         <ol>
-          <li><a href="#mozTocId446447">Standard Commands</a></li>
+          <li><a href="#mozTocId446447">Setting the FCode-token number</a></li>
           <ol>
             <li><a href="#mozTocId446813">The&nbsp; <span
  style="font-family: courier new,courier,monospace; font-weight: bold;">next-fcode</span>&nbsp;
@@ -306,23 +305,16 @@ PCI-Image</a></li>
 </ol>
 <h2><a class="mozTocH2" name="mozTocId601312"></a>Overview</h2>
 <!-- ...................................................................................... -->
-<p>The goal of this project is to produce an FCode Tokenizer that can
-both
-be used in-house and be presented to third-party vendors, VARs and the
-like, as a professional-quality tool for their use, without adversely
-affecting IBM's
-Intellectual-Property rights.</p>
-<p>We are using, as a starting basis, the Open-Source tokenizer&nbsp;
-that is available from the <a href="http://openbios.org/">OpenBIOS
-project</a> .&nbsp;&nbsp; </p>
-<p>We expect to be able to deliver this tool to our vendors by
-returning our modifications to the OpenBIOS project, from whence it can
-be obtained openly by anyone. </p>
+<p>The Tokenizer&nbsp; <span style="font-family: courier new,courier,monospace; font-weight: bold;">toke</span>&nbsp; translates Forth source into FCode, the byte code of
+Open Firmware.&nbsp; It is part of the
+<a href="https://github.com/openbios/fcode-utils">fcode-utils</a> of the
+OpenBIOS project.</p>
+<p>Many of the features described here were added at IBM, for use with
+its own source code and that of its vendors, and were returned to the
+OpenBIOS project.</p>
 <h2><a class="mozTocH2" name="mozTocId119716"></a>Scope of this Document</h2>
 <!-- ...................................................................................... -->
-In order to achieve the first part of the goal -- making it suitable
-for in-house use -- a number of features were added that are not
-covered in the IEEE-1275 Standard for Boot Firmware (also referred to
+This Tokenizer has a number of features that are not covered in the IEEE-1275 Standard for Boot Firmware (also referred to
 herein simply as "the Standard").&nbsp; 
 <p>This document describes those <a href="#Categories_of_Features">features</a>
 and how they are used.
@@ -420,6 +412,9 @@ this is to maintain consistency with the <a
  href="detok.html#with_offsets">"offsets</a>" displayed by the <a
  href="detok.html">DeTokenizer</a><br>
 </p>
+<p>If the condition is in the text of a <a href="#Macros">User-Defined
+Macro</a>, the line number is that of the line on which the macro is
+used, and the name of the macro is shown after it, as in&nbsp; <span style="font-family: courier new,courier,monospace; font-weight: bold;">In macro 4DUP.</span></p>
 <p><a name="Errors_Ignored"></a>
 The Tokenizer typically runs through to completion of the source file,
 displaying an ERROR message for each error it encounters (I.e., it does
@@ -550,7 +545,8 @@ organized by category.<br>
 <h3><a class="mozTocH3" name="mozTocId499618"></a><a
  name="Command-Line_options_"></a>Command-Line options:</h3>
 Command-Line option Switches are <a href="#Case_Sensitivity">case-sensitive</a>;
-their arguments, where applicable, are not.<br>
+their arguments, except for
+the names of files and directories, are not.<br>
 <br>
 <h4><a class="mozTocH4" name="mozTocId510152"></a><a
  name="Command_Line_Switches"></a>Switches</h4>
@@ -695,8 +691,8 @@ command or an <a href="#ENCODE_FILE"><span
  style="font-family: courier new,courier,monospace; font-weight: bold;">encode-file</span></a>
 directive, will involve a search for the named file through the
 directories of the Include-List, in the order they were supplied on the
-Command-Line.
-</p>
+Command-Line.&nbsp; This includes the source files named on the
+Command-Line itself.</p>
 <p style="margin-left: 40px;">If no Include-List is created, file-reads
 are relative to the Current Working
 Directory.&nbsp; If an Include-List <span style="font-style: italic;">is</span>
@@ -850,6 +846,15 @@ IF ... THEN</a>
 THROW</span> , rather than <a href="#Abort_Quote_Abort"><span
  style="font-family: courier new,courier,monospace; font-weight: bold;">ABORT</span></a>,
 in an <a href="#SFeat_AB_Q">Abort"</a> phrase</p>
+<ul>
+  <ul>
+    <li><span style="font-family: courier new,courier,monospace; font-weight: bold;">Sun-Style-Checksum</span></li>
+  </ul>
+</ul>
+<p style="margin-left: 120px;">Add the carries out of the 16-bit
+<a href="#FCode_Header">checksum</a> back into it, as SPARC Enterprise
+machines such as the M3000, M4000 and M9000 expect.&nbsp; Initially
+disabled.</p>
 <ul style="font-family: courier new,courier,monospace;">
   <ul>
     <li><a name="SF_Flag_Str_Rem_Esc"></a><span
@@ -1131,7 +1136,7 @@ is a synonym for <span
  style="font-family: courier new,courier,monospace; font-weight: bold;">hex
 decimal&nbsp;</span> and&nbsp;<span
  style="font-family: courier new,courier,monospace; font-weight: bold;">
-octal</span>&nbsp; .&nbsp; These will always change the numeric
+octal</span>&nbsp; , and of&nbsp; <span style="font-family: courier new,courier,monospace; font-weight: bold;">binary</span>&nbsp; .&nbsp; These will always change the numeric
 conversion radix in &#8220;tokenizer-escape&#8221; mode; even if&nbsp;
 &#8220;tokenizer-escape&#8221; mode was entered in the middle of a
 colon-definition, they will not issue an FCode sequence.&nbsp; And, as
@@ -1168,7 +1173,7 @@ o#</span>&nbsp; ) causes that number to be pushed to the stack, where
 it is available for use by any of several other commands as follows:<br>
 </p>
 <h5 style="font-weight: bold; margin-left: 80px;"><big><a
- name="mozTocId446447"></a>Standard Commands</big></h5>
+ name="mozTocId446447"></a>Setting the FCode-token number</big></h5>
 <ul style="margin-left: 120px;">
   <li><a name="mozTocId446813"></a>The <span
  style="font-family: courier new,courier,monospace; font-weight: bold;"><a
@@ -1695,9 +1700,9 @@ A Directive is supported that can be used to extract the <a
 value</a> that was assigned to a Command-Line Symbol.
 <p>The Symbol name must appear <a href="#Expected_on_same_line">on the
 same line</a> as the directive.</p>
-<p>If the Symbol name is not found or no value has been assigned to it,
-a <a href="#A_WARNING">WARNING</a> will
-be issued.</p>
+<p>If the Symbol name is not found, that will be reported as an <a
+ href="#An_ERROR">Error</a>.&nbsp; If no value has been assigned to it, a
+<a href="#A_WARNING">WARNING</a> will be issued.</p>
 Otherwise, the associated value will be interpreted as though it were
 source-code.
 <p>The synonyms for the directive to evaluate a Command-Line Symbol's
@@ -2006,6 +2011,18 @@ on top of the Stack during "Tokenizer Escape" mode.
 </p>
 <p style="margin-left: 40px;">The default setting for this field is
 TRUE.</p>
+<h4><big><a name="FCode_Header"></a>Format and Checksum in the FCode Header</big></h4>
+<p>These directives change the header of the current FCode block, after the
+word that starts it.&nbsp; They take their number from the top of the Data
+Stack, like the ones above.</p>
+<ul>
+  <li><span style="font-family: courier new,courier,monospace; font-weight: bold;">fcode-format</span>&nbsp; sets the format byte, for older
+firmware.&nbsp; The default, from the Standard, is 8;&nbsp; 0 through 7 are
+legacy formats.</li>
+  <li><span style="font-family: courier new,courier,monospace; font-weight: bold;">fcode-checksum</span>&nbsp; puts the given number into the
+checksum field, instead of the sum of the bytes.&nbsp; This serves to rebuild
+FCode whose checksum does not match.</li>
+</ul>
 <h4><big><a name="PCI_Image_Layout"></a>Layout of the PCI Image</big></h4>
 <p>These directives take their number, if any, from the top of the
 Data Stack, like the ones above.&nbsp; Except for&nbsp; <span style="font-family: courier new,courier,monospace; font-weight: bold;">rom-size</span>&nbsp;,
@@ -2113,7 +2130,7 @@ collect text in their Standard manner and output it as a User-generated
   <li>Dot-Quote will parse text in <a href="#String_Gathering_Features">string-collection
 mode</a>,</li>
   <li>Dot-Paren will collect text until a
-balancing Close-Paren --&nbsp; <span
+Close-Paren --&nbsp; <span
  style="font-family: courier new,courier,monospace; font-weight: bold;">)</span>&nbsp;
 -- character.</li>
 </ul>
@@ -2178,7 +2195,7 @@ synonyms are:
 <h4><a class="mozTocH4" name="mozTocId573280"></a><big><a
  name="Manipulate_FCode_Number"></a>Manipulating the
 FCode-Token-Number Assignment Counter</big></h4>
-In addition to the Standard&nbsp; <a href="#next_fcode"><span
+In addition to the&nbsp; <a href="#next_fcode"><span
  style="font-family: courier new,courier,monospace; font-weight: bold;">next-fcode</span></a>&nbsp;
 command, this Tokenizer supports additional directives that can be used
 to
@@ -2238,7 +2255,7 @@ be automatically re-initalized when a <a href="#Multiple_PCI_Image">new
 PCI-Image</a> block is started.<br>
 </p>
 </div>
-<h4><a class="mozTocH4" name="mozTocId575686"></a><big>Resetting
+<h4><a class="mozTocH4" name="mozTocId575686"></a><a name="Resetting_Symbols_Defined_in_Either_Mode"></a><big>Resetting
 Symbols Defined in Either Mode</big></h4>
 Symbol names defined in "Normal" mode persist until a <a
  href="#Multiple_device_nodes">device-node is finished</a>, or until
@@ -2433,7 +2450,7 @@ colon-definition).
 :&nbsp; Although such words are not a valid target for <span
  style="font-family: courier new,courier,monospace; font-weight: bold;">to</span>,
 many platforms' firmware will execute the sequence correctly; this
-Tokenizer will issue a <a href="A_WARNING">WARNING</a>.</p>
+Tokenizer will issue a <a href="#A_WARNING">WARNING</a>.</p>
 </div>
 <h5 style="margin-left: 40px;"><big><a class="mozTocH5"
  name="mozTocId75614"></a><a name="Instance"></a>The
@@ -2480,7 +2497,7 @@ would typically be followed immediately by the defining-word
 to which it is intended to apply, a sequence like the above can
 reasonably be presumed to be a likely error.&nbsp; This Tokenizer will
 issue
-a <a href="A_WARNING">WARNING</a> when an
+a <a href="#A_WARNING">WARNING</a> when an
 inapplicable
 defining-word is encountered while <span
  style="font-family: courier new,courier,monospace; font-weight: bold;">instance</span>
@@ -2600,8 +2617,9 @@ in&nbsp; "Tokenizer Escape" mode.&nbsp; This
 Tokenizer will allow <span
  style="font-family: courier new,courier,monospace; font-weight: bold;">alias</span>
 commands issued in "Tokenizer Escape" mode to take effect in that mode,
-and, furthermore, aliases to words that are recognized in either mode
-may be created in either mode and will be recognized in either mode.<br>
+and, furthermore, an alias to a word that is recognized in both modes, such as&nbsp;
+<span style="font-family: courier new,courier,monospace; font-weight: bold;">hex</span>&nbsp;, may be created in either mode and will be
+recognized in both.<br>
 </p>
 <p style="margin-left: 80px;">Generally speaking, an alias definition
 will take on the <a href="#Scope_Directives">Scope</a> that is current
@@ -2818,7 +2836,8 @@ be issued.
 </p>
 <p>If the first character after the backslash was non-numeric, the
 character will be used literally (and a WARNING will be issued).&nbsp;
-As in <big><b>C</b></big>, the backslash can be used to escape itself.
+As in <big><b>C</b></big>, the backslash can be used to escape itself,
+although that, too, gives the <a href="#A_WARNING">WARNING</a>.
 </p>
 </div>
 <p style="margin-left: 120px;">The User can disable this feature by
@@ -3158,7 +3177,7 @@ might attempt to write:</p>
  style="margin-left: 40px; font-family: courier new,courier,monospace;">&nbsp;<span
  style="font-weight: bold;">overload</span> <span
  style="font-weight: bold;">[macro]</span>&nbsp; 2drop&nbsp; <span
- style="font-weight: bold;">message"</span> 2DROP called here<span
+ style="font-weight: bold;">#message"</span> 2DROP called here<span
  style="font-weight: bold;">"</span> <span style="font-weight: bold;">2drop</span>
 </div>
 &nbsp;in the expectation that the second <span
@@ -3180,7 +3199,7 @@ Keep a "generic" 2DROP handy.<br>
 generic-2drop&nbsp; 2drop<br>
 <span style="font-weight: bold;">overload</span> <span
  style="font-weight: bold;">[macro]</span> 2drop <span
- style="font-weight: bold;">message"</span> 2DROP called here<span
+ style="font-weight: bold;">#message"</span> 2DROP called here<span
  style="font-weight: bold;">" </span>generic-2drop
 </div>
 <p>
@@ -3487,7 +3506,7 @@ Legacy Locals Separator is used.
 <p>The command-line for these conditions would include the following:</p>
 <span
  style="font-family: courier new,courier,monospace; color: rgb(68, 34, 0); font-weight: bold;">toke
--f NOabort-quote -f local-values -f NOlv-legacy-warning</span>
+-f NOabort-quote -f local-values -f NOlv-legacy-message</span>
 <p>Alternatively, these flags may be set from <a
  href="#Changing_C-L_Flags_from_Source">within the Source code</a>
 thus:
@@ -3496,7 +3515,7 @@ thus:
  style="margin-left: 40px; color: rgb(68, 34, 0); font-family: courier new,courier,monospace; font-weight: bold;">[flag]
 NOabort-quote<br>
 [flag] local-values<br>
-[flag] NOlv-legacy-warning
+[flag] NOlv-legacy-message
 </div>
 <p>Note that the invocation of&nbsp; <span
  style="font-family: courier new,courier,monospace; color: rgb(68, 34, 0);">-f
@@ -3717,7 +3736,7 @@ symbol called&nbsp; proto-code<br>
 undefined.<br>
 <span style="font-weight: bold;">[ifdef]</span> proto-code<br>
 &nbsp;&nbsp;&nbsp; <span style="font-weight: bold;">overload [macro]</span>
-instance&nbsp; <span style="font-weight: bold;">message"</span>
+instance&nbsp; <span style="font-weight: bold;">#message"</span>
 Bypassing Instance<span style="font-weight: bold;">"</span>&nbsp; <span
  style="font-weight: bold;">noop</span><br>
 <span style="font-weight: bold;">[else]</span><br>
@@ -3868,7 +3887,7 @@ symbol.<br>
 " sleazy_"&nbsp; make-my-dev<br>
 <br>
 \&nbsp; Load its methods<br>
-<span style="font-weight: bold;">fload</span> ${SLZ}sleazy_methods.fth<br>
+<span style="font-weight: bold;">fload</span> ${SLZ}/sleazy_methods.fth<br>
 <br>
 <span style="font-weight: bold;">finish-device</span><br>
 </div>

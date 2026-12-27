@@ -14,7 +14,7 @@
 User's Guide)</h1>
 <div class="document-control">
 <ul>
-  <li>Updated Wed, 18 Oct 2006 at 12:37 PDT by David L. Paktor</li>
+  <li>Updated Sat, 26 Dec 2026 at 21:16 PST by Stefan Reinauer</li>
 </ul>
 </div>
 <p class="copyright">Copyright &copy; 2005 International Business
@@ -62,11 +62,14 @@ file</a></li>
 <h2><a class="mozTocH2" name="mozTocId734288"></a>Overview</h2>
 The DeTokenizer is an adjunct tool to the Tokenizer, and performs the
 reverse function, in a fashion.&nbsp; That is, it converts binary FCode
-into a form that can be read for purposes of verification.&nbsp; This
-implementation is not, however, a complete DeTokenizer in the sense of
-one whose output can be turned back through the Tokenizer to generate
-the same binary.&nbsp; Such programs might exist, but this is not one
-of them.<br>
+into a form that can be read for purposes of verification.&nbsp; The
+output is meant to be read, and in general cannot be turned back through
+the Tokenizer.&nbsp; With the <a href="#Source_Option"><span style="font-family: courier new,courier,monospace; font-weight: bold;">-s</span></a>
+option, however, the DeTokenizer prints Forth source from which the
+Tokenizer generates the same binary.<br>
+<br>
+If the input has PCI headers, they are shown as well.&nbsp; PCI images
+without FCode, such as those for a BIOS or UEFI, are skipped.<br>
 <h2><a class="mozTocH2" name="mozTocId101390"></a>Output Formats</h2>
 The output of this DeTokenizer basically consists of one token
 (sometimes two) per line, with optional additional information,
@@ -116,7 +119,47 @@ With no options selected, the DeTokenizer output looks like this:<br>
 <br>
 </div>
 <pre
- style="font-family: courier new; margin-left: 40px; color: rgb(204, 0, 0);">\  PCI Header identified<br>\    Offset to Data Structure = 0x001c (28)<br>\  PCI Data Structure identified<br>\    Data Structure Length = 0x0018 (24)<br>\    Vendor ID: 0x17d5<br>\    Device ID: 0x5417<br>\    Class Code: 0x020000  (Ethernet controller)<br>\    Image Revision: 0xf2ed<br>\    Code Type: 0x01 (Open Firmware)<br>\    Image Length: 0x0001 blocks (512 bytes)<br>\    Last PCI Image.<br>start1   ( 16-bit offsets)<br>  format:    0x08<br>  checksum:  0x33d5 (Ok)<br>  len:       0x009e ( 158 bytes)<br>named-token hello/goodbye 0x800<br>b(:) <br>    b?branch 0x0028 ( =dec 40)<br>        b(") ( len=0x1f [31 bytes] )<br>                " Hello, you big beautiful world!"<br>        type <br>        bbranch 0x0030 ( =dec 48)<br>        b(&gt;resolve) <br>        b(") ( len=0x29 [41 bytes] )<br>                " Goodbye, cruel world.  Gggga-a-a-ackkkkk!"<br>        type <br>    b(&gt;resolve) <br>b(;) <br>named-token I-say-hello 0x801<br>b(:) <br>    -1 <br>    hello/goodbye <br>b(;) <br>named-token You-say-goodbye 0x802<br>b(:) <br>    0 <br>    hello/goodbye <br>b(;) <br>end0 <br>\  Detokenization finished normally after 158 bytes.<br>\  PCI Image padded with 302 bytes of zero</pre>
+ style="font-family: courier new; margin-left: 40px; color: rgb(204, 0, 0);">\  PCI Header identified
+\    Offset to Data Structure = 0x001c (28)
+\  PCI Data Structure identified
+\    Data Structure Length = 0x0018 (24)
+\    Vendor ID: 0x17d5
+\    Device ID: 0x5417
+\    Class Code: 0x020000  (Ethernet controller)
+\    Image Revision: 0xf2ed
+\    Code Type: 0x01 (Open Firmware)
+\    Image Length: 0x0001 blocks (512 bytes)
+\    Last PCI Image.
+start1   ( 16-bit offsets)
+  format:    0x08
+  checksum:  0x33d5 (Ok)
+  len:       0x009e ( 158 bytes)
+named-token hello/goodbye 0x800
+b(:) 
+    b?branch 0x0028 ( =dec 40)
+        b(") ( len=0x1f [31 bytes] )
+        " Hello, you big beautiful world!"
+        type 
+        bbranch 0x0030 ( =dec 48)
+        b(&gt;resolve) 
+        b(") ( len=0x29 [41 bytes] )
+        " Goodbye, cruel world.  Gggga-a-a-ackkkkk!"
+        type 
+    b(&gt;resolve) 
+b(;) 
+named-token I-say-hello 0x801
+b(:) 
+    -1 
+    hello/goodbye 
+b(;) 
+named-token You-say-goodbye 0x802
+b(:) 
+    0 
+    hello/goodbye 
+b(;) 
+end0 
+\  Detokenization finished normally after 158 bytes.
+\  PCI Image padded with 302 bytes of zero</pre>
 <h3 style="margin-left: 40px;"><a class="mozTocH3" name="mozTocId621166"></a><a
  name="with_verbose"></a>DeTokenizer output
 with the "verbose" option selected:</h3>
@@ -126,7 +169,55 @@ processed, (as well as a signature block), thus:<br>
 <br>
 </div>
 <pre
- style="font-family: courier new; margin-left: 40px; color: rgb(204, 0, 0);">\  Welcome to the OpenBIOS detokenizer v0.6.1<br>\  detok Copyright(c) 2001-2005 by Stefan Reinauer.<br>\  Written by Stefan Reinauer<br>\  This program is free software; you may redistribute it under the terms of<br>\  the GNU General Public License.  This program has absolutely no warranty.<br>\  <br>\  (C) Copyright 2005 IBM Corporation.  All Rights Reserved.<br>\  PCI Header identified<br>\    Offset to Data Structure = 0x001c (28)<br>\  PCI Data Structure identified<br>\    Data Structure Length = 0x0018 (24)<br>\    Vendor ID: 0x17d5<br>\    Device ID: 0x5417<br>\    Class Code: 0x020000  (Ethernet controller)<br>\    Image Revision: 0xf2ed<br>\    Code Type: 0x01 (Open Firmware)<br>\    Image Length: 0x0001 blocks (512 bytes)<br>\    Last PCI Image.<br>start1 ( 0x0f1 )   ( 16-bit offsets)<br>  format:    0x08<br>  checksum:  0x33d5 (Ok)<br>  len:       0x009e ( 158 bytes)<br>named-token ( 0x0b6 ) hello/goodbye 0x800<br>b(:) ( 0x0b7 ) <br>    b?branch ( 0x014 ) 0x0028 ( =dec 40)<br>        b(") ( 0x012 ) ( len=0x1f [31 bytes] )<br>                " Hello, you big beautiful world!"<br>        type ( 0x090 ) <br>        bbranch ( 0x013 ) 0x0030 ( =dec 48)<br>        b(&gt;resolve) ( 0x0b2 ) <br>        b(") ( 0x012 ) ( len=0x29 [41 bytes] )<br>                " Goodbye, cruel world.  Gggga-a-a-ackkkkk!"<br>        type ( 0x090 ) <br>    b(&gt;resolve) ( 0x0b2 ) <br>b(;) ( 0x0c2 ) <br>named-token ( 0x0b6 ) I-say-hello 0x801<br>b(:) ( 0x0b7 ) <br>    -1 ( 0x0a4 ) <br>    hello/goodbye ( 0x800 ) <br>b(;) ( 0x0c2 ) <br>named-token ( 0x0b6 ) You-say-goodbye 0x802<br>b(:) ( 0x0b7 ) <br>    0 ( 0x0a5 ) <br>    hello/goodbye ( 0x800 ) <br>b(;) ( 0x0c2 ) <br>end0 ( 0x000 ) <br>\  Detokenization finished normally after 158 bytes.<br>\  PCI Image padded with 302 bytes of zero</pre>
+ style="font-family: courier new; margin-left: 40px; color: rgb(204, 0, 0);">\  Welcome to detok - FCode detokenizer v1.4.0
+\  (C) Copyright 2001-2026 Stefan Reinauer
+\  (C) Copyright 2006 coresystems GmbH
+\  (C) Copyright 2005 IBM Corporation.  All Rights Reserved.
+\  Written by Stefan Reinauer
+\  This program is free software; you may redistribute it under the terms of
+\  the GNU General Public License v2. This program has absolutely no warranty.
+\  
+\  PCI Header identified
+\    Offset to Data Structure = 0x001c (28)
+\  PCI Data Structure identified
+\    Data Structure Length = 0x0018 (24)
+\    Vendor ID: 0x17d5
+\    Device ID: 0x5417
+\    Class Code: 0x020000  (Ethernet controller)
+\    Image Revision: 0xf2ed
+\    Code Type: 0x01 (Open Firmware)
+\    Image Length: 0x0001 blocks (512 bytes)
+\    Last PCI Image.
+start1 ( 0x0f1 )   ( 16-bit offsets)
+  format:    0x08
+  checksum:  0x33d5 (Ok)
+  len:       0x009e ( 158 bytes)
+named-token ( 0x0b6 ) hello/goodbye 0x800
+b(:) ( 0x0b7 ) 
+    b?branch ( 0x014 ) 0x0028 ( =dec 40)
+        b(") ( 0x012 ) ( len=0x1f [31 bytes] )
+        " Hello, you big beautiful world!"
+        type ( 0x090 ) 
+        bbranch ( 0x013 ) 0x0030 ( =dec 48)
+        b(&gt;resolve) ( 0x0b2 ) 
+        b(") ( 0x012 ) ( len=0x29 [41 bytes] )
+        " Goodbye, cruel world.  Gggga-a-a-ackkkkk!"
+        type ( 0x090 ) 
+    b(&gt;resolve) ( 0x0b2 ) 
+b(;) ( 0x0c2 ) 
+named-token ( 0x0b6 ) I-say-hello 0x801
+b(:) ( 0x0b7 ) 
+    -1 ( 0x0a4 ) 
+    hello/goodbye ( 0x800 ) 
+b(;) ( 0x0c2 ) 
+named-token ( 0x0b6 ) You-say-goodbye 0x802
+b(:) ( 0x0b7 ) 
+    0 ( 0x0a5 ) 
+    hello/goodbye ( 0x800 ) 
+b(;) ( 0x0c2 ) 
+end0 ( 0x000 ) 
+\  Detokenization finished normally after 158 bytes.
+\  PCI Image padded with 302 bytes of zero</pre>
 <h3 style="margin-left: 40px;"><a class="mozTocH3" name="mozTocId409633"></a><a
  name="with_offsets"></a>DeTokenizer output
 with the "offsets" option selected:</h3>
@@ -142,7 +233,47 @@ after the end of the latest PCI header.
 "offsets" option by itself, the DeTokenizer output looks like this:</p>
 </div>
 <pre
- style="font-family: courier new; margin-left: 40px; color: rgb(204, 0, 0);">\  PCI Header identified<br>\    Offset to Data Structure = 0x001c (28)<br>\  PCI Data Structure identified<br>\    Data Structure Length = 0x0018 (24)<br>\    Vendor ID: 0x17d5<br>\    Device ID: 0x5417<br>\    Class Code: 0x020000  (Ethernet controller)<br>\    Image Revision: 0xf2ed<br>\    Code Type: 0x01 (Open Firmware)<br>\    Image Length: 0x0001 blocks (512 bytes)<br>\    Last PCI Image.<br>     0: start1   ( 16-bit offsets)<br>     1:   format:    0x08<br>     2:   checksum:  0x33d5 (Ok)<br>     4:   len:       0x009e ( 158 bytes)<br>     8: named-token hello/goodbye 0x800<br>    25: b(:) <br>    26:     b?branch 0x0028 ( =dec 40  dest = 67 )<br>    29:         b(") ( len=0x1f [31 bytes] )<br>                        " Hello, you big beautiful world!"<br>    62:         type <br>    63:         bbranch 0x0030 ( =dec 48  dest = 112 )<br>    66:         b(&gt;resolve) <br>    67:         b(") ( len=0x29 [41 bytes] )<br>                        " Goodbye, cruel world.  Gggga-a-a-ackkkkk!"<br>   110:         type <br>   111:     b(&gt;resolve) <br>   112: b(;) <br>   113: named-token I-say-hello 0x801<br>   128: b(:) <br>   129:     -1 <br>   130:     hello/goodbye <br>   132: b(;) <br>   133: named-token You-say-goodbye 0x802<br>   152: b(:) <br>   153:     0 <br>   154:     hello/goodbye <br>   156: b(;) <br>   157: end0 <br>\  Detokenization finished normally after 158 bytes.<br>\  PCI Image padded with 302 bytes of zero</pre>
+ style="font-family: courier new; margin-left: 40px; color: rgb(204, 0, 0);">\  PCI Header identified
+\    Offset to Data Structure = 0x001c (28)
+\  PCI Data Structure identified
+\    Data Structure Length = 0x0018 (24)
+\    Vendor ID: 0x17d5
+\    Device ID: 0x5417
+\    Class Code: 0x020000  (Ethernet controller)
+\    Image Revision: 0xf2ed
+\    Code Type: 0x01 (Open Firmware)
+\    Image Length: 0x0001 blocks (512 bytes)
+\    Last PCI Image.
+     0: start1   ( 16-bit offsets)
+     1:   format:    0x08
+     2:   checksum:  0x33d5 (Ok)
+     4:   len:       0x009e ( 158 bytes)
+     8: named-token hello/goodbye 0x800
+    25: b(:) 
+    26:     b?branch 0x0028 ( =dec 40  dest = 67 )
+    29:         b(") ( len=0x1f [31 bytes] )
+                " Hello, you big beautiful world!"
+    62:         type 
+    63:         bbranch 0x0030 ( =dec 48  dest = 112 )
+    66:         b(&gt;resolve) 
+    67:         b(") ( len=0x29 [41 bytes] )
+                " Goodbye, cruel world.  Gggga-a-a-ackkkkk!"
+   110:         type 
+   111:     b(&gt;resolve) 
+   112: b(;) 
+   113: named-token I-say-hello 0x801
+   128: b(:) 
+   129:     -1 
+   130:     hello/goodbye 
+   132: b(;) 
+   133: named-token You-say-goodbye 0x802
+   152: b(:) 
+   153:     0 
+   154:     hello/goodbye 
+   156: b(;) 
+   157: end0 
+\  Detokenization finished normally after 158 bytes.
+\  PCI Image padded with 302 bytes of zero</pre>
 <h3 style="margin-left: 40px;"><a class="mozTocH3" name="mozTocId460016"></a><a
  name="with_verbose_and_offsets"></a>DeTokenizer output
 with both the "verbose" and "offsets" options selected:</h3>
@@ -152,7 +283,55 @@ looks like this:<br>
 <br>
 </div>
 <pre
- style="font-family: courier new; margin-left: 40px; color: rgb(204, 0, 0);">\  Welcome to the OpenBIOS detokenizer v0.6.1<br>\  detok Copyright(c) 2001-2005 by Stefan Reinauer.<br>\  Written by Stefan Reinauer<br>\  This program is free software; you may redistribute it under the terms of<br>\  the GNU General Public License.  This program has absolutely no warranty.<br>\  <br>\  (C) Copyright 2005 IBM Corporation.  All Rights Reserved.<br>\  PCI Header identified<br>\    Offset to Data Structure = 0x001c (28)<br>\  PCI Data Structure identified<br>\    Data Structure Length = 0x0018 (24)<br>\    Vendor ID: 0x17d5<br>\    Device ID: 0x5417<br>\    Class Code: 0x020000  (Ethernet controller)<br>\    Image Revision: 0xf2ed<br>\    Code Type: 0x01 (Open Firmware)<br>\    Image Length: 0x0001 blocks (512 bytes)<br>\    Last PCI Image.<br>     0: start1 ( 0x0f1 )   ( 16-bit offsets)<br>     1:   format:    0x08<br>     2:   checksum:  0x33d5 (Ok)<br>     4:   len:       0x009e ( 158 bytes)<br>     8: named-token ( 0x0b6 ) hello/goodbye 0x800<br>    25: b(:) ( 0x0b7 ) <br>    26:     b?branch ( 0x014 ) 0x0028 ( =dec 40  dest = 67 )<br>    29:         b(") ( 0x012 ) ( len=0x1f [31 bytes] )<br>                        " Hello, you big beautiful world!"<br>    62:         type ( 0x090 ) <br>    63:         bbranch ( 0x013 ) 0x0030 ( =dec 48  dest = 112 )<br>    66:         b(&gt;resolve) ( 0x0b2 ) <br>    67:         b(") ( 0x012 ) ( len=0x29 [41 bytes] )<br>                        " Goodbye, cruel world.  Gggga-a-a-ackkkkk!"<br>   110:         type ( 0x090 ) <br>   111:     b(&gt;resolve) ( 0x0b2 ) <br>   112: b(;) ( 0x0c2 ) <br>   113: named-token ( 0x0b6 ) I-say-hello 0x801<br>   128: b(:) ( 0x0b7 ) <br>   129:     -1 ( 0x0a4 ) <br>   130:     hello/goodbye ( 0x800 ) <br>   132: b(;) ( 0x0c2 ) <br>   133: named-token ( 0x0b6 ) You-say-goodbye 0x802<br>   152: b(:) ( 0x0b7 ) <br>   153:     0 ( 0x0a5 ) <br>   154:     hello/goodbye ( 0x800 ) <br>   156: b(;) ( 0x0c2 ) <br>   157: end0 ( 0x000 ) <br>\  Detokenization finished normally after 158 bytes.<br>\  PCI Image padded with 302 bytes of zero</pre>
+ style="font-family: courier new; margin-left: 40px; color: rgb(204, 0, 0);">\  Welcome to detok - FCode detokenizer v1.4.0
+\  (C) Copyright 2001-2026 Stefan Reinauer
+\  (C) Copyright 2006 coresystems GmbH
+\  (C) Copyright 2005 IBM Corporation.  All Rights Reserved.
+\  Written by Stefan Reinauer
+\  This program is free software; you may redistribute it under the terms of
+\  the GNU General Public License v2. This program has absolutely no warranty.
+\  
+\  PCI Header identified
+\    Offset to Data Structure = 0x001c (28)
+\  PCI Data Structure identified
+\    Data Structure Length = 0x0018 (24)
+\    Vendor ID: 0x17d5
+\    Device ID: 0x5417
+\    Class Code: 0x020000  (Ethernet controller)
+\    Image Revision: 0xf2ed
+\    Code Type: 0x01 (Open Firmware)
+\    Image Length: 0x0001 blocks (512 bytes)
+\    Last PCI Image.
+     0: start1 ( 0x0f1 )   ( 16-bit offsets)
+     1:   format:    0x08
+     2:   checksum:  0x33d5 (Ok)
+     4:   len:       0x009e ( 158 bytes)
+     8: named-token ( 0x0b6 ) hello/goodbye 0x800
+    25: b(:) ( 0x0b7 ) 
+    26:     b?branch ( 0x014 ) 0x0028 ( =dec 40  dest = 67 )
+    29:         b(") ( 0x012 ) ( len=0x1f [31 bytes] )
+                " Hello, you big beautiful world!"
+    62:         type ( 0x090 ) 
+    63:         bbranch ( 0x013 ) 0x0030 ( =dec 48  dest = 112 )
+    66:         b(&gt;resolve) ( 0x0b2 ) 
+    67:         b(") ( 0x012 ) ( len=0x29 [41 bytes] )
+                " Goodbye, cruel world.  Gggga-a-a-ackkkkk!"
+   110:         type ( 0x090 ) 
+   111:     b(&gt;resolve) ( 0x0b2 ) 
+   112: b(;) ( 0x0c2 ) 
+   113: named-token ( 0x0b6 ) I-say-hello 0x801
+   128: b(:) ( 0x0b7 ) 
+   129:     -1 ( 0x0a4 ) 
+   130:     hello/goodbye ( 0x800 ) 
+   132: b(;) ( 0x0c2 ) 
+   133: named-token ( 0x0b6 ) You-say-goodbye 0x802
+   152: b(:) ( 0x0b7 ) 
+   153:     0 ( 0x0a5 ) 
+   154:     hello/goodbye ( 0x800 ) 
+   156: b(;) ( 0x0c2 ) 
+   157: end0 ( 0x000 ) 
+\  Detokenization finished normally after 158 bytes.
+\  PCI Image padded with 302 bytes of zero</pre>
 <div style="margin-left: 80px;">There's another option called "line
 numbers" but it only numbers the
 lines of output.&nbsp; It's easy enough to describe, and so needs no
@@ -180,9 +359,9 @@ conventions.<br>
 Options</h3>
 <div style="margin-left: 40px;">Command-Line option Switches are
 case-sensitive;
-only one option has an applicable argument, and that one is a file
-name.&nbsp; Its case sensitivity is, of course, dependent on the Host
-Operating System.<br>
+two options have an argument:&nbsp; <span style="font-family: courier new,courier,monospace; font-weight: bold;">-f</span>&nbsp;, the name of a file,
+and&nbsp; <span style="font-family: courier new,courier,monospace; font-weight: bold;">-M</span>&nbsp;, a version.&nbsp; Each option also has a long
+form, which&nbsp; <span style="font-family: courier new,courier,monospace; font-weight: bold;">-h</span>&nbsp; lists.<br>
 </div>
 <h4 style="margin-left: 40px;"><a class="mozTocH4" name="mozTocId403694"></a>Switches</h4>
 <ul style="margin-left: 40px;">
@@ -194,6 +373,12 @@ or&nbsp; <span
 <div style="margin-left: 80px;">Print a brief help message and then
 exit.
 </div>
+<ul style="margin-left: 40px;">
+  <li><span style="font-family: courier new,courier,monospace; font-weight: bold;">-V</span></li>
+</ul>
+<div style="margin-left: 80px;">Print the version and the copyright notice and then exit.
+</div>
+
 <ul style="margin-left: 40px;">
   <li><span
  style="font-weight: bold; font-family: courier new,courier,monospace;">-v</span></li>
@@ -232,6 +417,17 @@ are mutually exclusive; if both are specified, <span
 favoured.</p>
 </div>
 <ul style="margin-left: 40px;">
+  <li><span style="font-family: courier new,courier,monospace; font-weight: bold;">-2</span></li>
+</ul>
+<div style="margin-left: 80px;">Use the names of FCode 2.x, such as&nbsp; <span style="font-family: courier new,courier,monospace; font-weight: bold;">attribute</span>&nbsp; and&nbsp; <span style="font-family: courier new,courier,monospace; font-weight: bold;">xdrint</span>&nbsp;.
+</div>
+<ul style="margin-left: 40px;">
+  <li><span style="font-family: courier new,courier,monospace; font-weight: bold;">-3</span></li>
+</ul>
+<div style="margin-left: 80px;">Use the names of FCode 3.x.&nbsp; This is the default.
+</div>
+
+<ul style="margin-left: 40px;">
   <li><span
  style="font-family: courier new,courier,monospace; font-weight: bold;">-a</span></li>
 </ul>
@@ -259,7 +455,7 @@ range for programs, is also reported where it is defined.<br>
   <li><span
  style="font-family: courier new,courier,monospace; font-weight: bold;">-s</span></li>
 </ul>
-<div style="margin-left: 80px;">Source.&nbsp; Print Forth source
+<div style="margin-left: 80px;"><a name="Source_Option"></a>Source.&nbsp; Print Forth source
 instead of the listing.&nbsp; Tokenizing that source with&nbsp; <span
  style="font-family: courier new,courier,monospace; font-weight: bold;">toke</span>&nbsp;
 gives the same bytes as the input, so a binary can be changed at the
