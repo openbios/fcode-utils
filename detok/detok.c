@@ -62,8 +62,6 @@ bool mac_fcode = false;
  *       TRUE preceding an exit   */
 static void print_copyright(bool is_error)
 {
-	typedef void (*vfunct)(char *); /*  Pointer to function returning void  */
-	vfunct pfunct;
 	char buffr[512];
 
 	sprintf(buffr, "Welcome to detok - FCode detokenizer v" FCODE_UTILS_VERSION "\n" CORE_COPYR
@@ -73,9 +71,10 @@ static void print_copyright(bool is_error)
 		       "under the terms of\nthe GNU General Public License v2. "
 		       "This program has absolutely no warranty.\n\n");
 
-	pfunct = (is_error ? (vfunct) printf : printremark);
-
-	(*pfunct)(buffr);
+	if (is_error)
+		printf("%s", buffr);
+	else
+		printremark(buffr);
 }
 
 static void usage(char *name)
