@@ -131,3 +131,5 @@ WriteErr , , , ( trap '' XFSZ ; ulimit -f 0 ; toke -o WriteErr.full.fc WriteErr.
 QuietWarn , , , +V
 #  Errors in  extern[ ... ]extern  and  import
 ExternErr , , -i
+#  The messages for errors in macros
+MacroErr , , -i

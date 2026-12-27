@@ -128,3 +128,5 @@ Quiet , , , +V toke -V | grep -c 'FCode tokenizer' ; toke Quiet.fth | grep -c .
 Version , , , ./Version.scr
 #  extern[ ... ]extern  and  import
 Extern
+#  Macros that contain  reset-symbols ,  finish-device  or  fcode-end
+MacroEnds

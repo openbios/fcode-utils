@@ -115,8 +115,8 @@ Suppressing binary output.
 Tokenizing  UserMacros_cpy1.fth   Binary output to UserMacros_cpy1.fc   FLoad-list to UserMacros_cpy1.fl   Dependency-list to UserMacros_cpy1.P 
 Advisory:  File was found in UserMacros_cpy1.fth
 Advisory:  File UserMacros_cpy1.fth, Line 10.  FCODE-VERSION2 encountered; processing...
-Message:  File UserMacros_cpy1.fth, Line 15.  (Output Position = 67).  Look out, look out look out! ##Crash!# 
-Message:  File UserMacros_cpy1.fth, Line 16.  (Output Position = 67).  I'll never forget you #Leader of the Pack!#
+Message:  File UserMacros_cpy1.fth, Line 15.  In macro f[lookout.  (Output Position = 67).  Look out, look out look out! ##Crash!# 
+Message:  File UserMacros_cpy1.fth, Line 16.  In macro f[lookquote.  (Output Position = 67).  I'll never forget you #Leader of the Pack!#
 Advisory:  File UserMacros_cpy1.fth, Line 21.  (Output Position = 67).  FCode-token Assignment Counter is unchanged from 0x800.
 Message:  File UserMacros_cpy1.fth, Line 29.  (Output Position = 92).   Now for some fun
 Advisory:  File UserMacros_cpy1.fth, Line 46.  (Output Position = 245).  FCode-token Assignment Counter of 0x808 has been saved on stack.
