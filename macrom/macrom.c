@@ -49,6 +49,17 @@
  *          device ID and a class code, all ones where not used) and
  *          the FCode program for a built-in device.
  *
+ *      The layout in the 4 MB boot ROMs of older Power Macs, with versions
+ *          1.0.5 to 2.4 of Open Firmware:
+ *
+ *      Open Firmware is an XCOFF file with only a .text section, on a
+ *          64 KB boundary, and is not compressed.  The section holds the
+ *          Forth kernel, the FCode program, and the items.  In front of
+ *          the FCode of each item are the same 16 bytes, except that the
+ *          first word is the distance to those of the previous item, a
+ *          negative number.  Small numbers in the place of the class
+ *          code stand for other built-in devices.
+ *
  **************************************************************************** */
 
 #include <stdio.h>
@@ -62,8 +73,9 @@
 #include "longopts.h"
 #include "version.h"
 
-#define ITEM_HEADER 32
-#define ITEM_PREFIX 16
+#define ITEM_HEADER  32
+#define ITEM_PREFIX  16
+#define XCOFF_HEADER 60
 
 static unsigned char *rom;
 static size_t romlen;
@@ -212,10 +224,50 @@ static int kernel_names(const unsigned char *k, size_t klen, FILE *list)
 	return count;
 }
 
+/*  The largest valid FCode program in  len  bytes at  data ;  its length
+ *      is returned in *fclen , 0 if there is none.
+ */
+static size_t largest_fcode(const unsigned char *data, size_t len, size_t *fclen)
+{
+	size_t p = len, q;
+
+	*fclen = 0;
+	for (q = 0; q < len; q++) {
+		size_t n = fcode_at(data + q, len - q);
+
+		if (n > *fclen) {
+			*fclen = n;
+			p = q;
+		}
+	}
+	return p;
+}
+
+/*  Write the Forth kernel, the FCodes it names, and the FCode program  */
+static void write_firmware(const unsigned char *kernel, size_t klen, const unsigned char *fcode,
+			   size_t fclen)
+{
+	char path[1024];
+	FILE *list;
+
+	write_file("kernel.bin", kernel, klen);
+	write_file("openfirmware.fc", fcode, fclen);
+	snprintf(path, sizeof(path), "%s/kernel.fcodes", outdir);
+	list = fopen(path, "w");
+	if (!list) {
+		fprintf(stderr, "macrom: cannot write %s: %s\n", path, strerror(errno));
+		exit(1);
+	}
+	fprintf(list, "#  FCodes named by the Forth kernel, "
+		      "for  detok -m -f\n");
+	kernel_names(kernel, klen, list);
+	fclose(list);
+}
+
 /*  An entry that unpacks to the Forth kernel and the FCode program  */
 static void unpack_entry(int indx, size_t start, size_t inlen, int extract)
 {
-	size_t len, p, q, fclen = 0;
+	size_t len, p, fclen;
 	unsigned char *data = lzss(rom + start, inlen, &len);
 	char name[32];
 
@@ -223,15 +275,7 @@ static void unpack_entry(int indx, size_t start, size_t inlen, int extract)
 	/*  The FCode program is the largest valid one;  the kernel is
 	 *      before it.
 	 */
-	p = len;
-	for (q = 0; q < len; q++) {
-		size_t n = fcode_at(data + q, len - q);
-
-		if (n > fclen) {
-			fclen = n;
-			p = q;
-		}
-	}
+	p = largest_fcode(data, len, &fclen);
 	if (p < len) {
 		int names = kernel_names(data, p, NULL);
 
@@ -244,23 +288,8 @@ static void unpack_entry(int indx, size_t start, size_t inlen, int extract)
 	}
 	snprintf(name, sizeof(name), "entry%d.bin", indx);
 	write_file(name, data, len);
-	if (p < len) {
-		char path[1024];
-		FILE *list;
-
-		write_file("kernel.bin", data, p);
-		write_file("openfirmware.fc", data + p, fclen);
-		snprintf(path, sizeof(path), "%s/kernel.fcodes", outdir);
-		list = fopen(path, "w");
-		if (!list) {
-			fprintf(stderr, "macrom: cannot write %s: %s\n", path, strerror(errno));
-			exit(1);
-		}
-		fprintf(list, "#  FCodes named by the Forth kernel, "
-			      "for  detok -m -f\n");
-		kernel_names(data, p, list);
-		fclose(list);
-	}
+	if (p < len)
+		write_firmware(data, p, data + p, fclen);
 	free(data);
 }
 
@@ -283,6 +312,30 @@ static size_t item_at(size_t p)
 	return len;
 }
 
+/*  What the 16 bytes in front of an item say it is for  */
+static void print_ids(const unsigned char *prefix)
+{
+	unsigned long id = be32(prefix + 4);
+	unsigned long class = be32(prefix + 8);
+
+	if (id != 0xffffffffUL)
+		printf(", PCI %04lx:%04lx", id & 0xffff, id >> 16);
+	if (class != 0xffffffffUL)
+		printf(", class %06lx", class);
+}
+
+/*  Write item  n  to a file with its name  */
+static void write_item(int n, const char *name, int is_fcode, const unsigned char *data, size_t len)
+{
+	char file[64], *c;
+
+	snprintf(file, sizeof(file), "%02d-%s.%s", n, name, is_fcode ? "fc" : "bin");
+	for (c = file; *c; c++)
+		if (!isalnum((unsigned char) *c) && !strchr(".,-_+", *c))
+			*c = '_';
+	write_file(file, data, len);
+}
+
 /*  An entry that is a series of items  */
 static void unpack_items(int indx, size_t start, int extract)
 {
@@ -294,17 +347,10 @@ static void unpack_items(int indx, size_t start, int extract)
 		size_t outlen, fclen = 0;
 		unsigned char *data = lzss(rom + p + ITEM_HEADER, len - ITEM_HEADER, &outlen);
 		const char *name = (const char *) rom + p + 4;
-		char file[64], *c;
 
 		printf("    %-26s at 0x%zx, %zu bytes unpacked", name, p, outlen);
 		if (outlen >= ITEM_PREFIX) {
-			unsigned long id = be32(data + 4);
-			unsigned long class = be32(data + 8);
-
-			if (id != 0xffffffffUL)
-				printf(", PCI %04lx:%04lx", id & 0xffff, id >> 16);
-			if (class != 0xffffffffUL)
-				printf(", class %06lx", class);
+			print_ids(data);
 			fclen = fcode_at(data + ITEM_PREFIX, outlen - ITEM_PREFIX);
 		}
 		if (fclen)
@@ -312,16 +358,12 @@ static void unpack_items(int indx, size_t start, int extract)
 		printf("\n");
 
 		if (extract) {
-			snprintf(file, sizeof(file), "%02d-%s.%s", n, name, fclen ? "fc" : "bin");
-			for (c = file; *c; c++)
-				if (!isalnum((unsigned char) *c) && !strchr(".,-_+", *c))
-					*c = '_';
 			if (fclen)
-				write_file(file, data + ITEM_PREFIX, fclen);
+				write_item(n, name, 1, data + ITEM_PREFIX, fclen);
 			else if (outlen > ITEM_PREFIX)
-				write_file(file, data + ITEM_PREFIX, outlen - ITEM_PREFIX);
+				write_item(n, name, 0, data + ITEM_PREFIX, outlen - ITEM_PREFIX);
 			else
-				write_file(file, data, outlen);
+				write_item(n, name, 0, data, outlen);
 		}
 		free(data);
 	}
@@ -389,11 +431,133 @@ static void list_block(size_t o, int extract)
 	}
 }
 
+/*  An XCOFF file at o with a .text section and nothing else:  the start
+ *      and length of the section
+ */
+static int xcoff_at(size_t o, size_t *start, size_t *len)
+{
+	unsigned long off, size;
+
+	if (o + XCOFF_HEADER > romlen || be32(rom + o) != 0x01df0001UL)
+		return 0;
+	/*  No optional header;  then the section header is at +20  */
+	if (rom[o + 16] || rom[o + 17] || memcmp(rom + o + 20, ".text\0\0\0", 8))
+		return 0;
+	size = be32(rom + o + 36);
+	off = be32(rom + o + 40);
+	if (off < XCOFF_HEADER || off >= romlen - o || size > romlen - o - off)
+		return 0;
+	*start = o + off;
+	*len = size;
+	return 1;
+}
+
+/*  The item after the one at p, or  end  if that is the last one.  The
+ *      first word of an item is the distance to the previous one.
+ */
+static size_t next_item(size_t p, size_t end)
+{
+	size_t q;
+
+	for (q = p + ITEM_PREFIX; q + ITEM_PREFIX < end; q += 4)
+		if (be32(rom + q) == ((p - q) & 0xffffffffUL))
+			return q;
+	return end;
+}
+
+/*  The first name the FCode of an item gives a device:  a string, and
+ *      the FCode of  device-name
+ */
+static void item_name(const unsigned char *p, size_t len, char *name)
+{
+	size_t i, k;
+
+	strcpy(name, "unnamed");
+	for (i = 0; i + 4 < len; i++) {
+		size_t n = p[i + 1];
+
+		if (p[i] != 0x12 || n < 1 || n > 31 || i + 2 + n + 2 > len ||
+		    p[i + 2 + n] != 0x02 || p[i + 3 + n] != 0x01)
+			continue;
+		for (k = 0; k < n && p[i + 2 + k] > 0x20 && p[i + 2 + k] < 0x7f; k++)
+			;
+		if (k < n)
+			continue;
+		memcpy(name, p + i + 2, n);
+		name[n] = '\0';
+		return;
+	}
+}
+
+/*  Open Firmware as an XCOFF file, in older ROMs.  Return whether the
+ *      file holds an FCode program.
+ */
+static int list_xcoff(size_t o, size_t start, size_t len, int extract)
+{
+	static const char banner[] = "Open Firmware, ";
+	const size_t blen = sizeof(banner) - 1;
+	size_t end = start + len, p, q, fclen, prog;
+	int n;
+
+	prog = start + largest_fcode(rom + start, len, &fclen);
+	if (!fclen)
+		return 0;
+
+	printf("Open Firmware");
+	for (p = prog; p + blen < prog + fclen; p++) {
+		if (memcmp(rom + p, banner, blen))
+			continue;
+		printf(" ");
+		for (q = p + blen; q < prog + fclen && (isalnum(rom[q]) || rom[q] == '.'); q++)
+			putchar(rom[q]);
+		break;
+	}
+	printf(" at 0x%zx, 0x%zx bytes\n", o, end - o);
+	printf("    Forth kernel: at 0x%zx, 0x%zx bytes, %d named FCodes\n", start, prog - start,
+	       kernel_names(rom + start, prog - start, NULL));
+	printf("    FCode program: at 0x%zx, 0x%zx bytes\n", prog, fclen);
+	if (extract)
+		write_firmware(rom + start, prog - start, rom + prog, fclen);
+
+	/*  The first item is aligned, and follows the program  */
+	p = (prog + fclen + 3) & ~(size_t) 3;
+	for (n = 0; n < 4; n++, p += 4) {
+		if (p + ITEM_PREFIX >= end)
+			return 1;
+		if (next_item(p, end) < end ||
+		    fcode_at(rom + p + ITEM_PREFIX, end - p - ITEM_PREFIX))
+			break;
+	}
+	if (n == 4)
+		return 1;
+
+	printf("  Items\n");
+	for (n = 0; p < end; p = q, n++) {
+		const unsigned char *data = rom + p + ITEM_PREFIX;
+		size_t outlen;
+		char name[32];
+
+		q = next_item(p, end);
+		outlen = q - p - ITEM_PREFIX;
+		fclen = fcode_at(data, outlen);
+		item_name(data, fclen ? fclen : outlen, name);
+		printf("    %-26s at 0x%zx", name, p);
+		print_ids(rom + p);
+		if (fclen)
+			printf(", FCode 0x%zx bytes", fclen);
+		else
+			printf(", 0x%zx bytes", outlen);
+		printf("\n");
+		if (extract)
+			write_item(n, name, fclen != 0, data, fclen ? fclen : outlen);
+	}
+	return 1;
+}
+
 static void usage(void)
 {
 	printf("usage: macrom [-d directory] rom-file\n\n"
-	       "         -d directory  unpack the first loader block's "
-	       "entries into directory\n"
+	       "         -d directory  unpack Open Firmware into directory\n"
 	       "         -V, --version print the version\n"
 	       "         -h, --help    print this help text\n\n");
 }
@@ -465,8 +629,14 @@ int main(int argc, char **argv)
 		list_block(o, outdir && !blocks);
 		blocks++;
 	}
+	for (o = 0; !blocks && o < romlen; o += 0x10000) {
+		size_t start, len;
+
+		if (xcoff_at(o, &start, &len))
+			blocks = list_xcoff(o, start, len, outdir != NULL);
+	}
 	if (!blocks) {
-		fprintf(stderr, "macrom: no loader block found in %s\n", argv[optind]);
+		fprintf(stderr, "macrom: no Open Firmware found in %s\n", argv[optind]);
 		return 1;
 	}
 	free(rom);

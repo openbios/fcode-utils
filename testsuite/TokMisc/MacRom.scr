@@ -14,7 +14,11 @@ dump-mac-rom -d MacRom.dump MacRom.bin > /dev/null
 ls MacRom.dump
 cat MacRom.dump/program.fcodes MacRom.dump/all.fcodes
 cat MacRom.dump/00-test-device.DeTok MacRom.dump/01-bare_item.DeTok
-echo "=== a file without a loader block"
+echo "=== the layout of older ROMs"
+dump-mac-rom -d MacRom.old MacRomOld.bin
+ls MacRom.old
+cat MacRom.old/all.fcodes MacRom.old/*.DeTok
+echo "=== a file without Open Firmware"
 macrom MacRom.fth
 echo "exit status: $?"
-rm -rf MacRom.out MacRom.dump
+rm -rf MacRom.out MacRom.dump MacRom.old

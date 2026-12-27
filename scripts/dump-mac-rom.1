@@ -1,4 +1,4 @@
-.TH DUMP-MAC-ROM 1 2026-12-19 "fcode-utils"
+.TH DUMP-MAC-ROM 1 2026-12-26 "fcode-utils"
 .SH NAME
 dump-mac-rom \- unpack a PowerPC Mac boot ROM and decompile its Open Firmware
 .SH SYNOPSIS
@@ -32,6 +32,15 @@ It then writes the listing of each FCode program and item, from
 .BR "detok \-m \-f all.fcodes" ,
 in a file named like it, ending in
 .BR .DeTok .
+.PP
+If the ROM gives a version of Open Firmware that
+.B "detok \-M"
+knows, it uses that instead of
+.BR \-m .
+.B all.fcodes
+then has only the FCodes of
+.BR openfirmware.fc ,
+as detok has the names of the others.
 .PP
 The options are:
 .TP
