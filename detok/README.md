@@ -63,8 +63,9 @@ from the source.
   a hexadecimal number and a name, such as `407 my-word`.
 - `-2` prints the names of FCode 2.x where they differ from 3.x.
 - `-m` reads the FCode in the boot ROMs of PowerPC Macs, and `-M version` that
-  of older versions of Apple's Open Firmware. `dump-mac-rom` unpacks such a ROM
-  and runs detok on its contents.
+  of older versions of Apple's Open Firmware.
+  [`dump-mac-rom`](../scripts/README.md) unpacks the ROM of a Mac mini G4 and
+  runs detok on its contents.
 
 `man detok` has all options, and [detok.html](../documentation/detok.html) in
 `documentation` describes the output in more detail.
