@@ -1,0 +1,8 @@
+#!/bin/sh
+#
+#  The same source without the CR of each line must give the same FCode
+
+tr -d '\r' < CrLf.fth > CrLf.tmp
+toke -o CrLf.tmp.fc CrLf.tmp 2> /dev/null
+cmp CrLf.fc CrLf.tmp.fc && echo "Same FCode with both kinds of line ends"
+rm -f CrLf.tmp CrLf.tmp.fc
