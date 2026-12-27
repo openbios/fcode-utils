@@ -9,13 +9,13 @@ for PCI option ROMs and the boot ROMs of PowerPC Macs.
 | --- | --- |
 | [`toke`](toke/README.md) | Translates Forth source into FCode, with a PCI ROM header if you want one |
 | [`detok`](detok/README.md) | Decodes FCode into a listing or into Forth source |
-| `romheaders` | Prints the headers in a PCI option ROM and extracts its FCode |
-| `dump-pci-rom` | Splits a PCI option ROM into its images and decompiles them |
-| `macrom` | Lists and unpacks the Open Firmware in the boot ROM of a PowerPC Mac |
-| `dump-mac-rom` | Does the same and decodes every FCode program it finds |
+| [`romheaders`](romheaders/README.md) | Prints the headers in a PCI option ROM and extracts its FCode |
+| [`dump-pci-rom`](scripts/README.md) | Splits a PCI option ROM into its images and decompiles them |
+| [`macrom`](macrom/README.md) | Lists and unpacks the Open Firmware in the boot ROM of a PowerPC Mac |
+| [`dump-mac-rom`](scripts/README.md) | Does the same and decodes every FCode program it finds |
 
-`localvalues` has the Forth support code for named parameters and local
-variables in FCode; see [toke](toke/README.md#local-values).
+[`localvalues`](localvalues/README.md) has the Forth support code for named
+parameters and local variables in FCode.
 
 ## Installing
 
