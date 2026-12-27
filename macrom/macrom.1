@@ -1,4 +1,4 @@
-.TH MACROM 1 2026-12-19 "fcode-utils"
+.TH MACROM 1 2026-12-26 "fcode-utils"
 .SH NAME
 macrom \- list and unpack the Open Firmware in a PowerPC Mac boot ROM
 .SH SYNOPSIS
@@ -7,27 +7,36 @@ macrom \- list and unpack the Open Firmware in a PowerPC Mac boot ROM
 .I file
 .SH DESCRIPTION
 .I Macrom
-lists the loader blocks in the boot ROM image
-.I file
-and the entries each describes: the loader block itself, raw data,
-LZSS-compressed data, and series of compressed items.
+finds Open Firmware in the boot ROM image
+.IR file :
+the Forth kernel, the FCode program that builds Open Firmware, and items,
+most of them FCode programs for built-in devices.
+It counts the FCodes the kernel's dictionary names.
+For each item it shows the name, the PCI vendor and device or class
+code it is for, and the length of its FCode program.
+It reads two layouts.
+.PP
+In the boot ROM of a 2005 Mac mini G4, Open Firmware is compressed.
+.I Macrom
+lists the loader blocks and the entries each describes: the loader block
+itself, raw data, LZSS-compressed data, and series of compressed items.
 A loader block holds the build date and the size of the ROM;
 the ROM may hold it twice.
 .PP
-In compressed data it finds the Forth kernel and the FCode program
-that builds Open Firmware, and counts the FCodes the kernel's
-dictionary names.
-For each item it shows the name, the PCI vendor and device or class
-code it is for, and the length of its FCode program.
-.PP
-The layout is that of the boot ROM of a 2005 Mac mini G4.
+In the 4 MB boot ROMs of older Power Macs, with versions 1.0.5 to 2.4 of Open
+Firmware, it is an XCOFF file that is not compressed.
+.I Macrom
+shows the version.
+The name of an item is the first one its FCode gives a device, or
+.B unnamed
+if it finds none.
 .PP
 The options are:
 .TP
 .BI \-d " dir"
-Also unpack the entries of the first loader block into
+Also unpack into
 .IR dir :
-each entry in
+each entry of the first loader block, if there is one, in
 .BI entry N .bin\fR,
 the Forth kernel in
 .BR kernel.bin ,
@@ -51,6 +60,6 @@ Print a short help and exit.
 .SH DIAGNOSTICS
 Exit status is 1 if
 .I file
-cannot be read, holds no loader block, or a file cannot be written.
+cannot be read, holds no Open Firmware in one of these layouts, or a file cannot be written.
 .SH SEE ALSO
 dump-mac-rom(1), detok(1)

@@ -3,8 +3,9 @@
 #  Generate MacRom.bin, a synthetic boot ROM in the layout macrom reads
 #  (see the comment at the top of macrom/macrom.c):  a loader block with
 #  four entries, a compressed Forth kernel and FCode program, two
-#  compressed items and some data.  Run it in this directory to
-#  regenerate the file.
+#  compressed items and some data;  and MacRomOld.bin, in the layout of
+#  older ROMs, an XCOFF file with a kernel, a program and four items that
+#  are not compressed.  Run it in this directory to regenerate the files.
 
 import struct
 
@@ -142,3 +143,34 @@ put(BLOCK, block)
 
 with open('MacRom.bin', 'wb') as f:
     f.write(rom)
+
+# The layout of older ROMs.  The program defines  double  as 0x800 and has
+# the version;  the items use it.
+old_body = (bytes.fromhex('ca') + name('double') + bytes.fromhex('08 00')
+            + bytes.fromhex('b7 47 1e c2')
+            + bytes.fromhex('12') + name('Open Firmware, 2.0.3')
+            + bytes.fromhex('90 00'))
+old_items = [
+    # the first one has no previous item
+    (0x0001106b, 0xffffffff,
+     fcode(bytes.fromhex('12') + name('first') + bytes.fromhex('02 01 a7 08 00 46 00'))),
+    # no FCode header, but a name
+    (0xffffffff, 0x0000000a,
+     bytes.fromhex('12') + name('a/b') + bytes.fromhex('02 01 00')),
+    # no name
+    (0xffffffff, 0x00000002, fcode(bytes.fromhex('a7 08 00 46 00'))),
+    (0x47541002, 0x00030000,
+     fcode(bytes.fromhex('12') + name('last') + bytes.fromhex('02 01 00'))),
+]
+text = bytearray(kernel + fcode(old_body))
+text += bytes(-len(text) % 4 + 4)               # and an empty word
+previous = None
+for pci, class_code, data in old_items:
+    link = 0 if previous is None else previous - len(text)
+    previous = len(text)
+    text += struct.pack('>iIII', link, pci, class_code, 0) + data
+    text += bytes(-len(text) % 4)
+xcoff = struct.pack('>HH4sIIHH', 0x01df, 1, b'date', 0, 0, 0, 0)
+xcoff += struct.pack('>8sIIIIIIHHI', b'.text', 0, 0, len(text), 60, 0, 0, 0, 0, 0x20)
+with open('MacRomOld.bin', 'wb') as f:
+    f.write(bytes(0x10000) + xcoff + text + bytes(0x100))

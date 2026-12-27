@@ -31,6 +31,6 @@ last one.
 This unpacks the boot ROM of a PowerPC Mac with [macrom](../macrom/README.md)
 (see there for the ROMs it reads), puts its listing into `layout.txt`, and
 writes a detok listing of each FCode program, ending in `.DeTok`. The names of
-the FCodes come from the ROM itself and are collected in `all.fcodes`.
+the FCodes come from the ROM itself and, for older ROMs, from detok.
 
 Both have manual pages.

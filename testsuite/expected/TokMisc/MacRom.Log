@@ -79,6 +79,92 @@ end0
 \  Detokenization finished normally after 5 bytes.
 End of file.
 
-=== a file without a loader block
-macrom: no loader block found in MacRom.fth
+=== the layout of older ROMs
+Open Firmware 2.0.3 at 0x10000, 0x170 bytes
+    Forth kernel: at 0x1003c, 0x7c bytes, 4 named FCodes
+    FCode program: at 0x100b8, 0x2e bytes
+  Items
+    first                      at 0x100ec, PCI 106b:0001, FCode 0x16 bytes
+    a/b                        at 0x10114, class 00000a, 0x8 bytes
+    unnamed                    at 0x1012c, class 000002, FCode 0xd bytes
+    last                       at 0x1014c, PCI 1002:4754, class 030000, FCode 0x11 bytes
+00-first.DeTok
+00-first.fc
+01-a_b.DeTok
+01-a_b.bin
+02-unnamed.DeTok
+02-unnamed.fc
+03-last.DeTok
+03-last.fc
+all.fcodes
+kernel.bin
+kernel.fcodes
+layout.txt
+openfirmware.DeTok
+openfirmware.fc
+program.fcodes
+0x800 double
+version1   ( 8-bit offsets)
+  format:    0x08
+  checksum:  0x0337 (Ok)
+  len:       0x0016 ( 22 bytes)
+b(") ( len=5 )
+" first"
+device-name 
+2 
+double 
+drop 
+end0 
+\  Detokenization finished normally after 22 bytes.
+End of file.
+
+
+\  Invalid FCode start byte.  Ignoring FCode header.
+b(") ( len=3 )
+" a/b"
+device-name 
+end0 
+\  Detokenization finished normally after 8 bytes.
+End of file.
+
+version1   ( 8-bit offsets)
+  format:    0x08
+  checksum:  0x00f5 (Ok)
+  len:       0x000d ( 13 bytes)
+2 
+double 
+drop 
+end0 
+\  Detokenization finished normally after 13 bytes.
+End of file.
+
+version1   ( 8-bit offsets)
+  format:    0x08
+  checksum:  0x01cd (Ok)
+  len:       0x0011 ( 17 bytes)
+b(") ( len=4 )
+" last"
+device-name 
+end0 
+\  Detokenization finished normally after 17 bytes.
+End of file.
+
+version1   ( 8-bit offsets)
+  format:    0x08
+  checksum:  0x0c13 (Ok)
+  len:       0x002e ( 46 bytes)
+external-token double 0x800
+b(:) 
+    dup 
+    + 
+b(;) 
+b(") ( len=0x14 [20 bytes] )
+" Open Firmware, 2.0.3"
+type 
+end0 
+\  Detokenization finished normally after 46 bytes.
+End of file.
+
+=== a file without Open Firmware
+macrom: no Open Firmware found in MacRom.fth
 exit status: 1

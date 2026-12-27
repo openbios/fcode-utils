@@ -23,7 +23,7 @@ usage() {
 Usage: dump-mac-rom [-v] [-d dir] file
 
 Write into dir (default: file.dump):
-  layout.txt         the loader block and its entries (macrom)
+  layout.txt         what the ROM holds (macrom)
   entryN.bin         entry N, unpacked
   kernel.bin         the Forth kernel
   kernel.fcodes      the FCodes its dictionary names
@@ -31,8 +31,9 @@ Write into dir (default: file.dump):
   NN-name.fc         the FCode program of a built-in device
   NN-name.bin        an item without an FCode header
   program.fcodes     the FCodes openfirmware.fc defines
-  all.fcodes         both lists, one name for each number
-  *.DeTok            the listing of each FCode program and item (detok -m)
+  all.fcodes         both lists, one name for each number;  only the
+                     second one if detok -M knows the names in the kernel
+  *.DeTok            the listing of each FCode program and item (detok -m or -M)
 
   -v        pass -v to detok
   -d dir    the directory to write into
@@ -86,20 +87,30 @@ mkdir -p "$dir" || exit 1
 cat "$dir/layout.txt"
 cd "$dir" || exit 1
 
+#  For the older ROMs, detok knows the names in the kernel by the version
+#  of Open Firmware;  otherwise take the ones macrom found.
+mac=-m
+names=
+kernel=
+[ ! -f kernel.fcodes ] || kernel=kernel.fcodes
+version=$(sed -n 's/^Open Firmware \([^ ]*\) at .*/\1/p' layout.txt)
+if [ -n "$version" ] && "$DETOK" -M "$version" openfirmware.fc > /dev/null 2>&1; then
+	mac="-M $version"
+	kernel=
+fi
+
 #  The FCodes the Open Firmware program defines, from its listing:
 #  each definition is a line  named-token NAME 0xNUMBER  (or new-token,
 #  external-token).  Then one list with a name for each number, the
 #  kernel's first.
-names=
-if [ -f kernel.fcodes ]; then
-	names="-f kernel.fcodes"
-fi
+[ -z "$kernel" ] || names="-f $kernel"
 if [ -f openfirmware.fc ]; then
 	# shellcheck disable=SC2086
-	"$DETOK" -m $names openfirmware.fc |
+	"$DETOK" $mac $names openfirmware.fc |
 	awk '$1 == "named-token" || $1 == "external-token" { print $3, $2 }' \
 		> program.fcodes
-	awk '!/^#/ && !seen[$1]++' kernel.fcodes program.fcodes > all.fcodes
+	# shellcheck disable=SC2086
+	awk '!/^#/ && !seen[$1]++' $kernel program.fcodes > all.fcodes
 	names="-f all.fcodes"
 fi
 
@@ -107,7 +118,7 @@ status=0
 for f in openfirmware.fc [0-9][0-9]-*.fc [0-9][0-9]-*.bin; do
 	[ -f "$f" ] || continue
 	# shellcheck disable=SC2086
-	if ! "$DETOK" -m $vflag $names "$f" > "${f%.*}.DeTok"; then
+	if ! "$DETOK" $mac $vflag $names "$f" > "${f%.*}.DeTok"; then
 		echo "dump-mac-rom: detok failed on $f" >&2
 		status=1
 	fi
