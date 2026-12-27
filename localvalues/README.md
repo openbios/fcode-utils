@@ -37,6 +37,6 @@ During development, `max-local-storage-size` returns the most that a test run
 has used. The development files redefine two words, so toke warns about
 duplicate definitions. Take them out again for the final build.
 
-[localvalues.html](../documentation/localvalues.html) in `documentation`
+[localvalues.html](https://openbios.github.io/fcode-utils/documentation/localvalues.html) in `documentation`
 describes the syntax and the implementation. The files here are under the
 Common Public License 1.0, not the GPL.
