@@ -1,0 +1,28 @@
+\  
+     0: start1 ( 0x0f1 )   ( 16-bit offsets)
+     1:   format:    0x08
+     2:   checksum:  0x1c4e (Ok)
+     4:   len:       0x005d ( 93 bytes)
+     8: named-token ( 0x0b6 ) two-lines 0x800
+    21: b(:) ( 0x0b7 ) 
+    22:     b(") ( 0x012 ) ( len=7 )
+            " one"( 0a )two"
+    31: b(;) ( 0x0c2 ) 
+    32: named-token ( 0x0b6 ) spaces 0x801
+    42: b(:) ( 0x0b7 ) 
+    43:     b(") ( 0x012 ) ( len=0xa [10 bytes] )
+            " one "( 0a ) two"( 0a )"
+    55: b(;) ( 0x0c2 ) 
+    56: named-token ( 0x0b6 ) value-word 0x802
+    70: b(:) ( 0x0b7 ) 
+    71:     b(lit) ( 0x010 ) 0x12
+    76: b(;) ( 0x0c2 ) 
+    77: named-token ( 0x0b6 ) use-mac 0x803
+    88: b(:) ( 0x0b7 ) 
+    89:     dup ( 0x047 ) 
+    90:     drop ( 0x046 ) 
+    91: b(;) ( 0x0c2 ) 
+    92: end0 ( 0x000 ) 
+\  Detokenization finished normally after 93 bytes.
+End of file.
+

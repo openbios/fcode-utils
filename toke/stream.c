@@ -976,7 +976,7 @@ FILE *open_expanded_file(const char *path_name, char *mode, char *for_what)
  *          Some filesystems use zeros for new-line; we need to convert
  *              those zeros to line-feeds.
  *          Similarly for files that have carr-ret/line-feed; the carr-ret
- *              will cause havoc; replace it w/ a space.
+ *              will cause havoc; remove it.  Replace any other w/ a space.
  *
  *      Revision History:
  *      Updated Thu, 07 Apr 2005 by David L. Paktor
@@ -993,11 +993,6 @@ FILE *open_expanded_file(const char *path_name, char *mode, char *for_what)
  *          Collect missing (inaccessible) filenames
  *      Updated Fri, 17 Mar 2006 David L. O'Paktor
  *          Add support for Include-List search
- *
- *      Still to be done:
- *          Set a flag when carr-ret has been replaced by space;
- *              when a string crosses a line, if this flag is set,
- *              issue a warning that an extra space has been inserted.
  *
  **************************************************************************** */
 
@@ -1037,17 +1032,26 @@ bool init_stream(const char *name)
 				free(newbuf);
 			} else {
 				unsigned int i;
+				unsigned int j = 0;
 
 				retval = true;
 				/*  Replace zeroes in the file with LineFeeds. */
-				/*  Replace carr-rets with spaces.  */
+				/*  Remove the carr-ret of carr-ret/line-feed, so
+				 *      that strings across lines are the same as
+				 *      with line-feeds only.
+				 *  Replace other carr-rets with spaces.
+				 */
 				for (i = 0; i < ilen; i++) {
 					char test_c = newbuf[i];
+					if (test_c == 0x0d && i + 1 < ilen && newbuf[i + 1] == 0x0a)
+						continue;
 					if (test_c == 0)
-						newbuf[i] = 0x0a;
+						test_c = 0x0a;
 					if (test_c == 0x0d)
-						newbuf[i] = ' ';
+						test_c = ' ';
+					newbuf[j++] = test_c;
 				}
+				ilen = j;
 				newbuf[ilen] = 0;
 
 				init_inbuf(newbuf, ilen);

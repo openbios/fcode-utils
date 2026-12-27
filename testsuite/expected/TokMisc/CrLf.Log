@@ -1,0 +1,16 @@
+toke -v CrLf.fth
+
+
+
+Tokenizing  CrLf.fth   Binary output to CrLf.fc 
+Advisory:  File CrLf.fth, Line 2.  FCODE-VERSION2 encountered; processing...
+Warning:  File CrLf.fth, Line 5.  (Output Position = 22).  Multi-line string, started on line 4 in definition of  TWO-LINES  , which started on line 4
+Warning:  File CrLf.fth, Line 6.  (Output Position = 32).  Duplicate definition:   spaces  already exists as a MACRO in the core vocabulary.
+Warning:  File CrLf.fth, Line 7.  (Output Position = 43).  Multi-line string, started on line 6 in definition of  SPACES  , which started on line 6
+Warning:  File CrLf.fth, Line 9.  (Output Position = 71).  Multi-line comment, started on line 8 in definition of  VALUE-WORD  , which started on line 8
+Advisory:  File CrLf.fth, Line 12.  (Output Position = 92).  FCODE-END encountered; processing...
+toke: checksum is 0x1c4e (93 bytes).  Last assigned FCode = 0x803
+Tokenization completed.  4 Warnings, 2 Advisories.
+toke: wrote 93 bytes to bytecode file 'CrLf.fc'
+Tokenization completed.  4 Warnings.
+Same FCode with both kinds of line ends
