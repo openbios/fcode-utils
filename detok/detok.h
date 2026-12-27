@@ -66,10 +66,25 @@ typedef struct token {
  *      them from the stack.  Eight tokens each fetch and store local
  *      0 to 7.  The kernel names only the first of each group.
  */
-#define MAC_PUSHLOCALS	0x407
-#define MAC_LOCAL_FETCH 0x410
-#define MAC_LOCAL_STORE 0x418
-#define MAC_LOCALS_END	0x420
+#define MAC_PUSHLOCALS	 0x407
+#define MAC_COUNT_LOCALS 0x401 /*  b(pushlocals) of old versions  */
+#define MAC_LOCAL_FETCH	 0x410
+#define MAC_LOCAL_STORE	 0x418
+#define MAC_LOCALS_END	 0x420
+
+/*  Older versions of Apple's Open Firmware, and firmware related to it
+ *      (detok -M).  Their kernels do not name these tokens.  They have no
+ *      16-bit FCode numbers and no  code,s .
+ */
+struct mac_version {
+	const char *version;
+	const char *found_in;
+	u16 run;	   /*  Number of  (gdoes) ;  others follow it  */
+	u16 string;	   /*  Number of  b<">   */
+	u16 lqbranch;	   /*  Number of  lb?branch  */
+	u16 lbranch;	   /*  Number of  lbbranch  */
+	bool count_locals; /*  b(pushlocals) is 0x401 and a byte, the count  */
+};
 
 /*  Prototypes for functions exported from
  *   detok.c  decode.c  printformats.c  pcihdr.c  and  dictionary.c
@@ -78,6 +93,8 @@ typedef struct token {
 void link_token(token_t *curr_token);
 void add_token(u16 number, char *name);
 void init_dictionary(void);
+bool set_mac_version(const char *version);
+void list_mac_versions(void);
 void reset_dictionary(void);
 void freeze_dictionary(void);
 void added_tokens(void (*each)(u16 number, const char *name));
@@ -102,6 +119,7 @@ extern bool use_tabs;
 extern bool ignore_length;
 extern bool fcode_v2;
 extern bool mac_fcode;
+extern const struct mac_version *mac_version; /*  NULL without -M  */
 
 extern bool check_tok_seq;
 

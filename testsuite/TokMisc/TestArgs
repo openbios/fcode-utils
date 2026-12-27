@@ -107,6 +107,8 @@ DtkSource , , , ./DtkSource.scr
 DtkSourceBlocks , , , ./DtkSourceBlocks.scr
 #  detok -m reads the FCode of Apple's Open Firmware
 DtkMac , , , ./DtkMac.scr
+#  detok -M names the tokens of older versions of it
+DtkMacVers , , , ./DtkMacVers.scr
 #  detok -m disassembles the PowerPC code of code,s
 DtkPpc , , , ./DtkPpc.scr
 #  toke writes the FCode of Apple's Open Firmware with the Mac-FCode flag

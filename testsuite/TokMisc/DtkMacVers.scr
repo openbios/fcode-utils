@@ -1,0 +1,41 @@
+#!/bin/sh
+#
+#  detok -M:  the token names of older versions of Apple's Open Firmware
+
+decode()
+{
+    detok -v -M $1 DtkMacVers.fc | sed '1,/len:/d'
+}
+
+for vers in 0.992j 1.0.5 1.1.22 2.0 2.0.3 2.4 3 CHRP-1.1b3 43p-140 43p-150; do
+    echo "=== detok -v -M $vers"
+    decode $vers
+done
+
+#  The other versions have the same tokens as one of these
+same()
+{
+    decode $1 > DtkMacVers.tmp
+    shift
+    for vers in "$@"; do
+	if decode $vers | cmp -s - DtkMacVers.tmp; then
+	    echo "-M $vers: the same"
+	else
+	    echo "-M $vers: DIFFERENT"
+	fi
+    done
+    rm -f DtkMacVers.tmp
+}
+
+echo "=== as 2.0.3"
+same 2.0.3 2.0.1-3400 2.0.2
+echo "=== as 2.4"
+same 2.4 2.0.1 2.0f1 2.3
+
+echo "=== errors"
+detok -M 9.9 DtkMacVers.fc | sed 's/^[^:]*detok:/detok:/'
+detok -M 2.4 -s DtkMacVers.fc | sed 's/^[^:]*detok:/detok:/'
+for opts in "-M 9.9" "-M 2.4 -s" "-M 2.4"; do
+    detok $opts DtkMacVers.fc > /dev/null
+    echo "detok $opts: exit status $?"
+done

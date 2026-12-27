@@ -169,6 +169,42 @@ It also uses the tokens of its Forth kernel, whose names
 .B \-f
 can add, and redefines standard ones.
 .TP
+.BR \-M ", " \-\-mac\-version " \fIversion\fP"
+Like
+.BR \-m ,
+for an older version of Apple's Open Firmware, or firmware related to it,
+whose kernel does not name all of its tokens.
+.I Version
+is one of
+.BR 0.992j ,
+.BR 1.0.5 ,
+.BR 1.1.22 ,
+.BR 2.0 ,
+.BR 2.0.1 ,
+.B 2.0.1\-3400
+(2.0.1 of the PowerBook 3400),
+.BR 2.0.2 ,
+.BR 2.0.3 ,
+.BR 2.0f1 ,
+.BR 2.3 ,
+.BR 2.4 ,
+.B 3
+(of the Blue and White Power Mac G3),
+.BR chrp\-1.1b3 ,
+and
+.B 43p\-140
+or
+.B 43p\-150
+for the firmware of these RS/6000 models;
+for an unknown one, detok prints this list.
+These versions have no 16-bit FCode numbers and no
+.BR code,s .
+Up to version 1.1.22,
+.B b(pushlocals)
+is 0x401, and a byte after it gives the number of locals.
+This option cannot be used with
+.BR \-s .
+.TP
 .BR \-V ", " \-\-version
 Print the version and copyright notice.
 .TP
