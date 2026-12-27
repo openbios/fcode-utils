@@ -1,0 +1,18 @@
+toke -v -i MacroErr.fth
+
+
+
+Tokenizing  MacroErr.fth   Binary output to MacroErr.fc 
+Advisory:  File MacroErr.fth, Line 2.  FCODE-VERSION2 encountered; processing...
+Error:  File MacroErr.fth, Line 5.  In macro inner.  (Output Position = 13).  Word  no-such-word  is not in dictionary.
+Error:  File MacroErr.fth, Line 6.  In macro inner.  (Output Position = 21).  Word  no-such-word  is not in dictionary.
+Error:  File MacroErr.fth, Line 6.  In macro outer.  (Output Position = 22).  Word  another-one  is not in dictionary.
+Error:  File MacroErr.fth, Line 8.  In macro myself.  (Output Position = 24).  Recursive invocation of macro named myself
+Error:  File MacroErr.fth, Line 11.  In macro pong.  (Output Position = 24).  Recursive invocation of macro named ping
+Error:  File MacroErr.fth, Line 13.  In macro ping.  (Output Position = 24).  Recursive invocation of macro named pong
+Error:  File MacroErr.fth, Line 14.  (Output Position = 24).  Word  no-macro  is not in dictionary.
+Advisory:  File MacroErr.fth, Line 15.  (Output Position = 24).  FCODE-END encountered; processing...
+toke: checksum is 0x06d3 (25 bytes).  Last assigned FCode = 0x801
+Tokenization completed.  7 Errors, 2 Advisories.
+Error-detection over-ridden; producing binary output.
+toke: wrote 25 bytes to bytecode file 'MacroErr.fc'

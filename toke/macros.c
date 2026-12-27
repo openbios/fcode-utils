@@ -90,37 +90,50 @@
 
 /* **************************************************************************
  *
- *      Function name:  macro_recursion_error
- *      Synopsis:       Function that will go temporarily into the FUNCT
- *                      field of a Macro's TIC-entry, to protect against
- *                      recursive macro invocations.
+ *     The Macros that are being evaluated, the innermost first.
  *
- *      Inputs:
- *         Parameters:
- *             pfield              Param field of the TIC-entry; unused.
- *         Global Variables:
- *             statbuf             The name being invoked erroneously.
- *
- *      Outputs:
- *         Returned Value:         NONE
- *         Printout:
- *             Error Message.
- *
- *      Error Detection:
- *          If this function is called, it is an ERROR
- *
- *      Extraneous Remarks:
- *          This Tokenizer does not have the early-binding characterisitics
- *              of FORTH; its Macros are strings, evaluated when invoked
- *              rather than when they are defined.  A reference to a name
- *              that matches the macro would cause recursion, possibly
- *              infinite.  We will not allow that.
+ *     A Macro is evaluated from a copy of its text, because its text may
+ *         delete the Macro, as with  fcode-end , finish-device  or
+ *          reset-symbols .  For the same reason  entry  is not looked
+ *         into, but only compared, together with the text.
  *
  **************************************************************************** */
 
-static void macro_recursion_error(tic_param_t pfield)
+typedef struct active_macro {
+	struct active_macro *next;
+	tic_hdr_t *entry;
+	char *name;
+	char *text;
+	char *ifile_name; /*  The value of  iname  where it was invoked  */
+} active_macro_t;
+
+static active_macro_t *active_macros = NULL;
+
+/*  Called by  pop_source()  when the end of the Macro is reached  */
+static void end_of_macro(_PTR param)
 {
-	tokenization_error(TKERROR, "Recursive invocation of macro named %s\n", statbuf);
+	active_macro_t *done = (active_macro_t *) param;
+
+	active_macros = done->next;
+	free(done->name);
+	free(done->text);
+	free(done);
+}
+
+/* **************************************************************************
+ *
+ *      Function name:  current_macro
+ *      Synopsis:       Name of the user-defined Macro being evaluated, for
+ *                          messages;  NULL if there is none, or if the
+ *                          current input is a file that it loads.
+ *
+ **************************************************************************** */
+
+const char *current_macro(void)
+{
+	if (active_macros != NULL && active_macros->ifile_name == iname)
+		return active_macros->name;
+	return NULL;
 }
 
 /* **************************************************************************
@@ -133,6 +146,7 @@ static void macro_recursion_error(tic_param_t pfield)
  *         Parameters:
  *             pfield              Param field of the TIC-entry
  *         Global Variables:
+ *             statbuf             The name of the Macro
  *             tic_found           The TIC-entry that has just been found;
  *                                     it's the entry for this Macro.
  *
@@ -140,115 +154,51 @@ static void macro_recursion_error(tic_param_t pfield)
  *         Returned Value:         NONE
  *         Global Variables:
  *             report_multiline    Cleared to FALSE
- *         Global Behavior:
- *            The Macro will be evaluated as string input.
+ *         Local Static Variables:
+ *             active_macros       This Macro is added
  *
  *      Error Detection:
- *          An attempt at recursion will be detected because the FUNCT field
- *              of the Macro entry will have been temporarily be replaced by
- *              macro_recursion_error()
+ *          ERROR if the Macro is being evaluated already
  *
  *      Process Explanation:
- *          Save the address of the routine that is in the FUNCT field
- *               of the entry for this Macro.  (Hey!  It's this routine...)
- *          Replace the FUNCT field of the Macro entry with the Macro
- *              Recursion Error Detection routine
- *          Pass the address of the "resumption" routine and its argument
- *              (the entry for this Macro), to  push_source()
- *          Recast the type of the parameter field to a string
- *          Make it the new Input Source Buffer.
- *          Suspend multi-line warning; see comment in body of add_user_macro()
- *              The multi-line warning flag is kept by  push_source()
- *
- *      Still to be done:
- *          If an error is encountered during Macro evaluation, display
- *              supplemental information giving the name of the Macro
- *              being run, and the file and line number in which it was
- *              defined.
- *          This will require changes to the way user Macros are added
- *              and retained, and to the way error messages are displayed.
- *
- *      Revision History:
- *          Updated Thu, 23 Feb 2006 by David L. Paktor
- *              Do not process Macros (or, for that matter, User-defined
- *                  Symbols or FLOADed files) with a routine that calls
- *                  its own instance of  tokenize(), because the Macro
- *                  (etc.) might contain a phrase (such as the start of
- *                  a conditional) that must be terminated within the
- *                  body of a file, thus causing an undeserved Error.
- *                  Instead, they need to be handled in a more sophis-
- *                  ticated way, tied in with the operation of get_word()
- *                  perhaps, that will make a smooth transition between
- *                  the body of the Macro and the resumption of processing
- *                  the source file.  The end-of-file will only be seen
- *                  at the end of an actual input file or when getting
- *                  a delimited string.
- *          Updated Fri, 24 Feb 2006 by David L. Paktor
- *              Re-integrate Recursion Error Detection with the above.
+ *          The text becomes the input source.  When it has been consumed,
+ *              pop_source()  calls  end_of_macro()  and goes back to
+ *              the previous source.
+ *          The multi-line warning flag is kept by  push_source()
+ *          This Tokenizer does not have the early-binding characterisitics
+ *              of FORTH; its Macros are strings, evaluated when invoked
+ *              rather than when they are defined.  A reference to a name
+ *              that matches the macro would cause recursion, possibly
+ *              infinite.  We will not allow that.
  *
  **************************************************************************** */
 
-/* **************************************************************************
- *
- *     In order to integrate Recursion Error Detection with the smooth
- *         transition to resumption of processing the source file, we
- *         need to create a "resumption" routine that will restore the
- *         normal behavior of the macro after it's completed, by re-
- *         instating the address of the normal Macro-invocation routine;
- *         that routine, of course, is the one that passes the address
- *         of the "resumption" routine to push_source().  In order to
- *         get around this chicken-and-egg dilemma, we will create a
- *         local static variable into which the address of the normal
- *         Macro-invocation routine will be stored.  We actually only
- *         need it once, but we'd rather avoid the overhead of checking,
- *         every time, whether it has already been set; since it's always
- *         the same, there's no harm in storing it every time.
- *
- **************************************************************************** */
-
-static void (*sav_mac_funct)(tic_param_t);
-
-/* **************************************************************************
- *
- *     This "resumption" routine will be called by  pop_source()
- *     The parameter is the Macro dictionary-entry whose behavior
- *         is to be restored.
- *
- **************************************************************************** */
-
-static void mac_string_recovery(_PTR param)
-{
-	tic_hdr_t *macro_entry = (tic_hdr_t *) param;
-	(*macro_entry).funct = sav_mac_funct;
-	(*macro_entry).ign_func = sav_mac_funct;
-}
-
-/* **************************************************************************
- *
- *     The normal Macro-invocation routine, at last...
- *
- **************************************************************************** */
 static void eval_mac_string(tic_param_t pfield)
 {
-	int mac_str_len = strlen(pfield.chr_ptr);
-	/*  We can't use  (*tic_found).pfld_size  for the string length
-	 *      because, if this is an alias for a macro, it will be zero...
-	 */
-	/*  We can change that by de-coupling the decision to free the
-	 *      param-field from whether pfld_size is non-zero (by intro-
-	 *      ducing yet another field into the  tic_param_t  struct),
-	 *      but we're not doing that today...
-	 */
+	active_macro_t *macro;
 
-	sav_mac_funct = *tic_found->funct;
-	(*tic_found).funct = macro_recursion_error;
-	(*tic_found).ign_func = macro_recursion_error;
-	push_source(mac_string_recovery, tic_found, false);
+	for (macro = active_macros; macro != NULL; macro = macro->next) {
+		if (macro->entry == tic_found && strcmp(macro->text, pfield.chr_ptr) == 0) {
+			tokenization_error(TKERROR, "Recursive invocation of macro named %s\n",
+					   statbuf);
+			return;
+		}
+	}
+
+	macro = safe_malloc(sizeof(active_macro_t), "evaluating a macro");
+	macro->next = active_macros;
+	macro->entry = tic_found;
+	macro->name = strdup(statbuf);
+	macro->text = strdup(pfield.chr_ptr);
+	macro->ifile_name = iname;
+	active_macros = macro;
+
+	push_source(end_of_macro, macro, false);
 	report_multiline = false; /*  Must be done AFTER call to push_source()
 				   *      because  report_multiline  is part of
 				   *      the state that  push_source()  saves.
 				   */
-	init_inbuf(pfield.chr_ptr, mac_str_len);
+	init_inbuf(macro->text, strlen(macro->text));
 }
 
 /* **************************************************************************

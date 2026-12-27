@@ -1,0 +1,14 @@
+toke -v MacroEnds.fth
+
+
+
+Tokenizing  MacroEnds.fth   Binary output to MacroEnds.fc 
+Advisory:  File MacroEnds.fth, Line 2.  FCODE-VERSION2 encountered; processing...
+Advisory:  File MacroEnds.fth, Line 4.  In macro forget-all.  (Output Position = 8).  Resetting symbols defined in "normal" mode.
+Advisory:  File MacroEnds.fth, Line 5.  (Output Position = 10).  Encountered new-device.  Starting new device-node.
+Advisory:  File MacroEnds.fth, Line 7.  In macro finish.  (Output Position = 12).  Encountered finish-device.  Resetting definitions of device node that started on line 5
+Advisory:  File MacroEnds.fth, Line 7.  In macro finish.  (Output Position = 12).  Resuming definitions since start of tokenization.
+Advisory:  File MacroEnds.fth, Line 9.  In macro done.  (Output Position = 18).  FCODE-END encountered; processing...
+toke: checksum is 0x030f (19 bytes).  No FCodes assigned.
+Tokenization completed.  6 Advisories.
+toke: wrote 19 bytes to bytecode file 'MacroEnds.fc'

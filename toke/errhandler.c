@@ -123,6 +123,7 @@
 #include "emit.h"
 #include "errhandler.h"
 #include "scanner.h"
+#include "macros.h"
 
 /* **************************************************************************
  *
@@ -514,6 +515,10 @@ void tokenization_error(int err_type, char *msg, ...)
 		if (iname != NULL) {
 			/*  Don't print iname or lineno if no file opened.  */
 			fprintf(ERRMSG_DESTINATION, "File %s, Line %d.  ", iname, lineno);
+		}
+		if (current_macro() != NULL) {
+			/*  The line is that of the invocation, not the text.  */
+			fprintf(ERRMSG_DESTINATION, "In macro %s.  ", current_macro());
 		}
 		if (opc > 0) {
 			/*  Don't print Output Position if no output started.  */

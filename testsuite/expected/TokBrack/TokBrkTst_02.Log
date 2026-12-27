@@ -15,9 +15,9 @@ Warning:  File TokBrkTst_02.fth, Line 73.  (Output Position = 144).  (PCI-Block 
 Message:  File TokBrkTst_02.fth, Line 74.  (Output Position = 154).  (PCI-Block Position = 102).   About to tokenize run-time date and time stamps.  Twice!
 Message:  File TokBrkTst_02.fth, Line 79.  (Output Position = 242).  (PCI-Block Position = 190).  10/23/2006
 Message:  File TokBrkTst_02.fth, Line 79.  (Output Position = 242).  (PCI-Block Position = 190).  18:07:18 UTC
-Message:  File TokBrkTst_02.fth, Line 80.  (Output Position = 322).  (PCI-Block Position = 270).  Currently in definition of  MERDE  , which started on line 69
+Message:  File TokBrkTst_02.fth, Line 80.  In macro mess_in_what.  (Output Position = 322).  (PCI-Block Position = 270).  Currently in definition of  MERDE  , which started on line 69
 Warning:  File TokBrkTst_02.fth, Line 84.  (Output Position = 333).  (PCI-Block Position = 281).  The word  [CHAR]  should not be used outside of a colon definition.  Use  CHAR  instead.
-Message:  File TokBrkTst_02.fth, Line 87.  (Output Position = 428).  (PCI-Block Position = 376).  Currently in definition of  TERDE  , which started on line 86
+Message:  File TokBrkTst_02.fth, Line 87.  In macro mess_in_what.  (Output Position = 428).  (PCI-Block Position = 376).  Currently in definition of  TERDE  , which started on line 86
 Advisory:  File TokBrkTst_02.fth, Line 91.  (Output Position = 429).  (PCI-Block Position = 377).  END0 encountered; processing...
 Warning:  File TokBrkTst_02.fth, Line 91.  (Output Position = 430).  (PCI-Block Position = 378).  Stack imbalance before end of tokenization.
 toke: checksum is 0x6d63 (378 bytes).  Last assigned FCode = 0x803

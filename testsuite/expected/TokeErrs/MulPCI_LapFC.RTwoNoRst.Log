@@ -15,8 +15,8 @@ Advisory:  File MulPCI_LapFC.fth, Line 37.  (Output Position = 52).  (PCI-Block 
 Advisory:  File TooManyFCodes.fth, Line 6.  (Output Position = 52).  (PCI-Block Position = 0).  Initiating Global Scope definitions.
 Advisory:  File TooManyFCodes.fth, Line 11.  (Output Position = 52).  (PCI-Block Position = 0).  Terminating Global Scope definitions; resuming Device-node definitions.
 Advisory:  File TooManyFCodes.fth, Line 13.  (Output Position = 52).  (PCI-Block Position = 0).  FCODE-VERSION2 encountered; processing...
-Advisory:  File TooManyFCodes.fth, Line 17.  (Output Position = 60).  (PCI-Block Position = 8).  FCode-token Assignment Counter of 0x800 has been saved on stack.
-Message:  File TooManyFCodes.fth, Line 17.  (Output Position = 60).  (PCI-Block Position = 8).  ... and dropped off.
+Advisory:  File TooManyFCodes.fth, Line 17.  In macro show-next-fcode.  (Output Position = 60).  (PCI-Block Position = 8).  FCode-token Assignment Counter of 0x800 has been saved on stack.
+Message:  File TooManyFCodes.fth, Line 17.  In macro show-next-fcode.  (Output Position = 60).  (PCI-Block Position = 8).  ... and dropped off.
 Advisory:  File TooManyFCodes.fth, Line 20.  (Output Position = 73).  (PCI-Block Position = 21).  FLOADing OneTwoFive.fth
 Advisory:  File TooManyFCodes.fth, Line 21.  (Output Position = 2814).  (PCI-Block Position = 2762).  FCode-token Assignment Counter of 0x87e has been saved on stack.
 Advisory:  File TooManyFCodes.fth, Line 21.  (Output Position = 2814).  (PCI-Block Position = 2762).  FCode-token Assignment Counter was 0x87e; has been reset to 0x80b.
@@ -26,8 +26,8 @@ Message:  File TooManyFCodes.fth, Line 22.  (Output Position = 2814).  (PCI-Bloc
 Message:  File TooManyFCodes.fth, Line 23.  (Output Position = 2850).  (PCI-Block Position = 2798).  one_twenty-seven
 Message:  File TooManyFCodes.fth, Line 24.  (Output Position = 2888).  (PCI-Block Position = 2836).  one_twenty-eight
 Advisory:  File TooManyFCodes.fth, Line 25.  (Output Position = 2926).  (PCI-Block Position = 2874).  Emitting FCode value of 0x80b
-Advisory:  File TooManyFCodes.fth, Line 26.  (Output Position = 2928).  (PCI-Block Position = 2876).  FCode-token Assignment Counter of 0x881 has been saved on stack.
-Message:  File TooManyFCodes.fth, Line 26.  (Output Position = 2928).  (PCI-Block Position = 2876).  ... and dropped off.
+Advisory:  File TooManyFCodes.fth, Line 26.  In macro show-next-fcode.  (Output Position = 2928).  (PCI-Block Position = 2876).  FCode-token Assignment Counter of 0x881 has been saved on stack.
+Message:  File TooManyFCodes.fth, Line 26.  In macro show-next-fcode.  (Output Position = 2928).  (PCI-Block Position = 2876).  ... and dropped off.
 Advisory:  File TooManyFCodes.fth, Line 28.  (Output Position = 2928).  (PCI-Block Position = 2876).  Encountered new-device.  Starting new device-node.
 Advisory:  File TooManyFCodes.fth, Line 29.  (Output Position = 2930).  (PCI-Block Position = 2878).  Encountered FCODE-RESET.  Resetting FCode-token Assignment Counter.  FCodes assigned:
     From 0x800 to 0x87d in the range that started on line 13
@@ -49,8 +49,8 @@ Advisory:  File TooManyFCodes.fth, Line 43.  (Output Position = 8554).  (PCI-Blo
 Message:  File TooManyFCodes.fth, Line 44.  (Output Position = 8554).  (PCI-Block Position = 8502).  one_twenty-six
 Message:  File TooManyFCodes.fth, Line 45.  (Output Position = 8590).  (PCI-Block Position = 8538).  one_twenty-seven
 Message:  File TooManyFCodes.fth, Line 46.  (Output Position = 8628).  (PCI-Block Position = 8576).  one_twenty-eight
-Advisory:  File TooManyFCodes.fth, Line 47.  (Output Position = 8666).  (PCI-Block Position = 8614).  FCode-token Assignment Counter of 0x941 has been saved on stack.
-Message:  File TooManyFCodes.fth, Line 47.  (Output Position = 8666).  (PCI-Block Position = 8614).  ... and dropped off.
+Advisory:  File TooManyFCodes.fth, Line 47.  In macro show-next-fcode.  (Output Position = 8666).  (PCI-Block Position = 8614).  FCode-token Assignment Counter of 0x941 has been saved on stack.
+Message:  File TooManyFCodes.fth, Line 47.  In macro show-next-fcode.  (Output Position = 8666).  (PCI-Block Position = 8614).  ... and dropped off.
 Advisory:  File TooManyFCodes.fth, Line 48.  (Output Position = 8666).  (PCI-Block Position = 8614).  Encountered finish-device.  Resetting definitions of device node that started on line 39
 Advisory:  File TooManyFCodes.fth, Line 48.  (Output Position = 8666).  (PCI-Block Position = 8614).  Resuming definitions since start of tokenization.
 Advisory:  File TooManyFCodes.fth, Line 50.  (Output Position = 8668).  (PCI-Block Position = 8616).  Encountered new-device.  Starting new device-node.
@@ -65,8 +65,8 @@ Message:  File TooManyFCodes.fth, Line 55.  (Output Position = 11424).  (PCI-Blo
 Error:  File TooManyFCodes.fth, Line 55.  (Output Position = 11429).  (PCI-Block Position = 11377).  Assigning FCode of 0x8fc, which overlaps the range that started on line 40
 Message:  File TooManyFCodes.fth, Line 56.  (Output Position = 11460).  (PCI-Block Position = 11408).  one_twenty-seven
 Message:  File TooManyFCodes.fth, Line 57.  (Output Position = 11498).  (PCI-Block Position = 11446).  one_twenty-eight
-Advisory:  File TooManyFCodes.fth, Line 58.  (Output Position = 11536).  (PCI-Block Position = 11484).  FCode-token Assignment Counter of 0x8ff has been saved on stack.
-Message:  File TooManyFCodes.fth, Line 58.  (Output Position = 11536).  (PCI-Block Position = 11484).  ... and dropped off.
+Advisory:  File TooManyFCodes.fth, Line 58.  In macro show-next-fcode.  (Output Position = 11536).  (PCI-Block Position = 11484).  FCode-token Assignment Counter of 0x8ff has been saved on stack.
+Message:  File TooManyFCodes.fth, Line 58.  In macro show-next-fcode.  (Output Position = 11536).  (PCI-Block Position = 11484).  ... and dropped off.
 Advisory:  File TooManyFCodes.fth, Line 59.  (Output Position = 11536).  (PCI-Block Position = 11484).  Encountered finish-device.  Resetting definitions of device node that started on line 50
 Advisory:  File TooManyFCodes.fth, Line 59.  (Output Position = 11536).  (PCI-Block Position = 11484).  Resuming definitions since start of tokenization.
 Advisory:  File TooManyFCodes.fth, Line 61.  (Output Position = 11538).  (PCI-Block Position = 11486).  FCode-token Assignment Counter of 0x8ff has been saved on stack.
@@ -81,8 +81,8 @@ Message:  File TooManyFCodes.fth, Line 74.  (Output Position = 14330).  (PCI-Blo
 Error:  File TooManyFCodes.fth, Line 74.  (Output Position = 14335).  (PCI-Block Position = 14283).  Assigning FCode of 0x9bc, which overlaps the range that started on line 68
 Advisory:  File TooManyFCodes.fth, Line 75.  (Output Position = 14368).  (PCI-Block Position = 14316).  Encountered finish-device.  Resetting definitions of device node that started on line 67
 Advisory:  File TooManyFCodes.fth, Line 75.  (Output Position = 14368).  (PCI-Block Position = 14316).  Resuming definitions since start of tokenization.
-Advisory:  File TooManyFCodes.fth, Line 76.  (Output Position = 14370).  (PCI-Block Position = 14318).  FCode-token Assignment Counter of 0x9bd has been saved on stack.
-Message:  File TooManyFCodes.fth, Line 76.  (Output Position = 14370).  (PCI-Block Position = 14318).  ... and dropped off.
+Advisory:  File TooManyFCodes.fth, Line 76.  In macro show-next-fcode.  (Output Position = 14370).  (PCI-Block Position = 14318).  FCode-token Assignment Counter of 0x9bd has been saved on stack.
+Message:  File TooManyFCodes.fth, Line 76.  In macro show-next-fcode.  (Output Position = 14370).  (PCI-Block Position = 14318).  ... and dropped off.
 Advisory:  File TooManyFCodes.fth, Line 78.  (Output Position = 14370).  (PCI-Block Position = 14318).  FCODE-END encountered; processing...
 Warning:  File TooManyFCodes.fth, Line 78.  (Output Position = 14371).  (PCI-Block Position = 14319).  Stack imbalance before end of tokenization.
 toke: checksum is 0x7e4b (14319 bytes).  FCodes assigned:
@@ -98,8 +98,8 @@ toke: checksum is 0x7e4b (14319 bytes).  FCodes assigned:
 Advisory:  File TooManyFCodes.fth, Line 81.  (Output Position = 14371).  (PCI-Block Position = 14319).  Initiating Global Scope definitions.
 Advisory:  File TooManyFCodes.fth, Line 86.  (Output Position = 14371).  (PCI-Block Position = 14319).  Terminating Global Scope definitions; resuming Device-node definitions.
 Advisory:  File TooManyFCodes.fth, Line 88.  (Output Position = 14371).  (PCI-Block Position = 14319).  FCODE-VERSION2 encountered; processing...
-Advisory:  File TooManyFCodes.fth, Line 90.  (Output Position = 14379).  (PCI-Block Position = 14327).  FCode-token Assignment Counter of 0x9bd has been saved on stack.
-Message:  File TooManyFCodes.fth, Line 90.  (Output Position = 14379).  (PCI-Block Position = 14327).  ... and dropped off.
+Advisory:  File TooManyFCodes.fth, Line 90.  In macro show-next-fcode.  (Output Position = 14379).  (PCI-Block Position = 14327).  FCode-token Assignment Counter of 0x9bd has been saved on stack.
+Message:  File TooManyFCodes.fth, Line 90.  In macro show-next-fcode.  (Output Position = 14379).  (PCI-Block Position = 14327).  ... and dropped off.
 Message:  File TooManyFCodes.fth, Line 91.  (Output Position = 14379).  (PCI-Block Position = 14327).  one_twenty-eight
 Advisory:  File TooManyFCodes.fth, Line 94.  (Output Position = 14417).  (PCI-Block Position = 14365).  Encountered new-device.  Starting new device-node.
 Advisory:  File TooManyFCodes.fth, Line 96.  (Output Position = 14419).  (PCI-Block Position = 14367).  FCode-token Assignment Counter was 0x9be; has been reset to 0x800.
@@ -126,14 +126,14 @@ Message:  File TooManyFCodes.fth, Line 111.  (Output Position = 17175).  (PCI-Bl
 Advisory:  File TooManyFCodes.fth, Line 111.  (Output Position = 17175).  (PCI-Block Position = 17123).  FCode-token Assignment Counter was 0x87d; has been advanced to 0x8ff.
 Advisory:  File TooManyFCodes.fth, Line 124.  (Output Position = 17175).  (PCI-Block Position = 17123).  FCode-token Assignment Counter was 0x8ff; has been advanced to 0xf80.
 Advisory:  File TooManyFCodes.fth, Line 129.  (Output Position = 17188).  (PCI-Block Position = 17136).  FLOADing OneTwoFive.fth
-Advisory:  File TooManyFCodes.fth, Line 131.  (Output Position = 19929).  (PCI-Block Position = 19877).  FCode-token Assignment Counter of 0xffe has been saved on stack.
-Message:  File TooManyFCodes.fth, Line 131.  (Output Position = 19929).  (PCI-Block Position = 19877).  ... and dropped off.
+Advisory:  File TooManyFCodes.fth, Line 131.  In macro show-next-fcode.  (Output Position = 19929).  (PCI-Block Position = 19877).  FCode-token Assignment Counter of 0xffe has been saved on stack.
+Message:  File TooManyFCodes.fth, Line 131.  In macro show-next-fcode.  (Output Position = 19929).  (PCI-Block Position = 19877).  ... and dropped off.
 Message:  File TooManyFCodes.fth, Line 132.  (Output Position = 19929).  (PCI-Block Position = 19877).  one_twenty-six
-Advisory:  File TooManyFCodes.fth, Line 133.  (Output Position = 19965).  (PCI-Block Position = 19913).  FCode-token Assignment Counter of 0xfff has been saved on stack.
-Message:  File TooManyFCodes.fth, Line 133.  (Output Position = 19965).  (PCI-Block Position = 19913).  ... and dropped off.
+Advisory:  File TooManyFCodes.fth, Line 133.  In macro show-next-fcode.  (Output Position = 19965).  (PCI-Block Position = 19913).  FCode-token Assignment Counter of 0xfff has been saved on stack.
+Message:  File TooManyFCodes.fth, Line 133.  In macro show-next-fcode.  (Output Position = 19965).  (PCI-Block Position = 19913).  ... and dropped off.
 Message:  File TooManyFCodes.fth, Line 134.  (Output Position = 19965).  (PCI-Block Position = 19913).  one_twenty-seven
-Advisory:  File TooManyFCodes.fth, Line 135.  (Output Position = 20003).  (PCI-Block Position = 19951).  FCode-token Assignment Counter of 0x1000 has been saved on stack.
-Message:  File TooManyFCodes.fth, Line 135.  (Output Position = 20003).  (PCI-Block Position = 19951).  ... and dropped off.
+Advisory:  File TooManyFCodes.fth, Line 135.  In macro show-next-fcode.  (Output Position = 20003).  (PCI-Block Position = 19951).  FCode-token Assignment Counter of 0x1000 has been saved on stack.
+Message:  File TooManyFCodes.fth, Line 135.  In macro show-next-fcode.  (Output Position = 20003).  (PCI-Block Position = 19951).  ... and dropped off.
 Message:  File TooManyFCodes.fth, Line 144.  (Output Position = 20003).  (PCI-Block Position = 19951).  Overflow the data-stack.
 Advisory:  File TooManyFCodes.fth, Line 145.  (Output Position = 20003).  (PCI-Block Position = 19951).  FLOADing TooManyPushes.fth
 Error:  File TooManyPushes.fth, Line 1025.  (Output Position = 20003).  (PCI-Block Position = 19951).  stack overflow at or near  3 
@@ -157,8 +157,8 @@ Advisory:  File MulPCI_LapFC.fth, Line 71.  (Output Position = 20532).  (PCI-Blo
 Advisory:  File TooManyFCodes.fth, Line 6.  (Output Position = 20532).  (PCI-Block Position = 0).  Initiating Global Scope definitions.
 Advisory:  File TooManyFCodes.fth, Line 11.  (Output Position = 20532).  (PCI-Block Position = 0).  Terminating Global Scope definitions; resuming Device-node definitions.
 Advisory:  File TooManyFCodes.fth, Line 13.  (Output Position = 20532).  (PCI-Block Position = 0).  FCODE-VERSION2 encountered; processing...
-Advisory:  File TooManyFCodes.fth, Line 17.  (Output Position = 20540).  (PCI-Block Position = 8).  FCode-token Assignment Counter of 0xace has been saved on stack.
-Message:  File TooManyFCodes.fth, Line 17.  (Output Position = 20540).  (PCI-Block Position = 8).  ... and dropped off.
+Advisory:  File TooManyFCodes.fth, Line 17.  In macro show-next-fcode.  (Output Position = 20540).  (PCI-Block Position = 8).  FCode-token Assignment Counter of 0xace has been saved on stack.
+Message:  File TooManyFCodes.fth, Line 17.  In macro show-next-fcode.  (Output Position = 20540).  (PCI-Block Position = 8).  ... and dropped off.
 Advisory:  File TooManyFCodes.fth, Line 20.  (Output Position = 20553).  (PCI-Block Position = 21).  FLOADing OneTwoFive.fth
 Advisory:  File TooManyFCodes.fth, Line 21.  (Output Position = 23294).  (PCI-Block Position = 2762).  FCode-token Assignment Counter of 0xb4c has been saved on stack.
 Advisory:  File TooManyFCodes.fth, Line 21.  (Output Position = 23294).  (PCI-Block Position = 2762).  FCode-token Assignment Counter was 0xb4c; has been reset to 0xad9.
@@ -168,8 +168,8 @@ Message:  File TooManyFCodes.fth, Line 22.  (Output Position = 23294).  (PCI-Blo
 Message:  File TooManyFCodes.fth, Line 23.  (Output Position = 23330).  (PCI-Block Position = 2798).  one_twenty-seven
 Message:  File TooManyFCodes.fth, Line 24.  (Output Position = 23368).  (PCI-Block Position = 2836).  one_twenty-eight
 Advisory:  File TooManyFCodes.fth, Line 25.  (Output Position = 23406).  (PCI-Block Position = 2874).  Emitting FCode value of 0xad9
-Advisory:  File TooManyFCodes.fth, Line 26.  (Output Position = 23408).  (PCI-Block Position = 2876).  FCode-token Assignment Counter of 0xb4f has been saved on stack.
-Message:  File TooManyFCodes.fth, Line 26.  (Output Position = 23408).  (PCI-Block Position = 2876).  ... and dropped off.
+Advisory:  File TooManyFCodes.fth, Line 26.  In macro show-next-fcode.  (Output Position = 23408).  (PCI-Block Position = 2876).  FCode-token Assignment Counter of 0xb4f has been saved on stack.
+Message:  File TooManyFCodes.fth, Line 26.  In macro show-next-fcode.  (Output Position = 23408).  (PCI-Block Position = 2876).  ... and dropped off.
 Advisory:  File TooManyFCodes.fth, Line 28.  (Output Position = 23408).  (PCI-Block Position = 2876).  Encountered new-device.  Starting new device-node.
 Advisory:  File TooManyFCodes.fth, Line 29.  (Output Position = 23410).  (PCI-Block Position = 2878).  Encountered FCODE-RESET.  Resetting FCode-token Assignment Counter.  FCodes assigned:
     From 0xace to 0xb4b in the range that started on line 67 of file MulPCI_LapFC.fth
@@ -192,8 +192,8 @@ Warning:  File TooManyFCodes.fth, Line 43.  (Output Position = 29034).  (PCI-Blo
 Message:  File TooManyFCodes.fth, Line 44.  (Output Position = 29034).  (PCI-Block Position = 8502).  one_twenty-six
 Message:  File TooManyFCodes.fth, Line 45.  (Output Position = 29070).  (PCI-Block Position = 8538).  one_twenty-seven
 Message:  File TooManyFCodes.fth, Line 46.  (Output Position = 29108).  (PCI-Block Position = 8576).  one_twenty-eight
-Advisory:  File TooManyFCodes.fth, Line 47.  (Output Position = 29146).  (PCI-Block Position = 8614).  FCode-token Assignment Counter of 0x941 has been saved on stack.
-Message:  File TooManyFCodes.fth, Line 47.  (Output Position = 29146).  (PCI-Block Position = 8614).  ... and dropped off.
+Advisory:  File TooManyFCodes.fth, Line 47.  In macro show-next-fcode.  (Output Position = 29146).  (PCI-Block Position = 8614).  FCode-token Assignment Counter of 0x941 has been saved on stack.
+Message:  File TooManyFCodes.fth, Line 47.  In macro show-next-fcode.  (Output Position = 29146).  (PCI-Block Position = 8614).  ... and dropped off.
 Advisory:  File TooManyFCodes.fth, Line 48.  (Output Position = 29146).  (PCI-Block Position = 8614).  Encountered finish-device.  Resetting definitions of device node that started on line 39
 Advisory:  File TooManyFCodes.fth, Line 48.  (Output Position = 29146).  (PCI-Block Position = 8614).  Resuming definitions since start of tokenization.
 Advisory:  File TooManyFCodes.fth, Line 50.  (Output Position = 29148).  (PCI-Block Position = 8616).  Encountered new-device.  Starting new device-node.
@@ -207,8 +207,8 @@ Warning:  File TooManyFCodes.fth, Line 54.  (Output Position = 31904).  (PCI-Blo
 Message:  File TooManyFCodes.fth, Line 55.  (Output Position = 31904).  (PCI-Block Position = 11372).  one_twenty-six
 Message:  File TooManyFCodes.fth, Line 56.  (Output Position = 31940).  (PCI-Block Position = 11408).  one_twenty-seven
 Message:  File TooManyFCodes.fth, Line 57.  (Output Position = 31978).  (PCI-Block Position = 11446).  one_twenty-eight
-Advisory:  File TooManyFCodes.fth, Line 58.  (Output Position = 32016).  (PCI-Block Position = 11484).  FCode-token Assignment Counter of 0xbcd has been saved on stack.
-Message:  File TooManyFCodes.fth, Line 58.  (Output Position = 32016).  (PCI-Block Position = 11484).  ... and dropped off.
+Advisory:  File TooManyFCodes.fth, Line 58.  In macro show-next-fcode.  (Output Position = 32016).  (PCI-Block Position = 11484).  FCode-token Assignment Counter of 0xbcd has been saved on stack.
+Message:  File TooManyFCodes.fth, Line 58.  In macro show-next-fcode.  (Output Position = 32016).  (PCI-Block Position = 11484).  ... and dropped off.
 Advisory:  File TooManyFCodes.fth, Line 59.  (Output Position = 32016).  (PCI-Block Position = 11484).  Encountered finish-device.  Resetting definitions of device node that started on line 50
 Advisory:  File TooManyFCodes.fth, Line 59.  (Output Position = 32016).  (PCI-Block Position = 11484).  Resuming definitions since start of tokenization.
 Advisory:  File TooManyFCodes.fth, Line 61.  (Output Position = 32018).  (PCI-Block Position = 11486).  FCode-token Assignment Counter of 0xbcd has been saved on stack.
@@ -224,8 +224,8 @@ Message:  File TooManyFCodes.fth, Line 74.  (Output Position = 34810).  (PCI-Blo
 Error:  File TooManyFCodes.fth, Line 74.  (Output Position = 34815).  (PCI-Block Position = 14283).  Assigning FCode of 0x9bc, which overlaps the range that started on line 68
 Advisory:  File TooManyFCodes.fth, Line 75.  (Output Position = 34848).  (PCI-Block Position = 14316).  Encountered finish-device.  Resetting definitions of device node that started on line 67
 Advisory:  File TooManyFCodes.fth, Line 75.  (Output Position = 34848).  (PCI-Block Position = 14316).  Resuming definitions since start of tokenization.
-Advisory:  File TooManyFCodes.fth, Line 76.  (Output Position = 34850).  (PCI-Block Position = 14318).  FCode-token Assignment Counter of 0x9bd has been saved on stack.
-Message:  File TooManyFCodes.fth, Line 76.  (Output Position = 34850).  (PCI-Block Position = 14318).  ... and dropped off.
+Advisory:  File TooManyFCodes.fth, Line 76.  In macro show-next-fcode.  (Output Position = 34850).  (PCI-Block Position = 14318).  FCode-token Assignment Counter of 0x9bd has been saved on stack.
+Message:  File TooManyFCodes.fth, Line 76.  In macro show-next-fcode.  (Output Position = 34850).  (PCI-Block Position = 14318).  ... and dropped off.
 Advisory:  File TooManyFCodes.fth, Line 78.  (Output Position = 34850).  (PCI-Block Position = 14318).  FCODE-END encountered; processing...
 Warning:  File TooManyFCodes.fth, Line 78.  (Output Position = 34851).  (PCI-Block Position = 14319).  Stack imbalance before end of tokenization.
 toke: checksum is 0x818b (14319 bytes).  FCodes assigned:
@@ -241,8 +241,8 @@ toke: checksum is 0x818b (14319 bytes).  FCodes assigned:
 Advisory:  File TooManyFCodes.fth, Line 81.  (Output Position = 34851).  (PCI-Block Position = 14319).  Initiating Global Scope definitions.
 Advisory:  File TooManyFCodes.fth, Line 86.  (Output Position = 34851).  (PCI-Block Position = 14319).  Terminating Global Scope definitions; resuming Device-node definitions.
 Advisory:  File TooManyFCodes.fth, Line 88.  (Output Position = 34851).  (PCI-Block Position = 14319).  FCODE-VERSION2 encountered; processing...
-Advisory:  File TooManyFCodes.fth, Line 90.  (Output Position = 34859).  (PCI-Block Position = 14327).  FCode-token Assignment Counter of 0x9bd has been saved on stack.
-Message:  File TooManyFCodes.fth, Line 90.  (Output Position = 34859).  (PCI-Block Position = 14327).  ... and dropped off.
+Advisory:  File TooManyFCodes.fth, Line 90.  In macro show-next-fcode.  (Output Position = 34859).  (PCI-Block Position = 14327).  FCode-token Assignment Counter of 0x9bd has been saved on stack.
+Message:  File TooManyFCodes.fth, Line 90.  In macro show-next-fcode.  (Output Position = 34859).  (PCI-Block Position = 14327).  ... and dropped off.
 Message:  File TooManyFCodes.fth, Line 91.  (Output Position = 34859).  (PCI-Block Position = 14327).  one_twenty-eight
 Advisory:  File TooManyFCodes.fth, Line 94.  (Output Position = 34897).  (PCI-Block Position = 14365).  Encountered new-device.  Starting new device-node.
 Advisory:  File TooManyFCodes.fth, Line 96.  (Output Position = 34899).  (PCI-Block Position = 14367).  FCode-token Assignment Counter was 0x9be; has been reset to 0x800.
@@ -270,14 +270,14 @@ Message:  File TooManyFCodes.fth, Line 111.  (Output Position = 37655).  (PCI-Bl
 Advisory:  File TooManyFCodes.fth, Line 111.  (Output Position = 37655).  (PCI-Block Position = 17123).  FCode-token Assignment Counter was 0x87d; has been advanced to 0xbcd.
 Advisory:  File TooManyFCodes.fth, Line 124.  (Output Position = 37655).  (PCI-Block Position = 17123).  FCode-token Assignment Counter was 0xbcd; has been advanced to 0xf80.
 Advisory:  File TooManyFCodes.fth, Line 129.  (Output Position = 37668).  (PCI-Block Position = 17136).  FLOADing OneTwoFive.fth
-Advisory:  File TooManyFCodes.fth, Line 131.  (Output Position = 40409).  (PCI-Block Position = 19877).  FCode-token Assignment Counter of 0xffe has been saved on stack.
-Message:  File TooManyFCodes.fth, Line 131.  (Output Position = 40409).  (PCI-Block Position = 19877).  ... and dropped off.
+Advisory:  File TooManyFCodes.fth, Line 131.  In macro show-next-fcode.  (Output Position = 40409).  (PCI-Block Position = 19877).  FCode-token Assignment Counter of 0xffe has been saved on stack.
+Message:  File TooManyFCodes.fth, Line 131.  In macro show-next-fcode.  (Output Position = 40409).  (PCI-Block Position = 19877).  ... and dropped off.
 Message:  File TooManyFCodes.fth, Line 132.  (Output Position = 40409).  (PCI-Block Position = 19877).  one_twenty-six
-Advisory:  File TooManyFCodes.fth, Line 133.  (Output Position = 40445).  (PCI-Block Position = 19913).  FCode-token Assignment Counter of 0xfff has been saved on stack.
-Message:  File TooManyFCodes.fth, Line 133.  (Output Position = 40445).  (PCI-Block Position = 19913).  ... and dropped off.
+Advisory:  File TooManyFCodes.fth, Line 133.  In macro show-next-fcode.  (Output Position = 40445).  (PCI-Block Position = 19913).  FCode-token Assignment Counter of 0xfff has been saved on stack.
+Message:  File TooManyFCodes.fth, Line 133.  In macro show-next-fcode.  (Output Position = 40445).  (PCI-Block Position = 19913).  ... and dropped off.
 Message:  File TooManyFCodes.fth, Line 134.  (Output Position = 40445).  (PCI-Block Position = 19913).  one_twenty-seven
-Advisory:  File TooManyFCodes.fth, Line 135.  (Output Position = 40483).  (PCI-Block Position = 19951).  FCode-token Assignment Counter of 0x1000 has been saved on stack.
-Message:  File TooManyFCodes.fth, Line 135.  (Output Position = 40483).  (PCI-Block Position = 19951).  ... and dropped off.
+Advisory:  File TooManyFCodes.fth, Line 135.  In macro show-next-fcode.  (Output Position = 40483).  (PCI-Block Position = 19951).  FCode-token Assignment Counter of 0x1000 has been saved on stack.
+Message:  File TooManyFCodes.fth, Line 135.  In macro show-next-fcode.  (Output Position = 40483).  (PCI-Block Position = 19951).  ... and dropped off.
 Message:  File TooManyFCodes.fth, Line 144.  (Output Position = 40483).  (PCI-Block Position = 19951).  Overflow the data-stack.
 Advisory:  File TooManyFCodes.fth, Line 145.  (Output Position = 40483).  (PCI-Block Position = 19951).  FLOADing TooManyPushes.fth
 Error:  File TooManyPushes.fth, Line 1025.  (Output Position = 40483).  (PCI-Block Position = 19951).  stack overflow at or near  3 

@@ -1,0 +1,17 @@
+\  
+     0: start1 ( 0x0f1 )   ( 16-bit offsets)
+     1:   format:    0x08
+     2:   checksum:  0x030f (Ok)
+     4:   len:       0x0013 ( 19 bytes)
+     8: 1 ( 0x0a6 ) 
+     9: drop ( 0x046 ) 
+    10: new-device ( 0x11f ) 
+    12: finish-device ( 0x127 ) 
+    14: 2 ( 0x0a7 ) 
+    15: drop ( 0x046 ) 
+    16: 3 ( 0x0a8 ) 
+    17: drop ( 0x046 ) 
+    18: end0 ( 0x000 ) 
+\  Detokenization finished normally after 19 bytes.
+End of file.
+
