@@ -1056,14 +1056,6 @@ static void add_byte_to_string(u8 nu_byte, char **walk)
  *              special-character or even of an "( ... ) hex-sequence,
  *              so don't swallow it up.
  *
- *      Still to be done:
- *          Better protection against PC pointer-over-run past END.
- *              Currently, this works, but it's held together by threads:
- *              Because  init_stream  forces a null-byte at the end of
- *              the input buffer, parse_number() exits immediately upon
- *              encountering it.  This situation could be covered more
- *              robustly...
- *
  **************************************************************************** */
 
 static void c_string_escape(char **walk)
