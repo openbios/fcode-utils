@@ -62,16 +62,6 @@
  *
  **************************************************************************** */
 
-/* **************************************************************************
- *
- *      Still to be done:
- *          Print (as remarks) full descriptions of headers' fields
- *          Error check for wrong "Format"
- *          Skip past non-FCode blocks, thru multiple data-blocks
- *          Recognize PCI header in unexpected place or out-of-place
- *
- **************************************************************************** */
-
 #include "pcihdr.h"
 #include <stdio.h>
 
@@ -81,11 +71,14 @@
  *
  *          Global Variables Exported
  *      pci_image_end           Pointer to just after end of current PCI image
+ *      pci_last_image          Whether the current PCI image is the last one
+ *      pci_no_fcode            Whether the current PCI image has no FCode
  *
  **************************************************************************** */
 
 u8 *pci_image_end = NULL;
 bool pci_last_image = false;
+bool pci_no_fcode = false;
 
 /* **************************************************************************
  *
@@ -112,12 +105,6 @@ static int pci_image_len = 0;
  *               0                  Definitely *NOT* a PCI header
  *              Positive Number     Appears to be a valid PCI header;
  *                                      value is offset to PCI Data Structure.
- *              Negative Number     Appears to be a PCI header, but
- *                                      with errors. (Not Implemented Yet.
- *                                      See under "Still to be done".)
- *
- *      Error Detection:
- *              (See under "Still to be done".)
  *
  *      Process Explanation:
  *          Examine "signature" location for known value  0x55aa
@@ -125,12 +112,6 @@ static int pci_image_len = 0;
  *
  *      Revision History:
  *          Created Tue, 01 Feb 2005 by David L. Paktor
- *
- *      Still to be done:
- *          Error-check; look for inconsistencies:
- *              Return a Negative Number if data-stream appears to be a PCI
- *              header, but has erroneous or inconsistent sub-field contents.
- *              Value and meaning of the Negative Number yet to be defined.
  *
  **************************************************************************** */
 
@@ -164,17 +145,11 @@ static int is_pci_header(rom_header_t *pci_rom_hdr)
  *              Positive Number         Appears to be valid PCI Data Structure;
  *                                      value is length of PCI Data Structure,
  *                                      (presumably, offset to start of FCode).
- *              Negative Number         Appears to be a PCI Data Structure,
- *                                      but with errors. (Not Implemented Yet.
- *                                      See under "Still to be done".)
  *
  *          Global/Static Variables:
  *              Does not alter the poiner passed-in;
  *              does not alter any Global/Static Variables
  *          Printout:       NONE
- *
- *      Error Detection:        (Condition)     (Action)
- *              (See under "Still to be done".)
  *
  *      Process Explanation:
  *          Examine "signature" location for known value "PCIR"
@@ -182,14 +157,6 @@ static int is_pci_header(rom_header_t *pci_rom_hdr)
  *
  *      Revision History:
  *          Created Tue, 01 Feb 2005 by David L. Paktor
- *
- *      Still to be done:
- *          Error-check; look for wrong "Code Type" or other inconsistencies:
- *              Return a Negative Number if data-stream appears to be a
- *              valid PCI Data Structure, but has erroneous or inconsistent
- *              sub-field contents.
- *              Value and meaning of the Negative Number yet to be defined.
- *          Skip past non-FCode data-blocks, even multiple blocks
  *
  **************************************************************************** */
 
@@ -352,6 +319,23 @@ static int fcode_offset(rom_header_t *pci_rom_hdr, pci_data_t *pci_data_ptr, int
 	return offset;
 }
 
+/*  Whether there is the start of an FCode block, with format 8, at  offset  */
+static bool is_fcode_header(u8 *data_ptr, int offset, int avail)
+{
+	if (offset > avail - 8)
+		return false;
+	switch (data_ptr[offset]) {
+	case 0xf0: /* start0 */
+	case 0xf1: /* start1 */
+	case 0xf2: /* start2 */
+	case 0xf3: /* start4 */
+	case 0xfd: /* version1 */
+		return data_ptr[offset + 1] == 8;
+	default:
+		return false;
+	}
+}
+
 /* **************************************************************************
  *
  *      Function name:  handle_pci_header
@@ -373,18 +357,11 @@ static int fcode_offset(rom_header_t *pci_rom_hdr, pci_data_t *pci_data_ptr, int
  *                                          Data Structure.
  *              Zero                    If no PCI header; may be treated as
  *                                          a valid offset.
- *              Negative Number         PCI header or PCI Data Structure test
- *                                          returned error indication.
- *                                         (Not Implemented Yet.  See
- *                                          under "Still to be done".)
  *          Global/Static Variables:
  *              pci_image_end           Pointer to just after the end of
  *                                          the current PCI image
  *          Printout:       As FORTH remarks, print indications that the
  *                          PCI header was found, and maybe later more data.
- *
- *      Error Detection:        (Condition)     (Action)
- *              (See under "Still to be done".)
  *
  *      Process Explanation:
  *          Use the various support routines defined below.
@@ -397,61 +374,66 @@ static int fcode_offset(rom_header_t *pci_rom_hdr, pci_data_t *pci_data_ptr, int
  *
  *      Created Tue, 01 Feb 2005 by David L. Paktor
  *
- *      Still to be done:
- *          Handle error cases.  At present, neither  is_pci_header()
- *              nor  is_pci_data_struct()  returns a negative number,
- *              but when they are modified to do so, we must handle it.
- *
  **************************************************************************** */
 
 int handle_pci_header(u8 *data_ptr, int avail)
 {
 	int hdrlen;
 	int data_struc_len;
-	/*  int retval;  */ /*  Not needed until we handle error cases...  */
+	int offset;
+	pci_data_t *pci_data_ptr;
 
-	data_struc_len = 0;
 	pci_image_end = NULL;
 	pci_last_image = false;
+	pci_no_fcode = false;
 
 	/*  Too short for a ROM header:  this is not a PCI image  */
 	if (avail < (int) sizeof(rom_header_t))
 		return 0;
 
 	hdrlen = is_pci_header((rom_header_t *) data_ptr);
-	/*  retval = hdrlen;  */ /*  Not needed yet...  */
-	if (hdrlen < 0) {
-		/*  Handle error case...  */
-		/*  Leave null for now...  */
-		/*  It might need to do a premature EXIT here...  */
-	} else {
-		/* if hdrlen == 0 then we don't need to check a Data Structure  */
-		if (hdrlen > 0) {
-			announce_pci_hdr((rom_header_t *) data_ptr);
-			if (hdrlen > avail - (int) sizeof(pci_data_t)) {
-				printremark("PCI Data Structure is outside of the file");
-				return hdrlen < avail ? hdrlen : avail;
-			}
-			data_struc_len = is_pci_data_struct((pci_data_t *) &data_ptr[hdrlen]);
-			/*
-			 *  A Data Structure Length of Zero would be an error
-			 *  that could be detected by  is_pci_data_struct()
-			 */
-			if (data_struc_len <= 0) {
-				/*  Handle error case...  */
-				/*  Leave null for now...  */
-				/*  It might need to do a premature EXIT here...  */
-				/*  retval = -1;   */ /*  Not needed yet...  */
-			} else {
-				announce_pci_data_struct((pci_data_t *) &data_ptr[hdrlen]);
-				pci_image_end = data_ptr + pci_image_len;
-				return fcode_offset((rom_header_t *) data_ptr,
-						    (pci_data_t *) &data_ptr[hdrlen],
-						    hdrlen + data_struc_len);
-			}
-		}
+	if (hdrlen == 0)
+		return 0;
+
+	announce_pci_hdr((rom_header_t *) data_ptr);
+	if (hdrlen > avail - (int) sizeof(pci_data_t)) {
+		printremark("PCI Data Structure is outside of the file");
+		return hdrlen < avail ? hdrlen : avail;
 	}
-	return (hdrlen + data_struc_len);
+
+	pci_data_ptr = (pci_data_t *) &data_ptr[hdrlen];
+	data_struc_len = is_pci_data_struct(pci_data_ptr);
+	if (data_struc_len == 0) {
+		printremark("There is no valid PCI Data Structure at this offset");
+		return hdrlen;
+	}
+
+	announce_pci_data_struct(pci_data_ptr);
+	offset = fcode_offset((rom_header_t *) data_ptr, pci_data_ptr, hdrlen + data_struc_len);
+
+	/*  Do not take the code of a BIOS or UEFI driver for FCode.  An
+	 *      image with the wrong Code Type may have FCode nevertheless.
+	 */
+	if (pci_data_ptr->code_type != 1 && !is_fcode_header(data_ptr, offset, avail)) {
+		pci_no_fcode = true;
+		if (pci_image_len == 0 || pci_image_len > avail)
+			pci_image_len = avail;
+		printremark("  Not an Open Firmware image.  Skipping it.");
+		offset = pci_image_len;
+	}
+	pci_image_end = data_ptr + pci_image_len;
+	return offset;
+}
+
+/*  Whether all bytes up to the end of the current PCI image are  fill  */
+bool is_pci_filler(u8 *filler_ptr, u8 fill)
+{
+	if (pci_image_end == NULL)
+		return false;
+	for (; filler_ptr < pci_image_end; filler_ptr++)
+		if (*filler_ptr != fill)
+			return false;
+	return true;
 }
 
 /* **************************************************************************
@@ -478,12 +460,9 @@ int handle_pci_header(u8 *data_ptr, int avail)
  *      Process Explanation:
  *          The calling routine has checked that there was, indeed, a PCI
  *              header present, so we know that pci_image_end is valid.
- *          If the entire filler is zero-bytes, print a simple message and
- *              we're out'a here!
+ *          If the entire filler is zero-bytes, or 0xff as in an erased
+ *              flash chip, print a simple message and we're out'a here!
  *          If there are non-zero bytes, identify loc'n of first non-zero.
- *
- *      Still to be done:
- *          Come up with something more elegant for non-zero filler.
  *
  **************************************************************************** */
 
@@ -492,22 +471,18 @@ void handle_pci_filler(u8 *filler_ptr)
 	u8 *scan_ptr;
 	int filler_len;
 	char temp_buf[80];
-	bool all_zero = true;
 
 	filler_len = pci_image_end - filler_ptr;
 	if (filler_len <= 0)
 		return;
 
-	for (scan_ptr = filler_ptr; scan_ptr < pci_image_end; scan_ptr++) {
-		if (*scan_ptr != 0) {
-			all_zero = false;
-			break;
-		}
-	}
-
-	if (all_zero) {
+	if (is_pci_filler(filler_ptr, 0)) {
 		sprintf(temp_buf, "PCI Image padded with %d bytes of zero", filler_len);
+	} else if (is_pci_filler(filler_ptr, 0xff)) {
+		sprintf(temp_buf, "PCI Image padded with %d bytes of 0xff", filler_len);
 	} else {
+		for (scan_ptr = filler_ptr; *scan_ptr == 0; scan_ptr++)
+			;
 		sprintf(temp_buf,
 			"PCI Image padding-field of %d bytes "
 			"had first non-zero byte at offset %ld",
