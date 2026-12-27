@@ -67,5 +67,5 @@ from the source.
   [`dump-mac-rom`](../scripts/README.md) unpacks the ROM of a Mac mini G4 and
   runs detok on its contents.
 
-`man detok` has all options, and [detok.html](../documentation/detok.html) in
+`man detok` has all options, and [detok.html](https://openbios.github.io/fcode-utils/documentation/detok.html) in
 `documentation` describes the output in more detail.

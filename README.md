@@ -69,12 +69,12 @@ Split it, and write headers, images, FCode, listings and Forth source to
 
 ## Documentation
 
-Each program has a manual page. The longer guides are HTML files, best read
-from a checkout:
+Each program has a manual page. There are also longer guides, which are in
+`documentation` as HTML files:
 
-- `documentation/toke.html`: what toke supports beyond the standard
-- `documentation/detok.html`: the output of detok
-- `documentation/localvalues.html`: local values
+- [toke](https://openbios.github.io/fcode-utils/documentation/toke.html): what toke supports beyond the standard
+- [detok](https://openbios.github.io/fcode-utils/documentation/detok.html): the output of detok
+- [Local values](https://openbios.github.io/fcode-utils/documentation/localvalues.html): their syntax and implementation
 
 `toke/examples` has some small programs, and the SCSI driver from the IEEE
 1275 standard.

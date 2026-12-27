@@ -98,6 +98,6 @@ It becomes part of the driver and adds about 200 bytes.
 
 ## More
 
-`man toke` has all options. [toke.html](../documentation/toke.html) in
+`man toke` has all options. [toke.html](https://openbios.github.io/fcode-utils/documentation/toke.html) in
 `documentation` is the full guide, with macros, conditionals, device nodes and
 control over FCode numbers. `examples` has some small programs.
