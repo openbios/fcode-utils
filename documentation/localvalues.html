@@ -12,7 +12,7 @@ Tokenizer</title>
 for "Local Values" in the OpenBIOS Tokenizer</h1>
 <div class="document-control">
 <ul>
-  <li>Updated Wed, 26 Jul 2006 at 10:04 PDT by David L. Paktor<br>
+  <li>Updated Sat, 26 Dec 2026 at 21:16 PST by Stefan Reinauer<br>
   </li>
 </ul>
 </div>
@@ -25,9 +25,7 @@ License (CPL) version 1.0</a><br>
 <!-- =========================================================================== --><!-- =========================================================================== -->
 <h2><a class="mozTocH2" name="mozTocId207724"></a>Table Of Contents</h2>
 <ol id="mozToc">
-<!--mozToc h1 1 h2 2 h3 3 h4 4 h5 5 h6 6--><li><a href="#mozTocId810036">Support
-for "Local Values" in the OpenBIOS Tokenizer</a>
-    <ol>
+<!--mozToc h1 1 h2 2 h3 3 h4 4 h5 5 h6 6-->
       <li><a href="#mozTocId944022">Overview</a></li>
       <li><a href="#mozTocId303607">Scope of this Document</a></li>
       <li><a href="#mozTocId272611">Design Objectives</a></li>
@@ -99,11 +97,9 @@ Function(s):</a>
         </ol>
       </li>
     </ol>
-  </li>
-</ol>
 <h2><a class="mozTocH2" name="mozTocId944022"></a>Overview</h2>
 <!-- =========================================================================== -->
-The goal of this project is to implement support for "Local Values"
+This document describes the support for "Local Values"
 in the OpenBIOS Tokenizer.
 <p>"Local Values" are an IBM-specific extension of FORTH syntax,
 currently used both by the FCode Tokenizer and Platform Firmware.
@@ -256,8 +252,7 @@ The symbol &nbsp; <b>-&gt;</b> &nbsp; (dash angle-bracket, pronounced
 precede anything else.
 <p>No comments are permitted between the &nbsp; <b>-&gt;</b> &nbsp;
 and the Local-Value name to which it applies.</p>
-<p>The &nbsp; <b>-&gt;</b> &nbsp; and
-the Local-Value name to which it applies must be on the same line. </p>
+
 <p>The &nbsp; <b>-&gt;</b> &nbsp; operator relates to the Local-Value
 name to which it is applied in a manner similar to the way the &nbsp;<i><b>TO</b></i>&nbsp;
 operator relates, when it is applied, to a name defined by &nbsp;<i><b>VALUE</b></i>&nbsp;
@@ -271,7 +266,11 @@ of the Local Values cease to be recognized. If the same names are
 declared in connection with a subsequent definition, they are only
 applicable to that subsequent definition, as if they were newly
 created. No warning is issued, nor do rules concerning "overloading"
-apply.<!-- ...................................................................................... -->
+apply.
+<p>The name of a Local Value must not be one that is already defined, whether
+by the Standard, such as&nbsp; <b>depth</b>&nbsp;, or earlier in the
+program.&nbsp; This is reported as an Error.</p>
+<!-- ...................................................................................... -->
 <h3><a class="mozTocH3" name="mozTocId107943"></a><a name="Semantics"></a>Semantics:</h3>
 <h4><a class="mozTocH4" name="mozTocId459457"></a>Order of
 Initialization:</h4>
@@ -371,9 +370,8 @@ Values at the time they are about to be used.
 where the temporary compile-time definitions of the new Local Value
 names have been created must be available to the scanning process, so
 that the new names will be recognized when invoked. Also, it should be
-scanned first, ahead of any other word-lists, so that the Local Value
-names will supercede any similarly-named words, in case of a
-naming-overlap.
+scanned first, ahead of any other word-lists, so that
+the Local Value names will be found before any others.
 </p>
 <p> When a Local Value's name is invoked, the Parser compiles-in its
 assigned integer as an argument to the <a href="#_local">appropriate
@@ -633,7 +631,7 @@ starts with &nbsp; <b>3 2
 sequence &nbsp; <b>
 <font color="#663333" face="Courier New, Courier, monospace">-&gt;
 _muskrat</font></b>
-&nbsp; compiles as &nbsp; <b>3 _{local) !</b> &nbsp; <br>
+&nbsp; compiles as &nbsp; <b>3 _{local} !</b> &nbsp; <br>
 Finally, &nbsp;<font color="#663333"
  face="Courier New, Courier, monospace"><b>faber</b></font>
 ends with &nbsp; <b>5 {pop-locals}</b> &nbsp; before the <b>unnest</b>
@@ -655,10 +653,9 @@ the FCode source being Tokenized, a Prologue or "Library" file that
 contains the definitions of the three above-named compiled-in
 functions, along with all their required support.<br>
 </p>
-<p>A file defining the Local Values Support Functions has been written
-and
-will be delivered as part of the implementation of this
-Project.&nbsp; The user/programmer will be responsible for <span
+<p>The file&nbsp; <b>LocalValuesSupport.fth</b>&nbsp; in the&nbsp;
+<b>localvalues</b>&nbsp; directory defines the Local Values Support
+Functions.&nbsp; The user/programmer will be responsible for <span
  style="font-family: courier new;">fload</span>ing
 it into the FCode source program to be Tokenized.<br>
 </p>
@@ -733,16 +730,18 @@ particularly to avoid using them in functions that may be called
 re-entrantly or recursively to an uncontrolled depth. Fortunately, such
 routines are rare and easily identified.
 </p>
-<p>Additional help can be provided in the form of a second <span
+<p>Additional help is provided in the form of a second <span
  style="font-family: courier new;">fload</span>able
-Local Values Support Function source file -- to be used during
-development only -- that would overload the
+Local Values Support Function source file,&nbsp;
+<b>LocalValuesDevelSupport.fth</b>&nbsp; -- to be used during
+development only -- that overloads the
 &nbsp; <b>{push-locals}</b> &nbsp;
 and
 &nbsp; <b>{pop-locals}</b> &nbsp; routines with the additional action
 of keeping track of&nbsp; -- and, of course, displaying at will
 --&nbsp;
-the maximum depth used in the course of a test run. Such overloading of
+the maximum depth used in the course of a test run, which&nbsp;
+<b>max-local-storage-size</b>&nbsp; returns. Such overloading of
 functions is very simple and straightforward in FORTH.<br>
 </p>
 <h4><a class="mozTocH4" name="mozTocId750894"></a><a
@@ -783,7 +782,9 @@ of the Local Values
 Support Functions can become <a
  href="toke.html#Global_Definitions">accessible to all
 Device Nodes</a> in a driver, trading off economy of System-memory
-for convenience of programming. </p>
+for convenience of programming.&nbsp; The files&nbsp;
+<b>GlobalLocalValues.fth</b>&nbsp; and, for use during development,&nbsp;
+<b>GlobalLocalValuesDevel.fth</b>&nbsp; do this. </p>
 <h4><a class="mozTocH4" name="mozTocId684194"></a><a
  name="Adjusting_size_of_L_V_Storage"></a>Adjusting the size of
 Local Values Storage:</h4>
@@ -812,11 +813,12 @@ with the actual number you need...)<br>
 </div>
 <br>
 If&nbsp;&nbsp; <b>_local-storage-size_</b>&nbsp; is defined
-both ways, the Command-Line User-Symbol will prevail.<br>
+both ways, the Command-Line User-Symbol will prevail, and a Warning about
+the duplicate definition will be issued.<br>
 <br>
 If the&nbsp;&nbsp; <b>_local-storage-size_</b>&nbsp; definition
 is omitted, the Local Values Support Functions file will supply a
-default.<br>
+default of 64.<br>
 <h4><a class="mozTocH4" name="mozTocId208497"></a>Additional Support
 Function(s):</h4>
 <h5><a class="mozTocH5" name="mozTocId781114"></a>CATCH / THROW</h5>
