@@ -107,6 +107,7 @@ void printremark(char *str);
 
 int handle_pci_header(u8 *data_ptr, int avail);
 void handle_pci_filler(u8 *filler_ptr);
+bool is_pci_filler(u8 *filler_ptr, u8 fill);
 
 /*  External declarations for variables defined in or used by
  *   detok.c  decode.c  printformats.c  pcihdr.c  and  dictionary.c
@@ -130,6 +131,7 @@ extern unsigned int linenum;
 
 extern u8 *pci_image_end;
 extern bool pci_last_image;
+extern bool pci_no_fcode;
 extern unsigned int token_streampos;
 extern u16 last_defined_token;
 

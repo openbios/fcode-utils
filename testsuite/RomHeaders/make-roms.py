@@ -147,6 +147,19 @@ with open('DtkHugeFCodeLength.rom', 'wb') as f:
     image[0x34 + 4:0x34 + 8] = struct.pack('>I', 0x80000013)
     f.write(image)
 
+# BIOS and UEFI images around one with FCode, which is padded with 0xff
+with open('MixedImages.rom', 'wb') as f:
+    fcode = fcode_image()
+    end = len(fcode.rstrip(b'\0')) + 1
+    f.write(x86_image() + fcode[:end] + b'\xff' * (len(fcode) - end) +
+            efi_image(11, 0x8664, last=True))
+
+# FCode in an image with the wrong Code Type
+with open('DtkWrongCodeType.rom', 'wb') as f:
+    image = bytearray(fcode_image(last=True))
+    image[0x1c + 0x14] = 0
+    f.write(image)
+
 # Files whose end does not match the end of the last image, which
 # romheaders reports without failing:
 

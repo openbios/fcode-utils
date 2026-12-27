@@ -45,18 +45,6 @@
 
 static int indent; /*  Current level of indentation   */
 
-/* **************************************************************************
- *
- *      Still to be done:
- *          Handling of indent-level is not correct.  Branches should
- *              balance with their resolvers; constructs like do..loop
- *              case/of/endof/endcase are a few major examples.
- *          This will be tricky; the rules need to be carefully thought
- *              out, and the implementation might be more complex than
- *              at first meets the eye...
- *
- **************************************************************************** */
-
 static bool ended_okay = true; /*  FALSE if finished prematurely  */
 
 bool offs16 = true;
@@ -284,9 +272,6 @@ static void output_token(void)
  *              at the type of branch, and what should be expected in the
  *              vicinity of the destination.  (This might be best served
  *              by a separate routine).
- *         This might also help with handling the indent-level correctly...
- *              Also, if indentation were to be handled in this routine,
- *              there would be no need to return the value of the offset.
  *
  **************************************************************************** */
 
@@ -869,14 +854,19 @@ static bool another_fcode_block(void)
 		retval = true;
 		printremark("Subsequent FCode block detected.  Detokenizing.");
 		break;
-	case 0: /* Start of a zero-fill field  */
-		/* retval already = FALSE .  Nothing else to be done.  */
-		break;
+	case 0xff: /* Perhaps the start of an 0xff-fill field  */
+		if (pci_image_end != NULL && pci_image_end <= max && is_pci_filler(pc, 0xff))
+			break;
+		/* fall through */
 	default: {
 		char temp_bufr[80];
 		sprintf(temp_bufr, "Unexpected token, 0x%02x, after end of FCode block.", token);
 		printremark(temp_bufr);
+		break;
 	}
+	case 0: /* Start of a zero-fill field  */
+		/* retval already = FALSE .  Nothing else to be done.  */
+		break;
 	}
 	return (retval);
 }
@@ -907,9 +897,11 @@ void detokenize(void)
 			 *   The first one had better be a valid block, but the
 			 *   next may or may not be...
 			 */
-			do {
-				decode_fcode_block();
-			} while (another_fcode_block());
+			if (!pci_no_fcode) {
+				do {
+					decode_fcode_block();
+				} while (another_fcode_block());
+			}
 
 			adjust_for_pci_filler();
 		}
