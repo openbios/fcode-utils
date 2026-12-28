@@ -111,7 +111,7 @@ static bool dump_pci_data(pci_data_t *data)
 	printf("  Code Type: 0x%02x (%s)\n", data->code_type, pci_code_type_name(data->code_type));
 	printf("  Last-Image Flag: 0x%02x (%slast image in ROM)\n", data->last_image_flag,
 	       data->last_image_flag & 0x80 ? "" : "not ");
-	printf("  Reserved: 0x%04x\n\n", little_word(data->reserved_2));
+	printf("  Reserved: 0x%04x\n\n", LITTLE_ENDIAN_WORD_FETCH(data->reserved_2));
 
 	return ((sig == PCI_DATA_HDR));
 }
