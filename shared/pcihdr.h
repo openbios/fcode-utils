@@ -183,7 +183,7 @@ typedef struct {
 	le_u16(irevision);
 	u8 code_type;
 	u8 last_image_flag;
-	u16 reserved_2;
+	le_u16(reserved_2);
 } pci_data_t;
 
 #define PCI_DATA_STRUCT_REV 0

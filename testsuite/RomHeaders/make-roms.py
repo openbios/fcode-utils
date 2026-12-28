@@ -182,3 +182,10 @@ with open('TrimmedLast.rom', 'wb') as f:
 # Images that end with the file, but none has the last-image flag
 with open('NoLastFlag.rom', 'wb') as f:
     f.write(x86_image() + ipxe_image())
+
+# A PCI data structure at an odd address, with a value in the reserved field
+with open('OddDataPointer.rom', 'wb') as f:
+    image = bytearray(x86_image(last=True))
+    image[0x1c:0x34] = b'\0' + image[0x1c:0x32] + b'\x34\x12'
+    image[0x18:0x1a] = struct.pack('<H', 0x1d)
+    f.write(image[:512])
