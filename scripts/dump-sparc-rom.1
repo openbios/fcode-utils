@@ -1,0 +1,59 @@
+.TH DUMP-SPARC-ROM 1 2026-12-28 "fcode-utils"
+.SH NAME
+dump-sparc-rom \- unpack a Sun OpenBoot image and decompile its FCode
+.SH SYNOPSIS
+.B dump-sparc-rom
+[\fB\-v\fR]
+[\fB\-d\fR\ \fIdirectory\fR]
+.I rom-file
+.SH DESCRIPTION
+.B dump-sparc-rom
+runs
+.BR sparcrom (1)
+to split the image and saves its listing in
+.BR layout.txt .
+For each FCode program it writes a
+.B .DeTok
+listing and a
+.B .fth
+Forth source file.
+It selects FCode 2.x names for older PROMs and 3.x names for OBMD images,
+adding recovered private names for drivers when available.
+It uses
+.BR toke (1)
+to rebuild each program and compares the result byte for byte with the
+original FCode, including any padding.
+The corresponding
+.B .log
+file contains tokenizer diagnostics.
+.SH OPTIONS
+.TP
+.BI \-d " directory"
+Write files into
+.IR directory .
+The default is the input path with
+.B .dump
+appended.
+.TP
+.B \-v
+Include token numbers in the listings.
+.TP
+.BR \-V ", " \-\-version
+Print the version.
+.TP
+.BR \-h ", " \-\-help
+Print usage.
+.SH ENVIRONMENT
+.BR SPARCROM ,
+.B DETOK
+and
+.B TOKE
+override the respective programs.
+.SH EXIT STATUS
+Zero on success, 1 on error or a failed comparison, and 2 if
+.B sparcrom
+reported a partial result and all extracted programs passed comparison.
+.SH SEE ALSO
+.BR sparcrom (1),
+.BR detok (1),
+.BR toke (1)

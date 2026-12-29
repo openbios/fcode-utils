@@ -3,7 +3,7 @@
 Tools for FCode, the byte code of Open Firmware (IEEE 1275-1994), in which
 expansion cards for Sun, Apple and IBM machines carry their boot-time drivers:
 a tokenizer, a detokenizer that can also decompile to Forth source, and tools
-for PCI option ROMs and the boot ROMs of PowerPC Macs.
+for PCI option ROMs and the boot ROMs of PowerPC Macs and Sun SPARC systems.
 
 | Program | What it does |
 | --- | --- |
@@ -13,6 +13,8 @@ for PCI option ROMs and the boot ROMs of PowerPC Macs.
 | [`dump-pci-rom`](scripts/README.md) | Splits a PCI option ROM into its images and decompiles them |
 | [`macrom`](macrom/README.md) | Lists and unpacks the Open Firmware in the boot ROM of a PowerPC Mac |
 | [`dump-mac-rom`](scripts/README.md) | Does the same and decodes every FCode program it finds |
+| [`sparcrom`](sparcrom/README.md) | Splits Sun OpenBoot 2.x, 3.x and 4.x images and indexes the Forth dictionary |
+| [`dump-sparc-rom`](scripts/README.md) | Unpacks a Sun OpenBoot image, decompiles its FCode and checks the result with toke |
 
 [`localvalues`](localvalues/README.md) has the Forth support code for named
 parameters and local variables in FCode.

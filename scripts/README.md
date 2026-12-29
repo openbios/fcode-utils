@@ -1,4 +1,4 @@
-# dump-pci-rom and dump-mac-rom
+# dump-pci-rom, dump-mac-rom and dump-sparc-rom
 
 These shell scripts take a whole ROM apart with the other programs. They use
 the ones built in this source tree, or else those in the `PATH`.
@@ -33,4 +33,17 @@ This unpacks the boot ROM of a PowerPC Mac with [macrom](../macrom/README.md)
 writes a detok listing of each FCode program, ending in `.DeTok`. The names of
 the FCodes come from the ROM itself and, for older ROMs, from detok.
 
-Both have manual pages.
+## dump-sparc-rom
+
+    dump-sparc-rom -d out ss5.bin
+
+This uses [sparcrom](../sparcrom/README.md) to split an OpenBoot 2.x
+PROM or a 3.x or 4.x OBMD image. It selects the FCode vocabulary
+automatically, including private names recovered from the firmware.
+It writes the listing to `layout.txt` and runs
+`detok` on each extracted FCode program to produce a `.DeTok` listing
+and `.fth` source. It checks that `toke` reproduces the original bytes
+and saves tokenizer diagnostics in the corresponding `.log` file.
+Use `-v` to include token numbers in the listings.
+
+All three scripts have manual pages.

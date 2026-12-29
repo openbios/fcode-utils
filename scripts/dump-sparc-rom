@@ -1,0 +1,95 @@
+#!/bin/sh
+# SPDX-License-Identifier: GPL-2.0-only
+# Split an OpenBoot ROM, list each driver and check its Forth source.
+set -eu
+
+usage() {
+	cat <<END
+Usage: dump-sparc-rom [-v] [-d directory] rom-file
+  -d directory   write the layout, kernel, FCode, listings and Forth
+                 source into directory (default: rom-file.dump)
+  -v             include FCode numbers in listings
+  -V, --version  print the version
+  -h, --help     print this help text
+END
+	exit "$1"
+}
+
+here=$(cd "$(dirname "$0")" && pwd)
+tool() {
+	if [ -x "$here/../$1/$1" ]; then
+		echo "$here/../$1/$1"
+	else
+		echo "$1"
+	fi
+}
+SPARCROM=${SPARCROM:-$(tool sparcrom)}
+DETOK=${DETOK:-$(tool detok)}
+TOKE=${TOKE:-$(tool toke)}
+
+version() {
+	"$SPARCROM" -V | sed 's/^sparcrom /dump-sparc-rom /'
+	exit
+}
+
+dir=
+verbose=
+case ${1-} in
+--help) usage 0 ;;
+--version) version ;;
+esac
+while getopts vd:Vh opt; do
+	case $opt in
+	v) verbose=-v ;;
+	d) dir=$OPTARG ;;
+	V) version ;;
+	h) usage 0 ;;
+	*) usage 1 >&2 ;;
+	esac
+done
+shift $((OPTIND - 1))
+[ $# -eq 1 ] || usage 1 >&2
+dir=${dir:-$1.dump}
+mkdir -p "$dir"
+status=0
+"$SPARCROM" -d "$dir" "$1" > "$dir/layout.txt" || status=$?
+cat "$dir/layout.txt"
+case $status in
+0|2) ;;	# A partial dump can still contain valid programs.
+*) exit "$status" ;;
+esac
+
+# Read only this run's files. An earlier dump may have left other drivers.
+tmp=$(mktemp -d "$dir/.check.XXXXXX")
+trap 'rm -f "$tmp/check.bin"; rmdir "$tmp"' EXIT
+generation=2
+if grep -q '^OBMD modules' "$dir/layout.txt"; then
+	generation=3
+fi
+while read -r _ _ file; do
+	case $file in
+	*.fc) ;;
+	*) continue ;;
+	esac
+	base=$dir/${file%.fc}
+	# Sun includes up to three padding end0s in the declared length.
+	set --
+	# The pre-OpenBoot sequencer uses a separate vocabulary.
+	if [ "$generation" = 3 ] && [ -s "$dir/private.fcodes" ]; then
+		case $file in
+		*-seq.fc|*-seq-*.fc) ;;
+		*) set -- -f "$dir/private.fcodes" ;;
+		esac
+	fi
+	"$DETOK" "-${generation}a" $verbose "$@" "$base.fc" > "$base.DeTok"
+	"$DETOK" "-${generation}s" "$@" "$base.fc" > "$base.fth"
+	if "$TOKE" -o "$tmp/check.bin" "$base.fth" > "$base.log" 2>&1 &&
+	   cmp -s "$base.fc" "$tmp/check.bin"; then
+		echo "  $file rebuilt byte for byte"
+	else
+		echo "dump-sparc-rom: cannot reproduce $file (see $base.log)" >&2
+		status=1
+	fi
+	rm -f "$tmp/check.bin"
+done < "$dir/layout.txt"
+exit "$status"
