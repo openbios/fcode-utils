@@ -1,0 +1,65 @@
+.TH SPARCROM 1 2026-12-28 "fcode-utils"
+.SH NAME
+sparcrom \- list and split a Sun OpenBoot image
+.SH SYNOPSIS
+.B sparcrom
+[\fB\-d\fR\ \fIdirectory\fR]
+.I rom-file
+.SH DESCRIPTION
+.B sparcrom
+reads OpenBoot 2.x PROMs and 3.x or 4.x OBMD images.
+It detects the format and expands Sun LZW streams.
+The input and each expanded stream are limited to 16 MiB.
+Supply an extracted image for firmware distributed in an update package.
+The reader reports kernel and FCode table offsets and checks
+each program's length, end byte and Sun or IEEE checksum.
+The listing gives file offsets and lengths in hexadecimal.
+.SH OPTIONS
+.TP
+.BI \-d " directory"
+Write the parts into
+.IR directory ,
+creating it if necessary.
+Each FCode file has a hexadecimal offset, a device or probe name
+when available, and the suffix
+.BR .fc .
+One program can install multiple devices.
+For OpenBoot 2.x, each intervening block has its offset and the suffix
+.BR .bin .
+.B kernel.bin
+contains the kernel and everything after it, including padding.
+Concatenating the parts in listing order reproduces the scanned image,
+which is the expanded stream for compressed PROMs.
+For OBMD, the offsets identify stored payloads or compressed streams
+and lengths describe the extracted data.
+.B modules.tsv
+lists modules and stored sizes.
+.B compression.tsv
+lists the stream boundaries and expanded sizes.
+Each kernel has its own offset prefix.
+.B private.fcodes
+lists private tokens recovered from the firmware.
+.TP
+.BR \-V ", " \-\-version
+Print the version.
+.TP
+.BR \-h ", " \-\-help
+Print usage.
+.SH DICTIONARY
+.B kernel.words
+lists the ROM offset, execution token and name of each linked Forth
+word the reader recognizes in a 2.x ROM.
+In OBMD kernels it lists the byte offset, previous link and name.
+.B kernel.fcodes
+lists FCode numbers and the dictionary names found through the interpreter's
+dispatch tables, including aliases of standard FCodes.
+The Forth kernel contains compiled words and native SPARC code.
+Only the separate FCode programs can be read by
+.BR detok (1).
+.SH EXIT STATUS
+Zero on success, 1 for an error or unrecognized ROM, and 2 for a partial
+result (repeated pages, missing dispatch tables, damaged modules or no FCode in a 2.x PROM).
+.SH SEE ALSO
+.BR dump-sparc-rom (1),
+.BR detok (1),
+.BR macrom (1)

@@ -5,6 +5,7 @@
 /detok/detok
 /romheaders/romheaders
 /macrom/macrom
+/sparcrom/sparcrom
 
 # Coverage
 *.gcda

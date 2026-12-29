@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
 #
-#  Regression test suite for toke, detok, romheaders and macrom.
+#  Regression test suite for toke, detok, romheaders, macrom and sparcrom.
 #
 #  Usage:  run-tests.sh [options]
 #
-#    -b DIR, --bindir DIR   Directory holding the toke, detok, romheaders
-#                           and macrom binaries.  Default: the build
+#    -b DIR, --bindir DIR   Directory holding the toke, detok, romheaders,
+#                           macrom and sparcrom binaries.  Default: the build
 #                           directories of this source tree.
 #    --builddir DIR         Use the binaries of a build with "make OBJDIR=DIR",
-#                           i.e. DIR/toke/toke, DIR/detok/detok,
-#                           DIR/romheaders/romheaders and DIR/macrom/macrom.
+#                           one directory per program, for example
+#                           DIR/toke/toke and DIR/sparcrom/sparcrom.
 #    -u, --update           Regenerate the expected results instead of
 #                           comparing against them.  Review the resulting
 #                           "git diff" before committing it!
@@ -95,7 +95,7 @@ trap cleanup EXIT
 # Make the binaries callable by bare name, so that argv[0] (which shows
 # up in usage and getopt messages) is always just "toke" etc.
 mkdir "$WORKDIR/bin"
-for prog in toke detok romheaders macrom; do
+for prog in toke detok romheaders macrom sparcrom; do
 	if [ -n "$BINDIR" ]; then
 		bin=$BINDIR/$prog
 	else
@@ -110,6 +110,7 @@ done
 # The scripts use the binaries above, through the PATH.
 ln -s "$TOPDIR/scripts/dump-pci-rom" "$WORKDIR/bin/dump-pci-rom"
 ln -s "$TOPDIR/scripts/dump-mac-rom" "$WORKDIR/bin/dump-mac-rom"
+ln -s "$TOPDIR/scripts/dump-sparc-rom" "$WORKDIR/bin/dump-sparc-rom"
 
 # Copy the tests, but not the expected results or the scripts.
 mkdir "$WORKDIR/tests"
@@ -266,6 +267,12 @@ TESTS=$((TESTS + 1))
 # Legacy headers and Sun checksums must give source, not just raw bytes.
 if ! (cd "$WORKDIR" && sh "$SRCDIR/sun-header.sh"); then
 	echo "FAIL: Sun FCode headers"
+	FAILURES=$((FAILURES + 1))
+fi
+TESTS=$((TESTS + 1))
+
+if ! (cd "$WORKDIR" && sh "$SRCDIR/sparcrom.sh"); then
+	echo "FAIL: SPARC OpenBoot ROMs"
 	FAILURES=$((FAILURES + 1))
 fi
 TESTS=$((TESTS + 1))
