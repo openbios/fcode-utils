@@ -223,7 +223,10 @@ TESTS=0
 FAILURES=0
 
 cd "$WORKDIR/tests" || exit 2
-touch "$WORKDIR/.start"
+# The results are found by being newer than .start.  Backdate it, and the test
+# files even further, since some filesystems only store whole seconds.
+find . -type f -exec touch -t 200001010000 {} +
+touch -t 200001020000 "$WORKDIR/.start"
 for targs in $(find . -name TestArgs | sort); do
 	dir=$(dirname "$targs")
 	dir=${dir#./}
